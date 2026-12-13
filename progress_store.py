@@ -1,0 +1,180 @@
+from __future__ import annotations
+
+import json
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+PROGRESS_PATH = Path(__file__).resolve().parent / "data" / "progress.json"
+
+
+def _empty_progress() -> dict[str, Any]:
+    return {"questions": {}, "exam_history": []}
+
+
+def _now_iso() -> str:
+    return datetime.now().isoformat(timespec="seconds")
+
+
+def load_progress(path: Path = PROGRESS_PATH) -> dict[str, Any]:
+    """Load persistent learning progress from JSON, returning defaults if missing/corrupt."""
+    if not path.exists():
+        return _empty_progress()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            return _empty_progress()
+        questions = data.get("questions", {})
+        history = data.get("exam_history", [])
+        if not isinstance(questions, dict):
+            questions = {}
+        if not isinstance(history, list):
+            history = []
+        return {"questions": questions, "exam_history": history}
+    except (OSError, json.JSONDecodeError):
+        return _empty_progress()
+
+
+def save_progress(progress: dict[str, Any], path: Path = PROGRESS_PATH) -> None:
+    """Persist learning progress atomically as UTF-8 JSON."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_suffix(".tmp")
+    tmp_path.write_text(json.dumps(progress, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp_path.replace(path)
+
+
+def _ensure_question_entry(progress: dict[str, Any], qid: int) -> dict[str, Any]:
+    key = str(qid)
+    qmap = progress.setdefault("questions", {})
+    if key not in qmap or not isinstance(qmap[key], dict):
+        qmap[key] = {
+            "attempts": 0,
+            "correct": 0,
+            "wrong": 0,
+            "last_answer": None,
+            "last_correct": None,
+            "bookmarked": False,
+            "last_seen": None,
+        }
+    return qmap[key]
+
+
+def record_answer(
+    qid: int,
+    chosen: str,
+    is_correct: bool,
+    path: Path = PROGRESS_PATH,
+) -> dict[str, Any]:
+    """Record a question attempt and persist immediately."""
+    progress = load_progress(path)
+    entry = _ensure_question_entry(progress, qid)
+    entry["attempts"] += 1
+    if is_correct:
+        entry["correct"] += 1
+    else:
+        entry["wrong"] += 1
+    entry["last_answer"] = chosen
+    entry["last_correct"] = bool(is_correct)
+    entry["last_seen"] = _now_iso()
+    save_progress(progress, path)
+    return progress
+
+
+def toggle_bookmark(qid: int, path: Path = PROGRESS_PATH) -> dict[str, Any]:
+    """Toggle bookmark state for a question and persist."""
+    progress = load_progress(path)
+    entry = _ensure_question_entry(progress, qid)
+    entry["bookmarked"] = not bool(entry.get("bookmarked", False))
+    save_progress(progress, path)
+    return progress
+
+
+def record_exam(
+    score: int,
+    total: int,
+    duration_sec: int,
+    mode: str,
+    path: Path = PROGRESS_PATH,
+) -> dict[str, Any]:
+    """Append a completed Random 50 exam session to history and persist."""
+    progress = load_progress(path)
+    percent = round((score / total) * 100, 1) if total > 0 else 0.0
+    progress.setdefault("exam_history", []).append(
+        {
+            "timestamp": _now_iso(),
+            "score": int(score),
+            "total": int(total),
+            "percent": percent,
+            "duration_sec": max(0, int(duration_sec)),
+            "mode": mode,
+        }
+    )
+    save_progress(progress, path)
+    return progress
+
+
+def reset_progress(path: Path = PROGRESS_PATH) -> dict[str, Any]:
+    """Clear all recorded progress and exam history."""
+    empty = _empty_progress()
+    save_progress(empty, path)
+    return empty
+
+
+def get_summary_stats(questions: list[dict[str, Any]], progress: dict[str, Any]) -> dict[str, Any]:
+    """Compute overall and per-topic statistics from questions and progress."""
+    qmap: dict[str, Any] = progress.get("questions", {})
+    total_questions = len(questions)
+    studied_count = 0
+    correct_latest = 0
+    wrong_latest = 0
+    bookmarked_count = 0
+    total_attempts = 0
+    total_correct_attempts = 0
+
+    topic_stats: dict[str, dict[str, int]] = {}
+
+    for q in questions:
+        topic = q["topic"]
+        ts = topic_stats.setdefault(
+            topic,
+            {"total": 0, "studied": 0, "correct_latest": 0, "wrong_latest": 0, "bookmarked": 0},
+        )
+        ts["total"] += 1
+
+        entry = qmap.get(str(q["id"]))
+        if not entry:
+            continue
+
+        if entry.get("bookmarked"):
+            bookmarked_count += 1
+            ts["bookmarked"] += 1
+
+        attempts = int(entry.get("attempts", 0))
+        if attempts > 0:
+            studied_count += 1
+            ts["studied"] += 1
+            total_attempts += attempts
+            total_correct_attempts += int(entry.get("correct", 0))
+            if entry.get("last_correct") is True:
+                correct_latest += 1
+                ts["correct_latest"] += 1
+            elif entry.get("last_correct") is False:
+                wrong_latest += 1
+                ts["wrong_latest"] += 1
+
+    accuracy_percent = (
+        round((total_correct_attempts / total_attempts) * 100, 1) if total_attempts > 0 else 0.0
+    )
+
+    return {
+        "total_questions": total_questions,
+        "studied_count": studied_count,
+        "unstudied_count": total_questions - studied_count,
+        "correct_latest_count": correct_latest,
+        "wrong_latest_count": wrong_latest,
+        "bookmarked_count": bookmarked_count,
+        "total_attempts": total_attempts,
+        "total_correct_attempts": total_correct_attempts,
+        "accuracy_percent": accuracy_percent,
+        "topic_stats": topic_stats,
+    }

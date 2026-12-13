@@ -1,0 +1,707 @@
+{
+  "181": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Theo đáp án tô đỏ trong đề gốc là [a]. Chính xác hơn theo lý thuyết đại số quan hệ, phép chiếu (PROJECT) rút ra một số thuộc tính từ quan hệ nguồn và loại bỏ các bộ trùng lặp."
+  },
+  "182": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Phép kết nối (JOIN) tạo ra một quan hệ mới bằng cách ghép các bộ của nhiều quan hệ dựa trên điều kiện tại miền thuộc tính chung."
+  },
+  "183": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Phép kết nối bằng (Equi-Join) giữa các quan hệ được định nghĩa tương đương với việc lấy tích Đề-các (Cartesian product) rồi thực hiện phép chọn (Select) theo điều kiện bằng nhau."
+  },
+  "184": {
+    "topic": "Ngôn ngữ SQL",
+    "explanation": "Đáp án đánh dấu đỏ trong đề gốc là [d]. Tuy nhiên theo chuẩn SQL, ngôn ngữ định nghĩa dữ liệu DDL có chức năng tạo, sửa và xóa cấu trúc quan hệ (phương án [c] hoặc [a] không gồm thao tác bộ)."
+  },
+  "185": {
+    "topic": "Ngôn ngữ SQL",
+    "explanation": "DML (Data Manipulation Language) trong SQL bao gồm các lệnh thao tác dữ liệu: SELECT (truy vấn), INSERT (thêm), UPDATE (sửa) và DELETE (xóa)."
+  },
+  "186": {
+    "topic": "Ngôn ngữ SQL",
+    "explanation": "Thứ tự chuẩn của các mệnh đề trong câu lệnh SELECT là: SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY."
+  },
+  "187": {
+    "topic": "Ngôn ngữ SQL",
+    "explanation": "Theo logic thực thi câu lệnh SELECT trong giáo trình gốc: tính tích Đề-các ở FROM, lọc dòng ở WHERE (chọn), gom nhóm (GROUP BY/HAVING), sắp xếp (ORDER BY) và cuối cùng là phép chiếu ở SELECT."
+  },
+  "188": {
+    "topic": "Ngôn ngữ SQL",
+    "explanation": "Biểu thức điều kiện sau mệnh đề WHERE sử dụng các phép toán số học và các phép so sánh để lọc các bộ thỏa mãn."
+  },
+  "189": {
+    "topic": "Ngôn ngữ SQL",
+    "explanation": "Các hàm/phép toán gộp nhóm (COUNT, SUM, AVG, MIN, MAX) được áp dụng trên từng nhóm bản ghi tạo bởi mệnh đề GROUP BY."
+  },
+  "190": {
+    "topic": "Ngôn ngữ SQL",
+    "explanation": "Đáp án đánh dấu đỏ trong đề gốc là [b] (SELECT). Về mặt thực thi SQL chuẩn, phép chọn (lọc hàng) được thực hiện sau mệnh đề WHERE."
+  },
+  "191": {
+    "topic": "Ngôn ngữ SQL",
+    "explanation": "Đáp án tô đỏ trong đề gốc là [d] (WHERE), mang nghĩa phép chiếu các cột cần lấy diễn ra sau khi đã thực hiện phép chọn ở WHERE (dù danh sách cột viết ngay sau SELECT)."
+  },
+  "192": {
+    "topic": "Ngôn ngữ SQL",
+    "explanation": "GROUP BY phân hoạch quan hệ thành các nhóm tách biệt theo khóa gom nhóm, sau đó áp dụng các hàm gộp và điều kiện lọc nhóm HAVING."
+  },
+  "193": {
+    "topic": "Ngôn ngữ SQL",
+    "explanation": "DDL là một ngôn ngữ định nghĩa cấu trúc dữ liệu, đồng thời là một thành phần tích hợp trong hệ quản trị CSDL."
+  },
+  "194": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Tối ưu hóa câu hỏi truy vấn nhằm biến đổi câu truy vấn thành phương án thực thi có chi phí thời gian (và tài nguyên) thấp nhất."
+  },
+  "195": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Theo đáp án đánh dấu đỏ trong đề gốc là [d] ('Tối ưu về không gian lưu trữ'); ngoài ra tối ưu hóa câu hỏi còn giúp nâng cao hiệu suất thực thi phiên làm việc."
+  },
+  "196": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Biến đổi tối ưu biểu thức đại số quan hệ phải cho ra cùng một kết quả logic nhưng tốn ít thời gian thực thi và bộ nhớ hơn."
+  },
+  "197": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Nguyên tắc kinh điển để tối ưu truy vấn là đẩy phép chọn (σ) và phép chiếu (π) xuống thực hiện trước nhằm giảm kích thước bảng trung gian rồi mới thực hiện phép kết nối (⋈)."
+  },
+  "198": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Trong tối ưu hóa biểu thức quan hệ, luôn ưu tiên thực hiện các phép chọn và chiếu sớm nhất có thể để thu nhỏ dữ liệu trung gian."
+  },
+  "199": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Hai biểu thức E1 và E2 tương đương nhau (E1 ≡ E2) khi chúng biểu diễn cùng một ánh xạ, tức luôn trả về kết quả như nhau với mọi dữ liệu đầu vào."
+  },
+  "200": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Các phép toán một ngôi (chọn, chiếu) có mức độ ưu tiên thực hiện cao hơn các phép toán hai ngôi (kết nối, hợp, giao, trừ)."
+  },
+  "201": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Theo đáp án tô đỏ trong đề gốc là [c] ('Được biểu diễn bằng một quan hệ' — thực chất kết quả trả về là một quan hệ, còn bản thân câu hỏi được biểu diễn bằng một biểu thức quan hệ)."
+  },
+  "202": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "CSDL là tài nguyên dùng chung cho nhiều người dùng với các vai trò khác nhau nên bắt buộc phải có cơ chế bảo vệ và phân quyền."
+  },
+  "203": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Bảo vệ an toàn CSDL bao gồm việc kiểm soát và ngăn chặn hành vi đọc, sửa đổi, ghi hoặc xóa dữ liệu khi không có quyền."
+  },
+  "204": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Quyền truy nhập hệ thống CSDL không cấp tràn lan mà do người quản trị CSDL (DBA) xem xét và cấp phép khi người dùng có nhu cầu hợp lệ."
+  },
+  "205": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Khái niệm an toàn dữ liệu đồng nghĩa với việc bảo vệ CSDL chống lại các hành vi truy nhập, khai thác trái phép."
+  },
+  "206": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Để bảo vệ CSDL toàn diện, cần kết hợp nhiều lớp an toàn: an toàn hệ điều hành/hệ thống, cấp phép của người quản trị và an toàn mạng."
+  },
+  "207": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Các biện pháp bảo vệ CSDL tiêu biểu gồm nhận diện/xác thực người sử dụng, bảo vệ mức vật lý và kiểm tra quyền truy nhập."
+  },
+  "208": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "An toàn mức độ mạng nhằm bảo vệ thông tin (mã hóa, chống nghe lén/sửa đổi) khi dữ liệu di chuyển trên đường truyền mạng."
+  },
+  "209": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Ở mức nhận diện người dùng, người quản trị cấp phương tiện xác thực (như tài khoản, mật khẩu, thẻ từ...) để hệ thống nhận biết đúng đối tượng."
+  },
+  "210": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Bảo vệ mức vật lý là các biện pháp kiểm soát tiếp cận phòng máy/thiết bị thực tế qua nhân viên bảo vệ, khóa cửa hoặc quy định hành chính."
+  },
+  "211": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Cú pháp cấp quyền truy xuất chuẩn trong SQL có dạng GRANT <quyền> ON <bảng/đối tượng> TO <người dùng> (đề gốc tô đỏ phương án [b], trùng chữ với [a], [c])."
+  },
+  "212": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Cú pháp thu hồi quyền truy nhập đã cấp trong SQL dùng từ khóa REVOKE <quyền> ON <đối tượng> FROM <người dùng> (đề gốc tô đỏ [a], trùng chữ với [b], [c])."
+  },
+  "213": {
+    "topic": "Các mô hình dữ liệu",
+    "explanation": "Đối tượng nghiên cứu cốt lõi của CSDL gồm các thực thể (đối tượng dữ liệu) và mối quan hệ ràng buộc giữa các thực thể đó."
+  },
+  "214": {
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "explanation": "Tổ chức lưu trữ theo lý thuyết CSDL mang lại hai ưu điểm lớn: chia sẻ tài nguyên thông tin cho nhiều người dùng và giảm dư thừa dữ liệu."
+  },
+  "215": {
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "explanation": "Khi đảm bảo tính nhất quán và tính toàn vẹn dữ liệu, CSDL sẽ tránh được các dị thường thông tin sai lệch hoặc mâu thuẫn."
+  },
+  "216": {
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "explanation": "Không nhất quán trong lưu trữ (dữ liệu cùng một đối tượng bị sai khác ở các nơi) trực tiếp làm cho dữ liệu mất đi tính toàn vẹn."
+  },
+  "217": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Biện pháp an toàn dữ liệu nhằm ngăn chặn mọi truy nhập trái phép hoặc sai quy định từ bên trong lẫn bên ngoài hệ thống."
+  },
+  "218": {
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "explanation": "Kiến trúc 3 lớp (mức ngoài – mức quan niệm – mức trong) được thiết kế nhằm mục tiêu chính là bảo đảm tính độc lập dữ liệu."
+  },
+  "219": {
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "explanation": "Theo đáp án đánh dấu đỏ trong đề gốc là [c] ('Một người sử dụng có một và chỉ một mô hình ngoài')."
+  },
+  "220": {
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "explanation": "Dù có nhiều mô hình ngoài (nhiều cách nhìn khác nhau cho từng nhóm người dùng), toàn bộ CSDL chỉ có một mô hình quan niệm biểu diễn thông tin duy nhất."
+  },
+  "221": {
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "explanation": "Đáp án đánh dấu đỏ trong đề gốc là [b] ('Chỉ có duy nhất một cách biểu diễn CSDL dưới dạng lưu trữ vật lý' — thực tế mô hình trong có thể có nhiều cách cài đặt vật lý tùy HQTCSDL, nhưng tại một hệ cụ thể chỉ chọn một lược đồ trong)."
+  },
+  "222": {
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "explanation": "Mục tiêu của các hệ CSDL là giữ cho các chương trình ứng dụng bất biến (không phải sửa đổi) khi cấu trúc lưu trữ hoặc chiến lược truy nhập thay đổi."
+  },
+  "223": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Trong CSDL, giữa các thực thể dữ liệu luôn tồn tại các mối quan hệ và ràng buộc lẫn nhau phản ánh quy tắc của thế giới thực."
+  },
+  "224": {
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "explanation": "Mô hình Client–Server phân chia vai trò rõ ràng: Client thực hiện ứng dụng và gửi yêu cầu; Server kết nối CSDL, xử lý yêu cầu và trả kết quả về Client."
+  },
+  "225": {
+    "topic": "Các mô hình dữ liệu",
+    "explanation": "Đặc trưng của một mô hình dữ liệu tốt gồm: ổn định khi thiết kế, đơn giản, dễ thao tác, có tính đối xứng và cơ sở lý thuyết vững chắc."
+  },
+  "226": {
+    "topic": "Các mô hình dữ liệu",
+    "explanation": "Đặc trưng của mô hình quan hệ là biểu diễn dữ liệu dưới dạng quan hệ toán học (bảng) và xây dựng các phép thao tác trên cấu trúc quan hệ toán học đó."
+  },
+  "227": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Ngôn ngữ thao tác dữ liệu trên quan hệ gồm hai nhóm phép toán chính: nhóm phép tìm kiếm/truy vấn và nhóm phép cập nhật, lưu trữ trên các quan hệ."
+  },
+  "228": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Các phép toán lưu trữ (thêm, sửa, xóa) trong đại số quan hệ có thể xử lý đồng thời trên một tập hợp bộ (theo lô) và kết quả vẫn là quan hệ."
+  },
+  "229": {
+    "topic": "Các mô hình dữ liệu",
+    "explanation": "Theo đáp án đánh dấu đỏ trong đề gốc là [d] (định nghĩa thực thể); lưu ý về lý thuyết mối liên kết trong mô hình ER, phương án [b] (có thể là 1-1, 1-n, n-n) cũng là một phát biểu đúng."
+  },
+  "230": {
+    "topic": "Các mô hình dữ liệu",
+    "explanation": "Quy trình triển khai thiết kế CSDL theo mô hình ER gồm: phân tích yêu cầu -> xác định thực thể & liên kết -> tích hợp yêu cầu -> chuyển sang quan hệ -> chuẩn hóa -> thiết kế vật lý."
+  },
+  "231": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Quá trình chuẩn hóa lược đồ quan hệ (2NF, 3NF, BCNF) được xây dựng dựa trên khái niệm nền tảng là phụ thuộc hàm."
+  },
+  "232": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Định nghĩa hình thức của phụ thuộc hàm X -> Y trên quan hệ R: với mọi cặp bộ r, s ∈ R, nếu r và s bằng nhau trên mọi thuộc tính thuộc X thì cũng bằng nhau trên mọi thuộc tính thuộc Y."
+  },
+  "233": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Theo tiên đề phản xạ (Armstrong): nếu Y ⊆ X (vế phải được chứa trong vế trái) thì X -> Y là phụ thuộc hàm hiển nhiên/phản xạ."
+  },
+  "234": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Vì Mã lớp là tập con của (Số thứ tự, Mã lớp) — tức vế phải nằm trong vế trái — nên (Số thứ tự, Mã lớp) -> Mã lớp là phụ thuộc hàm phản xạ."
+  },
+  "235": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Theo quy tắc gia tăng (Augmentation): từ X -> Y có thể mở rộng thêm cùng một tập thuộc tính Z vào vế trái (XZ -> Y) hoặc cả hai vế (XZ -> YZ)."
+  },
+  "236": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Quy tắc bắc cầu phát biểu: nếu A -> B và B -> C thì suy ra A -> C."
+  },
+  "237": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Áp dụng trực tiếp quy tắc bắc cầu với vế trái là AC: nếu AC -> B và B -> Z thì suy ra AC -> Z."
+  },
+  "238": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Áp dụng quy tắc hợp (Union): nếu A -> B và A -> C thì suy ra A -> BC."
+  },
+  "239": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Theo định nghĩa phụ thuộc hàm X -> Y, các thuộc tính ở vế trái (X) xác định duy nhất giá trị của các thuộc tính ở vế phải (Y)."
+  },
+  "240": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Đáp án đánh dấu đỏ trong đề gốc là [d] (do lỗi đánh máy chữ 'không' trong đề gốc; thực tế định nghĩa đúng là các thuộc tính vế trái xác định vế phải và không tập con thực sự nào của vế trái xác định được vế phải)."
+  },
+  "241": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Mã nhân viên gồm 1 thuộc tính và xác định duy nhất quá trình công tác của nhân viên đó (không chứa thuộc tính dư thừa ở vế trái) nên là phụ thuộc hàm đầy đủ."
+  },
+  "242": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Theo đáp án đánh dấu đỏ trong đề gốc là [d] ('Thông tin về đối tượng'); về mặt toán học, bao đóng của tập thuộc tính X trên F (ký hiệu X+) là tập tất cả các thuộc tính suy dẫn được từ X qua F."
+  },
+  "243": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Hai tập phụ thuộc hàm F và G là tương đương nhau (F ≡ G) nếu mọi phụ thuộc hàm của F đều suy dẫn logic được từ G (F ⊆ G+) và ngược lại (G ⊆ F+)."
+  },
+  "244": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Trong phụ thuộc hàm A1A2 -> B, thuộc tính A1 gọi là dư thừa ở vế trái nếu bỏ A1 đi thì phần còn lại A2 vẫn suy dẫn được B (A2 -> B ∈ F+)."
+  },
+  "245": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Từ X -> Z có sẵn trong F, ta thấy trong XZ -> R thì Z là thuộc tính dư thừa ở vế trái (vì từ X có thể suy ra X rồi ra Z, tức X -> R)."
+  },
+  "246": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Phụ thuộc dư thừa trong F là phụ thuộc có thể suy dẫn được từ các phụ thuộc còn lại, hoặc có thể là phụ thuộc có chứa thuộc tính dư thừa ở vế trái."
+  },
+  "247": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Khóa của lược đồ quan hệ là một thuộc tính hoặc tập tối tiểu các thuộc tính có khả năng xác định (biểu diễn duy nhất) mọi thuộc tính còn lại của quan hệ."
+  },
+  "248": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Theo định nghĩa khóa tối tiểu, mọi thuộc tính không khóa đều phụ thuộc hàm vào khóa (và trong quan hệ chuẩn hóa tốt thì phụ thuộc hàm đầy đủ vào khóa)."
+  },
+  "249": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Kiểm tra bao đóng với R = {A,B,C,D,E,G}: (AB)+ = ABCDEG, (CG)+ = CGDBEA, (CD)+ = CDEGAB (vì D->EG, CE->A, C->A, AB->C...). Tất cả đều là khóa tối tiểu của lược đồ."
+  },
+  "250": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Đáp án đánh dấu đỏ trong đề gốc là [a] (ACE). Lưu ý về mặt tính toán với F = {B->C, C->B, A->GD}: A không ở vế phải nào nên phải có mặt trong mọi khóa, E cũng không ở vế phải nào nên cũng phải có mặt; (ACE)+ = {A,C,E,G,D,B} = Ω (trong khi (AC)+ thiếu E và (AB)+ thiếu E)."
+  },
+  "251": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Chuẩn hóa dữ liệu là quá trình tách một lược đồ quan hệ thành các quan hệ nhỏ hơn đạt chuẩn cao mà không làm tổn thất thông tin."
+  },
+  "252": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Theo đáp án đánh dấu đỏ trong đề gốc là [a] ('Đảm bảo tính toàn vẹn dữ liệu'); khi tách quan hệ cần bảo đảm thêm tiêu chí không tổn thất thông tin ([d])."
+  },
+  "253": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Phép tách–kết nối không tổn thất thông tin nghĩa là toàn bộ thông tin của quan hệ R ban đầu đều có thể khôi phục chính xác từ các quan hệ chiếu theo phép tách φ."
+  },
+  "254": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Tương tự câu 64, đáp án đánh dấu đỏ trong đề gốc là [c] ('Tách quan hệ là nhằm đảm bảo tính độc lập dữ liệu')."
+  },
+  "255": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Nếu phép tách không thỏa mãn điều kiện không tổn thất thông tin (ví dụ tách thiếu khóa chung nối giữa các lược đồ con), quan hệ gốc có thể bị tổn thất thông tin."
+  },
+  "256": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Dùng thuật toán Chase kiểm tra bảng với phép tách Ω1={A,B,D,E}, Ω2={A,C,D,F}, Ω3={B,C,E,F}: áp dụng A->B và F->E không tạo ra được hàng toàn ký hiệu a nên thực tế đây là phép tách có tổn thất, nhưng đáp án đề gốc tô đỏ [c]."
+  },
+  "257": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Các quan hệ chưa chuẩn hóa khi thực hiện thao tác lưu trữ (thêm, xóa, sửa) rất dễ phát sinh dị thường thông tin."
+  },
+  "258": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Chuẩn hóa dữ liệu là quá trình tách lược đồ quan hệ ban đầu thành các lược đồ quan hệ có dạng chuẩn cao hơn (2NF, 3NF, BCNF) mà không làm tổn thất thông tin."
+  },
+  "259": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Quan hệ (Mã nhân viên, Tên, Địa chỉ) có khóa đơn là Mã nhân viên, các thuộc tính Tên và Địa chỉ phụ thuộc đầy đủ vào khóa nên đạt chuẩn 2NF (và 3NF)."
+  },
+  "260": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Theo đáp án đánh dấu đỏ trong đề gốc là [c]. Về mặt định nghĩa lý thuyết, quan hệ đạt 2NF mới bắt buộc mọi thuộc tính không khóa phụ thuộc đầy đủ vào khóa, còn 1NF chỉ yêu cầu giá trị nguyên tố."
+  },
+  "261": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Đáp án đánh dấu đỏ trong đề gốc là [a] ('Không tồn tại các thuộc tính không khoá'). Tuy nhiên về mặt lý thuyết với Ω={A,B,C}, F={A->C, A->B}, khóa là {A} nên B và C chính là các thuộc tính không khóa (phương án [d])."
+  },
+  "262": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Đặc trưng cốt lõi của dạng chuẩn 2NF là cấm hoàn toàn mọi phụ thuộc hàm không đầy đủ (phụ thuộc bộ phận) của thuộc tính không khóa vào một tập con thực sự của khóa."
+  },
+  "263": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Trong quan hệ đạt chuẩn 3NF, cấm các thuộc tính không khóa phụ thuộc hàm vào một thuộc tính (hoặc tập thuộc tính) không phải siêu khóa (tức có bao đóng khác Ω)."
+  },
+  "264": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Trong quan hệ này tồn tại phụ thuộc bắc cầu: Mã nước sản xuất -> Nước sản xuất, trong đó cả vế trái lẫn vế phải đều không phải là thuộc tính khóa."
+  },
+  "265": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Từ một quan hệ 2NF (còn phụ thuộc bắc cầu), ta có thể tách thành các quan hệ đạt chuẩn 3NF mà không làm mất (tổn thất) thông tin."
+  },
+  "266": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Các thuộc tính C, D, H không xuất hiện ở vế phải của bất kỳ phụ thuộc nào trong F = {C->AB, D->E, B->G} nên bắt buộc phải có mặt trong khóa. Kiểm tra (HCD)+ = {H,C,D,A,B,E,G} = Ω, vậy khóa duy nhất là {H, C, D}."
+  },
+  "267": {
+    "topic": "Ngôn ngữ SQL",
+    "explanation": "Lệnh CREATE TABLE trong SQL dùng để khai báo, mô tả cấu trúc một bảng (quan hệ) cùng danh sách các cột (thuộc tính), kiểu dữ liệu và ràng buộc."
+  },
+  "268": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Phép hợp (UNION) chỉ thực hiện được trên 2 quan hệ khả hợp (cùng bậc và cùng miền giá trị từng cột tương ứng), và kết quả trả về là một quan hệ khả hợp với hai quan hệ nguồn."
+  },
+  "269": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Phép giao (INTERSECT) thực hiện trên các quan hệ khả hợp và kết quả thu được cũng là một quan hệ khả hợp với các quan hệ nguồn."
+  },
+  "270": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Phép trừ/hiệu (DIFFERENCE) giữa hai quan hệ khả hợp sẽ cho kết quả là một quan hệ khả hợp với chúng."
+  },
+  "271": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Mọi câu truy vấn trên CSDL quan hệ có thể được biểu diễn bằng biểu thức đại số quan hệ hoặc biểu diễn trực quan bằng cây quan hệ."
+  },
+  "272": {
+    "topic": "Ngôn ngữ SQL",
+    "explanation": "Ngôn ngữ truy vấn SQL được xây dựng trên nền tảng toán học của đại số quan hệ và phép tính quan hệ."
+  },
+  "273": {
+    "topic": "Ngôn ngữ SQL",
+    "explanation": "Cấu trúc SELECT–FROM–WHERE thực hiện kết hợp (tích/nối) các bảng sau FROM, chọn lọc dòng thỏa mãn điều kiện sau WHERE và chiếu lên các cột sau SELECT."
+  },
+  "274": {
+    "topic": "Ngôn ngữ SQL",
+    "explanation": "Đáp án đánh dấu đỏ trong đề gốc là [a] ('Thực hiện phép kết nối tự nhiên các quan hệ sau FROM'); lưu ý trong SQL chuẩn, liệt kê nhiều bảng sau FROM mà không có JOIN/WHERE sẽ là tích Đề-các."
+  },
+  "275": {
+    "topic": "Ngôn ngữ SQL",
+    "explanation": "Mệnh đề GROUP BY phân hoạch các bộ của quan hệ thành nhiều nhóm tách biệt nhau dựa trên giá trị của các thuộc tính gom nhóm."
+  },
+  "276": {
+    "topic": "Ngôn ngữ SQL",
+    "explanation": "Về mặt thứ tự xử lý logic của câu lệnh SELECT, phép chiếu các cột kết quả được thực hiện sau khi đã lọc hàng (WHERE) và xử lý gộp nhóm (GROUP BY)."
+  },
+  "277": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Mục tiêu của tối ưu hóa biểu thức đại số quan hệ là biến đổi biểu thức ban đầu thành một biểu thức tương đương có chi phí thực thi tối ưu nhất."
+  },
+  "278": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Đáp án tô đỏ trong đề gốc là [b] (gõ nhầm 'giảm tăng số các thuộc tính', ý gốc là phép chiếu sớm giúp giảm số lượng thuộc tính trung gian, giảm kích thước bộ nhớ)."
+  },
+  "279": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Quá trình tối ưu hóa truy vấn là biến đổi câu hỏi sao cho đạt chi phí thời gian thực thi và dung lượng bộ nhớ tiêu tốn ít nhất."
+  },
+  "280": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "An toàn CSDL đòi hỏi phải áp dụng các biện pháp bảo vệ để chống lại việc truy nhập trái phép vào cơ sở dữ liệu."
+  },
+  "281": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Vì có nhiều người sử dụng cùng truy nhập và khai thác trên một CSDL chung nên luôn tiềm ẩn nguy cơ mất an toàn hoặc rò rỉ dữ liệu nếu không kiểm soát chặt."
+  },
+  "282": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Sau khi nhận diện người dùng, hệ thống cần xác định chính xác tập các thao tác (đọc, thêm, sửa, xóa...) mà người dùng đó được phép thực hiện."
+  },
+  "283": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Câu lệnh cấp toàn quyền (ALL) trên quan hệ R cho nhóm người dùng có cú pháp chuẩn theo giáo trình gốc là GRANT ALL ON R TO GROUP /WORLD."
+  },
+  "284": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Lệnh REVOKE GRANT OPTION FOR SELECT ON BRANCH FROM U1 đúng cú pháp SQL để thu hồi quyền cho phép U1 cấp tiếp quyền SELECT trên bảng BRANCH cho người khác."
+  },
+  "285": {
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "explanation": "HQTCSDL (DBMS) là hệ thống phần mềm đóng vai trò điều khiển các chiến lược truy nhập và quản lý việc khai thác CSDL."
+  },
+  "286": {
+    "topic": "Các mô hình dữ liệu",
+    "explanation": "Trong mô hình CSDL quan hệ (khi chuyển đổi từ ER), mối quan hệ nhiều–nhiều giữa các thực thể cũng được biểu diễn thành một bảng (một loại thực thể/quan hệ đặc biệt)."
+  },
+  "287": {
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "explanation": "Tổ chức lưu trữ dữ liệu theo lý thuyết CSDL tránh được không nhất quán và bảo đảm tính độc lập dữ liệu."
+  },
+  "288": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Người quản trị CSDL (DBA) kiểm tra, kiểm soát quyền truy nhập của từng người sử dụng nhằm ngăn chặn các truy nhập trái phép."
+  },
+  "289": {
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "explanation": "Kiến trúc CSDL 3 mức (mức ngoài, mức quan niệm, mức trong) thể hiện tính độc lập dữ liệu (trong đề gốc gõ nhầm 'Tính toàn độc lập dữ liệu')."
+  },
+  "290": {
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "explanation": "Trong kiến trúc 3 mức, có thể có nhiều mô hình ngoài khác nhau cho các nhóm người dùng, nhưng mô hình quan niệm biểu diễn toàn bộ thông tin CSDL là duy nhất."
+  },
+  "291": {
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "explanation": "Dữ liệu trong CSDL chỉ được mô tả và biểu diễn một cách duy nhất, giúp giảm dư thừa và đảm bảo ứng dụng độc lập với cấu trúc lưu trữ."
+  },
+  "292": {
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "explanation": "Tương tự câu 69, định nghĩa trong tài liệu gốc dùng cụm từ 'Tính tất biến' (chỉ tính bất biến của ứng dụng trước thay đổi lưu trữ và truy nhập)."
+  },
+  "293": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Các loại ràng buộc dữ liệu phổ biến trong mô hình quan hệ gồm: ràng buộc về kiểu (domain), ràng buộc giải tích (biểu thức toán học) và phụ thuộc hàm."
+  },
+  "294": {
+    "topic": "Các mô hình dữ liệu",
+    "explanation": "Theo định nghĩa toán học, một mô hình dữ liệu gồm tập ký hiệu biểu diễn cấu trúc dữ liệu, tập các ràng buộc và tập các phép toán thao tác trên CSDL."
+  },
+  "295": {
+    "topic": "Các mô hình dữ liệu",
+    "explanation": "Việc lựa chọn mô hình dữ liệu phù hợp nhất phụ thuộc vào yêu cầu truy xuất và khai thác thông tin thực tế của tổ chức."
+  },
+  "296": {
+    "topic": "Các mô hình dữ liệu",
+    "explanation": "Theo quy tắc cấu trúc cây của mô hình CSDL phân cấp, mỗi cây chỉ chứa một và chỉ một bản ghi gốc (root) ở đỉnh và phía dưới là các bản ghi phụ thuộc."
+  },
+  "297": {
+    "topic": "Các mô hình dữ liệu",
+    "explanation": "Trong cấu trúc cây phân cấp, nếu phải duyệt nhiều nhánh để sửa dữ liệu lặp lại thì rất dễ bỏ sót, dẫn đến không nhất quán dữ liệu trong lưu trữ."
+  },
+  "298": {
+    "topic": "Các mô hình dữ liệu",
+    "explanation": "Mô hình dữ liệu mạng hạn chế các mối liên kết ở kiểu một–một và nhiều–một, không cho phép chứa trực tiếp liên kết nhiều–nhiều."
+  },
+  "299": {
+    "topic": "Các mô hình dữ liệu",
+    "explanation": "Trong mô hình CSDL mạng, dữ liệu được biểu diễn qua các bản ghi liên kết với nhau bằng con trỏ/mối nối tạo thành đồ thị có hướng."
+  },
+  "300": {
+    "topic": "Các mô hình dữ liệu",
+    "explanation": "Theo đáp án đánh dấu đỏ trong đề gốc là [c] ('Mô tả chặt chẽ'), nhấn mạnh tính quy chuẩn của kiểu bản ghi trong mô hình mạng."
+  },
+  "301": {
+    "topic": "Các mô hình dữ liệu",
+    "explanation": "Cấu trúc mô hình mạng quá phức tạp vì có quá nhiều mối liên kết giữa các xuất hiện dữ liệu, khiến việc thiết kế và bảo trì khó khăn."
+  },
+  "302": {
+    "topic": "Các mô hình dữ liệu",
+    "explanation": "Theo định nghĩa toán học của mô hình quan hệ (Codd), một quan hệ là một tập con của tích Đề-các D1 × D2 × ... × Dn trên các miền giá trị."
+  },
+  "303": {
+    "topic": "Các mô hình dữ liệu",
+    "explanation": "Trong CSDL quan hệ, dữ liệu được biểu diễn trực quan dưới dạng các bảng 2 chiều gồm các cột (thuộc tính) và các hàng (bộ giá trị)."
+  },
+  "304": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Ngôn ngữ dữ liệu quan hệ là tập hợp các phép toán được thiết kế để thao tác trực tiếp trên các cấu trúc quan hệ."
+  },
+  "305": {
+    "topic": "Các mô hình dữ liệu",
+    "explanation": "Khi thực hiện các phép lưu trữ trên quan hệ đã chuẩn hóa sẽ không xảy ra dị thường thông tin, đồng thời đảm bảo tính nhất quán và toàn vẹn dữ liệu."
+  },
+  "306": {
+    "topic": "Các mô hình dữ liệu",
+    "explanation": "Trong mô hình quan hệ, thông tin về thực thể và ràng buộc của thực thể được biểu diễn duy nhất trong các bảng, trong suốt với người dùng."
+  },
+  "307": {
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "explanation": "Tính độc lập dữ liệu cao thể hiện ở chỗ cấu trúc lưu trữ và chiến lược truy nhập có thể thay đổi linh hoạt mà không làm ảnh hưởng đến sơ đồ quan niệm."
+  },
+  "308": {
+    "topic": "Các mô hình dữ liệu",
+    "explanation": "Trong CSDL quan hệ, câu hỏi và kết quả trả về đều mang tính đối xứng và đều được biểu diễn thống nhất dưới dạng quan hệ."
+  },
+  "309": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Theo tính đầy đủ và đúng đắn của hệ tiên đề Armstrong, phụ thuộc hàm A -> B được suy dẫn từ F khi và chỉ khi có thể rút ra nó bằng cách áp dụng liên tiếp các tiên đề Armstrong."
+  },
+  "310": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Bao đóng của tập phụ thuộc hàm F (ký hiệu F+) là tập hợp tất cả các phụ thuộc hàm được suy dẫn từ F bằng cách áp dụng liên tiếp hệ tiên đề Armstrong."
+  },
+  "311": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Phụ thuộc hàm X -> Y là phụ thuộc hàm đầy đủ khi vế trái X không chứa bất kỳ thuộc tính dư thừa nào (tức mọi tập con thực sự của X không xác định được Y)."
+  },
+  "312": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Trong mỗi lược đồ quan hệ luôn tồn tại ít nhất một thuộc tính hoặc tập thuộc tính (siêu khóa/khóa) có khả năng xác định duy nhất toàn bộ các thuộc tính còn lại."
+  },
+  "313": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Vì khóa xác định duy nhất toàn bộ bộ dữ liệu nên nếu 2 bộ bất kỳ trùng nhau trên tất cả các thành phần của khóa thì chắc chắn cũng trùng nhau trên các thuộc tính không khóa."
+  },
+  "314": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Theo ràng buộc toàn vẹn thực thể, giá trị của bất kỳ thành phần nào thuộc khóa chính đều không thể nhận giá trị NULL hay không xác định."
+  },
+  "315": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Từ một siêu khóa cho trước, bằng cách loại bỏ dần các thuộc tính dư thừa sao cho bao đóng vẫn bằng Ω, ta luôn xác định được ít nhất một khóa (tối tiểu) nằm trong nó."
+  },
+  "316": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Chuẩn hóa dữ liệu yêu cầu tách lược đồ quan hệ về các dạng chuẩn cao hơn nhưng bắt buộc phải đảm bảo không làm tổn thất thông tin."
+  },
+  "317": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Phép tách không tổn thất thông tin nghĩa là mọi dữ liệu của quan hệ gốc ban đầu đều khôi phục lại được chính xác từ các quan hệ chiếu con bằng kết nối tự nhiên."
+  },
+  "318": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Chuẩn hóa dữ liệu tách quan hệ lớn thành nhiều quan hệ nhỏ nhằm giảm tối đa sự lặp lại dữ liệu và tránh sự nhập nhằng khi suy diễn, cập nhật."
+  },
+  "319": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Một mô hình CSDL được đánh giá là chuẩn hóa tốt (tối thiểu từ 2NF trở lên) nếu các thuộc tính không khóa đều phụ thuộc hàm đầy đủ vào khóa."
+  },
+  "320": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Các quan hệ mới ở dạng chuẩn 1NF vẫn còn dư thừa dữ liệu nên khi thực hiện các phép lưu trữ (chèn, xóa, sửa) sẽ xuất hiện dị thường thông tin."
+  },
+  "321": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Theo đáp án đánh dấu đỏ trong đề gốc là [b] (diễn đạt từ câu chuẩn 2NF: nếu đạt 1NF và không tồn tại phụ thuộc mà vế trái là tập con thực sự của khóa còn vế phải là thuộc tính không khóa — tương ứng ý [a] chuẩn hơn)."
+  },
+  "322": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Trong quan hệ 2NF (cũng như mọi quan hệ có khóa chính), không thể chèn một bản ghi mới vào bảng nếu chưa xác định được giá trị của các thuộc tính khóa."
+  },
+  "323": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Đáp án đánh dấu đỏ trong đề gốc là [a] (gõ nhầm từ 'không đầy đủ' hoặc hiểu là trong đề bị thiếu phủ định; thực chất ở dạng chuẩn 2NF phải CẤM phụ thuộc không đầy đủ vào khóa như phương án [c])."
+  },
+  "324": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Khi chuyển một quan hệ chưa chuẩn hóa về nhóm các quan hệ đạt chuẩn 3NF, yêu cầu bắt buộc hàng đầu là không làm tổn thất thông tin."
+  },
+  "325": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Lộ trình chuẩn hóa từ 1NF lên 3NF thực hiện bằng cách loại bỏ dần các phụ thuộc không đầy đủ vào khóa (lên 2NF) và các phụ thuộc bắc cầu vào khóa (lên 3NF)."
+  },
+  "326": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Phép chọn (SELECT / σ) lọc từ quan hệ nguồn để tạo ra một quan hệ mới gồm tất cả các bộ thỏa mãn một biểu thức điều kiện (tân từ) xác định."
+  },
+  "327": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Các toán hạng của đại số quan hệ là các quan hệ hằng (dữ liệu cụ thể) hoặc các biến biểu thị cho những quan hệ có bậc cố định."
+  },
+  "328": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Đáp án đánh dấu đỏ trong đề gốc là [c]. Về mặt định nghĩa toán học chuẩn, hợp (UNION) của các quan hệ khả hợp chứa các bộ thuộc các quan hệ nguồn ([b] hoặc [d]) và loại bỏ các bộ trùng lặp."
+  },
+  "329": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Giao (INTERSECT) của các quan hệ khả hợp trên Ω là một quan hệ trên Ω chứa các bộ đồng thời xuất hiện trong cả các quan hệ nguồn."
+  },
+  "330": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Tích Đề-các R × S tạo ra quan hệ mới có tập thuộc tính là hợp tập các thuộc tính của các quan hệ nguồn, và mỗi bộ là ghép nối lần lượt từng bộ của R với từng bộ của S."
+  },
+  "331": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Phép chiếu (PROJECT / π) lấy ra một số cột cần thiết từ quan hệ nguồn, tương đương với việc bỏ đi một số thuộc tính không dùng đến (và khử dòng trùng)."
+  },
+  "332": {
+    "topic": "Ngôn ngữ SQL",
+    "explanation": "Ngôn ngữ SQL có thể sử dụng theo hai phương thức: tương tác trực tiếp (interactive SQL) hoặc nhúng vào một ngôn ngữ lập trình chủ (embedded SQL như C, Java, Python)."
+  },
+  "333": {
+    "topic": "Ngôn ngữ SQL",
+    "explanation": "Mệnh đề HAVING dùng để lọc các nhóm kết quả nên chỉ có ý nghĩa và được thực hiện khi câu lệnh đã có mệnh đề GROUP BY."
+  },
+  "334": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Trước khi thực thi truy vấn, hệ quản trị CSDL cần tối ưu hóa câu hỏi để giảm chi phí thực thi và bảo đảm tính độc lập dữ liệu."
+  },
+  "335": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Mục đích của phép biến đổi tương đương biểu thức đại số quan hệ là thu được cùng kết quả nhưng chi phí thời gian thực thi và bộ nhớ sử dụng ít hơn nhiều."
+  },
+  "336": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Kỹ thuật phân rã và tối ưu hóa câu hỏi truy vấn được xây dựng trên nền tảng các phép biến đổi tương đương của ngôn ngữ đại số quan hệ."
+  },
+  "337": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Tối ưu hóa biểu thức quan hệ biến đổi biểu thức về dạng tương đương sao cho chi phí thời gian và bộ nhớ đạt mức tối ưu (thấp nhất)."
+  },
+  "338": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Đánh giá và thực thi biểu thức quan hệ dựa trên cây kết nối trái theo chiều sâu (left-deep join tree) giúp giảm thiểu chi phí thời gian thực hiện."
+  },
+  "339": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Trong biểu thức đại số quan hệ, các toán hạng tham gia phép toán chính là các quan hệ trong một CSDL."
+  },
+  "340": {
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "explanation": "Biểu thức E1 và E2 tương đương nhau khi biểu diễn cùng một ánh xạ: thay các quan hệ đầu vào giống nhau vào hai biểu thức thì luôn thu được kết quả giống nhau."
+  },
+  "341": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "HQTCSDL kiểm soát chặt chẽ quyền truy xuất và không cho phép người dùng thực hiện bất kỳ quyền truy nhập nào nếu chưa được người quản trị CSDL (DBA) cấp phép."
+  },
+  "342": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Mật khẩu là cơ chế nhận diện phổ biến nhất mà bí mật chỉ có hệ thống và bản thân người sử dụng hợp lệ biết."
+  },
+  "343": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Mỗi người dùng được cấp một số quyền truy nhập nhất định phù hợp vai trò, và có thể được phép ủy quyền/tham chiếu quyền sang người dùng khác (với WITH GRANT OPTION)."
+  },
+  "344": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Quyền READ (hoặc SELECT) chỉ cho phép người dùng đọc/vấn tin dữ liệu, không được phép thêm mới, sửa đổi hay xóa dữ liệu."
+  },
+  "345": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "An toàn dữ liệu nghĩa là CSDL phải được bảo vệ chống lại mọi truy nhập, khai thác trái phép."
+  },
+  "346": {
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "explanation": "Toàn vẹn dữ liệu có nghĩa là dữ liệu trong CSDL luôn đảm bảo chính xác, hợp lệ và tuân thủ các ràng buộc tại mọi thời điểm."
+  },
+  "347": {
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "explanation": "Mô hình kiến trúc CSDL 3 mức thể hiện tính độc lập dữ liệu (trong đề gốc gõ nhầm 'Tính toàn độc lập dữ liệu')."
+  },
+  "348": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Để cấp toàn bộ các quyền đọc, ghi, chèn, xóa và sửa đổi trên quan hệ R cho nhóm người dùng, dùng lệnh GRANT ALL ON R TO GROUP /WORLD."
+  },
+  "349": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Cú pháp SQL cấp quyền tham chiếu khóa ngoại trên một cột cụ thể là: GRANT REFERENCE (branch-name) ON BRANCH TO U1 (trong đề ghi là TO U)."
+  },
+  "350": {
+    "topic": "An toàn & Bảo mật CSDL",
+    "explanation": "Để thu hồi quyền SELECT trên bảng BRANCH đã cấp cho danh sách người dùng U1, U2, U3, dùng lệnh REVOKE SELECT ON BRANCH FROM U1, U2, U3."
+  },
+  "351": {
+    "answer": "d",
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Với Ω = {A, B, C} và F = {A -> C, A -> B}, khóa duy nhất là {A} nên B và C là các thuộc tính không khóa (đáp án đúng về lý thuyết là [d]). Lưu ý: câu 261 trùng nội dung trong PDF lại tô đỏ [a]. (Đáp án câu 351 được bổ sung vì PDF thiếu tô đỏ)."
+  },
+  "352": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Dạng chuẩn 2NF cấm hoàn toàn tất cả các phụ thuộc hàm không đầy đủ (phụ thuộc bộ phận) của thuộc tính không khóa vào một phần của khóa."
+  },
+  "353": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Dạng chuẩn 3NF cấm các thuộc tính không khóa phụ thuộc hàm vào thuộc tính/tập thuộc tính không phải siêu khóa (có bao đóng khác Ω)."
+  },
+  "354": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Tương tự câu 67 và 264, quan hệ chứa phụ thuộc bắc cầu Mã nước sản xuất -> Nước sản xuất mà cả hai vế đều không phải thuộc tính khóa."
+  },
+  "355": {
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "explanation": "Một quan hệ đạt 2NF có thể tách thành các quan hệ đạt chuẩn 3NF bằng cách loại bỏ phụ thuộc bắc cầu mà không làm mất thông tin."
+  },
+  "356": {
+    "topic": "Phụ thuộc hàm & Khóa",
+    "explanation": "Tương tự câu 266, các thuộc tính H, C, D không xuất hiện ở vế phải của bất kỳ phụ thuộc nào nên nằm trong mọi khóa, và (HCD)+ = Ω nên {H, C, D} là khóa duy nhất."
+  }
+}
