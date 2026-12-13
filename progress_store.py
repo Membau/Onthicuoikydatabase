@@ -120,8 +120,30 @@ def reset_progress(path: Path = PROGRESS_PATH) -> dict[str, Any]:
     return empty
 
 
+def _accumulate_bucket(
+    buckets: dict[str, dict[str, int]],
+    key: str,
+    entry: dict[str, Any] | None,
+) -> None:
+    b = buckets.setdefault(
+        key,
+        {"total": 0, "studied": 0, "correct_latest": 0, "wrong_latest": 0, "bookmarked": 0},
+    )
+    b["total"] += 1
+    if not entry:
+        return
+    if entry.get("bookmarked"):
+        b["bookmarked"] += 1
+    if int(entry.get("attempts", 0)) > 0:
+        b["studied"] += 1
+        if entry.get("last_correct") is True:
+            b["correct_latest"] += 1
+        elif entry.get("last_correct") is False:
+            b["wrong_latest"] += 1
+
+
 def get_summary_stats(questions: list[dict[str, Any]], progress: dict[str, Any]) -> dict[str, Any]:
-    """Compute overall and per-topic statistics from questions and progress."""
+    """Compute overall, per-topic, and per-L.O. statistics from questions and progress."""
     qmap: dict[str, Any] = progress.get("questions", {})
     total_questions = len(questions)
     studied_count = 0
@@ -132,35 +154,29 @@ def get_summary_stats(questions: list[dict[str, Any]], progress: dict[str, Any])
     total_correct_attempts = 0
 
     topic_stats: dict[str, dict[str, int]] = {}
+    lo_stats: dict[str, dict[str, int]] = {}
 
     for q in questions:
-        topic = q["topic"]
-        ts = topic_stats.setdefault(
-            topic,
-            {"total": 0, "studied": 0, "correct_latest": 0, "wrong_latest": 0, "bookmarked": 0},
-        )
-        ts["total"] += 1
-
         entry = qmap.get(str(q["id"]))
+        _accumulate_bucket(topic_stats, q["topic"], entry)
+        if q.get("lo_code"):
+            _accumulate_bucket(lo_stats, q["lo_code"], entry)
+
         if not entry:
             continue
 
         if entry.get("bookmarked"):
             bookmarked_count += 1
-            ts["bookmarked"] += 1
 
         attempts = int(entry.get("attempts", 0))
         if attempts > 0:
             studied_count += 1
-            ts["studied"] += 1
             total_attempts += attempts
             total_correct_attempts += int(entry.get("correct", 0))
             if entry.get("last_correct") is True:
                 correct_latest += 1
-                ts["correct_latest"] += 1
             elif entry.get("last_correct") is False:
                 wrong_latest += 1
-                ts["wrong_latest"] += 1
 
     accuracy_percent = (
         round((total_correct_attempts / total_attempts) * 100, 1) if total_attempts > 0 else 0.0
@@ -177,4 +193,5 @@ def get_summary_stats(questions: list[dict[str, Any]], progress: dict[str, Any])
         "total_correct_attempts": total_correct_attempts,
         "accuracy_percent": accuracy_percent,
         "topic_stats": topic_stats,
+        "lo_stats": lo_stats,
     }

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import random
 import time
 from pathlib import Path
 from typing import Any
@@ -9,15 +8,15 @@ from typing import Any
 import pandas as pd
 import streamlit as st
 
+import exam_generator
 import progress_store
 
 BASE_DIR = Path(__file__).resolve().parent
 QUESTIONS_PATH = BASE_DIR / "data" / "questions.json"
-RANDOM_EXAM_SIZE = 50
 PAGE_SIZE = 10
 
 st.set_page_config(
-    page_title="Ôn tập 356 câu Trắc nghiệm CSDL",
+    page_title="Ôn tập Trắc nghiệm CSDL (HK261)",
     page_icon=":material/quiz:",
     layout="wide",
 )
@@ -25,11 +24,15 @@ st.set_page_config(
 
 @st.cache_data
 def load_questions() -> list[dict[str, Any]]:
-    data = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
-    return data
+    return json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
 
 
-def _init_session_state(questions: list[dict[str, Any]]) -> None:
+@st.cache_data
+def load_blueprint() -> dict[str, Any]:
+    return exam_generator.load_blueprint()
+
+
+def _init_session_state() -> None:
     if "exam_ids" not in st.session_state:
         st.session_state.exam_ids = []
     if "exam_answers" not in st.session_state:
@@ -47,7 +50,9 @@ def _init_session_state(questions: list[dict[str, Any]]) -> None:
     if "exam_duration_sec" not in st.session_state:
         st.session_state.exam_duration_sec = 0
     if "exam_source_mode" not in st.session_state:
-        st.session_state.exam_source_mode = "Ngẫu nhiên trong 356 câu"
+        st.session_state.exam_source_mode = exam_generator.MODE_BLUEPRINT
+    if "exam_order_mode" not in st.session_state:
+        st.session_state.exam_order_mode = "Theo thứ tự Chương 1 → 7"
     if "exam_feedback_mode" not in st.session_state:
         st.session_state.exam_feedback_mode = "Hiện giải thích ngay sau khi chọn"
     if "review_checked" not in st.session_state:
@@ -60,28 +65,21 @@ def _init_session_state(questions: list[dict[str, Any]]) -> None:
         st.session_state.rev_page_input = 1
 
 
-def _build_random_50(questions: list[dict[str, Any]], progress: dict[str, Any], source_mode: str) -> list[int]:
-    all_ids = [q["id"] for q in questions]
-    if source_mode == "Ưu tiên câu chưa học / làm sai":
-        qmap = progress.get("questions", {})
-        priority_ids = []
-        other_ids = []
-        for qid in all_ids:
-            entry = qmap.get(str(qid))
-            if not entry or int(entry.get("attempts", 0)) == 0 or entry.get("last_correct") is False:
-                priority_ids.append(qid)
-            else:
-                other_ids.append(qid)
-        random.shuffle(priority_ids)
-        random.shuffle(other_ids)
-        selected = (priority_ids + other_ids)[:RANDOM_EXAM_SIZE]
-        random.shuffle(selected)
-        return selected
-    return random.sample(all_ids, k=min(RANDOM_EXAM_SIZE, len(all_ids)))
-
-
-def _start_new_exam(questions: list[dict[str, Any]], progress: dict[str, Any], source_mode: str) -> None:
-    exam_ids = _build_random_50(questions, progress, source_mode)
+def _start_new_exam(
+    questions: list[dict[str, Any]],
+    progress: dict[str, Any],
+    blueprint: dict[str, Any],
+    source_mode: str,
+    order_mode: str,
+) -> None:
+    shuffle_order = order_mode == "Trộn ngẫu nhiên 50 câu"
+    exam_ids = exam_generator.build_exam_50(
+        questions=questions,
+        progress=progress,
+        blueprint=blueprint,
+        source_mode=source_mode,
+        shuffle_order=shuffle_order,
+    )
     st.session_state.exam_ids = exam_ids
     st.session_state.exam_answers = {}
     st.session_state.exam_recorded = {}
@@ -91,6 +89,7 @@ def _start_new_exam(questions: list[dict[str, Any]], progress: dict[str, Any], s
     st.session_state.exam_start_ts = time.time()
     st.session_state.exam_duration_sec = 0
     st.session_state.exam_source_mode = source_mode
+    st.session_state.exam_order_mode = order_mode
     for qid in exam_ids:
         key = f"exam_radio_{qid}"
         if key in st.session_state:
@@ -100,6 +99,12 @@ def _start_new_exam(questions: list[dict[str, Any]], progress: dict[str, Any], s
 def _format_duration(seconds: int) -> str:
     mins, secs = divmod(max(0, int(seconds)), 60)
     return f"{mins:02d}:{secs:02d}"
+
+
+def _source_badge_text(q: dict[str, Any]) -> str:
+    if q.get("question_source") == "supplemental":
+        return "Bổ sung HK261"
+    return "PDF 356 câu"
 
 
 def _render_result_and_explanation(q: dict[str, Any], chosen: str | None) -> None:
@@ -125,11 +130,13 @@ def _render_result_and_explanation(q: dict[str, Any], chosen: str | None) -> Non
             icon=":material/help:",
         )
 
-    source_note = (
-        " *(Đáp án bổ sung theo kiến thức chuẩn do PDF thiếu tô đỏ)*"
-        if q.get("answer_source") == "supplemented"
-        else ""
-    )
+    if q.get("question_source") == "supplemental":
+        source_note = " *(Câu hỏi bổ sung theo cấu trúc CauTrucDeThi HK261)*"
+    elif q.get("answer_source") == "supplemented":
+        source_note = " *(Đáp án bổ sung theo kiến thức chuẩn do PDF thiếu tô đỏ)*"
+    else:
+        source_note = ""
+
     st.info(
         f"{q['explanation']}{source_note}",
         title="Giải thích câu trả lời",
@@ -141,10 +148,12 @@ def render_sidebar(questions: list[dict[str, Any]], progress: dict[str, Any]) ->
     stats = progress_store.get_summary_stats(questions, progress)
     total = stats["total_questions"]
     studied = stats["studied_count"]
+    pdf_count = sum(1 for q in questions if q.get("question_source") == "pdf")
+    supp_count = total - pdf_count
 
     with st.sidebar:
-        st.title("Ôn tập CSDL (356 câu)")
-        st.caption("Trích xuất trực tiếp từ đề thi trắc nghiệm CSDL")
+        st.title(f"Ôn tập CSDL ({total} câu)")
+        st.caption(f"{pdf_count} câu PDF gốc + {supp_count} câu bổ sung HK261")
 
         mode = st.radio(
             "Chế độ học tập",
@@ -179,17 +188,28 @@ def render_random_50_mode(
     questions: list[dict[str, Any]],
     q_by_id: dict[int, dict[str, Any]],
     progress: dict[str, Any],
+    blueprint: dict[str, Any],
 ) -> None:
-    st.header("Thi thử & Ôn tập Random 50 câu")
+    st.header("Thi thử 50 câu theo cấu trúc HK261")
+    time_limit = int(blueprint.get("time_limit_minutes", 90))
+    st.caption(
+        f"**{blueprint['title']}** • **{blueprint['total_questions']} câu** • "
+        f"Thời gian chuẩn: **{time_limit} phút** — {blueprint.get('notes', '')}"
+    )
 
     with st.container(border=True):
-        c1, c2, c3 = st.columns([2, 2, 1.3], vertical_alignment="bottom")
+        c1, c2, c3, c4 = st.columns([2, 1.5, 2, 1.2], vertical_alignment="bottom")
         source_mode = c1.selectbox(
             "Nguồn chọn 50 câu",
-            options=["Ngẫu nhiên trong 356 câu", "Ưu tiên câu chưa học / làm sai"],
+            options=exam_generator.EXAM_SOURCE_MODES,
             key="ui_exam_source_mode",
         )
-        feedback_mode = c2.segmented_control(
+        order_mode = c2.selectbox(
+            "Thứ tự câu hỏi",
+            options=["Theo thứ tự Chương 1 → 7", "Trộn ngẫu nhiên 50 câu"],
+            key="ui_exam_order_mode",
+        )
+        feedback_mode = c3.segmented_control(
             "Chế độ hiển thị đáp án",
             options=["Hiện giải thích ngay sau khi chọn", "Nộp bài mới chấm & hiện giải thích"],
             default=st.session_state.exam_feedback_mode,
@@ -198,18 +218,18 @@ def render_random_50_mode(
         if feedback_mode is not None:
             st.session_state.exam_feedback_mode = feedback_mode
 
-        if c3.button(
+        if c4.button(
             "Tạo đề 50 câu mới",
             type="primary",
             icon=":material/shuffle:",
             width="stretch",
             key="btn_new_exam",
         ):
-            _start_new_exam(questions, progress, source_mode)
+            _start_new_exam(questions, progress, blueprint, source_mode, order_mode)
             st.rerun()
 
     if not st.session_state.exam_ids:
-        _start_new_exam(questions, progress, source_mode)
+        _start_new_exam(questions, progress, blueprint, source_mode, order_mode)
 
     exam_ids: list[int] = st.session_state.exam_ids
     exam_answers: dict[int, str] = st.session_state.exam_answers
@@ -222,7 +242,32 @@ def render_random_50_mode(
     immediate_mode = st.session_state.exam_feedback_mode == "Hiện giải thích ngay sau khi chọn"
     submitted = st.session_state.exam_submitted
 
-    # Question status selector for quick jump
+    bp_exp = st.expander("Xem phân bổ 14 mục L.O. của đề hiện tại (CauTrucDeThi HK261)", on_change="rerun")
+    if bp_exp.open:
+        sec_rows = []
+        for sec in blueprint["sections"]:
+            code = sec["lo_code"]
+            sec_qids = [qid for qid in exam_ids if q_by_id[qid]["lo_code"] == code]
+            sec_answered = sum(1 for qid in sec_qids if qid in exam_answers)
+            row: dict[str, Any] = {
+                "STT": sec["stt"],
+                "Chủ đề (L.O.)": sec["lo_title"],
+                "Chuẩn đề": sec["count"],
+                "Trong đề này": len(sec_qids),
+                "Đã trả lời": sec_answered,
+            }
+            if immediate_mode or submitted:
+                row["Số câu đúng"] = sum(
+                    1 for qid in sec_qids if exam_answers.get(qid) == q_by_id[qid]["answer"]
+                )
+            sec_rows.append(row)
+        st.dataframe(
+            pd.DataFrame(sec_rows),
+            alt="Bảng phân bổ 14 mục L.O. theo cấu trúc đề thi HK261",
+            hide_index=True,
+            width="stretch",
+        )
+
     def _status_label(idx: int) -> str:
         qid = exam_ids[idx]
         chosen = exam_answers.get(qid)
@@ -298,7 +343,6 @@ def render_random_50_mode(
         progress_store.record_exam(score, len(exam_ids), duration_sec, st.session_state.exam_source_mode)
         st.rerun()
 
-    # Current question card
     cur_idx = st.session_state.exam_idx
     cur_qid = exam_ids[cur_idx]
     cur_q = q_by_id[cur_qid]
@@ -308,7 +352,8 @@ def render_random_50_mode(
     with st.container(border=True):
         top_l, top_r = st.columns([4, 1], vertical_alignment="center")
         top_l.caption(
-            f"**Câu {cur_idx + 1}/{len(exam_ids)}** (Mã đề PDF: **#{cur_qid}**) • Chủ đề: **{cur_q['topic']}**"
+            f"**Câu {cur_idx + 1}/{len(exam_ids)}** (Mã câu: **#{cur_qid}** • {_source_badge_text(cur_q)}) • "
+            f"**{cur_q['lo_title']}**"
         )
         bm_label = "Đã đánh dấu sao" if is_bookmarked else "Đánh dấu sao"
         bm_icon = ":material/star:" if is_bookmarked else ":material/star_border:"
@@ -343,7 +388,6 @@ def render_random_50_mode(
         if (immediate_mode and cur_qid in exam_answers) or submitted:
             _render_result_and_explanation(cur_q, exam_answers.get(cur_qid))
 
-    # Exam summary after submission
     if submitted:
         st.divider()
         correct_items = []
@@ -362,13 +406,38 @@ def render_random_50_mode(
         total = len(exam_ids)
         score = len(correct_items)
         pct = round((score / total) * 100, 1)
+        dur = st.session_state.exam_duration_sec
 
-        st.subheader("Kết quả bài thi Random 50 câu")
+        st.subheader("Kết quả bài thi 50 câu")
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("Điểm số", f"{score}/{total}")
         m2.metric("Tỷ lệ đúng", f"{pct}%")
         m3.metric("Câu sai / Bỏ trống", f"{len(wrong_items)} sai / {len(unanswered_items)} trống")
-        m4.metric("Thời gian làm", _format_duration(st.session_state.exam_duration_sec))
+        m4.metric("Thời gian làm", f"{_format_duration(dur)} / {time_limit}:00")
+
+        # Per-L.O. breakdown
+        lo_result_rows = []
+        for sec in blueprint["sections"]:
+            code = sec["lo_code"]
+            sec_qids = [qid for qid in exam_ids if q_by_id[qid]["lo_code"] == code]
+            if not sec_qids:
+                continue
+            sec_correct = sum(1 for qid in sec_qids if exam_answers.get(qid) == q_by_id[qid]["answer"])
+            lo_result_rows.append(
+                {
+                    "STT": sec["stt"],
+                    "Mục L.O.": sec["lo_title"],
+                    "Số câu trong đề": len(sec_qids),
+                    "Số câu đúng": sec_correct,
+                    "Tỷ lệ đúng (%)": round((sec_correct / len(sec_qids)) * 100, 1),
+                }
+            )
+        st.dataframe(
+            pd.DataFrame(lo_result_rows),
+            alt="Phân tích điểm theo từng mục L.O. của bài thi 50 câu",
+            hide_index=True,
+            width="stretch",
+        )
 
         review_targets = wrong_items + unanswered_items
         if not review_targets:
@@ -377,28 +446,41 @@ def render_random_50_mode(
             st.subheader(f"Xem lại {len(review_targets)} câu chưa đúng hoặc bỏ trống")
             for idx, q_item, chosen in review_targets:
                 with st.container(border=True):
-                    st.markdown(f"**Câu {idx} (#{q_item['id']})** — *{q_item['topic']}*")
+                    st.markdown(f"**Câu {idx} (#{q_item['id']})** — *{q_item['lo_title']}*")
                     st.write(q_item["question"])
                     _render_result_and_explanation(q_item, chosen)
 
 
-def render_review_mode(questions: list[dict[str, Any]], progress: dict[str, Any]) -> None:
-    st.header("Ôn tập theo chủ đề & Tìm kiếm câu hỏi")
+def render_review_mode(
+    questions: list[dict[str, Any]],
+    progress: dict[str, Any],
+    blueprint: dict[str, Any],
+) -> None:
+    st.header("Ôn tập theo cấu trúc L.O. & Tìm kiếm câu hỏi")
 
     topics = ["Tất cả chủ đề"] + sorted({q["topic"] for q in questions})
+    lo_options = ["Tất cả mục L.O."] + [sec["lo_title"] for sec in blueprint["sections"]]
     qmap = progress.get("questions", {})
 
     with st.container(border=True):
-        f1, f2, f3 = st.columns([1.6, 1.4, 2], vertical_alignment="bottom")
-        selected_topic = f1.selectbox("Lọc theo chủ đề", options=topics, key="rev_topic")
-        selected_status = f2.selectbox(
+        f1, f2, f3 = st.columns([1.8, 1.3, 1.3], vertical_alignment="bottom")
+        selected_lo = f1.selectbox("Lọc theo mục L.O. (HK261)", options=lo_options, key="rev_lo")
+        selected_topic = f2.selectbox("Lọc theo chủ đề", options=topics, key="rev_topic")
+        selected_source = f3.selectbox(
+            "Nguồn câu hỏi",
+            options=["Tất cả", "356 câu PDF", "Câu bổ sung HK261"],
+            key="rev_source",
+        )
+
+        f4, f5 = st.columns([1.4, 2.6], vertical_alignment="bottom")
+        selected_status = f4.selectbox(
             "Trạng thái học",
             options=["Tất cả", "Chưa học", "Làm sai gần nhất", "Đúng gần nhất", "Đã đánh dấu sao"],
             key="rev_status",
         )
-        keyword = f3.text_input(
-            "Tìm theo từ khóa hoặc số câu (1–356)",
-            placeholder="Ví dụ: 3NF, SELECT, hoặc nhập số 120",
+        keyword = f5.text_input(
+            f"Tìm theo từ khóa hoặc số câu (1–{len(questions)})",
+            placeholder="Ví dụ: B+-Tree, EER, 3NF, SELECT, hoặc nhập số 380",
             key="rev_keyword",
         ).strip()
 
@@ -407,7 +489,13 @@ def render_review_mode(questions: list[dict[str, Any]], progress: dict[str, Any]
     is_num = keyword.isdigit()
 
     for q in questions:
+        if selected_lo != "Tất cả mục L.O." and q.get("lo_title") != selected_lo:
+            continue
         if selected_topic != "Tất cả chủ đề" and q["topic"] != selected_topic:
+            continue
+        if selected_source == "356 câu PDF" and q.get("question_source") != "pdf":
+            continue
+        if selected_source == "Câu bổ sung HK261" and q.get("question_source") != "supplemental":
             continue
 
         entry = qmap.get(str(q["id"]), {})
@@ -478,7 +566,10 @@ def render_review_mode(questions: list[dict[str, Any]], progress: dict[str, Any]
 
         with st.container(border=True):
             h1, h2 = st.columns([4, 1], vertical_alignment="center")
-            h1.caption(f"**Câu #{qid}** • {q['topic']} • Trạng thái: **{status_text}**")
+            h1.caption(
+                f"**Câu #{qid}** ({_source_badge_text(q)}) • {q.get('lo_title', q['topic'])} • "
+                f"Trạng thái: **{status_text}**"
+            )
             bm_label = "Đã đánh dấu sao" if is_bookmarked else "Đánh dấu sao"
             bm_icon = ":material/star:" if is_bookmarked else ":material/star_border:"
             if h2.button(bm_label, icon=bm_icon, width="stretch", key=f"bm_rev_{qid}"):
@@ -534,7 +625,11 @@ def render_review_mode(questions: list[dict[str, Any]], progress: dict[str, Any]
                 )
 
 
-def render_progress_mode(questions: list[dict[str, Any]], progress: dict[str, Any]) -> None:
+def render_progress_mode(
+    questions: list[dict[str, Any]],
+    progress: dict[str, Any],
+    blueprint: dict[str, Any],
+) -> None:
     st.header("Theo dõi tiến trình học & Lịch sử làm đề")
     stats = progress_store.get_summary_stats(questions, progress)
 
@@ -545,7 +640,35 @@ def render_progress_mode(questions: list[dict[str, Any]], progress: dict[str, An
     c4.metric("Tỷ lệ chính xác chung", f"{stats['accuracy_percent']}%")
 
     st.divider()
-    st.subheader("Tiến độ theo từng chủ đề")
+    st.subheader("Tiến độ theo 14 mục L.O. (Cấu trúc đề thi HK261)")
+    lo_rows = []
+    lo_stats = stats.get("lo_stats", {})
+    for sec in blueprint["sections"]:
+        code = sec["lo_code"]
+        ls = lo_stats.get(code, {"total": 0, "studied": 0, "correct_latest": 0, "wrong_latest": 0, "bookmarked": 0})
+        total_l = ls["total"]
+        studied_l = ls["studied"]
+        lo_rows.append(
+            {
+                "STT": sec["stt"],
+                "Mục L.O.": sec["lo_title"],
+                "Số câu trong đề": sec["count"],
+                "Kho câu hỏi": total_l,
+                "Đã học": studied_l,
+                "Hoàn thành (%)": round((studied_l / total_l) * 100, 1) if total_l > 0 else 0.0,
+                "Đúng gần nhất": ls["correct_latest"],
+                "Sai gần nhất": ls["wrong_latest"],
+            }
+        )
+    st.dataframe(
+        pd.DataFrame(lo_rows),
+        alt="Bảng thống kê tiến độ học theo 14 mục L.O. của đề thi HK261",
+        hide_index=True,
+        width="stretch",
+    )
+
+    st.divider()
+    st.subheader("Tiến độ theo chủ đề")
     topic_rows = []
     for topic, ts in sorted(stats["topic_stats"].items(), key=lambda x: -x[1]["total"]):
         total_t = ts["total"]
@@ -570,10 +693,10 @@ def render_progress_mode(questions: list[dict[str, Any]], progress: dict[str, An
     )
 
     st.divider()
-    st.subheader("Lịch sử các lần thi thử Random 50 câu")
+    st.subheader("Lịch sử các lần thi thử 50 câu")
     history = progress.get("exam_history", [])
     if not history:
-        st.info("Chưa có bài thi Random 50 câu nào được nộp.", title="Chưa có lịch sử")
+        st.info("Chưa có bài thi 50 câu nào được nộp.", title="Chưa có lịch sử")
     else:
         hist_rows = [
             {
@@ -587,7 +710,7 @@ def render_progress_mode(questions: list[dict[str, Any]], progress: dict[str, An
         ]
         st.dataframe(
             pd.DataFrame(hist_rows),
-            alt="Bảng lịch sử các bài thi Random 50 câu đã nộp",
+            alt="Bảng lịch sử các bài thi 50 câu đã nộp",
             hide_index=True,
             width="stretch",
         )
@@ -607,7 +730,7 @@ def render_progress_mode(questions: list[dict[str, Any]], progress: dict[str, An
         for q, entry in wrong_questions[:30]:
             ans = q["answer"]
             with st.expander(
-                f"Câu #{q['id']} ({q['topic']}) — Sai {entry.get('wrong', 0)}/{entry.get('attempts', 0)} lần"
+                f"Câu #{q['id']} ({q.get('lo_title', q['topic'])}) — Sai {entry.get('wrong', 0)}/{entry.get('attempts', 0)} lần"
             ):
                 st.write(q["question"])
                 st.success(
@@ -642,17 +765,18 @@ def render_progress_mode(questions: list[dict[str, Any]], progress: dict[str, An
 
 def main() -> None:
     questions = load_questions()
+    blueprint = load_blueprint()
     q_by_id = {q["id"]: q for q in questions}
-    _init_session_state(questions)
+    _init_session_state()
     progress = progress_store.load_progress()
 
     mode = render_sidebar(questions, progress)
     if mode == "Random 50 câu":
-        render_random_50_mode(questions, q_by_id, progress)
+        render_random_50_mode(questions, q_by_id, progress, blueprint)
     elif mode == "Ôn tập & Tìm kiếm":
-        render_review_mode(questions, progress)
+        render_review_mode(questions, progress, blueprint)
     else:
-        render_progress_mode(questions, progress)
+        render_progress_mode(questions, progress, blueprint)
 
 
 main()

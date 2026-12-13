@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import json
 from pathlib import Path
 
@@ -11,19 +13,27 @@ VALID_TOPICS = {
     "An toàn & Bảo mật CSDL",
 }
 
-QUESTIONS_PATH = Path(__file__).resolve().parent / "data" / "questions.json"
+DATA_DIR = Path(__file__).resolve().parent / "data"
+QUESTIONS_PATH = DATA_DIR / "questions.json"
+BLUEPRINT_PATH = DATA_DIR / "exam_blueprint.json"
 
 
 def validate() -> None:
+    blueprint = json.loads(BLUEPRINT_PATH.read_text(encoding="utf-8"))
+    sections = blueprint["sections"]
+    assert blueprint["total_questions"] == 50, "Blueprint total_questions must be 50"
+    assert sum(s["count"] for s in sections) == 50, "Sum of blueprint section counts must be 50"
+    valid_lo = {s["lo_code"]: s["lo_title"] for s in sections}
+
     data = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
-    assert len(data) == 356, f"Expected 356 questions, got {len(data)}"
+    assert len(data) >= 356, f"Expected >= 356 questions, got {len(data)}"
 
     ids = [q["id"] for q in data]
-    assert ids == list(range(1, 357)), "Question IDs must be strictly 1..356 without gaps or duplicates"
+    assert ids == list(range(1, len(data) + 1)), "Question IDs must be strictly contiguous 1..N"
 
-    pdf_count = 0
-    supp_count = 0
-    topic_counts: dict[str, int] = {}
+    pdf_q_count = 0
+    supp_q_count = 0
+    lo_counts: dict[str, int] = {code: 0 for code in valid_lo}
 
     for q in data:
         qid = q["id"]
@@ -34,19 +44,32 @@ def validate() -> None:
             assert isinstance(v, str) and len(v.strip()) >= 1, f"Q{qid} option {k} empty"
         assert q["answer"] in ("a", "b", "c", "d"), f"Q{qid} invalid answer {q['answer']}"
         assert q["answer_source"] in ("pdf", "supplemented"), f"Q{qid} invalid answer_source"
-        if q["answer_source"] == "pdf":
-            pdf_count += 1
+        assert q["question_source"] in ("pdf", "supplemental"), f"Q{qid} invalid question_source"
+        if q["question_source"] == "pdf":
+            pdf_q_count += 1
         else:
-            supp_count += 1
+            supp_q_count += 1
         assert q["topic"] in VALID_TOPICS, f"Q{qid} invalid topic: {q['topic']}"
-        topic_counts[q["topic"]] = topic_counts.get(q["topic"], 0) + 1
+        assert q["lo_code"] in valid_lo, f"Q{qid} invalid lo_code: {q.get('lo_code')}"
+        assert q["lo_title"] == valid_lo[q["lo_code"]], f"Q{qid} lo_title mismatch"
+        lo_counts[q["lo_code"]] += 1
         assert isinstance(q["explanation"], str) and len(q["explanation"].strip()) >= 25, (
             f"Q{qid} explanation too short: {q['explanation']}"
         )
 
-    print(f"Validation PASSED: 356/356 questions valid (pdf={pdf_count}, supplemented={supp_count})")
-    for t, c in sorted(topic_counts.items(), key=lambda x: -x[1]):
-        print(f"  - {t}: {c}")
+    assert pdf_q_count == 356, f"Expected exactly 356 PDF questions, got {pdf_q_count}"
+
+    print(
+        f"Validation PASSED: {len(data)} questions total "
+        f"(pdf={pdf_q_count}, supplemental={supp_q_count})"
+    )
+    print("Blueprint 14-section pool check:")
+    for s in sections:
+        code = s["lo_code"]
+        req = s["count"]
+        pool = lo_counts[code]
+        assert pool >= req, f"Section {code} needs {req} questions, only has {pool}"
+        print(f"  [{s['stt']:2d}] {s['lo_title']}: need {req:2d} | pool {pool:3d}")
 
 
 if __name__ == "__main__":

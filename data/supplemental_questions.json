@@ -1,0 +1,707 @@
+[
+  {
+    "id": 357,
+    "question": "Trong sơ đồ thực thể – mối kết hợp (ERD), kiểu thực thể yếu (Weak Entity Type) được nhận diện bằng đặc điểm nào sau đây?",
+    "options": {
+      "a": "Không có bất kỳ thuộc tính khóa riêng nào (chỉ có khóa bộ phận) và phải phụ thuộc tồn tại vào một kiểu thực thể chủ",
+      "b": "Có khóa chính độc lập gồm một thuộc tính duy nhất",
+      "c": "Chỉ tham gia vào các mối quan hệ bậc ba trở lên",
+      "d": "Không thể có thuộc tính mô tả riêng"
+    },
+    "answer": "a",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Thực thể yếu không có đủ thuộc tính để tự tạo khóa chính duy nhất nên phải dựa vào khóa chính của thực thể chủ (identifying/owner entity) kết hợp với khóa bộ phận (partial key) của chính nó."
+  },
+  {
+    "id": 358,
+    "question": "Trong ký hiệu ERD chuẩn (Chen / Elmasri & Navathe), thuộc tính khóa bộ phận (Partial Key / Discriminator) của thực thể yếu thường được biểu diễn như thế nào?",
+    "options": {
+      "a": "Hình elip có tên thuộc tính gạch chân nét liền",
+      "b": "Hình elip có tên thuộc tính gạch chân nét đứt",
+      "c": "Hình chữ nhật nét đôi",
+      "d": "Hình thoi nét đôi"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Khóa chính của thực thể mạnh được gạch chân nét liền, còn khóa bộ phận (partial key) của thực thể yếu được gạch chân nét đứt (dashed underline)."
+  },
+  {
+    "id": 359,
+    "question": "Trong sơ đồ ERD, hình thoi nét đôi (double diamond) biểu diễn khái niệm nào?",
+    "options": {
+      "a": "Mối quan hệ nhiều – nhiều (M:N)",
+      "b": "Mối quan hệ đệ quy (Recursive Relationship)",
+      "c": "Mối quan hệ xác định (Identifying Relationship) nối thực thể yếu với thực thể chủ",
+      "d": "Mối quan hệ có thuộc tính đi kèm"
+    },
+    "answer": "c",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Trong ký hiệu Chen/Elmasri, thực thể yếu vẽ bằng hình chữ nhật nét đôi và mối quan hệ xác định gắn nó với thực thể chủ được vẽ bằng hình thoi nét đôi."
+  },
+  {
+    "id": 360,
+    "question": "Khi nói một kiểu thực thể E tham gia toàn phần (Total Participation) vào tập mối quan hệ R, điều đó có nghĩa là gì?",
+    "options": {
+      "a": "Mọi thực thể thuộc E đều có thể không tham gia vào R",
+      "b": "Mỗi thực thể thuộc E bắt buộc phải tham gia ít nhất một thể hiện trong mối quan hệ R (biểu diễn bằng nét đôi)",
+      "c": "Mỗi thực thể thuộc E chỉ được tham gia tối đa một lần vào R",
+      "d": "Bản số của R luôn là 1:1"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Tham gia toàn phần (hay ràng buộc tồn tại) yêu cầu mọi thực thể trong tập E phải liên kết với ít nhất một thực thể qua R (min >= 1), vẽ bằng đường nối kép (nét đôi)."
+  },
+  {
+    "id": 361,
+    "question": "Trong ký hiệu cặp (min, max) trên cạnh nối giữa thực thể NHÂN_VIÊN và mối quan hệ LÀM_VIỆC_CHO (với PHÒNG_BAN), cặp (1, 1) đặt ở phía NHÂN_VIÊN biểu thị điều gì?",
+    "options": {
+      "a": "Một phòng ban có đúng 1 nhân viên",
+      "b": "Mỗi nhân viên bắt buộc làm việc cho ít nhất 1 và nhiều nhất 1 phòng ban",
+      "c": "Mỗi phòng ban có ít nhất 1 nhân viên và không giới hạn tối đa",
+      "d": "Mỗi nhân viên có thể không thuộc phòng ban nào"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Theo quy ước Elmasri & Navathe, cặp (min, max) trên cạnh nối từ E đến R cho biết mỗi thực thể e thuộc E phải tham gia tối thiểu min lần và tối đa max lần vào R."
+  },
+  {
+    "id": 362,
+    "question": "Trong sơ đồ ERD, thuộc tính đa trị (Multivalued Attribute) như 'Số điện thoại' hoặc 'Bằng cấp' được vẽ bằng ký hiệu nào?",
+    "options": {
+      "a": "Hình elip nét đứt",
+      "b": "Hình elip nét đôi",
+      "c": "Hình elip phân nhánh ra nhiều elip con",
+      "d": "Hình chữ nhật nét đôi"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Thuộc tính đa trị (một thực thể có thể có nhiều giá trị cho thuộc tính đó) được biểu diễn bằng hình elip nét đôi; còn hình elip nét đứt là thuộc tính dẫn xuất."
+  },
+  {
+    "id": 363,
+    "question": "Thuộc tính 'Tuổi' được tính từ thuộc tính 'Ngày sinh' trong sơ đồ ERD thuộc loại thuộc tính nào?",
+    "options": {
+      "a": "Thuộc tính phức hợp (Composite Attribute)",
+      "b": "Thuộc tính đa trị (Multivalued Attribute)",
+      "c": "Thuộc tính dẫn xuất (Derived Attribute)",
+      "d": "Thuộc tính khóa (Key Attribute)"
+    },
+    "answer": "c",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Thuộc tính dẫn xuất có giá trị được suy ra/tính toán từ các thuộc tính khác đã lưu (như Tuổi tính từ Ngày sinh, Thành tiền từ Số lượng * Đơn giá), vẽ bằng elip nét đứt."
+  },
+  {
+    "id": 364,
+    "question": "Thuộc tính 'Địa chỉ' có thể tách thành các thành phần nhỏ hơn gồm 'Số nhà', 'Đường', 'Quận', 'Thành phố' là ví dụ của loại thuộc tính nào?",
+    "options": {
+      "a": "Thuộc tính đơn trị (Single-valued)",
+      "b": "Thuộc tính phức hợp (Composite Attribute)",
+      "c": "Thuộc tính dẫn xuất (Derived Attribute)",
+      "d": "Thuộc tính khóa bộ phận"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Thuộc tính phức hợp là thuộc tính có cấu trúc phân cấp, có thể chia nhỏ thành các thuộc tính thành phần độc lập mang ý nghĩa riêng."
+  },
+  {
+    "id": 365,
+    "question": "Mối quan hệ 'QUẢN_LÝ' giữa một nhân viên (với vai trò Người quản lý) và nhiều nhân viên khác (với vai trò Nhân viên bị quản lý) trong cùng tập thực thể NHÂN_VIÊN được gọi là gì?",
+    "options": {
+      "a": "Mối quan hệ bậc ba (Ternary Relationship)",
+      "b": "Mối quan hệ đệ quy / bậc 1 (Recursive / Unary Relationship)",
+      "c": "Mối quan hệ xác định thực thể yếu",
+      "d": "Mối quan hệ tổng quát hóa"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Khi một tập thực thể liên kết với chính nó theo các vai trò (role names) khác nhau thì đó là mối quan hệ đệ quy (bậc 1 / unary)."
+  },
+  {
+    "id": 366,
+    "question": "Bậc (Degree) của một kiểu mối quan hệ trong mô hình ER được xác định bởi yếu tố nào?",
+    "options": {
+      "a": "Số lượng thuộc tính gắn trên mối quan hệ đó",
+      "b": "Số lượng kiểu thực thể tham gia vào kiểu mối quan hệ đó",
+      "c": "Tổng số bản ghi tối đa trong mối quan hệ",
+      "d": "Số lượng khóa ngoại phát sinh khi chuyển sang mô hình quan hệ"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Bậc của một mối quan hệ bằng số lượng tập thực thể tham gia vào nó: bậc 1 (đệ quy), bậc 2 (nhị phân - phổ biến nhất), bậc 3 (tam phân)..."
+  },
+  {
+    "id": 367,
+    "question": "Phát biểu nào sau đây đúng về thực thể yếu trong sơ đồ ERD?",
+    "options": {
+      "a": "Thực thể yếu luôn tham gia bán phần (Partial Participation) vào mối quan hệ xác định",
+      "b": "Thực thể yếu luôn tham gia toàn phần (Total Participation) vào mối quan hệ xác định với thực thể chủ",
+      "c": "Thực thể yếu không được phép liên kết với bất kỳ thực thể nào khác ngoài thực thể chủ",
+      "d": "Một thực thể yếu không thể là thực thể chủ của một thực thể yếu khác"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Vì thực thể yếu phụ thuộc tồn tại và phụ thuộc định danh vào thực thể chủ nên nó bắt buộc phải tham gia toàn phần (nét đôi) vào mối quan hệ xác định."
+  },
+  {
+    "id": 368,
+    "question": "Một sinh viên có thể đăng ký nhiều môn học và mỗi môn học có thể được nhiều sinh viên đăng ký; điểm số gắn với từng lượt đăng ký nên được đặt ở đâu trong ERD?",
+    "options": {
+      "a": "Là thuộc tính của thực thể SINH_VIÊN",
+      "b": "Là thuộc tính của thực thể MÔN_HỌC",
+      "c": "Là thuộc tính của mối quan hệ nhiều – nhiều ĐĂNG_KÝ giữa SINH_VIÊN và MÔN_HỌC",
+      "d": "Không thể biểu diễn thuộc tính trên mối quan hệ trong ERD"
+    },
+    "answer": "c",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Thuộc tính 'Điểm' phụ thuộc vào cả cặp (Sinh viên, Môn học) chứ không thuộc riêng một thực thể nào, nên trong ERD M:N nó được gắn trực tiếp vào mối quan hệ ĐĂNG_KÝ."
+  },
+  {
+    "id": 369,
+    "question": "Trong mô hình EER (Enhanced Entity-Relationship), quá trình phân rã từ một lớp thực thể cha (Superclass) thành các lớp con (Subclasses) dựa trên các đặc điểm phân biệt được gọi là gì?",
+    "options": {
+      "a": "Tổng quát hóa (Generalization)",
+      "b": "Chuyên biệt hóa (Specialization)",
+      "c": "Chuẩn hóa (Normalization)",
+      "d": "Kết hợp hóa (Aggregation)"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Chuyên biệt hóa là quá trình thiết kế từ trên xuống (top-down), xác định các lớp con từ một lớp cha sẵn có (ví dụ từ NHÂN_VIÊN tách thành KỸ_SƯ, THƯ_KÝ, KẾ_TOÁN)."
+  },
+  {
+    "id": 370,
+    "question": "Ngược lại với chuyên biệt hóa, quá trình gom nhiều kiểu thực thể có các thuộc tính chung lại thành một lớp cha tổng quát hơn trong EER được gọi là gì?",
+    "options": {
+      "a": "Tổng quát hóa (Generalization)",
+      "b": "Kế thừa bội (Multiple Inheritance)",
+      "c": "Phân hoạch rời (Disjoint Partition)",
+      "d": "Ánh xạ quan hệ (Relational Mapping)"
+    },
+    "answer": "a",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Tổng quát hóa là quá trình thiết kế từ dưới lên (bottom-up), tổng hợp các thực thể có điểm chung (như XE_HƠI, XE_TẢI) thành lớp cha chung (PHƯƠNG_TIỆN)."
+  },
+  {
+    "id": 371,
+    "question": "Trong sơ đồ EERD, ký hiệu chữ 'd' trong vòng tròn nối từ lớp cha tới các lớp con có ý nghĩa gì?",
+    "options": {
+      "a": "Giao nhau (Overlapping): một thực thể cha có thể thuộc nhiều lớp con cùng lúc",
+      "b": "Rời nhau (Disjoint): một thực thể thuộc lớp cha chỉ có thể thuộc tối đa một lớp con trong nhóm",
+      "c": "Thuộc tính dẫn xuất (Derived)",
+      "d": "Bắt buộc toàn phần (Total completeness)"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Ràng buộc Disjoint (ký hiệu 'd') quy định các lớp con là rời nhau: một thể hiện của lớp cha chỉ được phép là thành viên của nhiều nhất một lớp con."
+  },
+  {
+    "id": 372,
+    "question": "Trong sơ đồ EERD, ký hiệu chữ 'o' trong vòng tròn chuyên biệt hóa biểu thị điều gì?",
+    "options": {
+      "a": "Các lớp con hoàn toàn tách biệt nhau",
+      "b": "Giao nhau (Overlapping): cùng một thực thể của lớp cha có thể đồng thời thuộc nhiều lớp con",
+      "c": "Chuyên biệt hóa bộ phận",
+      "d": "Lớp con không kế thừa thuộc tính lớp cha"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Ràng buộc Overlapping (ký hiệu 'o') cho phép một thực thể lớp cha thuộc đồng thời nhiều lớp con (ví dụ một người vừa là NHÂN_VIÊN vừa là SINH_VIÊN)."
+  },
+  {
+    "id": 373,
+    "question": "Trong EERD, đường nối nét đôi từ lớp cha đến vòng tròn chuyên biệt hóa thể hiện ràng buộc nào?",
+    "options": {
+      "a": "Chuyên biệt hóa bộ phận (Partial Specialization)",
+      "b": "Chuyên biệt hóa toàn phần (Total Specialization): mọi thực thể lớp cha bắt buộc phải thuộc ít nhất một lớp con",
+      "c": "Chuyên biệt hóa rời nhau (Disjoint)",
+      "d": "Lớp con là thực thể yếu"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Ràng buộc đầy đủ toàn phần (Total specialization, vẽ nét đôi) bắt buộc mọi thực thể thuộc lớp cha phải thuộc về ít nhất một lớp con."
+  },
+  {
+    "id": 374,
+    "question": "Trong mô hình EER, cơ chế kế thừa giữa lớp cha và lớp con có đặc điểm nào sau đây?",
+    "options": {
+      "a": "Lớp con chỉ kế thừa khóa chính, không kế thừa các thuộc tính mô tả khác",
+      "b": "Lớp con kế thừa tất cả các thuộc tính và tất cả các mối quan hệ mà lớp cha tham gia",
+      "c": "Lớp cha kế thừa các thuộc tính riêng của lớp con",
+      "d": "Lớp con không được phép có thêm thuộc tính riêng"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Mọi thực thể thuộc lớp con cũng là thực thể của lớp cha nên nó tự động kế thừa toàn bộ thuộc tính (kể cả khóa) và các mối quan hệ của lớp cha, đồng thời có thể có thêm thuộc tính/quan hệ riêng."
+  },
+  {
+    "id": 375,
+    "question": "Khi nào một cấu trúc lớp cha/lớp con trong EER được gọi là Mạng lưới chuyên biệt hóa (Specialization Lattice) thay vì Cây phân cấp (Hierarchy)?",
+    "options": {
+      "a": "Khi mỗi lớp con chỉ có duy nhất một lớp cha",
+      "b": "Khi có ít nhất một lớp con có nhiều hơn một lớp cha (đa kế thừa / Shared Subclass)",
+      "c": "Khi tất cả các lớp con đều rời nhau",
+      "d": "Khi không có thuộc tính riêng ở lớp con"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Trong cây phân cấp (Hierarchy), mỗi lớp con chỉ có 1 lớp cha; còn trong mạng lưới (Lattice), một lớp con dùng chung (shared subclass) có thể kế thừa từ nhiều lớp cha khác nhau."
+  },
+  {
+    "id": 376,
+    "question": "Trong EERD, kiểu hợp (Union Type / Category, ký hiệu chữ 'U' trong vòng tròn) được sử dụng trong trường hợp nào?",
+    "options": {
+      "a": "Khi một lớp con là tập con của các thực thể lấy từ nhiều lớp cha khác loại nhau (ví dụ CHỦ_SỞ_HỮU gồm CÁ_NHÂN, NGÂN_HÀNG, CÔNG_TY)",
+      "b": "Khi tách một thực thể mạnh thành hai thực thể yếu",
+      "c": "Khi chuyển quan hệ M:N thành 1:N",
+      "d": "Khi một lớp cha chia thành các lớp con rời nhau"
+    },
+    "answer": "a",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Category (Union Type, ký hiệu 'U') biểu diễn một tập con của hợp các lớp cha khác nhau; mỗi thực thể trong Category chỉ thuộc một trong các lớp cha nguồn và chỉ kế thừa thuộc tính của đúng lớp cha đó."
+  },
+  {
+    "id": 377,
+    "question": "Ràng buộc chuyên biệt hóa do người dùng định nghĩa (Predicate-defined / Condition-defined Specialization) nghĩa là gì?",
+    "options": {
+      "a": "Các lớp con được xác định hoàn toàn thủ công không theo điều kiện nào",
+      "b": "Thành viên của mỗi lớp con được xác định tự động bằng một điều kiện logic trên giá trị của một thuộc tính lớp cha (defining attribute)",
+      "c": "Chỉ áp dụng cho ràng buộc chồng chéo (overlapping)",
+      "d": "Lớp con không cần khóa chính"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Khi có thuộc tính xác định (ví dụ LoaiNV = 'KySu'), việc một thực thể lớp cha thuộc lớp con nào được quyết định tự động bởi vị từ điều kiện trên thuộc tính đó."
+  },
+  {
+    "id": 378,
+    "question": "Trong sơ đồ EERD, một thực thể thuộc lớp con dùng chung (Shared Subclass) như TRỢ_GIẢNG kế thừa từ cả NHÂN_VIÊN và SINH_VIÊN sẽ thừa hưởng những gì?",
+    "options": {
+      "a": "Chỉ thừa hưởng thuộc tính của lớp cha đầu tiên",
+      "b": "Thừa hưởng tất cả thuộc tính và mối quan hệ của cả hai lớp cha NHÂN_VIÊN và SINH_VIÊN",
+      "c": "Không thừa hưởng thuộc tính nào, phải khai báo lại toàn bộ",
+      "d": "Chỉ thừa hưởng các mối quan hệ 1:N"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Shared Subclass áp dụng cơ chế đa kế thừa (multiple inheritance), nên nó nhận toàn bộ thuộc tính và mối quan hệ từ tất cả các lớp cha của nó (thuộc tính trùng từ ông bà chung chỉ giữ một bản)."
+  },
+  {
+    "id": 379,
+    "question": "Khi ánh xạ một kiểu thực thể mạnh E (có thuộc tính phức hợp và thuộc tính đa trị) sang lược đồ quan hệ theo thuật toán ánh xạ ER–Relational, xử lý nào là đúng?",
+    "options": {
+      "a": "Giữ nguyên thuộc tính phức hợp thành một cột ghép và thuộc tính đa trị thành một cột chứa danh sách",
+      "b": "Chỉ giữ các thuộc tính thành phần đơn của thuộc tính phức hợp trong bảng E; tách thuộc tính đa trị thành một quan hệ riêng",
+      "c": "Loại bỏ hoàn toàn thuộc tính phức hợp và đa trị",
+      "d": "Tạo bảng riêng cho mọi thuộc tính đơn trị"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Mô hình quan hệ chuẩn 1NF không cho phép thuộc tính phức hợp hay đa trị: thuộc tính phức hợp được trải phẳng thành các cột thành phần đơn, còn thuộc tính đa trị phải tách sang bảng riêng."
+  },
+  {
+    "id": 380,
+    "question": "Khi chuyển đổi một kiểu thực thể yếu W (phụ thuộc thực thể chủ E) sang lược đồ quan hệ, khóa chính của bảng W là gì?",
+    "options": {
+      "a": "Chỉ gồm khóa bộ phận của W",
+      "b": "Chỉ gồm khóa chính của E",
+      "c": "Tổ hợp gồm khóa chính của E (làm khóa ngoại tham chiếu E) và khóa bộ phận của W",
+      "d": "Tạo một thuộc tính khóa tự tăng và bỏ khóa của E"
+    },
+    "answer": "c",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Theo Bước 2 của thuật toán ánh xạ ER sang quan hệ, bảng biểu diễn thực thể yếu W lấy khóa chính của thực thể chủ E làm khóa ngoại và ghép với khóa bộ phận của W để làm khóa chính của W."
+  },
+  {
+    "id": 381,
+    "question": "Khi ánh xạ mối quan hệ nhị phân 1:1 giữa S và T (trong đó T tham gia toàn phần, S tham gia bộ phận), cách tối ưu nhất thường dùng là gì?",
+    "options": {
+      "a": "Đặt khóa chính của S làm khóa ngoại trong bảng T (bên tham gia toàn phần) để tránh giá trị NULL",
+      "b": "Đặt khóa chính của T làm khóa ngoại trong bảng S để tránh NULL",
+      "c": "Bắt buộc phải tạo thêm bảng thứ ba trung gian",
+      "d": "Không cần khóa ngoại ở bất kỳ bảng nào"
+    },
+    "answer": "a",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Trong ánh xạ quan hệ 1:1 (Bước 3 - Foreign Key approach), nên đặt khóa ngoại (và các thuộc tính của mối quan hệ) tại bảng tham gia toàn phần (T) để mọi hàng của T đều có giá trị khóa ngoại khác NULL."
+  },
+  {
+    "id": 382,
+    "question": "Trong trường hợp cả hai thực thể tham gia mối quan hệ 1:1 đều tham gia toàn phần (Total Participation) và không có lý do tách riêng, phương án ánh xạ nào thường được cân nhắc?",
+    "options": {
+      "a": "Gộp cả hai kiểu thực thể và mối quan hệ vào chung một quan hệ duy nhất",
+      "b": "Tách thành 3 quan hệ độc lập bắt buộc",
+      "c": "Xóa bỏ khóa chính của một trong hai thực thể",
+      "d": "Chuyển thành quan hệ M:N"
+    },
+    "answer": "a",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Theo cách tiếp cận gộp (Merged relation option) trong Bước 3 ánh xạ ER, khi cả hai bên 1:1 đều tham gia toàn phần, có thể gộp thành một bảng duy nhất (chọn một khóa làm khóa chính, khóa kia là UNIQUE)."
+  },
+  {
+    "id": 383,
+    "question": "Khi ánh xạ mối quan hệ nhị phân 1:N giữa thực thể A (phía 1) và thực thể B (phía N), khóa ngoại được đặt ở đâu?",
+    "options": {
+      "a": "Đặt khóa chính của B làm khóa ngoại trong bảng A",
+      "b": "Đặt khóa chính của A làm khóa ngoại trong bảng B (phía N)",
+      "c": "Bắt buộc tách thành một bảng trung gian mới chứa khóa của A và B",
+      "d": "Đặt khóa ngoại ở cả hai bảng A và B"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Theo Bước 4 của thuật toán ánh xạ ER–Relational, với quan hệ 1:N luôn đưa khóa chính của phía 1 (A) sang làm khóa ngoại ở bảng phía N (B), kèm các thuộc tính của mối quan hệ (nếu có)."
+  },
+  {
+    "id": 384,
+    "question": "Khi chuyển đổi mối quan hệ nhị phân nhiều – nhiều (M:N) giữa hai thực thể E1 và E2 sang mô hình quan hệ, ta phải thực hiện như thế nào?",
+    "options": {
+      "a": "Đưa khóa chính của E1 sang làm khóa ngoại trong E2",
+      "b": "Đưa khóa chính của E2 sang làm khóa ngoại trong E1",
+      "c": "Tạo một quan hệ mới R chứa khóa chính của cả E1 và E2 làm khóa ngoại (tổ hợp lại thành khóa chính của R) cùng các thuộc tính của mối quan hệ",
+      "d": "Gộp E1 và E2 thành một bảng duy nhất"
+    },
+    "answer": "c",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Theo Bước 5 ánh xạ ER–Relational, mối quan hệ M:N bắt buộc phải tạo một bảng liên kết mới có khóa chính là cặp khóa ngoại tham chiếu tới E1 và E2."
+  },
+  {
+    "id": 385,
+    "question": "Khi ánh xạ một thuộc tính đa trị A của thực thể E sang mô hình quan hệ, bảng mới R_A cần có những cột nào và khóa chính là gì?",
+    "options": {
+      "a": "Chỉ có một cột A và khóa chính là A",
+      "b": "Gồm khóa chính K của E (làm khóa ngoại tham chiếu E) và cột A; khóa chính của bảng R_A là tổ hợp (K, A)",
+      "c": "Gồm K và A, trong đó chỉ có K là khóa chính",
+      "d": "Thêm các cột A1, A2, A3 cố định vào ngay bảng E"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Theo Bước 6 ánh xạ ER–Relational, thuộc tính đa trị tách thành bảng mới gồm khóa chính K của thực thể chủ và giá trị A; khóa chính của bảng mới là cặp (K, A) (hoặc thêm thành phần nếu A phức hợp)."
+  },
+  {
+    "id": 386,
+    "question": "Khi chuyển đổi mối quan hệ bậc n (n >= 3, ví dụ quan hệ tam phân CUNG_CẤP giữa NHÀ_CUNG_CẤP, DỰ_ÁN, PHỤ_TÙNG) sang lược đồ quan hệ, cách làm chuẩn là gì?",
+    "options": {
+      "a": "Đưa khóa ngoại về một trong ba bảng thực thể bất kỳ",
+      "b": "Tạo một quan hệ mới S chứa khóa chính của cả n thực thể tham gia làm khóa ngoại và các thuộc tính của mối quan hệ",
+      "c": "Không thể chuyển đổi quan hệ bậc >= 3 sang bảng quan hệ",
+      "d": "Tách thành n bảng chỉ chứa 1 cột"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Theo Bước 7 ánh xạ ER–Relational, mọi mối quan hệ bậc n (n > 2) được ánh xạ thành một bảng riêng chứa khóa ngoại tới tất cả các thực thể tham gia và các thuộc tính của mối quan hệ."
+  },
+  {
+    "id": 387,
+    "question": "Trong ánh xạ chuyên biệt hóa/tổng quát hóa từ EER sang quan hệ (Bước 8), phương án 8A (nhiều quan hệ: 1 bảng lớp cha và các bảng lớp con) tổ chức khóa chính như thế nào?",
+    "options": {
+      "a": "Bảng lớp cha giữ khóa chính K và thuộc tính chung; mỗi bảng lớp con chỉ giữ K (vừa là khóa chính vừa là khóa ngoại tới lớp cha) và các thuộc tính riêng của lớp con",
+      "b": "Bảng lớp cha chỉ giữ tên lớp con, mọi thuộc tính dồn sang bảng con",
+      "c": "Mỗi bảng lớp con phải tạo khóa chính mới hoàn toàn độc lập với lớp cha",
+      "d": "Chỉ áp dụng được khi các lớp con rời nhau (disjoint)"
+    },
+    "answer": "a",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Phương án 8A rất tổng quát (áp dụng cho cả disjoint và overlapping, total và partial): bảng cha lưu thuộc tính chung với khóa K, bảng con lưu K (PK + FK trỏ tới bảng cha) và thuộc tính riêng."
+  },
+  {
+    "id": 388,
+    "question": "Trong ánh xạ EER sang quan hệ, phương án 8B (chỉ tạo bảng cho các lớp con, lặp lại thuộc tính lớp cha vào từng bảng con) chỉ dùng tốt khi nào?",
+    "options": {
+      "a": "Khi chuyên biệt hóa là bộ phận (partial) và giao nhau (overlapping)",
+      "b": "Khi chuyên biệt hóa là toàn phần (total) và rời nhau (disjoint)",
+      "c": "Khi các lớp con không có thuộc tính riêng nào",
+      "d": "Khi lớp cha có nhiều mối quan hệ M:N độc lập"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Phương án 8B bỏ bảng lớp cha nên bắt buộc chuyên biệt hóa phải là toàn phần (total - mọi thực thể đều nằm trong ít nhất 1 lớp con) và nên rời nhau (disjoint) để không lặp dữ liệu ở nhiều bảng con."
+  },
+  {
+    "id": 389,
+    "question": "Khi ánh xạ EER sang một quan hệ duy nhất kèm cột phân loại Type (phương án 8C), nhược điểm chính của cách làm này là gì?",
+    "options": {
+      "a": "Phải thực hiện quá nhiều phép JOIN khi truy vấn",
+      "b": "Phát sinh nhiều giá trị NULL cho các thuộc tính riêng của những lớp con không áp dụng cho bản ghi đó",
+      "c": "Không thể lưu các lớp con rời nhau",
+      "d": "Làm mất khóa chính của lớp cha"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Phương án 8C (single relation with one type attribute) gộp tất cả vào 1 bảng nên nếu các lớp con có nhiều thuộc tính riêng thì bảng sẽ chứa rất nhiều ô NULL."
+  },
+  {
+    "id": 390,
+    "question": "Khi ánh xạ một kiểu hợp (Category / Union Type) trong EER (Bước 9) có các lớp cha có khóa chính khác nhau sang quan hệ, ta cần làm gì?",
+    "options": {
+      "a": "Chọn khóa chính của lớp cha đầu tiên làm khóa chính chung",
+      "b": "Tạo một khóa thay thế (Surrogate Key) làm khóa chính cho bảng Category và làm khóa ngoại trong mỗi bảng lớp cha tham gia",
+      "c": "Gộp tất cả các lớp cha thành một bảng duy nhất",
+      "d": "Không tạo khóa chính cho bảng Category"
+    },
+    "answer": "b",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Vì các lớp cha của một Category (ví dụ Cá nhân dùng CCCD, Công ty dùng Mã số thuế) có khóa khác kiểu/tên nhau, Bước 9 tạo một Surrogate Key chung cho bảng Category và đặt nó làm FK tại các bảng cha."
+  },
+  {
+    "id": 391,
+    "question": "Trong tổ chức lưu trữ tệp dữ liệu trên đĩa, sự khác biệt chính giữa tệp Heap (không sắp xếp) và tệp có thứ tự (Ordered/Sequential File) là gì?",
+    "options": {
+      "a": "Tệp Heap chèn bản ghi mới rất nhanh (vào cuối tệp) nhưng tìm kiếm tuần tự chậm; tệp có thứ tự cho phép tìm kiếm nhị phân theo khóa sắp xếp nhanh hơn nhưng chèn/xóa tốn chi phí duy trì thứ tự",
+      "b": "Tệp Heap luôn sắp xếp theo khóa chính, còn tệp có thứ tự thì không",
+      "c": "Tệp có thứ tự không thể lưu các bản ghi kích thước cố định",
+      "d": "Tìm kiếm trên tệp Heap luôn nhanh hơn tệp có thứ tự"
+    },
+    "answer": "a",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_2_storage_indexing",
+    "lo_title": "L.O.1.2 Data Storage and Indexing Structures (Chapter 6)",
+    "explanation": "Tệp Heap chèn vào block cuối rất nhanh O(1) nhưng tìm kiếm phải quét tuyến tính; ngược lại tệp có thứ tự hỗ trợ tìm kiếm nhị phân O(log2 b) trên khóa sắp xếp nhưng chèn bản ghi mới phải dời chỗ hoặc dùng block tràn."
+  },
+  {
+    "id": 392,
+    "question": "Hệ số khối (Blocking Factor - bfr) trong lưu trữ vật lý CSDL được tính như thế nào (với kích thước block B và kích thước bản ghi cố định R)?",
+    "options": {
+      "a": "bfr = ceiling(B / R)",
+      "b": "bfr = floor(B / R) (phần nguyên của B chia cho R)",
+      "c": "bfr = B * R",
+      "d": "bfr = R / B"
+    },
+    "answer": "b",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_2_storage_indexing",
+    "lo_title": "L.O.1.2 Data Storage and Indexing Structures (Chapter 6)",
+    "explanation": "Với tổ chức không vắt khối (unspanned), một bản ghi không được nằm vắt qua hai block nên số bản ghi tối đa chứa trọn trong một block là bfr = floor(B / R)."
+  },
+  {
+    "id": 393,
+    "question": "Chỉ mục chính (Primary Index) được định nghĩa dựa trên đặc điểm nào của tệp dữ liệu?",
+    "options": {
+      "a": "Tệp dữ liệu chưa được sắp xếp và lập chỉ mục trên thuộc tính không khóa",
+      "b": "Tệp dữ liệu được sắp xếp vật lý theo trường khóa (ordering key field), mỗi mục chỉ mục ứng với bản ghi đầu tiên (anchor record) của mỗi block",
+      "c": "Tệp dữ liệu được sắp xếp theo trường không phải khóa (có giá trị trùng lặp)",
+      "d": "Chỉ mục luôn phải là chỉ mục dày (dense index)"
+    },
+    "answer": "b",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_2_storage_indexing",
+    "lo_title": "L.O.1.2 Data Storage and Indexing Structures (Chapter 6)",
+    "explanation": "Primary Index là chỉ mục thưa (sparse) xây trên tệp đã sắp xếp vật lý theo khóa định danh: mỗi entry trỏ tới block chứa bản ghi neo (anchor) đầu block đó."
+  },
+  {
+    "id": 394,
+    "question": "Chỉ mục gom cụm (Clustering Index) khác với Chỉ mục chính (Primary Index) ở điểm nào?",
+    "options": {
+      "a": "Clustering Index xây dựng trên trường sắp xếp vật lý KHÔNG phải là khóa (giá trị có thể lặp lại ở nhiều bản ghi)",
+      "b": "Clustering Index áp dụng cho tệp Heap không có thứ tự",
+      "c": "Clustering Index là chỉ mục không thể dùng cho truy vấn khoảng",
+      "d": "Mỗi bảng có thể có đồng thời nhiều Clustering Index khác thứ tự vật lý"
+    },
+    "answer": "a",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_2_storage_indexing",
+    "lo_title": "L.O.1.2 Data Storage and Indexing Structures (Chapter 6)",
+    "explanation": "Cả Primary và Clustering Index đều dựa trên thứ tự lưu trữ vật lý của tệp (nên mỗi bảng chỉ có tối đa 1), nhưng Primary dùng cho trường khóa duy nhất còn Clustering dùng cho trường không khóa có thể trùng giá trị."
+  },
+  {
+    "id": 395,
+    "question": "Tại sao Chỉ mục phụ (Secondary Index) bắt buộc phải là Chỉ mục dày (Dense Index) — tức có mục chỉ mục cho mọi bản ghi (hoặc mọi giá trị phân biệt)?",
+    "options": {
+      "a": "Vì tệp dữ liệu KHÔNG được sắp xếp vật lý theo trường đánh chỉ mục phụ",
+      "b": "Vì chỉ mục phụ chỉ dùng cho khóa chính",
+      "c": "Vì chỉ mục phụ chiếm ít dung lượng hơn chỉ mục thưa",
+      "d": "Vì chỉ mục phụ không sử dụng con trỏ block"
+    },
+    "answer": "a",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_2_storage_indexing",
+    "lo_title": "L.O.1.2 Data Storage and Indexing Structures (Chapter 6)",
+    "explanation": "Chỉ mục thưa dựa vào giả định các bản ghi nằm liên tiếp nhau theo thứ tự vật lý trong block. Với chỉ mục phụ, thứ tự vật lý không khớp trường chỉ mục nên phải lập mục cho từng bản ghi (dense)."
+  },
+  {
+    "id": 396,
+    "question": "Ưu điểm nổi bật của cấu trúc cây B+-Tree so với cây B-Tree trong cài đặt chỉ mục CSDL là gì?",
+    "options": {
+      "a": "Trong B+-Tree, mọi con trỏ dữ liệu chỉ nằm ở các nút lá và các nút lá liên kết tuần tự với nhau, giúp nút trong chứa được nhiều khóa hơn (cây thấp hơn) và duyệt theo khoảng rất nhanh",
+      "b": "B+-Tree lưu toàn bộ bản ghi dữ liệu ở nút gốc",
+      "c": "B+-Tree không cần cân bằng cây khi chèn hoặc xóa",
+      "d": "B+-Tree chỉ hỗ trợ tìm kiếm bằng (=), không hỗ trợ tìm kiếm theo khoảng (BETWEEN)"
+    },
+    "answer": "a",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_2_storage_indexing",
+    "lo_title": "L.O.1.2 Data Storage and Indexing Structures (Chapter 6)",
+    "explanation": "B+-Tree không lưu con trỏ bản ghi ở nút trong nên hệ số phân nhánh (order) lớn hơn, chiều cao cây thấp hơn B-Tree, đồng thời danh sách liên kết ở tầng lá tối ưu cho range scan."
+  },
+  {
+    "id": 397,
+    "question": "Trong kỹ thuật băm tĩnh (Static Hashing) cho tổ chức tệp/chỉ mục, khi một bucket đã đầy mà vẫn có bản ghi mới băm vào bucket đó thì xảy ra hiện tượng gì?",
+    "options": {
+      "a": "Tự động chuyển sang B-Tree",
+      "b": "Đụng độ và tràn bucket (Bucket Overflow), phải xử lý bằng danh sách liên kết tràn (chaining) hoặc thăm dò mở",
+      "c": "Xóa bản ghi cũ nhất trong bucket",
+      "d": "Gấp đôi kích thước toàn bộ đĩa cứng"
+    },
+    "answer": "b",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_2_storage_indexing",
+    "lo_title": "L.O.1.2 Data Storage and Indexing Structures (Chapter 6)",
+    "explanation": "Static hashing cố định số bucket ban đầu; nếu phân bố khóa lệch hoặc dữ liệu tăng làm đầy bucket sẽ gây bucket overflow và cần chuỗi overflow blocks (hoặc chuyển sang băm động như Extendible/Linear Hashing)."
+  },
+  {
+    "id": 398,
+    "question": "So với chỉ mục cây (B+-Tree), tổ chức băm (Hashing) mạnh nhất ở loại truy vấn nào và yếu ở loại nào?",
+    "options": {
+      "a": "Mạnh ở truy vấn so sánh bằng (exact match, O(1) trung bình) nhưng kém hiệu quả cho truy vấn theo khoảng (range query)",
+      "b": "Mạnh ở truy vấn theo khoảng nhưng kém ở so sánh bằng",
+      "c": "Không thể tìm kiếm theo khóa chính",
+      "d": "Mạnh như nhau ở cả sắp xếp ORDER BY và tìm kiếm khoảng"
+    },
+    "answer": "a",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_2_storage_indexing",
+    "lo_title": "L.O.1.2 Data Storage and Indexing Structures (Chapter 6)",
+    "explanation": "Hàm băm phân tán ngẫu nhiên các khóa liền kề nhau sang các bucket khác nhau nên tìm chính xác 1 giá trị rất nhanh O(1), nhưng không giữ thứ tự để quét khoảng như B+-Tree."
+  },
+  {
+    "id": 399,
+    "question": "Trong SQL nâng cao, sự khác biệt giữa phép kết nối LEFT OUTER JOIN và INNER JOIN là gì?",
+    "options": {
+      "a": "LEFT OUTER JOIN giữ lại tất cả các dòng của bảng bên phải dù không khớp",
+      "b": "LEFT OUTER JOIN giữ lại toàn bộ các dòng của bảng bên trái; nếu không có dòng khớp ở bảng bên phải thì các cột của bảng phải nhận giá trị NULL",
+      "c": "LEFT OUTER JOIN luôn trả về tích Đề-các của hai bảng",
+      "d": "Không có sự khác biệt nào về tập kết quả"
+    },
+    "answer": "b",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "INNER JOIN chỉ giữ các cặp dòng khớp điều kiện nối; LEFT OUTER JOIN giữ toàn bộ dòng bảng bên trái và điền NULL vào cột bảng phải nếu không có dòng tương ứng."
+  },
+  {
+    "id": 400,
+    "question": "Trong SQL, khung nhìn (VIEW) có đặc điểm nào sau đây?",
+    "options": {
+      "a": "VIEW luôn sao chép vật lý toàn bộ dữ liệu các bảng gốc ra ổ đĩa",
+      "b": "VIEW là một bảng ảo được định nghĩa bởi câu truy vấn SELECT; mọi thao tác cập nhật trên VIEW có điều kiện hạn chế (ví dụ VIEW từ nhiều bảng hoặc có GROUP BY thường không cập nhật trực tiếp được)",
+      "c": "Không thể dùng câu lệnh SELECT trên một VIEW",
+      "d": "Xóa một VIEW sẽ xóa luôn bảng cơ sở (base table) bên dưới"
+    },
+    "answer": "b",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "VIEW thông thường là bảng ảo lưu định nghĩa truy vấn (không nhân bản dữ liệu); chỉ những VIEW đơn giản trên 1 bảng giữ nguyên khóa chính và không dùng GROUP BY/DISTINCT mới cho phép INSERT/UPDATE/DELETE trực tiếp."
+  },
+  {
+    "id": 401,
+    "question": "Trong SQL nâng cao, Trigger (bộ kích hoạt) được sử dụng cho mục đích chính nào?",
+    "options": {
+      "a": "Tự động thực thi một khối lệnh/hành động khi xảy ra sự kiện thao tác dữ liệu (INSERT, UPDATE, DELETE) trên bảng nhằm kiểm tra ràng buộc phức tạp hoặc ghi nhật ký",
+      "b": "Thay thế hoàn toàn câu lệnh SELECT",
+      "c": "Tạo chỉ mục B+-Tree tự động cho mọi cột",
+      "d": "Nén dung lượng tệp dữ liệu vật lý"
+    },
+    "answer": "a",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "Trigger hoạt động theo mô hình ECA (Event–Condition–Action), tự động kích hoạt BEFORE hoặc AFTER các lệnh INSERT/UPDATE/DELETE để duy trì ràng buộc toàn vẹn động hoặc audit."
+  },
+  {
+    "id": 402,
+    "question": "Trong SQL, toán tử EXISTS (trong truy vấn con tương quan) trả về giá trị TRUE khi nào?",
+    "options": {
+      "a": "Khi truy vấn con trả về đúng một dòng duy nhất",
+      "b": "Khi kết quả của truy vấn con chứa ít nhất một dòng (không rỗng)",
+      "c": "Khi mọi giá trị trả về đều khác NULL",
+      "d": "Khi truy vấn con trả về tập rỗng"
+    },
+    "answer": "b",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "EXISTS kiểm tra tính khác rỗng của tập kết quả từ subquery: chỉ cần có tối thiểu 1 bản ghi thỏa mãn thì EXISTS trả về TRUE (ngược lại là NOT EXISTS)."
+  },
+  {
+    "id": 403,
+    "question": "Để kiểm tra điều kiện hợp lệ trên từng dòng ngay khi chèn hoặc cập nhật một cột (ví dụ: Lương > 0 hoặc Giới tính thuộc {'Nam', 'Nữ'}), trong CREATE TABLE của SQL chuẩn dùng mệnh đề ràng buộc nào?",
+    "options": {
+      "a": "HAVING",
+      "b": "CHECK",
+      "c": "GROUP BY",
+      "d": "ORDER BY"
+    },
+    "answer": "b",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "Ràng buộc CHECK (ví dụ CHECK (Luong > 0)) ép buộc mọi dòng được INSERT hoặc UPDATE phải thỏa mãn biểu thức điều kiện ngay tại mức lược đồ bảng."
+  }
+]
