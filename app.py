@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import importlib
 import json
 import time
 from pathlib import Path
@@ -11,6 +12,11 @@ import streamlit as st
 import exam_generator
 import progress_store
 import study_docs
+
+if not hasattr(exam_generator, "PRESET_EXAMS"):
+    importlib.reload(exam_generator)
+if not hasattr(study_docs, "load_standalone_html_file"):
+    importlib.reload(study_docs)
 
 BASE_DIR = Path(__file__).resolve().parent
 QUESTIONS_PATH = BASE_DIR / "data" / "questions.json"
