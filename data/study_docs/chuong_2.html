@@ -180,6 +180,176 @@
       <li><strong>Lựa chọn thiết kế (Slide 49–51):</strong> Không nên lạm dụng tạo quá nhiều lớp con nếu chúng chỉ có rất ít thuộc tính riêng (có thể gộp thành thuộc tính phân loại). Nên hạn chế dùng Category / Union type nếu không thật sự cần thiết.</li>
     </ul>
 
+    <h3>2.3. Bộ ví dụ minh họa chi tiết (ER &amp; EER)</h3>
+    <p>6 ví dụ dưới đây mô phỏng sát các dạng câu hỏi hay ra thi trong phần <strong>L.O.1.2 ER Concepts</strong>, <strong>L.O.2.1 ERD</strong> và <strong>L.O.2.1 EERD</strong> (10 / 50 câu = 2.0 điểm).</p>
+
+    <h4>Ví dụ 1 — Phân loại thuộc tính, Khóa &amp; 3 trường hợp <code>NULL</code> trên <code>SINH_VIEN</code></h4>
+    <p>Xét thực thể <code>SINH_VIEN</code> gồm một bản ghi mẫu: <code>MSSV = '2410001'</code>, <code>CCCD = '079206001234'</code>, <code>HoTen = ('Nguyễn', 'Minh', 'An')</code>, <code>NgaySinh = 2006-05-12</code>, <code>Tuoi = 20</code> (tính theo năm hiện tại), <code>SoDT = {'0901112222', '0913334444'}</code>, <code>SoBangLai = NULL</code>, <code>ChieuCao = NULL</code>, <code>EmailPhu = NULL</code>.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Thuộc tính</th><th>Loại thuộc tính</th><th>Ký hiệu ERD (Chen)</th><th>Giải thích ngắn</th></tr></thead>
+        <tbody>
+          <tr><td><code>MSSV</code>, <code>CCCD</code></td><td>Simple, Single-valued, <strong>Key</strong></td><td>Oval nét liền, gạch chân liền</td><td>Có 2 khóa ứng viên; mỗi sinh viên có đúng 1 giá trị duy nhất, không rỗng</td></tr>
+          <tr><td><code>HoTen(Ho, Dem, Ten)</code></td><td><strong>Composite</strong></td><td>Oval cha nối 3 oval con</td><td>Có thể tách nhỏ thành 3 thành phần có ý nghĩa</td></tr>
+          <tr><td><code>NgaySinh</code></td><td>Simple, Single-valued, <strong>Stored</strong></td><td>Oval nét liền</td><td>Lưu cố định trong CSDL, không thay đổi theo thời gian</td></tr>
+          <tr><td><code>Tuoi</code></td><td><strong>Derived</strong></td><td>Oval nét đứt</td><td>Tính từ <code>NgaySinh</code> và ngày hiện tại; tránh lưu cứng gây lệch dữ liệu</td></tr>
+          <tr><td><code>SoDT</code></td><td><strong>Multi-valued</strong></td><td>Oval nét đôi</td><td>Một sinh viên có thể có nhiều số điện thoại cùng lúc</td></tr>
+          <tr><td><code>SoBangLai = NULL</code></td><td>NULL (<em>Not applicable</em>)</td><td>—</td><td>Sinh viên chưa có/không áp dụng bằng lái xe</td></tr>
+          <tr><td><code>ChieuCao = NULL</code></td><td>NULL (<em>Unknown</em>)</td><td>—</td><td>Chắc chắn có chiều cao nhưng hiện chưa biết giá trị</td></tr>
+          <tr><td><code>EmailPhu = NULL</code></td><td>NULL (<em>Not recorded</em>)</td><td>—</td><td>Có thể có hoặc biết nhưng chưa ghi nhận vào hệ thống</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Ví dụ 2 — Quy đổi trực tiếp giữa Chen, <code>(min, max)</code> và UML Class Diagram</h4>
+    <p>Quy tắc vàng khi đọc đề: trong <strong>Chen</strong> và <strong>UML</strong>, bản số tối đa ghi ở <em>đầu đối diện</em>; riêng trong <strong><code>(min, max)</code></strong>, cặp số ghi <em>ngay sát cạnh thực thể</em> đang xét số lần tham gia.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Mối kết hợp &amp; Ngữ nghĩa</th><th>Chen truyền thống</th><th><code>(min, max)</code> (sát thực thể)</th><th>UML (đầu đối diện)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong><code>WORKS_FOR</code> (1:N)</strong><br>1 phòng có ít nhất 1, nhiều NV; 1 NV thuộc đúng 1 phòng</td>
+            <td><code>DEPT —1— &lt;WORKS_FOR&gt; ==N== EMP</code><br>(nét đôi phía <code>EMP</code>)</td>
+            <td><code>DEPT (1,N) — &lt;WORKS_FOR&gt; — (1,1) EMP</code></td>
+            <td><code>DEPT 1..1 — 1..* EMP</code></td>
+          </tr>
+          <tr>
+            <td><strong><code>MANAGES</code> (1:1)</strong><br>1 phòng do đúng 1 NV quản lý; 1 NV quản lý tối đa 1 phòng</td>
+            <td><code>DEPT ==1== &lt;MANAGES&gt; —1— EMP</code><br>(nét đôi phía <code>DEPT</code>)</td>
+            <td><code>DEPT (1,1) — &lt;MANAGES&gt; — (0,1) EMP</code></td>
+            <td><code>DEPT 0..1 — 1..1 EMP</code></td>
+          </tr>
+          <tr>
+            <td><strong><code>WORKS_ON</code> (M:N)</strong><br>1 dự án có ít nhất 1 NV; 1 NV tham gia 0 hoặc nhiều dự án</td>
+            <td><code>PROJ ==M== &lt;WORKS_ON&gt; —N— EMP</code><br>(nét đôi phía <code>PROJ</code>)</td>
+            <td><code>PROJ (1,N) — &lt;WORKS_ON&gt; — (0,M) EMP</code></td>
+            <td><code>PROJ 0..* — 1..* EMP</code></td>
+          </tr>
+          <tr>
+            <td><strong><code>SUPERVISION</code> (Đệ quy 1:N)</strong><br>1 người giám sát (supervisor) quản 0..N cấp dưới; 1 cấp dưới (supervisee) có 0..1 sếp (CEO không có sếp)</td>
+            <td><code>EMP (role: supervisor) —1— &lt;SUPERVISION&gt; —N— EMP (role: supervisee)</code><br>(cả 2 nhánh đều nét đơn)</td>
+            <td>Nhánh <em>supervisor</em>: <code>(0,N)</code><br>Nhánh <em>supervisee</em>: <code>(0,1)</code></td>
+            <td>Phía <em>supervisor</em>: <code>0..1</code><br>Phía <em>supervisee</em>: <code>0..*</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ascii-diagram">Minh họa độ lệch vị trí trên WORKS_FOR (1 phòng có 1..N NV, 1 NV thuộc đúng 1 phòng):
+
+Chen      : [DEPARTMENT] ---- 1 ---- &lt;WORKS_FOR&gt; ==== N ==== [EMPLOYEE]
+(min,max) : [DEPARTMENT] (1,N) ----- &lt;WORKS_FOR&gt; ----- (1,1) [EMPLOYEE]
+UML       : [DEPARTMENT] 1..1 ------ WORKS_FOR ------- 1..*  [EMPLOYEE]</div>
+
+    <h4>Ví dụ 3 — Thực thể yếu (<code>CHI_TIET_PHIEU_NHAP</code>) &amp; Mối kết hợp bậc 3 (<code>SUPPLY</code>)</h4>
+    <p><strong>a. Vì sao partial key không tự định danh được?</strong> Giả sử phiếu nhập <code>PN01</code> và <code>PN02</code> đều có dòng số <code>1</code> và <code>2</code>:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th><code>MaPhieu</code> (PK của chủ <code>PHIEU_NHAP</code>)</th><th><code>STT_Dong</code> (Partial key)</th><th><code>MaHang</code></th><th><code>SoLuong</code></th></tr></thead>
+        <tbody>
+          <tr><td><code>PN01</code></td><td><code>1</code></td><td><code>MH10</code></td><td>50</td></tr>
+          <tr><td><code>PN01</code></td><td><code>2</code></td><td><code>MH12</code></td><td>20</td></tr>
+          <tr><td><code>PN02</code></td><td><code>1</code></td><td><code>MH10</code></td><td>15</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Nếu chỉ dùng <code>STT_Dong = 1</code> thì bị trùng giữa <code>PN01</code> và <code>PN02</code>. Chỉ khi ghép <strong><code>(MaPhieu, STT_Dong)</code></strong> qua identifying relationship (hình thoi nét đôi, total participation phía <code>CHI_TIET_PHIEU_NHAP</code>) mới xác định duy nhất từng dòng chi tiết.</p>
+
+    <p><strong>b. Vì sao không được tùy tiện tách bậc 3 thành 3 mối nhị phân?</strong> Xét bộ 3 thực sự <code>SUPPLY(Supplier, Part, Project)</code>:</p>
+    <div class="ascii-diagram">Tập gốc bậc 3 SUPPLY (chỉ 3 bộ đúng thực tế):
+  (S1, P1, J1)    (S1, P2, J2)    (S2, P1, J2)
+
+Nếu tách thành 3 quan hệ nhị phân riêng:
+  SUPPLIES(S, P) = {(S1, P1), (S1, P2), (S2, P1)}
+  USES(J, P)     = {(J1, P1), (J2, P2), (J2, P1)}
+  WORKS(S, J)    = {(S1, J1), (S1, J2), (S2, J2)}
+
+Khi ghép lại 3 bảng nhị phân (natural join):
+  Xuất hiện bộ GIẢ (spurious tuple): (S1, P1, J2) !
+  Lý do: S1 có cung cấp P1, J2 có dùng P1, S1 có giao cho J2,
+         nhưng thực tế S1 chỉ giao P2 cho J2, còn P1 của J2 do S2 cung cấp!</div>
+    <p><strong>Kết luận thi:</strong> Nếu ngữ nghĩa gắn đồng thời cả 3 thực thể (như <em>"cặp (Project, Part) xác định duy nhất Supplier"</em>), bắt buộc giữ mối kết hợp <strong>ternary</strong>.</p>
+
+    <h4>Ví dụ 4 — Dữ liệu minh họa Fan Trap &amp; Chasm Trap (Trước &amp; Sau khi sửa)</h4>
+    <p><strong>a. Fan Trap (Bẫy hình quạt):</strong> Hai nhánh <code>1:N</code> tỏa ra từ <code>DIVISION</code>:</p>
+    <div class="ascii-diagram">TRƯỚC (bị Fan Trap — mơ hồ):
+  [STAFF] (N) ---- (1) [DIVISION] (1) ---- (N) [BRANCH]
+
+  Dữ liệu: D1 có 2 nhân viên {SG37, SG14} và 2 chi nhánh {B003, B007}.
+  Câu hỏi: Nhân viên SG37 làm việc tại chi nhánh B003 hay B007?
+  =&gt; KHÔNG XÁC ĐỊNH ĐƯỢC (chỉ biết SG37 thuộc D1, còn D1 có cả B003 và B007)!
+
+SAU (đã sửa — tái cấu trúc đúng ngữ nghĩa):
+  [DIVISION] (1) ---- (N) [BRANCH] (1) ---- (N) [STAFF]
+  D1 -> B003 -> {SG37},   D1 -> B007 -> {SG14}  =&gt; Biết chắc SG37 ở B003.</div>
+
+    <p><strong>b. Chasm Trap (Bẫy khe nứt):</strong> Một đoạn đường có tham gia tùy chọn (<code>min = 0</code>):</p>
+    <div class="ascii-diagram">TRƯỚC (bị Chasm Trap — đứt đường):
+  [BRANCH] (1) ---- (0..N) [STAFF] (0..1) ---- (0..N) [PROPERTY_FOR_RENT]
+
+  Dữ liệu: B003 quản lý SG37; SG37 phụ trách nhà PA15.
+           Nhà PA14 chưa giao cho nhân viên nào phụ trách (Oversees = NULL).
+  Câu hỏi: Nhà PA14 thuộc chi nhánh nào?
+  =&gt; MẤT ĐƯỜNG ĐI (không truy từ PA14 qua STAFF để về BRANCH được)!
+
+SAU (đã sửa — thêm mối kết hợp trực tiếp bị thiếu):
+  [BRANCH] (1) ---- (0..N) [STAFF] (0..1) ---- (0..N) [PROPERTY_FOR_RENT]
+      \                                                    /
+       +--------------- (1) &lt;OFFERS&gt; (1..N) --------------+
+  =&gt; Mọi căn nhà kể cả PA14 đều truy thẳng về BRANCH qua OFFERS.</div>
+
+    <h4>Ví dụ 5 — 4 tổ hợp ràng buộc chuyên biệt hóa EER (<code>d</code>/<code>o</code> × Total/Partial)</h4>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Tổ hợp</th><th>Ký hiệu vòng tròn</th><th>Ví dụ thực tế</th><th>Kiểm tra hợp lệ dữ liệu</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Disjoint, Total</strong></td>
+            <td><code>d</code> + nét đôi từ lớp cha</td>
+            <td><code>NHAN_VIEN</code> &rarr; {<code>BIEN_CHE</code>, <code>HOP_DONG</code>}</td>
+            <td>Hợp lệ: chỉ thuộc <code>BIEN_CHE</code>.<br>Sai: thuộc cả 2, hoặc không thuộc lớp nào.</td>
+          </tr>
+          <tr>
+            <td><strong>Disjoint, Partial</strong></td>
+            <td><code>d</code> + nét đơn từ lớp cha</td>
+            <td><code>NHAN_VIEN</code> &rarr; {<code>THU_KY</code>, <code>KY_SU</code>, <code>KY_THUAT_VIEN</code>}</td>
+            <td>Hợp lệ: chỉ là <code>KY_SU</code>, hoặc là tạp vụ không thuộc 3 lớp.<br>Sai: vừa là <code>THU_KY</code> vừa là <code>KY_SU</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Overlapping, Total</strong></td>
+            <td><code>o</code> + nét đôi từ lớp cha</td>
+            <td><code>LINH_KIEN</code> &rarr; {<code>TU_SAN_XUAT</code>, <code>MUA_NGOAI</code>}</td>
+            <td>Hợp lệ: tự sản xuất, mua ngoài, hoặc cả hai.<br>Sai: không thuộc nguồn nào.</td>
+          </tr>
+          <tr>
+            <td><strong>Overlapping, Partial</strong></td>
+            <td><code>o</code> + nét đơn từ lớp cha</td>
+            <td><code>NGUOI</code> &rarr; {<code>NHAN_VIEN</code>, <code>CUU_SINH_VIEN</code>, <code>SINH_VIEN</code>}</td>
+            <td>Hợp lệ: vừa là <code>NHAN_VIEN</code> vừa là <code>SINH_VIEN</code>; hoặc khách vãng lai (0 lớp con).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Ví dụ 6 — So sánh trực quan Shared Subclass (Lattice) vs Category (Union Type <code>U</code>)</h4>
+    <div class="ascii-diagram">A. SHARED SUBCLASS (Multiple Inheritance — PHÉP GIAO):
+              [PERSON (SSN, Name)]
+                /              \
+          [EMPLOYEE]         [STUDENT]
+                \              /
+             [STUDENT_ASSISTANT]   (S ⊆ EMPLOYEE ∩ STUDENT)
+   - Một STUDENT_ASSISTANT PHẢI vừa là EMPLOYEE vừa là STUDENT.
+   - Kế thừa SSN, Name từ tổ tiên chung PERSON đúng 1 LẦN (không lặp).
+
+B. CATEGORY / UNION TYPE (Vòng tròn chữ U — PHÉP HỢP):
+  [PERSON(SSN)]    [BANK(BName)]    [COMPANY(CName)]
+         \               |                 /
+          +----------- ( U ) -------------+
+                         |
+                      [OWNER]      (T ⊆ PERSON ∪ BANK ∪ COMPANY)
+   - Một OWNER chỉ cần là PERSON HOẶC BANK HOẶC COMPANY.
+   - 3 lớp cha có kiểu khóa khác nhau; OWNER chỉ kế thừa thuộc tính
+     của ĐÚNG lớp cha tương ứng với thể hiện đó.</div>
+
     <h2 id="muc-3">3. Định nghĩa &amp; công thức hình thức (EER Formal Definitions — Slide 52–56)</h2>
     <div class="formula-box">
       <div class="formula-label">Quan hệ Lớp cha – Lớp con (Superclass / Subclass)</div>
@@ -288,6 +458,16 @@ ADD Bdate DATE,
     CONSTRAINT CHK_EmpAge CHECK (Bdate &lt;= '2007-01-01');</code></pre>
     </div>
     <p><strong>Giải thích:</strong> Slide 74 nêu ràng buộc <em>"tuổi nhân viên &gt; 18"</em> không thể diễn tả trực tiếp trên ERD mà phải thực thi ở tầng CSDL (bằng <code>CHECK</code>/<code>TRIGGER</code>) hoặc ứng dụng.</p>
+
+    <h4>Ví dụ 3 — Hiện thực mối kết hợp đệ quy <code>SUPERVISION</code> (Self-referencing Foreign Key)</h4>
+    <div class="code-block">
+      <div class="code-header"><span>T-SQL — Recursive 1:N Relationship</span><button class="copy-btn" type="button">Sao chép</button></div>
+      <pre><code>ALTER TABLE EMPLOYEE
+ADD Super_ssn CHAR(9) NULL,
+    CONSTRAINT FK_Emp_Supervisor
+        FOREIGN KEY (Super_ssn) REFERENCES EMPLOYEE(SSN);</code></pre>
+    </div>
+    <p><strong>Giải thích:</strong> Cột <code>Super_ssn</code> tham chiếu ngược về chính khóa chính <code>SSN</code> của bảng <code>EMPLOYEE</code>. Cột này <strong>phải cho phép <code>NULL</code></strong> vì sự tham gia ở vai trò <em>supervisee</em> là tùy chọn (partial participation — ví dụ tổng giám đốc / CEO không có người giám sát cấp trên).</p>
 
     <h2 id="muc-6">6. Lỗi thường gặp</h2>
     <ul>
