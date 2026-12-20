@@ -102,9 +102,13 @@ def _format_duration(seconds: int) -> str:
 
 
 def _source_badge_text(q: dict[str, Any]) -> str:
-    if q.get("question_source") == "supplemental":
+    src = q.get("question_source")
+    if src == "hk261_exams":
+        code = q.get("exam_code", "")
+        return f"Bộ đề HK261 ({code})" if code else "Bộ đề HK261"
+    if src == "supplemental":
         return "Bổ sung HK261"
-    return "PDF 356 câu"
+    return "PDF đã chuẩn hóa"
 
 
 def _render_result_and_explanation(q: dict[str, Any], chosen: str | None) -> None:
@@ -130,10 +134,15 @@ def _render_result_and_explanation(q: dict[str, Any], chosen: str | None) -> Non
             icon=":material/help:",
         )
 
-    if q.get("question_source") == "supplemental":
+    if q.get("question_source") == "hk261_exams":
+        code = q.get("exam_code", "")
+        source_note = f" *(Bộ đề mẫu HK261 — Mã đề {code})*" if code else " *(Bộ đề mẫu HK261)*"
+    elif q.get("question_source") == "supplemental":
         source_note = " *(Câu hỏi bổ sung theo cấu trúc CauTrucDeThi HK261)*"
+    elif q.get("answer_source") == "corrected":
+        source_note = " *(Đáp án & diễn đạt đã hiệu đính chuẩn theo giáo trình)*"
     elif q.get("answer_source") == "supplemented":
-        source_note = " *(Đáp án bổ sung theo kiến thức chuẩn do PDF thiếu tô đỏ)*"
+        source_note = " *(Đáp án bổ sung theo kiến thức chuẩn)*"
     else:
         source_note = ""
 
@@ -149,11 +158,12 @@ def render_sidebar(questions: list[dict[str, Any]], progress: dict[str, Any]) ->
     total = stats["total_questions"]
     studied = stats["studied_count"]
     pdf_count = sum(1 for q in questions if q.get("question_source") == "pdf")
-    supp_count = total - pdf_count
+    supp_count = sum(1 for q in questions if q.get("question_source") == "supplemental")
+    hk261_count = sum(1 for q in questions if q.get("question_source") == "hk261_exams")
 
     with st.sidebar:
         st.title(f"Ôn tập CSDL ({total} câu)")
-        st.caption(f"{pdf_count} câu PDF gốc + {supp_count} câu bổ sung HK261")
+        st.caption(f"{hk261_count} đề mẫu HK261 + {supp_count} bổ sung + {pdf_count} PDF chuẩn hóa")
 
         mode = st.radio(
             "Chế độ học tập",
@@ -468,7 +478,7 @@ def render_review_mode(
         selected_topic = f2.selectbox("Lọc theo chủ đề", options=topics, key="rev_topic")
         selected_source = f3.selectbox(
             "Nguồn câu hỏi",
-            options=["Tất cả", "356 câu PDF", "Câu bổ sung HK261"],
+            options=["Tất cả", "Bộ đề mẫu HK261", "Câu bổ sung HK261", "PDF đã chuẩn hóa"],
             key="rev_source",
         )
 
@@ -493,9 +503,11 @@ def render_review_mode(
             continue
         if selected_topic != "Tất cả chủ đề" and q["topic"] != selected_topic:
             continue
-        if selected_source == "356 câu PDF" and q.get("question_source") != "pdf":
+        if selected_source == "Bộ đề mẫu HK261" and q.get("question_source") != "hk261_exams":
             continue
         if selected_source == "Câu bổ sung HK261" and q.get("question_source") != "supplemental":
+            continue
+        if selected_source == "PDF đã chuẩn hóa" and q.get("question_source") != "pdf":
             continue
 
         entry = qmap.get(str(q["id"]), {})

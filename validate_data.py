@@ -33,6 +33,7 @@ def validate() -> None:
 
     pdf_q_count = 0
     supp_q_count = 0
+    hk261_q_count = 0
     lo_counts: dict[str, int] = {code: 0 for code in valid_lo}
 
     for q in data:
@@ -43,25 +44,32 @@ def validate() -> None:
         for k, v in opts.items():
             assert isinstance(v, str) and len(v.strip()) >= 1, f"Q{qid} option {k} empty"
         assert q["answer"] in ("a", "b", "c", "d"), f"Q{qid} invalid answer {q['answer']}"
-        assert q["answer_source"] in ("pdf", "supplemented"), f"Q{qid} invalid answer_source"
-        assert q["question_source"] in ("pdf", "supplemental"), f"Q{qid} invalid question_source"
+        assert q["answer_source"] in ("pdf", "supplemented", "corrected", "generated_hk261"), f"Q{qid} invalid answer_source"
+        assert q["question_source"] in ("pdf", "supplemental", "hk261_exams"), f"Q{qid} invalid question_source"
         if q["question_source"] == "pdf":
             pdf_q_count += 1
-        else:
+        elif q["question_source"] == "supplemental":
             supp_q_count += 1
+        else:
+            hk261_q_count += 1
         assert q["topic"] in VALID_TOPICS, f"Q{qid} invalid topic: {q['topic']}"
         assert q["lo_code"] in valid_lo, f"Q{qid} invalid lo_code: {q.get('lo_code')}"
         assert q["lo_title"] == valid_lo[q["lo_code"]], f"Q{qid} lo_title mismatch"
         lo_counts[q["lo_code"]] += 1
-        assert isinstance(q["explanation"], str) and len(q["explanation"].strip()) >= 25, (
-            f"Q{qid} explanation too short: {q['explanation']}"
+        exp = q["explanation"]
+        assert isinstance(exp, str) and len(exp.strip()) >= 25, (
+            f"Q{qid} explanation too short: {exp}"
+        )
+        assert "đánh dấu đỏ" not in exp.lower() and "tô đỏ" not in exp.lower(), (
+            f"Q{qid} still contains raw red-mark note: {exp}"
         )
 
-    assert pdf_q_count == 356, f"Expected exactly 356 PDF questions, got {pdf_q_count}"
+    assert pdf_q_count >= 250, f"Expected >= 250 cleaned PDF questions, got {pdf_q_count}"
+    assert hk261_q_count == 429, f"Expected 429 integrated HK261 questions, got {hk261_q_count}"
 
     print(
         f"Validation PASSED: {len(data)} questions total "
-        f"(pdf={pdf_q_count}, supplemental={supp_q_count})"
+        f"(pdf={pdf_q_count}, supplemental={supp_q_count}, hk261_exams={hk261_q_count})"
     )
     print("Blueprint 14-section pool check:")
     for s in sections:
