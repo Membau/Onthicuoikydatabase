@@ -135,6 +135,9 @@ def test_preset_exams() -> None:
             assert set(lo_counts.keys()) == {"lo_2_1_erd", "lo_2_1_eerd"}, f"er_visual L.O. mismatch: {lo_counts}"
             for qid in ids:
                 assert q_by_id[qid].get("image"), f"er_visual Q{qid} missing image"
+                if qid >= 855:
+                    lens = [len(q_by_id[qid]["options"][k]) for k in ("a", "b", "c", "d")]
+                    assert max(lens) / min(lens) <= 1.20, f"Q{qid} unequal option lengths: {lens}"
         else:
             assert dict(lo_counts) == expected_counts, f"{code} LO mismatch: {lo_counts}"
 
@@ -236,7 +239,7 @@ def test_streamlit_app() -> None:
             at.selectbox(key="preset_exam_code").set_value("er_visual").run()
             assert not at.exception, f"Preset switch to er_visual exception: {at.exception}"
             assert at.session_state["preset_loaded_code"] == "er_visual"
-            assert len(at.session_state["preset_exam_ids"]) == 30
+            assert len(at.session_state["preset_exam_ids"]) == 80
 
             at.button(key="btn_submit_preset").click().run()
             assert not at.exception, f"Preset submit exception: {at.exception}"

@@ -671,7 +671,7 @@ def render_preset_exams_mode(
     st.caption(
         "7 mã đề chuẩn ma trận 14 mục L.O. (**101–107**, 50 câu / 90 phút), "
         "**1 đề ôn tập tổng hợp** (79 câu), **Mã đề SQL_HARD** (40 câu SQL & T-SQL hóc búa nhất / 60 phút) "
-        "và **Mã đề ER_VISUAL** (30 câu đọc hiểu sơ đồ ERD & EERD trực tiếp trên hình ảnh / 45 phút). "
+        "và **Mã đề ER_VISUAL** (80 câu đọc hiểu sơ đồ ERD & EERD trực tiếp trên hình ảnh / 90 phút). "
         "Có giải thích chi tiết từng đáp án sai."
     )
 

@@ -15908,5 +15908,1005 @@
     "lo_code": "lo_2_1_eerd",
     "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
     "explanation": "Đáp án đúng: C. Trong SQL chuẩn/T-SQL, một FK chỉ tham chiếu tới **một** bảng cha duy nhất. Nếu bỏ bảng `ACCOUNT` (Option 8B), ta phải tách `HOLDS` thành 2 bảng liên kết riêng hoặc giữ lại bảng cha `ACCOUNT` (Option 8A — lựa chọn sạch nhất khi lớp cha có mối kết hợp!).\n\nVì sao các đáp án khác sai:\n- A sai: `OverdraftLimit` vẫn nằm nguyên trong bảng `CHECKING_ACC`.\n- B sai: SQL không hỗ trợ một cột FK trỏ đa hình (polymorphic FK) tới 2 bảng khác nhau.\n- D sai: `InterestRate` vẫn nằm nguyên trong bảng `SAVINGS_ACC`."
+  },
+  {
+    "id": 855,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Khi ánh xạ đầy đủ sơ đồ `COMPANY` trong hình sang mô hình quan hệ chuẩn (không giữ thuộc tính dẫn xuất `Number_of_employees`, tách `Locations` và `WORKS_ON`), tổng số bảng tối thiểu thu được là bao nhiêu?",
+    "image": "erd_company.png",
+    "options": {
+      "a": "Đúng 8 bảng quan hệ vì tách thêm cả bảng quan hệ `MANAGES`.",
+      "b": "Đúng 5 bảng quan hệ gồm 4 thực thể chính và bảng `WORKS_ON`.",
+      "c": "Đúng 6 bảng quan hệ gồm 4 thực thể chính và 2 bảng phụ mới.",
+      "d": "Đúng 7 bảng quan hệ gồm 4 thực thể, `WORKS_ON`, `DEPT_LOC`."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: C. Các bảng chuẩn tối thiểu gồm 6 bảng: `EMPLOYEE`, `DEPARTMENT`, `PROJECT`, `DEPENDENT` (thực thể yếu), `WORKS_ON` (quan hệ M:N), và `DEPT_LOCATIONS` (thuộc tính đa trị `Locations`). Quan hệ `WORKS_FOR`, `MANAGES`, `CONTROLS`, `SUPERVISION`, `DEPENDENTS_OF` đều được gộp bằng khóa ngoại.\n\nVì sao các đáp án khác sai:\n- A sai: `MANAGES` là quan hệ 1:1 (total phía `DEPARTMENT`), gộp FK vào `DEPARTMENT` thay vì tách bảng riêng.\n- B sai: Bỏ sót bảng `DEPT_LOCATIONS` dùng để chứa thuộc tính đa trị `Locations`.\n- D sai: Đếm trùng 1 bảng phụ: 4 thực thể + `WORKS_ON` + `DEPT_LOCATIONS` chỉ bằng 6, không phải 7."
+  },
+  {
+    "id": 856,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Dựa vào nét đơn/đôi và tỷ số `1:1` của `MANAGES` trên hình `COMPANY`, cặp ràng buộc cột nào phải đặt lên bảng `DEPARTMENT` khi gộp `MANAGES` vào `DEPARTMENT`?",
+    "image": "erd_company.png",
+    "options": {
+      "a": "`Mgr_ssn` cho phép `NULL` và `UNIQUE`, kèm cột `Start_date`.",
+      "b": "`Mgr_ssn` mang `NOT NULL` không `UNIQUE`, kèm cột `Start_date`.",
+      "c": "`Mgr_ssn` mang `NOT NULL` và `UNIQUE`, kèm cột `Start_date`.",
+      "d": "`Mgr_ssn` cho phép `NULL` không `UNIQUE`, kèm cột `Start_date`."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: C. Phía `DEPARTMENT` có nét đôi (`total participation` → `Mgr_ssn NOT NULL`), và tỷ số `1:1` (nhãn `1` phía `DEPARTMENT` lẫn `EMPLOYEE`) buộc mỗi nhân viên quản lý tối đa 1 phòng ban → `Mgr_ssn UNIQUE`. `Start_date` đi theo khóa ngoại này.\n\nVì sao các đáp án khác sai:\n- A sai: Cho phép `NULL` sẽ vi phạm nét đôi (total participation) phía `DEPARTMENT`.\n- B sai: Thiếu `UNIQUE` sẽ biến `MANAGES` thành 1:N (một nhân viên quản lý nhiều phòng ban).\n- D sai: Vừa sai ràng buộc total participation (`NOT NULL`), vừa sai bản số `1:1` (`UNIQUE`)."
+  },
+  {
+    "id": 857,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Trong hình `COMPANY`, giả sử gộp `MANAGES` vào `EMPLOYEE` thay vì `DEPARTMENT` (thêm cột `Managed_Dno`, `Start_date` vào `EMPLOYEE`). Nhận xét nào phản ánh đúng hệ quả?",
+    "image": "erd_company.png",
+    "options": {
+      "a": "Tránh hoàn toàn `NULL` vì mọi nhân viên đều quản lý phòng.",
+      "b": "Phát sinh nhiều `NULL` vì phần lớn nhân viên không quản lý.",
+      "c": "Không thể đặt `UNIQUE` cho cột `Managed_Dno` ở bảng này.",
+      "d": "Làm mất khả năng lưu trữ ngày bắt đầu `Start_date` thực tế."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: B. Do phía `EMPLOYEE` là nét đơn (partial participation), đa số nhân viên không làm trưởng phòng nên `Managed_Dno` và `Start_date` sẽ chứa rất nhiều `NULL`, đồng thời khó bảo đảm mọi phòng ban đều có quản lý.\n\nVì sao các đáp án khác sai:\n- A sai: Phía `EMPLOYEE` là nét đơn nên không phải nhân viên nào cũng quản lý phòng ban.\n- C sai: Vẫn đặt được `UNIQUE` (có filtered index cho `NULL` trong T-SQL), nhưng vẫn lãng phí `NULL`.\n- D sai: `Start_date` vẫn lưu được cùng dòng nhân viên làm trưởng phòng, chỉ bị `NULL` ở dòng khác."
+  },
+  {
+    "id": 858,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Trên hình `COMPANY`, vì sao xóa một nhân viên `EMPLOYEE` đang có dữ liệu ở `DEPENDENT` và `WORKS_ON` cần xử lý khác với xóa nhân viên đang được tham chiếu bởi `DEPARTMENT.Mgr_ssn`?",
+    "image": "erd_company.png",
+    "options": {
+      "a": "`WORKS_ON` phải cấm xóa nhân viên; `DEPENDENT` tự đổi thành `NULL`.",
+      "b": "`DEPENDENT` có thể `CASCADE`; `DEPARTMENT` nên chặn hoặc gán mới.",
+      "c": "Mọi khóa ngoại trỏ về `EMPLOYEE` đều buộc phải dùng `ON DELETE`.",
+      "d": "`DEPENDENT` phải giữ mồ côi; `DEPARTMENT` bắt buộc `CASCADE` xóa."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: B. `DEPENDENT` là thực thể yếu phụ thuộc tồn tại hoàn toàn vào `EMPLOYEE` (nét đôi + `PK = (Essn, Name)` nên không thể `SET NULL`!), phù hợp `ON DELETE CASCADE`. Còn `DEPARTMENT` là thực thể mạnh có `Mgr_ssn NOT NULL` nên không được xóa theo `DEPARTMENT` mà cần chặn (`NO ACTION`) hoặc chuyển quyền trưởng phòng trước.\n\nVì sao các đáp án khác sai:\n- A sai: `Essn` nằm trong khóa chính của `DEPENDENT` nên không bao giờ đổi sang `NULL` được.\n- C sai: Không có quy tắc nào buộc tất cả các khóa ngoại phải dùng cùng một kiểu `ON DELETE`.\n- D sai: Thực thể yếu không được tồn tại mồ côi, và xóa trưởng phòng không được xóa cả phòng ban."
+  },
+  {
+    "id": 859,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Trong bảng `DEPENDENT` ánh xạ từ hình `COMPANY`, tình huống dữ liệu nào sau đây vẫn **HỢP LỆ** theo đúng ký hiệu khóa của sơ đồ?",
+    "image": "erd_company.png",
+    "options": {
+      "a": "Một thân nhân tồn tại với cột `Essn` mang giá trị `NULL`.",
+      "b": "Cùng một nhân viên có hai thân nhân khác nhau tên `'Minh'`.",
+      "c": "Hai dòng có cùng `(Essn, Name)` nhưng khác ngày sinh `Bdate`.",
+      "d": "Hai nhân viên khác nhau cùng có một thân nhân tên `'Minh'`."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: D. Khóa chính của thực thể yếu `DEPENDENT` là cặp `(Essn, Name)`. Vì vậy hai nhân viên khác `Essn` vẫn hoàn toàn có thể có thân nhân trùng tên `'Minh'`. Chỉ khi trùng CẢ cặp `(Essn, Name)` hoặc `Essn IS NULL` mới vi phạm.\n\nVì sao các đáp án khác sai:\n- A sai: Vi phạm Entity Integrity và nét đôi (total participation) vào `DEPENDENTS_OF`.\n- B sai: Vi phạm khóa chính `(Essn, Name)` vì `Name` phải duy nhất trong phạm vi cùng 1 nhân viên.\n- C sai: `Bdate` không thuộc khóa chính nên hai dòng trùng `(Essn, Name)` vẫn bị chặn."
+  },
+  {
+    "id": 860,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Khi ánh xạ đầy đủ sơ đồ `HOSPITAL` trong hình sang mô hình quan hệ chuẩn (không thêm bảng thừa), tổng số bảng quan hệ và số khóa ngoại tối thiểu phát sinh ở riêng bảng `APPOINTMENT` lần lượt là:",
+    "image": "erd_hospital.png",
+    "options": {
+      "a": "8 bảng quan hệ và 2 khóa ngoại trên bảng `APPOINTMENT`.",
+      "b": "7 bảng quan hệ và 2 khóa ngoại trên bảng `APPOINTMENT`.",
+      "c": "6 bảng quan hệ và 1 khóa ngoại trên bảng `APPOINTMENT`.",
+      "d": "7 bảng quan hệ và 3 khóa ngoại trên bảng `APPOINTMENT`."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: B. 7 bảng gồm: `DEPT`, `DOCTOR`, `SHIFT`, `PATIENT`, `APPOINTMENT`, `MEDICINE`, và `INCLUDES` (M:N). `APPOINTMENT` nhận đúng 2 khóa ngoại là `DocID` (từ `CONDUCTS`, 1:N) và `PatID` (từ `BOOKS`, 1:N).\n\nVì sao các đáp án khác sai:\n- A sai: Đếm thừa 1 bảng (các quan hệ 1:N `WORKS_IN`, `HAS_SHIFT`, `MENTORS`, `CONDUCTS`, `BOOKS` không tách bảng).\n- C sai: Thiếu bảng `INCLUDES` (M:N giữa `APPOINTMENT` và `MEDICINE`) và thiếu 1 FK trên `APPOINTMENT`.\n- D sai: `MEDICINE` nối với `APPOINTMENT` qua M:N nên khóa ngoại nằm ở `INCLUDES`, không nằm ở `APPOINTMENT`."
+  },
+  {
+    "id": 861,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Dựa vào `WORKS_IN`, `MENTORS`, `CONDUCTS` trên hình `HOSPITAL`, cặp cột nào trong bảng `DOCTOR` bắt buộc là `NOT NULL` và cột nào bắt buộc cho phép `NULL`?",
+    "image": "erd_hospital.png",
+    "options": {
+      "a": "`DeptID` phải cho phép `NULL`; `MentorID` phải `NOT NULL`.",
+      "b": "Cả `DeptID` và `MentorID` đều bắt buộc cho phép `NULL`.",
+      "c": "Cả `DeptID` và `MentorID` đều bắt buộc phải `NOT NULL`.",
+      "d": "`DeptID` phải `NOT NULL`; `MentorID` phải cho phép `NULL`."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: D. Trên hình, `DOCTOR` nối tới `WORKS_IN` bằng **nét đôi** (`DeptID NOT NULL`). Ngược lại, hai nhánh `MENTORS` đều là **nét đơn** nên bác sĩ có thể không có người hướng dẫn (`MentorID NULL`).\n\nVì sao các đáp án khác sai:\n- A sai: Đọc ngược ràng buộc nét đôi (`WORKS_IN`) và nét đơn (`MENTORS`).\n- B sai: Cho phép `DeptID NULL` sẽ vi phạm nét đôi (total participation) của `WORKS_IN`.\n- C sai: Nếu `MentorID NOT NULL` thì không thể thêm bác sĩ đầu tiên của bệnh viện."
+  },
+  {
+    "id": 862,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Quan sát bảng `APPOINTMENT` và hai mối kết hợp `CONDUCTS`, `BOOKS` trong hình `HOSPITAL`. Nếu thêm một lịch hẹn mới mà thiếu `DocID` hoặc thiếu `PatID`, kết quả nào đúng?",
+    "image": "erd_hospital.png",
+    "options": {
+      "a": "Từ chối cả hai vì cả `CONDUCTS` và `BOOKS` đều nét đôi.",
+      "b": "Cho phép thiếu `DocID` nhưng cấm để trống cột `PatID`.",
+      "c": "Chấp nhận cả hai vì `AppID` đã là khóa chính duy nhất.",
+      "d": "Cho phép thiếu `PatID` nhưng cấm để trống cột `DocID`."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: A. Cả hai đường nối từ `APPOINTMENT` tới `CONDUCTS` và tới `BOOKS` đều là **nét đôi** (total participation). Vì vậy cả `DocID` lẫn `PatID` trên `APPOINTMENT` đều phải khai báo `NOT NULL`.\n\nVì sao các đáp án khác sai:\n- B sai: Đường nối từ `APPOINTMENT` sang `CONDUCTS` cũng là nét đôi nên cấm thiếu `DocID`.\n- C sai: Khóa chính `AppID` không thay thế cho ràng buộc tham gia toàn bộ của hai khóa ngoại.\n- D sai: Đường nối từ `APPOINTMENT` sang `BOOKS` cũng là nét đôi nên cấm thiếu `PatID`."
+  },
+  {
+    "id": 863,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Xem `HAS_SHIFT` và `SHIFT` trong hình `HOSPITAL`. Vì sao không được thêm cột `DeptID` có thể `NULL` và dùng `ShiftNo` làm khóa chính duy nhất của bảng `SHIFT`?",
+    "image": "erd_hospital.png",
+    "options": {
+      "a": "Vì một ca trực `SHIFT` thuộc đồng thời nhiều khoa `DEPT`.",
+      "b": "Vì `ShiftNo` là khóa bộ phận và có thể trùng giữa các khoa.",
+      "c": "Vì `ShiftNo` là thuộc tính dẫn xuất từ cột ngày `ShiftDate`.",
+      "d": "Vì `DEPT` là thực thể yếu phụ thuộc vào bảng `SHIFT` kia."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: B. `ShiftNo` được gạch chân nét đứt (partial key), nên Khoa Nội và Khoa Ngoại đều có thể có `ShiftNo = 1`. Ngoài ra nét đôi bắt buộc `DeptID NOT NULL` và `PK(SHIFT) = (DeptID, ShiftNo)`.\n\nVì sao các đáp án khác sai:\n- A sai: Nhãn phía `DEPT` là `1`, nên mỗi ca trực chỉ thuộc đúng 1 khoa.\n- C sai: `ShiftNo` không phải thuộc tính dẫn xuất (không vẽ bằng oval nét đứt).\n- D sai: `DEPT` vẽ bằng chữ nhật nét đơn (thực thể mạnh), còn `SHIFT` mới là thực thể yếu."
+  },
+  {
+    "id": 864,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Trong bảng `INCLUDES(AppID, MedCode, Dosage)` của hình `HOSPITAL`, nếu một lịch hẹn `AppID = 5` muốn kê cùng một loại thuốc `MedCode = 'M1'` hai lần với hai liều `Dosage` khác nhau (sáng/tối), thiết kế hiện tại xử lý ra sao?",
+    "image": "erd_hospital.png",
+    "options": {
+      "a": "Cho phép lưu bình thường thành hai dòng khác nhau cùng khóa.",
+      "b": "Chặn dòng thứ hai vì vi phạm khóa chính `(AppID, MedCode)`.",
+      "c": "Chỉ cho phép nếu bảng `MEDICINE` bỏ đi ràng buộc khóa chính.",
+      "d": "Tự động gộp hai giá trị `Dosage` thành một chuỗi mới duy nhất."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: B. Ánh xạ chuẩn của mối kết hợp M:N `INCLUDES` lấy khóa chính là `(AppID, MedCode)`. Nếu cần ghi nhiều dòng cùng thuốc trong 1 lần khám (sáng/tối), phải thêm thuộc tính phân biệt (như `SeqNo` hoặc `TimeOfDay`) vào khóa chính.\n\nVì sao các đáp án khác sai:\n- A sai: Khóa chính cấm hai dòng trùng đồng thời cả `AppID` và `MedCode`.\n- C sai: Khóa chính của `INCLUDES` vẫn chặn trùng `(AppID, MedCode)` bất kể `MEDICINE`.\n- D sai: Hệ quản trị CSDL không bao giờ tự nối chuỗi các dòng khi trùng khóa chính."
+  },
+  {
+    "id": 865,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Khi ánh xạ đầy đủ sơ đồ `ECOMMERCE` trong hình sang mô hình quan hệ chuẩn (tách `CouponCodes`, bỏ `TotalAmount` dẫn xuất), tổng số bảng quan hệ tối thiểu là bao nhiêu?",
+    "image": "erd_ecommerce.png",
+    "options": {
+      "a": "8 bảng gồm 5 thực thể, `CONTAINS`, `WISHLIST`, `COUPON`.",
+      "b": "7 bảng gồm 5 thực thể và 2 bảng liên kết M:N mới.",
+      "c": "9 bảng vì tách thêm bảng riêng cho cả `PLACES` kia.",
+      "d": "6 bảng gồm 5 thực thể và bảng liên kết `CONTAINS`."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: A. 8 bảng gồm: `CUSTOMER`, `ORDERS`, `PRODUCT`, `REVIEW`, `REVIEW_IMAGE` (5 thực thể) + `CONTAINS` (M:N) + `WISHLIST` (M:N) + `CUSTOMER_COUPONS` (thuộc tính đa trị `CouponCodes`). `PLACES`, `HAS_REV`, `HAS_IMG` là 1:N nên gộp bằng FK.\n\nVì sao các đáp án khác sai:\n- B sai: Bỏ sót bảng đa trị `CUSTOMER_COUPONS` dùng chứa `CouponCodes`.\n- C sai: `PLACES` là quan hệ 1:N nên không cần tách thành một bảng thứ 9.\n- D sai: Bỏ sót bảng `WISHLIST` (M:N) và bảng đa trị `CUSTOMER_COUPONS`."
+  },
+  {
+    "id": 866,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Quan sát `TotalAmount` (oval nét đứt) gắn với `ORDERS` trong hình `ECOMMERCE`. Lý do chính khiến việc lưu cứng `TotalAmount` thành cột thường ở bảng `ORDERS` dễ gây rủi ro là gì?",
+    "image": "erd_ecommerce.png",
+    "options": {
+      "a": "Vi phạm dạng chuẩn 1NF do chứa nhiều giá trị trong một ô.",
+      "b": "Gây dư thừa và lệch dữ liệu khi giá hoặc chi tiết đơn đổi.",
+      "c": "Làm mất khóa chính `OrderID` của toàn bộ thực thể `ORDERS`.",
+      "d": "Không thể khai báo kiểu số thập phân cho cột tính toán này."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: B. Thuộc tính dẫn xuất (oval nét đứt) tính được từ chi tiết đơn hàng (`CONTAINS`) và giá (`PRODUCT.Price`). Lưu cứng mà không có cơ chế đồng bộ (trigger/computed column) sẽ gây bất thường cập nhật và sai lệch số liệu.\n\nVì sao các đáp án khác sai:\n- A sai: Đó là vấn đề của thuộc tính đa trị (`CouponCodes`), không phải thuộc tính dẫn xuất.\n- C sai: Lưu thêm cột không ảnh hưởng tới khóa chính `OrderID`.\n- D sai: Cột số thập phân hoàn toàn lưu được `TotalAmount` về mặt kỹ thuật."
+  },
+  {
+    "id": 867,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Trong hình `ECOMMERCE`, nếu thực thi `DELETE FROM PRODUCT WHERE ProdID = 'P01'` khi sản phẩm này có `REVIEW` và `REVIEW_IMAGE`, hành vi nào phù hợp khi cả `HAS_REV` và `HAS_IMG` dùng `ON DELETE CASCADE`?",
+    "image": "erd_ecommerce.png",
+    "options": {
+      "a": "SQL Server cấm chuỗi cascade 2 cấp dù là đường dẫn duy nhất.",
+      "b": "Chỉ xóa `PRODUCT`; giữ nguyên cả `REVIEW` và `REVIEW_IMAGE`.",
+      "c": "Xóa `PRODUCT` và `REVIEW`, đặt `RevID = NULL` tại `REVIEW_IMAGE`.",
+      "d": "Xóa `PRODUCT`, lan truyền xóa `REVIEW` rồi tới `REVIEW_IMAGE`."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: D. Vì chuỗi `PRODUCT -> REVIEW -> REVIEW_IMAGE` chỉ có **một đường dẫn duy nhất** (không tạo cycle hay multiple cascade paths), `ON DELETE CASCADE` xóa sạch từ cha xuống cháu đúng thứ tự toàn vẹn tham chiếu.\n\nVì sao các đáp án khác sai:\n- A sai: SQL Server cho phép cascade nhiều cấp miễn không có chu trình hoặc >= 2 đường dẫn hội tụ.\n- B sai: Trái với hành vi `ON DELETE CASCADE` đã khai báo trên hai khóa ngoại.\n- C sai: `RevID` là một phần của khóa chính `(RevID, ImgSeq)` nên không thể nhận `NULL`."
+  },
+  {
+    "id": 868,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "So sánh hai mối kết hợp `CONTAINS` (giữa `ORDERS` và `PRODUCT`) với `WISHLIST` (giữa `CUSTOMER` và `PRODUCT`) trong hình `ECOMMERCE`. Điểm khác biệt cốt lõi về **ràng buộc tham gia** là:",
+    "image": "erd_ecommerce.png",
+    "options": {
+      "a": "`ORDERS` trong `CONTAINS` tùy chọn; `PRODUCT` trong `CONTAINS` bắt buộc.",
+      "b": "`ORDERS` bắt buộc có `PRODUCT` (`CONTAINS`); `CUSTOMER` tùy chọn `WISHLIST`.",
+      "c": "Cả `PRODUCT` trong `CONTAINS` lẫn `WISHLIST` đều tham gia toàn bộ.",
+      "d": "`CUSTOMER` bắt buộc có `WISHLIST`; `ORDERS` được phép không có `PRODUCT`."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: B. Quan sát kỹ nét vẽ: đường nối từ `ORDERS` tới `CONTAINS` là **nét đôi** (mỗi đơn hàng phải chứa ít nhất 1 sản phẩm), còn cả hai đường của `WISHLIST` đều là **nét đơn** (khách hàng và sản phẩm có thể không xuất hiện trong wishlist).\n\nVì sao các đáp án khác sai:\n- A sai: Trong `CONTAINS`, phía `ORDERS` mới là nét đôi còn phía `PRODUCT` là nét đơn.\n- C sai: Cả hai đường nối từ `PRODUCT` sang `CONTAINS` và `WISHLIST` đều là nét đơn.\n- D sai: Đọc ngược nét đôi và nét đơn giữa `CONTAINS` và `WISHLIST`."
+  },
+  {
+    "id": 869,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Dựa vào hình `ECOMMERCE`, khi ánh xạ `CouponCodes` (oval nét đôi trên `CUSTOMER`), khóa chính tối thiểu của bảng mới `CUSTOMER_COUPON(CustID, CouponCode)` phải gồm những cột nào?",
+    "image": "erd_ecommerce.png",
+    "options": {
+      "a": "Tổ hợp `(CustID, OrderID)` lấy từ cả bảng `ORDERS` kế bên.",
+      "b": "Chỉ mình cột `CustID` vì một khách chỉ có một mã duy nhất.",
+      "c": "Chỉ mình cột `CouponCode` vì mọi mã luôn thuộc một khách.",
+      "d": "Tổ hợp `(CustID, CouponCode)` để hỗ trợ nhiều mã cho mỗi khách."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: D. Quy tắc Bước 6 (ánh xạ thuộc tính đa trị): tạo bảng mới gồm khóa ngoại `CustID` và cột giá trị `CouponCode`; khóa chính là tổ hợp `(CustID, CouponCode)` để 1 khách có nhiều mã và 1 mã có thể áp cho nhiều khách.\n\nVì sao các đáp án khác sai:\n- A sai: `CouponCodes` gắn trực tiếp trên `CUSTOMER`, không gắn trên `ORDERS`.\n- B sai: Nếu chỉ `CustID` làm PK thì mỗi khách hàng chỉ lưu được đúng 1 mã giảm giá.\n- C sai: Nếu chỉ `CouponCode` làm PK thì hai khách hàng không thể dùng chung cùng một mã khuyến mãi."
+  },
+  {
+    "id": 870,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Ánh xạ đầy đủ sơ đồ `AIRLINE` trong hình sang mô hình quan hệ chuẩn tạo ra tổng cộng bao nhiêu bảng quan hệ?",
+    "image": "erd_airline.png",
+    "options": {
+      "a": "7 bảng gồm 6 thực thể trên hình cùng bảng bậc 3 `ASSIGNMENT`.",
+      "b": "8 bảng vì tách thêm bảng riêng cho mối kết hợp `DEPARTS`.",
+      "c": "5 bảng vì gộp `FLIGHT_LEG` vào trực tiếp trong bảng `FLIGHT`.",
+      "d": "6 bảng vì bỏ bảng riêng cho mối kết hợp bậc 3 `ASSIGNMENT`."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: A. 7 bảng chuẩn gồm: `AIRLINE`, `FLIGHT`, `FLIGHT_LEG` (yếu), `AIRPORT`, `PILOT`, `AIRCRAFT` (6 thực thể) + `ASSIGNMENT` (quan hệ bậc 3). Các quan hệ 1:N `OPERATES`, `HAS_LEG`, `DEPARTS` đều gộp bằng FK.\n\nVì sao các đáp án khác sai:\n- B sai: `DEPARTS` là quan hệ 1:N (nét đôi phía `FLIGHT_LEG`) nên chỉ cần thêm FK `AirportCode` vào `FLIGHT_LEG`.\n- C sai: `FLIGHT_LEG` là thực thể yếu có quan hệ 1:N với `FLIGHT` nên bắt buộc là bảng riêng.\n- D sai: Mối kết hợp bậc 3 `ASSIGNMENT` luôn phải ánh xạ thành một bảng quan hệ riêng."
+  },
+  {
+    "id": 871,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Trong bảng `ASSIGNMENT` ánh xạ từ mối kết hợp bậc 3 của hình `AIRLINE` (với ghi chú `(FLIGHT_LEG, PILOT) -> tối đa 1 AIRCRAFT`), cột nào là khóa ngoại nhưng **KHÔNG** nằm trong khóa chính?",
+    "image": "erd_airline.png",
+    "options": {
+      "a": "`PilotID` vì mỗi phi công chỉ lái đúng một chặng bay thôi.",
+      "b": "`LegNo` vì chỉ là khóa bộ phận nên cấm đưa vào khóa chính.",
+      "c": "`PlaneID` vì cặp `(FlightNo, LegNo, PilotID)` xác định duy nhất nó.",
+      "d": "`FlightNo` vì đã có mặt sẵn ở trong bảng chủ `FLIGHT` rồi."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: C. Vì phía `AIRCRAFT` có nhãn `1`, cặp `(FLIGHT_LEG, PILOT)` xác định duy nhất `AIRCRAFT`. Do khóa của `FLIGHT_LEG` là `(FlightNo, LegNo)`, khóa chính của `ASSIGNMENT` là `(FlightNo, LegNo, PilotID)`, còn `PlaneID` là FK không thuộc PK.\n\nVì sao các đáp án khác sai:\n- A sai: Phía `FLIGHT_LEG` có nhãn `M`, nên 1 phi công có thể lái nhiều chặng bay.\n- B sai: `LegNo` kết hợp với `FlightNo` tạo nên khóa chính hoàn chỉnh cho `FLIGHT_LEG`.\n- D sai: `FlightNo` bắt buộc nằm trong PK để định danh chặng bay `FLIGHT_LEG`."
+  },
+  {
+    "id": 872,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Vì sao trong bảng `FLIGHT_LEG` của hình `AIRLINE`, cột `AirportCode` (từ `DEPARTS`) là khóa ngoại **`NOT NULL`** nhưng **KHÔNG** nằm trong khóa chính của `FLIGHT_LEG`?",
+    "image": "erd_airline.png",
+    "options": {
+      "a": "Vì một chặng bay có thể cất cánh từ nhiều sân bay khác nhau.",
+      "b": "Vì `DEPARTS` là quan hệ thường nét đơn, không phải định danh.",
+      "c": "Vì `AIRPORT` là thực thể yếu phụ thuộc vào bảng `FLIGHT_LEG`.",
+      "d": "Vì `AirportCode` luôn nhận giá trị `NULL` cho mọi chặng bay."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: B. Chỉ mối kết hợp **định danh** (hình thoi nét đôi `HAS_LEG`) mới đóng góp khóa vào PK của thực thể yếu. `DEPARTS` là hình thoi nét đơn (1:N thường) có nét đôi phía `FLIGHT_LEG`, nên `AirportCode` là FK `NOT NULL` không thuộc PK.\n\nVì sao các đáp án khác sai:\n- A sai: Nhãn phía `AIRPORT` là `1`, nên mỗi chặng bay chỉ cất cánh từ đúng 1 sân bay.\n- C sai: `AIRPORT` là thực thể mạnh (chữ nhật nét đơn, khóa `AirportCode`).\n- D sai: Đường nối từ `FLIGHT_LEG` tới `DEPARTS` là nét đôi (total), nên `AirportCode` không được `NULL`."
+  },
+  {
+    "id": 873,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Nếu một sinh viên tự ý xóa hình thoi bậc 3 `ASSIGNMENT` trong hình `AIRLINE` rồi thay bằng 3 mối nhị phân `(FLIGHT_LEG–PILOT)`, `(PILOT–AIRCRAFT)`, `(FLIGHT_LEG–AIRCRAFT)`, hậu quả nghiêm trọng nào xảy ra?",
+    "image": "erd_airline.png",
+    "options": {
+      "a": "Xóa bỏ hoàn toàn ràng buộc khóa chính của bảng `AIRPORT` kia.",
+      "b": "Biến thực thể yếu `FLIGHT_LEG` thành một thực thể mạnh mới.",
+      "c": "Tự động tiết kiệm bộ nhớ mà không mất mát thông tin nào.",
+      "d": "Sinh bộ giả khi kết lại, mất sự ràng buộc đồng thời 3 bên."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: D. Phép tách mối kết hợp bậc 3 thành 3 mối nhị phân nói chung **không bảo toàn thông tin (lossy)** — khi JOIN lại có thể sinh bộ giả (spurious tuples) không biết phi công nào thực sự lái chiếc máy bay nào ở chặng bay cụ thể nào.\n\nVì sao các đáp án khác sai:\n- A sai: `AIRPORT` nối qua `DEPARTS`, không bị ảnh hưởng khóa chính bởi `ASSIGNMENT`.\n- B sai: Tách `ASSIGNMENT` không thay đổi `HAS_LEG` nên `FLIGHT_LEG` vẫn là thực thể yếu.\n- C sai: Không tương đương về ngữ nghĩa khi có nhiều phi công và máy bay trên cùng tập chặng."
+  },
+  {
+    "id": 874,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Nhìn toàn bộ 6 thực thể trên hình `AIRLINE`, khẳng định nào sau đây về giá trị `NULL` của các khóa ngoại là **CHÍNH XÁC NHẤT**?",
+    "image": "erd_airline.png",
+    "options": {
+      "a": "`AirlineCode`, `FLIGHT_LEG.FlightNo` và `AirportCode` đều `NOT NULL`.",
+      "b": "`FLIGHT.AirlineCode` có thể `NULL`; `FLIGHT_LEG.FlightNo` thì cấm.",
+      "c": "Chỉ `FLIGHT_LEG.FlightNo` mang `NOT NULL`; hai cột kia cho `NULL`.",
+      "d": "`FLIGHT_LEG.AirportCode` cho `NULL`; `FLIGHT.AirlineCode` thì cấm."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: A. Quan sát nét đôi trên hình: `FLIGHT` nối nét đôi tới `OPERATES` (`AirlineCode NOT NULL`); `FLIGHT_LEG` nối nét đôi tới cả `HAS_LEG` (`FlightNo NOT NULL`) lẫn `DEPARTS` (`AirportCode NOT NULL`).\n\nVì sao các đáp án khác sai:\n- B sai: Phía `FLIGHT` của `OPERATES` là nét đôi nên `AirlineCode` bắt buộc `NOT NULL`.\n- C sai: Cả 3 khóa ngoại này đều tương ứng với các đường nối nét đôi trên hình.\n- D sai: Phía `FLIGHT_LEG` của `DEPARTS` cũng là nét đôi nên `AirportCode` bắt buộc `NOT NULL`."
+  },
+  {
+    "id": 875,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Dựa vào **Sơ đồ A** trong hình (`D1` có 2 `STAFF` `{SG37, SG14}` và 2 `BRANCH` `{B003, B007}`), nếu ta thực thi `SELECT S.StaffNo, B.BranchNo FROM STAFF S JOIN DIVISION D ON ... JOIN BRANCH B ON ...`, kết quả cho riêng `D1` trả về bao nhiêu dòng?",
+    "image": "erd_traps.png",
+    "options": {
+      "a": "Trả 4 dòng (tích Descartes nội bộ) ghép mọi nhân viên với chi nhánh.",
+      "b": "Chỉ 2 dòng vì mỗi nhân viên chỉ làm ở một chi nhánh duy nhất.",
+      "c": "Trả 0 dòng do hai mối kết hợp `1:N` triệt tiêu nhau khi thực thi.",
+      "d": "Chỉ 1 dòng đại diện duy nhất cho toàn bộ phòng ban `D1` đó thôi."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: A. Fan Trap thể hiện trực tiếp thành **fan-out join** trong SQL: 2 dòng `STAFF` khớp với `D1`, nhân với 2 dòng `BRANCH` khớp với `D1` tạo ra `2 × 2 = 4` dòng sai thực tế (ghép mọi nhân viên với mọi chi nhánh).\n\nVì sao các đáp án khác sai:\n- B sai: Sơ đồ A không có khóa ngoại nối thẳng `STAFF` với `BRANCH` nên SQL không thể biết cặp đúng.\n- C sai: Cả hai bảng đều khớp mã `D1` nên `INNER JOIN` không thể trả 0 dòng.\n- D sai: Không có `GROUP BY`, `JOIN` luôn xuất đủ mọi tổ hợp khớp điều kiện."
+  },
+  {
+    "id": 876,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Dựa vào **Sơ đồ B** trong hình, nếu dùng `SELECT B.BranchNo, P.PropertyNo FROM PROPERTY P INNER JOIN STAFF S ON P.StaffNo = S.StaffNo INNER JOIN BRANCH B ON S.BranchNo = B.BranchNo`, chuyện gì xảy ra với căn nhà `PA14`?",
+    "image": "erd_traps.png",
+    "options": {
+      "a": "Căn nhà `PA14` bị loại hoàn toàn khỏi kết quả truy vấn.",
+      "b": "SQL Server báo lỗi biên dịch vì phát hiện có bẫy Chasm Trap.",
+      "c": "Căn nhà `PA14` vẫn hiện ra kèm chi nhánh gần nhất tự động.",
+      "d": "Căn nhà `PA14` bị nhân bản thành nhiều dòng cho mọi chi nhánh."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: A. Do `PA14` chưa giao cho nhân viên nào (`P.StaffNo IS NULL`), phép `INNER JOIN` tới `STAFF` đánh giá `NULL = S.StaffNo` thành `UNKNOWN` và làm mất hẳn `PA14` (kể cả `LEFT JOIN` vẫn trả `BranchNo = NULL`).\n\nVì sao các đáp án khác sai:\n- B sai: Hệ quản trị CSDL không phát hiện được bẫy ngữ nghĩa thiết kế ở thời điểm biên dịch.\n- C sai: SQL không thể tự đoán chi nhánh khi không có khóa ngoại nối thẳng `BRANCH` và `PROPERTY`.\n- D sai: Đó là hiện tượng nhân bản của Fan Trap (Sơ đồ A), không phải Chasm Trap."
+  },
+  {
+    "id": 877,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Trên **Sơ đồ B** của hình `erd_traps.png`, nếu ta chỉ đổi `OVERSEES` từ `0..1 — 0..N` thành `M:N` (vẫn giữ nguyên tham gia tùy chọn `min = 0`), bẫy Chasm Trap có biến mất không?",
+    "image": "erd_traps.png",
+    "options": {
+      "a": "Biến mất ngay vì `M:N` cho phép tạo thêm bảng liên kết trung gian.",
+      "b": "Biến mất hoàn toàn nhờ `STAFF` có thể tham gia nhiều lần hơn.",
+      "c": "Chuyển sang lỗi khóa chính thay vì còn là bẫy kết nối trên sơ đồ.",
+      "d": "Không biến mất vì các nhà chưa có nhân viên vẫn đứt đường nối."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: D. Nguyên nhân của Chasm Trap là **tính tùy chọn (`min = 0`)** trên đường đi. Dù `OVERSEES` là `1:N` hay `M:N`, nếu `PA14` chưa gắn với bất kỳ `STAFF` nào thì vẫn không truy ngược được về `BRANCH`.\n\nVì sao các đáp án khác sai:\n- A sai: Bảng trung gian `M:N` vẫn không có dòng nào cho `PA14` khi chưa phân công nhân viên.\n- B sai: Tăng bản số tối đa không khắc phục được `min = 0`.\n- C sai: Không gây lỗi khóa chính mà vẫn là Chasm Trap y như ban đầu."
+  },
+  {
+    "id": 878,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Trong **Sơ đồ B** (`BRANCH — STAFF — PROPERTY`), sau khi thêm mối kết hợp trực tiếp `BRANCH (1) — OFFERS — (1..N) PROPERTY`, phát biểu nào **ĐÚNG** về mối kết hợp `STAFF — OVERSEES — PROPERTY`?",
+    "image": "erd_traps.png",
+    "options": {
+      "a": "Giữ `OVERSEES` nhưng thêm ràng buộc cùng chi nhánh giữa hai bên.",
+      "b": "Bắt buộc đổi mối kết hợp `HAS` thành `M:N` để tránh xung đột.",
+      "c": "Phải xóa `OVERSEES` vì không được phép tồn tại chu trình kín.",
+      "d": "Chuyển `STAFF` thành thực thể yếu phụ thuộc hoàn toàn `PROPERTY`."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: A. Ta giữ nguyên `OVERSEES` để vẫn theo dõi nhân viên phụ trách từng căn nhà, và nên thêm ràng buộc ngữ nghĩa (semantic constraint / trigger / composite FK) bảo đảm nhân viên phụ trách `PROPERTY` thuộc đúng chi nhánh cung cấp căn nhà đó.\n\nVì sao các đáp án khác sai:\n- B sai: Một nhân viên vẫn chỉ thuộc 1 chi nhánh, không cần đổi `HAS` thành `M:N`.\n- C sai: ERD cho phép chu trình kín miễn các mối kết hợp mang ngữ nghĩa khác nhau và nhất quán.\n- D sai: `STAFF` là thực thể mạnh, không phụ thuộc tồn tại vào `PROPERTY`."
+  },
+  {
+    "id": 879,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "So sánh bản chất lỗi thiết kế giữa **Sơ đồ A** và **Sơ đồ B** trong hình `erd_traps.png`, cặp mệnh đề nào phân biệt **CHÍNH XÁC** nhất hai bẫy này?",
+    "image": "erd_traps.png",
+    "options": {
+      "a": "Cả Sơ đồ A và Sơ đồ B đều chỉ sửa được bằng khóa chính tự tăng.",
+      "b": "Sơ đồ A do đường đi bị đứt gãy; Sơ đồ B do hai nhánh `1:N` tỏa ra.",
+      "c": "Sơ đồ A gây mơ hồ (nhân dòng); Sơ đồ B gây mất kết nối (đứt dòng).",
+      "d": "Sơ đồ A luôn mất dòng dữ liệu; Sơ đồ B luôn tạo thêm dòng giả."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: C. Fan Trap (A) xuất hiện do `N:1 — E — 1:N` gây **mơ hồ** / nhân dòng khi kết nối; Chasm Trap (B) xuất hiện do có `min = 0` trên chuỗi đường đi gây **đứt gãy** / mất kết nối với thực thể chưa được gán.\n\nVì sao các đáp án khác sai:\n- A sai: Khóa tự tăng không giải quyết được bất kỳ bẫy kết nối ngữ nghĩa nào.\n- B sai: Bị tráo ngược nguyên nhân nhận diện giữa hai sơ đồ.\n- D sai: Bị tráo ngược hậu quả giữa Fan Trap và Chasm Trap."
+  },
+  {
+    "id": 880,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Đếm trên cả 6 đầu mối tham gia (3 mối kết hợp × 2 phía) trong sơ đồ `(min, max)` của hình `UNIVERSITY`: có bao nhiêu đầu mối mang **total participation** (`min >= 1`)?",
+    "image": "erd_minmax_uml.png",
+    "options": {
+      "a": "Có đúng 4 đầu mối total participation (gồm cả đầu của `STUDENT`).",
+      "b": "Có đúng 5 đầu mối total participation (chỉ trừ phía `ADVISES`).",
+      "c": "Có đúng 2 đầu mối total participation là hai phía của `EMPLOYS`.",
+      "d": "Có đúng 3 đầu mối total participation (`DEPARTMENT`, `LECTURER`, `COURSE`)."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: D. Kiểm tra từng cặp `(min, max)` trong hình: `EMPLOYS`: `DEPT (1,N)` [total], `LECTURER (1,1)` [total]; `ADVISES`: `LECTURER (0,N)` [partial], `STUDENT (0,1)` [partial]; `ENROLLS`: `STUDENT (0,M)` [partial], `COURSE (1,N)` [total]. Tổng = **3 đầu mối**.\n\nVì sao các đáp án khác sai:\n- A sai: Cả hai đầu mối của `STUDENT` (`(0, 1)` và `(0, M)`) đều có `min = 0` (partial).\n- B sai: Có tới 3 đầu mối `min = 0`: `LECTURER` ở `ADVISES`, `STUDENT` ở `ADVISES` và `STUDENT` ở `ENROLLS`.\n- C sai: Bỏ sót đầu mối `COURSE (1, N)` trên `ENROLLS` vốn có `min = 1`."
+  },
+  {
+    "id": 881,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Khi ánh xạ mối kết hợp `ADVISES` (`LECTURER (0,N)` — `(0,1) STUDENT`) trong hình sang mô hình quan hệ, vị trí khóa ngoại và tính cho phép `NULL` nào ĐÚNG?",
+    "image": "erd_minmax_uml.png",
+    "options": {
+      "a": "Đặt `StudentID` (cho phép `NULL`) trong bảng `LECTURER` đó.",
+      "b": "Bắt buộc tách bảng riêng `ADVISES(LecturerID, StudentID)`.",
+      "c": "Đặt `LecturerID` (cho phép `NULL`) trong bảng `STUDENT` đó.",
+      "d": "Đặt `LecturerID` (bắt buộc `NOT NULL`) trong bảng `STUDENT`."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: C. Mỗi `STUDENT` có `(0, 1)` cố vấn → đặt FK `LecturerID` ở bảng `STUDENT` (phía `N` của Chen). Do `min = 0` sát `STUDENT`, cột `LecturerID` phải **cho phép `NULL`**.\n\nVì sao các đáp án khác sai:\n- A sai: Đặt ở `LECTURER` sẽ gây đa trị vì 1 giảng viên cố vấn được nhiều sinh viên.\n- B sai: Quan hệ 1:N không bắt buộc tách bảng riêng (trừ khi muốn loại bỏ hoàn toàn `NULL`).\n- D sai: `min = 0` sát `STUDENT` nên cấm ép `NOT NULL` (sinh viên mới chưa có cố vấn)."
+  },
+  {
+    "id": 882,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Vì sao không nên gộp `DEPARTMENT` và `LECTURER` thành MỘT bảng duy nhất dù cả hai phía của `EMPLOYS` trong hình đều có `min = 1` (total participation)?",
+    "image": "erd_minmax_uml.png",
+    "options": {
+      "a": "Vì bản số thực của `EMPLOYS` là `1:1` nên bắt buộc tách đôi.",
+      "b": "Vì quan hệ `EMPLOYS` có bản số `1:N` gây lặp dữ liệu khoa.",
+      "c": "Vì một giảng viên được làm cho nhiều khoa khác nhau cùng lúc.",
+      "d": "Vì SQL Server không cho phép bảng có nhiều hơn ba cột dữ liệu."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: B. Chỉ quan hệ **`1:1`** với total participation cả hai phía mới cân nhắc gộp thành 1 bảng. `EMPLOYS` là `1:N` (`DEPARTMENT (1,N) — (1,1) LECTURER`), nếu gộp sẽ lặp thông tin phòng ban theo từng giảng viên (dư thừa + vi phạm 2NF/3NF).\n\nVì sao các đáp án khác sai:\n- A sai: `EMPLOYS` là `1:N`, không phải `1:1`.\n- C sai: Sát `LECTURER` ghi `(1, 1)`, nên mỗi giảng viên chỉ làm cho đúng 1 khoa.\n- D sai: Lý do không liên quan gì tới giới hạn số cột của SQL Server."
+  },
+  {
+    "id": 883,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Trên hình `erd_minmax_uml.png`, tại sao mối kết hợp `ENROLLS` mang thuộc tính `Grade` **bắt buộc** phải tách thành bảng riêng dù đầu `COURSE` ghi `(1, N)`?",
+    "image": "erd_minmax_uml.png",
+    "options": {
+      "a": "Vì mỗi cặp `(StudentID, CourseID)` mang một `Grade` (M:N).",
+      "b": "Vì thuộc tính `Grade` là thuộc tính đa trị nên phải tách ra.",
+      "c": "Vì `STUDENT` có `min = 0` nên cấm đặt khóa ngoại trong `COURSE`.",
+      "d": "Vì `COURSE` là thực thể yếu phụ thuộc vào thực thể `STUDENT`."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: A. `ENROLLS` nối `STUDENT (0, M)` với `COURSE (1, N)` là quan hệ **`M:N`**. Dù 1 phía là `min = 1`, một sinh viên vẫn học nhiều môn và một môn vẫn có nhiều sinh viên, nên bắt buộc tách `ENROLLS(StudentID, CourseID, Grade)`.\n\nVì sao các đáp án khác sai:\n- B sai: `Grade` trên hình vẽ oval nét đơn (thuộc tính đơn trị của mối kết hợp).\n- C sai: Lý do gốc là cả hai phía có `max > 1` (M:N), không phải riêng `min = 0`.\n- D sai: `COURSE` vẽ hình chữ nhật nét đơn (thực thể mạnh), không phải thực thể yếu."
+  },
+  {
+    "id": 884,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Một sinh viên nói: 'Trong hình `erd_minmax_uml.png`, vì `COURSE` có `(1, N)` nên không thể thêm một môn học mới vào bảng `COURSE` trước khi có sinh viên đăng ký.' Nhận định chuẩn xác về ràng buộc SQL là:",
+    "image": "erd_minmax_uml.png",
+    "options": {
+      "a": "Đúng về ngữ nghĩa, nhưng khóa ngoại thường không tự chặn được.",
+      "b": "Sai về ngữ nghĩa; `(1, N)` cho phép môn học có 0 sinh viên học.",
+      "c": "Đúng; khóa ngoại bình thường ở `ENROLLS` tự chặn môn rỗng đó.",
+      "d": "Sai về ngữ nghĩa; `(1, N)` chỉ giới hạn tối đa đúng 1 sinh viên."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: A. `min = 1` ở phía `1` (hoặc phía M:N như `COURSE` trong `ENROLLS`) là **ràng buộc tham gia ngược (inverse total participation)**: khóa ngoại nằm ở `ENROLLS` nên SQL không thể dùng `NOT NULL` trên `COURSE` để ép phải có dòng con trong `ENROLLS`; phải dùng trigger/transaction/app logic!\n\nVì sao các đáp án khác sai:\n- B sai: `min = 1` nghĩa là tối thiểu 1 sinh viên, không cho phép 0.\n- C sai: Khóa ngoại `ENROLLS.CourseID` chỉ ngăn dòng con mồ côi, không ngăn dòng cha chưa có dòng con.\n- D sai: `max = N` nghĩa là không giới hạn số sinh viên tối đa."
+  },
+  {
+    "id": 885,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Nếu áp dụng **Option 8B** (chỉ tạo bảng cho lớp con, bỏ bảng cha) cho cả hai nhánh `STAFF` (trái) và `PATIENT` (phải) trong hình `HOSPITAL EER`, lỗi nghiêm trọng nào lần lượt phát sinh?",
+    "image": "eer_hospital_staff.png",
+    "options": {
+      "a": "Cả `STAFF` lẫn `PATIENT` đều hoàn toàn tối ưu khi dùng Option 8B.",
+      "b": "Cả `STAFF` lẫn `PATIENT` đều không thể lưu thuộc tính khóa chính.",
+      "c": "`STAFF` bị lặp dữ liệu kiêm nhiệm; `PATIENT` mất ca chưa phân loại.",
+      "d": "`STAFF` mất ca chưa phân loại; `PATIENT` bị lặp dữ liệu kiêm nhiệm."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: C. Option 8B chỉ đẹp khi **Total + Disjoint**. `STAFF` là **Overlapping** → người vừa là `DOCTOR` vừa là `ADMIN` bị lưu trùng thông tin ở cả 2 bảng. `PATIENT` là **Partial** → bệnh nhân không thuộc `INPATIENT`/`OUTPATIENT` bị mất trắng!\n\nVì sao các đáp án khác sai:\n- A sai: Option 8B chỉ khuyến nghị cho chuyên biệt hóa vừa `Total` vừa `Disjoint`.\n- B sai: Cả hai vẫn sao chép khóa chính từ lớp cha xuống từng bảng lớp con.\n- D sai: Bị tráo ngược hai nhược điểm giữa nhánh `STAFF` và nhánh `PATIENT`."
+  },
+  {
+    "id": 886,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Để ánh xạ nhánh **`STAFF` (`o, Total`)** thành **1 bảng duy nhất** (Option 8D) mà không mất thông tin kiêm nhiệm, cấu trúc cột đánh dấu nào ĐÚNG?",
+    "image": "eer_hospital_staff.png",
+    "options": {
+      "a": "Tách riêng 3 khóa chính khác nhau cho mỗi vai trò trong bảng.",
+      "b": "Thêm đúng 1 cột `StaffType` kiểu chuỗi nhận 1 giá trị duy nhất.",
+      "c": "Bỏ toàn bộ cột riêng của 3 lớp con để giữ nguyên bảng `STAFF`.",
+      "d": "Thêm 3 cột cờ boolean `IsDoctor`, `IsNurse`, `IsAdmin` độc lập."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: D. Với chuyên biệt hóa **Overlapping (`o`)**, 1 cột phân loại đơn (Option 8C) không thể biểu diễn việc một bác sĩ kiêm quản trị viên. Phải dùng **Option 8D** với 3 cột cờ boolean độc lập (`IsDoctor`, `IsNurse`, `IsAdmin`) kèm các thuộc tính riêng cho phép `NULL`.\n\nVì sao các đáp án khác sai:\n- A sai: Lớp con dùng chung một khóa chính duy nhất kế thừa từ `STAFF`.\n- B sai: Option 8C (1 cột `type`) chỉ phù hợp cho **Disjoint (`d`)**, không dùng được cho `o`.\n- C sai: Làm mất toàn bộ các thuộc tính đặc thù của `DOCTOR`, `NURSE`, `ADMIN`."
+  },
+  {
+    "id": 887,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Ánh xạ **toàn bộ** hai cây chuyên biệt hóa trong hình `HOSPITAL EER` theo **Option 8A** (giữ cả bảng cha lẫn mọi bảng con) sẽ sinh ra đúng bao nhiêu bảng quan hệ?",
+    "image": "eer_hospital_staff.png",
+    "options": {
+      "a": "6 bảng vì chỉ giữ lại bảng `PATIENT` và bỏ qua bảng `STAFF`.",
+      "b": "8 bảng vì phải thêm bảng riêng chứa cột cờ `PatientType` kia.",
+      "c": "7 bảng gồm `STAFF`, `PATIENT` cùng đầy đủ 5 bảng lớp con kia.",
+      "d": "5 bảng vì chỉ cần tạo các bảng cho đúng 5 lớp con trên hình."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: C. Option 8A tạo 1 bảng cho mỗi lớp cha + 1 bảng cho mỗi lớp con: (`STAFF`, `DOCTOR`, `NURSE`, `ADMIN` = 4 bảng) + (`PATIENT`, `INPATIENT`, `OUTPATIENT` = 3 bảng) = **7 bảng**.\n\nVì sao các đáp án khác sai:\n- A sai: Thiếu bảng cha `STAFF` (không còn tuân theo Option 8A).\n- B sai: `PatientType` là cột nằm trực tiếp trong bảng `PATIENT`, không tách bảng riêng.\n- D sai: Thiếu 2 bảng lớp cha `STAFF` và `PATIENT`."
+  },
+  {
+    "id": 888,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Khi dùng **Option 8D** cho `STAFF` (có 3 cờ `IsDoctor, IsNurse, IsAdmin`) để cưỡng chế ràng buộc **Total** (`nét đôi` bên trái hình), ràng buộc `CHECK` nào dưới đây là **ĐÚNG**?",
+    "image": "eer_hospital_staff.png",
+    "options": {
+      "a": "`CHECK (IsDoctor + IsNurse + IsAdmin >= 1)` cho mọi nhân viên.",
+      "b": "`CHECK (IsDoctor + IsNurse + IsAdmin <= 1)` cho mọi nhân viên.",
+      "c": "`CHECK (IsDoctor + IsNurse + IsAdmin >= 0)` cho mọi nhân viên.",
+      "d": "`CHECK (IsDoctor + IsNurse + IsAdmin = 1)` cho mọi nhân viên."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: A. Nhánh `STAFF` là **Overlapping (`o`) + Total (nét đôi)** → mỗi nhân viên có thể kiêm nhiệm >= 1 vai trò (`1, 2` hoặc `3` cờ bằng `1`, giả sử các cờ kiểu `BIT/INT NOT NULL` mang giá trị `0/1`).\n\nVì sao các đáp án khác sai:\n- B sai: `<= 1` ép buộc **Disjoint + Partial** (ngược hoàn toàn với sơ đồ).\n- C sai: `>= 0` không chặn được trường hợp nhân viên không thuộc vai trò nào (vi phạm `Total`).\n- D sai: `= 1` ép buộc **Disjoint + Total** (cấm bác sĩ kiêm quản trị viên)."
+  },
+  {
+    "id": 889,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Trong nhánh `PATIENT` bên phải hình (`d, Partial`, định nghĩa theo `PatientType`), nếu ánh xạ bằng **Option 8A** (3 bảng), làm sao bảo đảm một bệnh nhân không thể nằm cùng lúc trong cả `INPATIENT` lẫn `OUTPATIENT`?",
+    "image": "eer_hospital_staff.png",
+    "options": {
+      "a": "Bỏ cột `PatientType` khỏi bảng cha để SQL tự động cấm trùng.",
+      "b": "Dùng khóa ngoại kép `(PatID, PatientType)` kèm `CHECK` ở lớp con.",
+      "c": "Chỉ cần đặt `PatID` làm khóa chính riêng ở từng bảng lớp con.",
+      "d": "Chỉ cần tạo khóa ngoại đơn từ từng bảng lớp con trỏ về `PATIENT`."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: B. Khóa ngoại đơn `PatID` không ngăn được cùng `PatID = 'P1'` xuất hiện ở cả 2 bảng con! Kỹ thuật chuẩn trong SQL Server (Option 8A cho `d`): đặt `UNIQUE(PatID, PatientType)` ở `PATIENT`, thêm `PatientType` kèm `CHECK (PatientType = 'IN')` ở `INPATIENT` / `CHECK ('OUT')` ở `OUTPATIENT`, và tạo FK kép `(PatID, PatientType)` trỏ về `PATIENT`.\n\nVì sao các đáp án khác sai:\n- A sai: SQL không có cơ chế tự động cấm trùng khóa giữa hai bảng khác nhau khi bỏ cột phân loại.\n- C sai: Hai bảng độc lập đều có thể nhận cùng một giá trị khóa chính `PatID = 'P1'`.\n- D sai: Cả hai bảng con đều hợp lệ khi cùng trỏ `PatID = 'P1'` về `PATIENT`."
+  },
+  {
+    "id": 890,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Trên hình `UNIVERSITY Lattice`, nếu thay vòng tròn chữ **`o`** ngay dưới `PERSON` thành chữ **`d`** (disjoint) mà vẫn giữ nguyên `STUDENT_ASSISTANT` bên dưới, hậu quả logic là gì?",
+    "image": "eer_university_lattice.png",
+    "options": {
+      "a": "`STUDENT_ASSISTANT` vẫn chứa được các đối tượng không thuộc `PERSON`.",
+      "b": "`ALUMNUS` bắt buộc phải trở thành lớp cha thứ ba của lớp dưới.",
+      "c": "`STUDENT_ASSISTANT` luôn phải rỗng vì giao hai lớp con là rỗng.",
+      "d": "`STUDENT_ASSISTANT` tự động chuyển thành một kiểu hợp Union Type."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: C. Vì `STUDENT_ASSISTANT ⊆ EMPLOYEE ∩ STUDENT`, nếu vòng tròn dưới `PERSON` là **`d`** (`EMPLOYEE ∩ STUDENT = ∅`) thì tập `STUDENT_ASSISTANT` **không thể chứa bất kỳ cá thể hợp lệ nào** (mâu thuẫn thiết kế!).\n\nVì sao các đáp án khác sai:\n- A sai: Mọi `STUDENT_ASSISTANT` bắt buộc kế thừa từ `PERSON` qua `EMPLOYEE` và `STUDENT`.\n- B sai: `ALUMNUS` hoàn toàn độc lập, không liên quan trực tiếp tới `STUDENT_ASSISTANT`.\n- D sai: Đổi `o` thành `d` không biến Shared Subclass thành Category / Union Type."
+  },
+  {
+    "id": 891,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Khi ánh xạ sơ đồ `UNIVERSITY Lattice` theo **Option 8A** (giữ đủ bảng cha và bảng con), ràng buộc khóa chính & khóa ngoại chuẩn nhất trên bảng `STUDENT_ASSISTANT` là gì?",
+    "image": "eer_university_lattice.png",
+    "options": {
+      "a": "`SSN` là PK, đồng thời chỉ làm khóa ngoại trỏ về `PERSON(SSN)`.",
+      "b": "Tạo thêm hai cột `EmpSSN`, `StuSSN` làm khóa chính kép mới.",
+      "c": "Dùng `PercentTime` làm khóa chính thay thế cho cột khóa `SSN`.",
+      "d": "`SSN` là PK, đồng thời làm FK trỏ cả `EMPLOYEE` lẫn `STUDENT`."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: D. Với Shared Subclass dưới Option 8A, đặt **`SSN` làm khóa chính** của `STUDENT_ASSISTANT`, đồng thời khai báo **hai khóa ngoại** trên chính cột `SSN`: một trỏ về `EMPLOYEE(SSN)` và một trỏ về `STUDENT(SSN)` — bảo đảm cá thể chắc chắn vừa là nhân viên vừa là sinh viên!\n\nVì sao các đáp án khác sai:\n- A sai: Chỉ trỏ về `PERSON` sẽ cho phép một `ALUMNUS` thuần túy chen vào `STUDENT_ASSISTANT`.\n- B sai: Tổ tiên chung `PERSON` dùng cùng 1 khóa `SSN`, không tách thành 2 cột khóa thừa.\n- C sai: `PercentTime` (tỷ lệ thời gian làm việc, vd `0.5`) không thể định danh duy nhất sinh viên trợ giảng."
+  },
+  {
+    "id": 892,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Dựa vào hình `UNIVERSITY Lattice`, tổ hợp tư cách thành viên nào sau đây của **cùng một đối tượng `PERSON`** là **KHÔNG HỢP LỆ**?",
+    "image": "eer_university_lattice.png",
+    "options": {
+      "a": "Thuộc cả `EMPLOYEE`, `STUDENT`, `ALUMNUS` và `STUDENT_ASSISTANT`.",
+      "b": "Chỉ thuộc hai lớp `EMPLOYEE` và `ALUMNUS` cùng một thời điểm.",
+      "c": "Thuộc `EMPLOYEE`, `STUDENT_ASSISTANT` nhưng không thuộc `STUDENT`.",
+      "d": "Không thuộc bất kỳ lớp con nào trong bốn lớp con trên sơ đồ."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: C. Vì `STUDENT_ASSISTANT` là lớp con của **cả** `EMPLOYEE` lẫn `STUDENT`, một cá thể không thể thuộc `STUDENT_ASSISTANT` mà lại vắng mặt trong `STUDENT`!\n\nVì sao các đáp án khác sai:\n- A sai: Hợp lệ vì vòng tròn là `o` (Overlapping) và cá thể có mặt ở cả 2 lớp cha của `STUDENT_ASSISTANT`.\n- B sai: Hợp lệ vì vòng tròn `o` cho phép vừa là `EMPLOYEE` vừa là `ALUMNUS`.\n- D sai: Hợp lệ vì đường nối từ `PERSON` xuống `(o)` là nét đơn (Partial participation)."
+  },
+  {
+    "id": 893,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Trong bảng `STUDENT_ASSISTANT` khi ánh xạ theo Option 8A từ hình `UNIVERSITY Lattice`, những thuộc tính nào cần xuất hiện trực tiếp thành cột trong bảng này?",
+    "image": "eer_university_lattice.png",
+    "options": {
+      "a": "Đúng 3 cột gồm `SSN`, `Name` và thuộc tính riêng `PercentTime`.",
+      "b": "Đúng 4 cột gồm `SSN`, `Salary`, `Major` và cột `PercentTime`.",
+      "c": "Đủ 5 cột gồm `SSN`, `Name`, `Salary`, `Major`, `PercentTime`.",
+      "d": "Chỉ đúng 2 cột gồm khóa `SSN` (PK/FK) và thuộc tính `PercentTime`."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: D. Theo quy tắc Option 8A, mỗi bảng lớp con chỉ lưu **khóa chính kế thừa (`SSN`)** và **các thuộc tính riêng của chính lớp con đó (`PercentTime`)**. `Name`, `Salary`, `Major` được lấy lại qua phép `JOIN` với `PERSON`, `EMPLOYEE`, `STUDENT` (tránh dư thừa dữ liệu).\n\nVì sao các đáp án khác sai:\n- A sai: `Name` đã nằm ở bảng cha gốc `PERSON`.\n- B sai: `Salary` đã nằm ở `EMPLOYEE` và `Major` đã nằm ở `STUDENT`.\n- C sai: Lặp lại `Name`, `Salary`, `Major` gây dư thừa dữ liệu nghiêm trọng và bất thường cập nhật."
+  },
+  {
+    "id": 894,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Nếu gộp **toàn bộ** `UNIVERSITY Lattice` trong hình vào **1 bảng `PERSON` duy nhất** (Option 8D) với 4 cờ boolean `IsEmp, IsStu, IsAlum, IsSA`, ràng buộc `CHECK` nào cưỡng chế đúng quan hệ `STUDENT_ASSISTANT`?",
+    "image": "eer_university_lattice.png",
+    "options": {
+      "a": "`CHECK (IsSA = 0 OR (IsEmp = 1 AND IsStu = 1))` trên bảng cha.",
+      "b": "`CHECK (IsEmp + IsStu + IsAlum <= 1)` cho mọi dòng dữ liệu.",
+      "c": "`CHECK (IsSA = 0 OR (IsEmp = 1 OR IsStu = 1))` trên bảng cha.",
+      "d": "`CHECK (IsEmp + IsStu + IsAlum >= 1)` cho mọi dòng dữ liệu."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: A. Mọi dòng có `IsSA = 1` bắt buộc phải có **đồng thời** `IsEmp = 1` **và** `IsStu = 1` (`STUDENT_ASSISTANT ⊆ EMPLOYEE ∩ STUDENT`).\n\nVì sao các đáp án khác sai:\n- B sai: Vòng tròn là `o` (Overlapping), không phải `d` (Disjoint).\n- C sai: Dùng `OR` mô tả phép hợp (`∪`) thay vì phép giao (`∩`).\n- D sai: Chuyên biệt hóa trên `PERSON` là nét đơn (Partial), nên có thể cả 3 cờ đều bằng `0`."
+  },
+  {
+    "id": 895,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Ánh xạ **toàn bộ** sơ đồ `VEHICLE REGISTRATION` trong hình theo Bước 9 (tạo bảng cho từng lớp cha, bảng cho từng Category và bảng cho `OWNS`), tổng số bảng tối thiểu là:",
+    "image": "eer_vehicle_category.png",
+    "options": {
+      "a": "7 bảng vì gộp `OWNS` vào trực tiếp bảng `REGISTERED_VEHICLE`.",
+      "b": "9 bảng vì tách thêm bảng riêng lưu danh sách khóa đại diện.",
+      "c": "8 bảng gồm 5 lớp cha, 2 bảng category và bảng `OWNS` (`M:N`).",
+      "d": "6 bảng vì bỏ hẳn hai bảng `OWNER` và `REGISTERED_VEHICLE`."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: C. 8 bảng gồm: `PERSON`, `BANK`, `COMPANY`, `CAR`, `TRUCK` (5 lớp cha) + `OWNER` (`Owner_id`) + `REGISTERED_VEHICLE` (`Vehicle_id`) + `OWNS(Owner_id, Vehicle_id, PurchaseDate)` (`M:N`).\n\nVì sao các đáp án khác sai:\n- A sai: `OWNS` là mối kết hợp `M:N` nên không thể gộp vào `REGISTERED_VEHICLE`.\n- B sai: Khóa đại diện `Owner_id` và `Vehicle_id` nằm ngay trong bảng `OWNER` và `REGISTERED_VEHICLE`.\n- D sai: Hai Category cần bảng riêng để làm đầu mối tham chiếu thống nhất cho `OWNS`."
+  },
+  {
+    "id": 896,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "So sánh tính cho phép `NULL` của hai khóa ngoại đại diện khi ánh xạ hai Category trong hình: `Owner_id` (trong `PERSON`, `BANK`, `COMPANY`) và `Vehicle_id` (trong `CAR`, `TRUCK`):",
+    "image": "eer_vehicle_category.png",
+    "options": {
+      "a": "`Owner_id` phải `NOT NULL`; `Vehicle_id` cho phép `NULL` hết.",
+      "b": "Cả `Owner_id` lẫn `Vehicle_id` đều bắt buộc phải `NOT NULL`.",
+      "c": "`Owner_id` cho phép `NULL`; `Vehicle_id` bắt buộc `NOT NULL`.",
+      "d": "Cả `Owner_id` lẫn `Vehicle_id` đều phải cho phép giá trị `NULL`."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: C. `OWNER` nối bằng **nét đơn** (*Partial Category*: có người/ngân hàng/công ty chưa sở hữu xe → `Owner_id` nullable). `REGISTERED_VEHICLE` nối bằng **nét đôi** (*Total Category*: mọi `CAR` và `TRUCK` đều là xe đã đăng ký → `Vehicle_id NOT NULL`).\n\nVì sao các đáp án khác sai:\n- A sai: Đọc ngược nét đơn và nét đôi của hai phía `OWNER` và `REGISTERED_VEHICLE`.\n- B sai: Ép `Owner_id NOT NULL` sẽ cấm lưu khách hàng/công ty chưa đứng tên xe.\n- D sai: Ép `Vehicle_id NULL` sẽ vi phạm nét đôi (Total Category) của `REGISTERED_VEHICLE`."
+  },
+  {
+    "id": 897,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Vì sao khi ánh xạ **`REGISTERED_VEHICLE`** (dù bên phải là **Total Category**), ta vẫn cần tạo một **surrogate key** (`Vehicle_id`) thay vì dùng thẳng `CarID` hoặc `TruckID`?",
+    "image": "eer_vehicle_category.png",
+    "options": {
+      "a": "Vì hai lớp cha `CAR` và `TRUCK` có khóa chính riêng khác nhau.",
+      "b": "Vì `REGISTERED_VEHICLE` bắt buộc phải là thực thể yếu tự tạo.",
+      "c": "Vì một phương tiện đăng ký đồng thời vừa là `CAR` vừa là `TRUCK`.",
+      "d": "Vì mối kết hợp `OWNS` không cho phép khóa ngoại kiểu số nguyên."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: A. `CAR` dùng `CarID`, `TRUCK` dùng `TruckID` (kiểu/miền giá trị có thể khác nhau và có thể trùng mã giữa 2 bảng độc lập!). Dùng surrogate key `Vehicle_id` duy nhất cho bảng `REGISTERED_VEHICLE` bảo đảm mọi xe đăng ký có 1 định danh thống nhất cho `OWNS`.\n\nVì sao các đáp án khác sai:\n- B sai: `REGISTERED_VEHICLE` là Category (`U`), không phải thực thể yếu.\n- C sai: Một xe cụ thể chỉ cần là `CAR` HOẶC `TRUCK` (phép hợp `∪`).\n- D sai: Khóa ngoại trong SQL hỗ trợ hoàn toàn kiểu số nguyên và mọi kiểu vô hướng khác."
+  },
+  {
+    "id": 898,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Nhìn mối kết hợp `OWNS` trên hình `eer_vehicle_category.png` (nét đơn phía `OWNER`, nét đôi phía `REGISTERED_VEHICLE`), khẳng định nào về dữ liệu bảng `OWNS` là **ĐÚNG**?",
+    "image": "eer_vehicle_category.png",
+    "options": {
+      "a": "Mỗi `REGISTERED_VEHICLE` chỉ có duy nhất tối đa một `OWNER`.",
+      "b": "Mọi `REGISTERED_VEHICLE` phải có ít nhất một `OWNER` sở hữu.",
+      "c": "Một `OWNER` chỉ có thể đứng tên mua tối đa một xe duy nhất.",
+      "d": "Mọi `OWNER` phải mua ít nhất một xe; xe có thể chưa có chủ."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: B. Đường nối từ `REGISTERED_VEHICLE` tới `OWNS` là **nét đôi** (mỗi xe đã đăng ký bắt buộc có >= 1 chủ sở hữu), còn nhãn hai phía là `M` và `N` (1 xe có thể đồng sở hữu, 1 chủ sở hữu nhiều xe).\n\nVì sao các đáp án khác sai:\n- A sai: Tỷ số là `M:N` (nhãn `M` phía `OWNER`), nên 1 xe có thể có nhiều đồng chủ sở hữu.\n- C sai: Nhãn phía `REGISTERED_VEHICLE` là `N`, nên 1 chủ sở hữu được nhiều xe.\n- D sai: Đọc ngược nét đơn và nét đôi của hai phía `OWNS`."
+  },
+  {
+    "id": 899,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Điểm khác biệt quan trọng về **kế thừa thuộc tính (inheritance)** của một thể hiện `OWNER` (thuộc `BANK`) trên hình `eer_vehicle_category.png` so với `STUDENT_ASSISTANT` trong lattice là gì?",
+    "image": "eer_vehicle_category.png",
+    "options": {
+      "a": "`OWNER` đó kế thừa thuộc tính của cả `PERSON`, `BANK`, `COMPANY`.",
+      "b": "`OWNER` đó tự động kế thừa luôn khóa `CarID` và khóa `TruckID`.",
+      "c": "`OWNER` đó chỉ kế thừa có chọn lọc đúng các thuộc tính của `BANK`.",
+      "d": "`OWNER` đó không được phép kế thừa bất kỳ thuộc tính nào từ `BANK`."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: C. Đặc trưng cốt lõi của **Category (Union Type)**: **selective inheritance** (kế thừa có chọn lọc) — một thể hiện `OWNER` vốn là `BANK` thì chỉ kế thừa thuộc tính/mối kết hợp của `BANK`, không kế thừa của `PERSON` hay `COMPANY`.\n\nVì sao các đáp án khác sai:\n- A sai: Kế thừa từ TẤT CẢ các lớp cha là đặc trưng của Shared Subclass (Lattice), không phải Category.\n- B sai: `CarID` và `TruckID` thuộc phía `REGISTERED_VEHICLE`, không thuộc `OWNER`.\n- D sai: Thể hiện của Category vẫn kế thừa đầy đủ thuộc tính từ đúng lớp cha nguồn của nó."
+  },
+  {
+    "id": 900,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Khi ánh xạ toàn bộ sơ đồ `BANKING EER` trong hình theo **Option 8A** (giữ bảng cha `ACCOUNT` và 2 bảng con), tổng số bảng và khóa chính của `SAVINGS_ACC` lần lượt là:",
+    "image": "eer_banking_accounts.png",
+    "options": {
+      "a": "5 bảng quan hệ; khóa chính `SAVINGS_ACC` là `(AccNo, Balance)`.",
+      "b": "4 bảng quan hệ; khóa chính `SAVINGS_ACC` là `(AccNo, CustID)`.",
+      "c": "6 bảng quan hệ; khóa chính `SAVINGS_ACC` là cột `InterestRate`.",
+      "d": "5 bảng quan hệ; khóa chính `SAVINGS_ACC` là cột `AccNo` duy nhất."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: D. 5 bảng gồm: `CUSTOMER`, `HOLDS(CustID, AccNo)` (`M:N`), `ACCOUNT`, `SAVINGS_ACC`, `CHECKING_ACC`. Khóa chính của `SAVINGS_ACC` là **`AccNo`** (đồng thời là FK trỏ về `ACCOUNT(AccNo)`).\n\nVì sao các đáp án khác sai:\n- A sai: `Balance` là thuộc tính mô tả ở bảng cha `ACCOUNT`, không phải khóa chính.\n- B sai: Bỏ sót 1 bảng và đưa sai `CustID` vào khóa chính của `SAVINGS_ACC`.\n- C sai: Thừa 1 bảng và `InterestRate` không thể làm khóa chính (nhiều tài khoản cùng lãi suất)."
+  },
+  {
+    "id": 901,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Trong hình `BANKING EER`, vì sao **Option 8A** thường ưu việt hơn **Option 8B** (chỉ giữ `SAVINGS_ACC` và `CHECKING_ACC`) dù chuyên biệt hóa `ACCOUNT` là `(d, Total)`?",
+    "image": "eer_banking_accounts.png",
+    "options": {
+      "a": "Vì Option 8B cấm lưu giá trị `Balance` cho tài khoản tiết kiệm.",
+      "b": "Vì giữ `ACCOUNT` giúp `HOLDS` chỉ cần một khóa ngoại sạch đẹp.",
+      "c": "Vì Option 8B làm mất hoàn toàn hai thuộc tính riêng ở lớp con.",
+      "d": "Vì Option 8A không bao giờ cần sử dụng phép `JOIN` khi truy vấn."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: B. Vì `ACCOUNT` tham gia mối kết hợp **`HOLDS` (`M:N`)** với `CUSTOMER`, giữ bảng cha `ACCOUNT` (Option 8A) cho phép 1 bảng `HOLDS` duy nhất có FK trỏ sạch về `ACCOUNT(AccNo)` và tự động giữ tính duy nhất `AccNo` toàn ngân hàng.\n\nVì sao các đáp án khác sai:\n- A sai: Option 8B sao chép `AccNo` và `Balance` xuống cả hai bảng con nên vẫn lưu bình thường.\n- C sai: Option 8B vẫn giữ nguyên `InterestRate` và `OverdraftLimit` trong 2 bảng lớp con.\n- D sai: Ngược lại: Option 8A cần `JOIN` giữa `ACCOUNT` và bảng con khi lấy đầy đủ thuộc tính."
+  },
+  {
+    "id": 902,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Nếu ánh xạ `BANKING EER` bằng **Option 8C** (1 bảng `ACCOUNT` duy nhất có thêm `AccType`, `InterestRate`, `OverdraftLimit`), ràng buộc `CHECK` nào khóa chặt ngữ nghĩa **Disjoint + Total**?",
+    "image": "eer_banking_accounts.png",
+    "options": {
+      "a": "`(AccType='S' AND InterestRate IS NULL) OR (AccType='C' AND OverdraftLimit IS NULL)`.",
+      "b": "`AccType IN ('S', 'C')` mà không kiểm tra `NULL` trên hai cột `InterestRate`/`Overdraft`.",
+      "c": "`(AccType='S' AND OverdraftLimit IS NULL) OR (AccType='C' AND InterestRate IS NULL)`.",
+      "d": "`InterestRate IS NOT NULL AND OverdraftLimit IS NOT NULL` luôn đúng cho mọi tài khoản."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: C. Khi tài khoản là tiết kiệm (`'S'`), `OverdraftLimit` không áp dụng phải là `NULL`; khi là thanh toán (`'C'`), `InterestRate` không áp dụng phải là `NULL` (nếu viết đầy đủ còn thêm `IS NOT NULL` cho cột tương ứng).\n\nVì sao các đáp án khác sai:\n- A sai: Bị tráo ngược hai thuộc tính riêng giữa `SAVINGS_ACC` và `CHECKING_ACC`.\n- B sai: Không ngăn được tài khoản tiết kiệm lại nhập nhầm thêm `OverdraftLimit`.\n- D sai: Ép cả hai cột cùng có giá trị sẽ phá vỡ ràng buộc rời nhau `d` (Disjoint)."
+  },
+  {
+    "id": 903,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Quan sát mối kết hợp `HOLDS` (`M:N`) trong hình `eer_banking_accounts.png` (nét đơn phía `CUSTOMER`, nét đôi phía `ACCOUNT`). Tình huống nào sau đây là **VI PHẠM** sơ đồ?",
+    "image": "eer_banking_accounts.png",
+    "options": {
+      "a": "Một `ACCOUNT` đồng sở hữu bởi hai `CUSTOMER` khác nhau cùng lúc.",
+      "b": "Một `CUSTOMER` sở hữu một `SAVINGS_ACC` và một `CHECKING_ACC`.",
+      "c": "Một `CUSTOMER` vừa mở hồ sơ nhưng chưa đứng tên tài khoản nào.",
+      "d": "Một `ACCOUNT` tồn tại nhưng chưa có bất kỳ `CUSTOMER` nào sở hữu."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: D. Đường nối từ `ACCOUNT` sang `HOLDS` là **nét đôi** (total participation), nên mọi tài khoản bắt buộc phải có ít nhất 1 khách hàng sở hữu trong `HOLDS`.\n\nVì sao các đáp án khác sai:\n- A sai: Tỷ số `M:N` cho phép tài khoản đồng sở hữu (joint account).\n- B sai: Cả 2 lớp con đều kế thừa `HOLDS` (`M:N`) nên 1 khách hàng sở hữu cả 2 loại bình thường.\n- C sai: Đường nối phía `CUSTOMER` là nét đơn (partial), nên khách chưa có tài khoản vẫn hợp lệ."
+  },
+  {
+    "id": 904,
+    "page": null,
+    "exam_code": "er_visual",
+    "question": "Trên bảng `SAVINGS_ACC` (dưới **Option 8A** của hình `BANKING EER`), vì sao một tài khoản tiết kiệm không thể bị xóa mất khỏi `ACCOUNT` trước khi xử lý dòng con trong `SAVINGS_ACC`?",
+    "image": "eer_banking_accounts.png",
+    "options": {
+      "a": "Do SQL Server không cho phép chạy lệnh `DELETE` trên bảng lớp cha.",
+      "b": "Do `SAVINGS_ACC.InterestRate` tham chiếu tới cột `ACCOUNT.Balance`.",
+      "c": "Do `CUSTOMER` có khóa chính kép trỏ ngược vào bảng `SAVINGS_ACC`.",
+      "d": "Do `SAVINGS_ACC.AccNo` có khóa ngoại tham chiếu `ACCOUNT(AccNo)`."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: D. Trong Option 8A, `SAVINGS_ACC.AccNo` vừa là PK vừa là **FK** trỏ tới `ACCOUNT(AccNo)` (đảm bảo Referential Integrity — không thể có dòng lớp con mồ côi không tồn tại trong lớp cha!). Muốn xóa phải `ON DELETE CASCADE` hoặc xóa bảng con trước.\n\nVì sao các đáp án khác sai:\n- A sai: Vẫn xóa được bình thường sau khi xóa dòng con hoặc cấu hình `ON DELETE CASCADE`.\n- B sai: `InterestRate` là thuộc tính số riêng của `SAVINGS_ACC`, không phải khóa ngoại.\n- C sai: `CUSTOMER` không có khóa chính kép và không trỏ trực tiếp tới `SAVINGS_ACC`."
   }
 ]

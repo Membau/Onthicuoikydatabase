@@ -94,8 +94,8 @@ PRESET_EXAMS: list[dict[str, Any]] = [
         "code": "er_visual",
         "label": "Mã đề ER_VISUAL — Đọc hiểu sơ đồ ERD & EERD (Hình ảnh)",
         "domain": "MULTI_DOMAIN_VISUAL",
-        "count": 30,
-        "time_limit_minutes": 45,
+        "count": 80,
+        "time_limit_minutes": 90,
         "html_filename": "de_er_visual.html",
     },
 ]
