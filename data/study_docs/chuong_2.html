@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Chương 2: Mô hình ER &amp; EER — CSDL HK261</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page-id="chuong_2">
+  <nav class="doc-nav" aria-label="Điều hướng chương">
+    <div class="doc-nav-group"><a href="index.html">Mục lục chính</a></div>
+    <div class="doc-nav-group">
+      <a href="chuong_1.html">Ch 1</a>
+      <a href="chuong_2.html">Ch 2</a>
+      <a href="chuong_3.html">Ch 3</a>
+      <a href="chuong_4.html">Ch 4</a>
+      <a href="chuong_5.html">Ch 5</a>
+      <a href="chuong_6.html">Ch 6</a>
+      <a href="chuong_7.html">Ch 7</a>
+      <a href="tong_hop_cheat_sheet.html">Tổng hợp</a>
+    </div>
+  </nav>
+
+  <main class="doc-sheet">
+    <header class="doc-header">
+      <div class="doc-kicker">Chương 2 — Nguồn: 2A_EntityRelationship Model.pdf (84 slide) &amp; 2B_EERD.pdf (63 slide)</div>
+      <h1>Mô hình Thực thể – Mối kết hợp (ER) &amp; Mở rộng (EER)</h1>
+      <p class="doc-meta">Trọng số đề thi HK261: L.O.1.2 ER Concepts (1) + L.O.2.1 ERD (6) + L.O.2.1 EERD (3) = 10 / 50 câu (2.0 điểm)</p>
+    </header>
+
+    <div class="doc-toc">
+      <div class="doc-toc-title">Nội dung chương</div>
+      <ol>
+        <li><a href="#muc-1">Mục tiêu chương</a></li>
+        <li><a href="#muc-2">Tóm tắt lý thuyết (Phần 2A: ER &amp; Phần 2B: EER)</a></li>
+        <li><a href="#muc-3">Định nghĩa &amp; công thức hình thức</a></li>
+        <li><a href="#muc-4">Bảng so sánh các khái niệm dễ nhầm</a></li>
+        <li><a href="#muc-5">Cú pháp SQL minh họa (Thực thể yếu &amp; Ràng buộc ngữ nghĩa)</a></li>
+        <li><a href="#muc-6">Lỗi thường gặp</a></li>
+        <li><a href="#muc-7">Mẹo ghi nhớ</a></li>
+        <li><a href="#muc-8">Câu hỏi tự kiểm tra (8 câu)</a></li>
+        <li><a href="#muc-9">Checklist ôn tập</a></li>
+      </ol>
+    </div>
+
+    <h2 id="muc-1">1. Mục tiêu chương</h2>
+    <ul>
+      <li><strong>L.O.1.2 ER Concepts (1 câu):</strong> Phân biệt thực thể (entity), loại thực thể (entity type), các loại thuộc tính (simple, composite, single-valued, multi-valued, stored, derived, NULL) và khóa (key).</li>
+      <li><strong>L.O.2.1 ERD (6 câu):</strong> Đọc và thiết kế chính xác mối kết hợp (relationship), bậc (degree), đệ quy (recursive) &amp; vai trò (role), bản số (cardinality ratio), ràng buộc tham gia (participation constraint), thực thể yếu (weak entity), ký pháp Chen / <code>(min, max)</code> / UML Class Diagram, phát hiện &amp; xử lý bẫy kết nối (<strong>Fan Trap</strong>, <strong>Chasm Trap</strong>).</li>
+      <li><strong>L.O.2.1 EERD (3 câu):</strong> Nắm vững lớp cha/lớp con (superclass/subclass), kế thừa (inheritance), chuyên biệt hóa (specialization) &amp; tổng quát hóa (generalization), 4 tổ hợp ràng buộc (disjoint/overlapping × total/partial), hệ thống phân cấp (hierarchy) vs dàn (lattice / shared subclass), và kiểu hợp (category / union type).</li>
+    </ul>
+
+    <h2 id="muc-2">2. Tóm tắt lý thuyết</h2>
+
+    <h3>2.1. Phần 2A — Mô hình Thực thể – Mối kết hợp (ER Model)</h3>
+
+    <h4>a. Quy trình thiết kế CSDL &amp; vai trò của ER (Slide 5–18)</h4>
+    <p>Quy trình gồm: <em>Thu thập &amp; phân tích yêu cầu</em> (Data requirements) &rarr; <em>Thiết kế quan niệm</em> (Conceptual schema — độc lập DBMS, dùng ER/EER) &rarr; <em>Thiết kế logic</em> (Logical design — ánh xạ sang mô hình quan hệ) &rarr; <em>Thiết kế vật lý</em> (Physical design — Internal schema, phụ thuộc DBMS). Song song đó là thiết kế ứng dụng (Functional analysis &rarr; Application program design &rarr; Transaction implementation).</p>
+    <p>ER model là mô hình dữ liệu khái niệm bậc cao (high-level conceptual data model) giúp đặc tả yêu cầu người dùng rõ ràng, không mơ hồ và giao tiếp dễ dàng giữa nhà thiết kế với khách hàng.</p>
+
+    <h4>b. Thực thể, Loại thực thể, Thuộc tính &amp; Khóa (Slide 20–29)</h4>
+    <ul>
+      <li><strong>Entity (Thực thể):</strong> Một đối tượng cụ thể trong thế giới thực có sự tồn tại độc lập (vật lý như nhân viên, xe; hoặc khái niệm như dự án, môn học).</li>
+      <li><strong>Entity Type (Loại thực thể):</strong> Tập hợp (collection/set) các thực thể có cùng tập thuộc tính (vd: <code>EMPLOYEE</code>). Tập tất cả các thực thể đang tồn tại của loại đó là <strong>Entity Set</strong>.</li>
+      <li><strong>Attribute (Thuộc tính):</strong> Đặc tính mô tả thực thể. Có <strong>6 phân loại cần nhớ</strong> (slide 24):
+        <ol>
+          <li><strong>Simple (Đơn / nguyên tử):</strong> Một giá trị nguyên tử không thể chia nhỏ (vd: <code>SSN</code>, <code>Sex</code>).</li>
+          <li><strong>Composite (Phức hợp):</strong> Gồm nhiều thành phần nhỏ ghép lại (vd: <code>Name = (Fname, Minit, Lname)</code>, <code>Address</code>).</li>
+          <li><strong>Single-valued (Đơn trị):</strong> Mỗi thực thể chỉ có duy nhất một giá trị (vd: <code>Age</code>, <code>SSN</code>).</li>
+          <li><strong>Multi-valued (Đa trị):</strong> Một thực thể có thể có nhiều giá trị cùng lúc (vd: <code>{Color}</code> của xe, <code>{Phone}</code> của nhân viên — vẽ bằng <em>oval nét đôi</em>).</li>
+          <li><strong>Stored (Lưu trữ):</strong> Giá trị được lưu thực sự (vd: <code>BirthDate</code>).</li>
+          <li><strong>Derived (Dẫn xuất):</strong> Giá trị được suy ra/tính từ thuộc tính khác (vd: <code>Age</code> tính từ <code>BirthDate</code> — vẽ bằng <em>oval nét đứt</em>).</li>
+          <li><strong>NULL:</strong> Dùng khi thuộc tính <em>không áp dụng</em> (not applicable), <em>chưa biết</em> (unknown), hoặc <em>biết nhưng chưa ghi nhận</em>.</li>
+        </ol>
+      </li>
+      <li><strong>Key / Uniqueness constraint (Khóa):</strong> Một hoặc một nhóm thuộc tính có giá trị phân biệt duy nhất giữa các thực thể trong entity set (vd: <code>SSN</code> của <code>EMPLOYEE</code>). Một entity type có thể có nhiều khóa (vd: <code>CAR</code> có 2 khóa là <code>LicenseNumber(State, Reg#)</code> và <code>EngineSerialNo</code> — vẽ bằng <em>gạch chân</em> tên thuộc tính khóa).</li>
+    </ul>
+
+    <h4>c. Mối kết hợp (Relationship Type), Bậc &amp; Đệ quy (Slide 34–39)</h4>
+    <ul>
+      <li><strong>Relationship Type $R$</strong> giữa $n$ loại thực thể $E_1, E_2, \dots, E_n$: Định nghĩa tập các liên kết (associations) giữa các thực thể thuộc $E_1, \dots, E_n$.</li>
+      <li><strong>Degree (Bậc của mối kết hợp):</strong> Số lượng loại thực thể tham gia. Phổ biến: <em>Binary</em> (bậc 2), <em>Ternary</em> (bậc 3), <em>n-ary</em> (bậc $n$).</li>
+      <li>Giữa cùng 2 loại thực thể có thể tồn tại <strong>nhiều mối kết hợp khác nhau</strong> (vd: <code>EMPLOYEE — WORKS_FOR — DEPARTMENT</code> và <code>EMPLOYEE — MANAGES — DEPARTMENT</code>).</li>
+      <li><strong>Recursive Relationship (Mối kết hợp đệ quy):</strong> Cùng một loại thực thể tham gia nhiều lần vào cùng một mối kết hợp nhưng với <strong>vai trò (role name)</strong> khác nhau (vd: <code>SUPERVISION</code> trên <code>EMPLOYEE</code> với 2 vai trò: <em>1: supervisor</em> và <em>2: supervisee</em>).</li>
+    </ul>
+
+    <h4>d. Ràng buộc cấu trúc (Structural Constraints — Slide 40–46)</h4>
+    <p>Gồm hai thành phần chính trên mối kết hợp nhị phân (binary relationship):</p>
+    <ol>
+      <li><strong>Cardinality Ratio (Tỷ số lực lượng / Bản số):</strong> Số lượng tối đa các thể hiện mối kết hợp mà một thực thể có thể tham gia: <strong>1:1</strong> (một–một), <strong>1:N</strong> (một–nhiều), <strong>M:N</strong> (nhiều–nhiều).</li>
+      <li><strong>Participation Constraint (Ràng buộc tham gia / Membership class):</strong> Cho biết sự tồn tại của một thực thể có phụ thuộc vào việc tham gia mối kết hợp hay không:
+        <ul>
+          <li><strong>Total participation (Bắt buộc — nét đôi):</strong> Mọi thực thể trong tập đều <em>phải</em> tham gia ít nhất 1 lần (vd: mỗi <code>EMPLOYEE</code> bắt buộc phải làm việc cho 1 <code>DEPARTMENT</code>).</li>
+          <li><strong>Partial participation (Tùy chọn — nét đơn):</strong> Chỉ một số thực thể tham gia (vd: không phải nhân viên nào cũng quản lý phòng ban).</li>
+        </ul>
+      </li>
+    </ol>
+    <p><strong>Thuộc tính của mối kết hợp (Slide 45):</strong> Mối kết hợp có thể có thuộc tính riêng (vd: <code>Hours</code> trên <code>WORKS_ON</code>). Quy tắc chuyển thuộc tính sang thực thể:</p>
+    <ul>
+      <li><strong>1:1:</strong> Có thể chuyển sang <em>bất kỳ</em> loại thực thể nào tham gia.</li>
+      <li><strong>1:N:</strong> Chỉ có thể chuyển sang thực thể ở <strong>phía N</strong> (ví dụ: <code>StartDate</code> của <code>WORKS_FOR</code> đặt ở phía <code>EMPLOYEE</code> nếu mỗi nhân viên chỉ làm cho 1 phòng).</li>
+      <li><strong>M:N:</strong> <em>Bắt buộc</em> giữ trên chính mối kết hợp, không chuyển sang bất kỳ phía nào.</li>
+    </ul>
+
+    <h4>e. Thực thể yếu (Weak Entity Types — Slide 47–51)</h4>
+    <ul>
+      <li>Không có thuộc tính khóa riêng (không tự định danh được).</li>
+      <li>Được định danh thông qua việc kết hợp với thực thể chủ (<strong>owner / identifying entity type</strong>) qua <strong>mối kết hợp định danh (identifying relationship — hình thoi nét đôi)</strong>.</li>
+      <li>Thực thể yếu luôn có <strong>ràng buộc tham gia toàn bộ (total participation — nét đôi)</strong> vào identifying relationship.</li>
+      <li>Được định danh duy nhất bởi cặp: <code>(Khóa của thực thể chủ, Partial key của thực thể yếu)</code>. <strong>Partial key (discriminator)</strong> được vẽ bằng <em>gạch chân nét đứt</em> (vd: <code>Dependent_name</code> của <code>DEPENDENT</code>).</li>
+    </ul>
+
+    <h4>f. Mối kết hợp bậc 3 (Ternary Relationship — Slide 52–53)</h4>
+    <p>Dùng khi ngữ nghĩa liên kết 3 thực thể đồng thời mà tách thành các mối nhị phân sẽ làm mất thông tin. Ví dụ trong slide 52: <em>"Một dự án nhận nhiều loại linh kiện từ một nhà cung cấp; một nhà cung cấp cung cấp một loại linh kiện cho nhiều dự án; nhưng đối với một loại linh kiện cụ thể, một dự án chỉ được nhận từ <strong>một</strong> nhà cung cấp."</em> &rarr; Khi biết cặp <code>(Project, Part)</code> thì xác định duy nhất <code>Supplier</code>, tức bản số đặt phía <code>Supplier</code> là <code>1</code>, phía <code>Project</code> và <code>Part</code> là <code>N</code> và <code>M</code>.</p>
+
+    <h4>g. Các ký pháp thay thế: (min, max) &amp; UML Class Diagram (Slide 63–71)</h4>
+    <ul>
+      <li><strong>Ký pháp <code>(min, max)</code> (Slide 63–65):</strong> Thay thế cả cardinality ratio lẫn nét đơn/nét đôi bằng một cặp số nguyên ghi <em>ngay sát cạnh thực thể $E$</em>:
+        <ul>
+          <li><code>min = 0</code> &harr; Partial participation (nét đơn); <code>min &ge; 1</code> &harr; Total participation (nét đôi).</li>
+          <li><code>max = 1</code> &harr; tối đa 1 liên kết; <code>max = N</code> (hoặc <code>*</code>) &harr; không giới hạn.</li>
+          <li><strong>Cảnh báo cực kỳ quan trọng:</strong> Vị trí ghi của <code>(min, max)</code> <em>NGƯỢC</em> với vị trí ghi của tỷ số lực lượng <code>1:N</code> trong ký pháp Chen truyền thống! (Ví dụ: 1 phòng có tối thiểu 1, tối đa N nhân viên; 1 nhân viên làm cho đúng 1 phòng &rarr; trong <code>(min, max)</code> ghi <code>(1, N)</code> sát <code>DEPARTMENT</code> và <code>(1, 1)</code> sát <code>EMPLOYEE</code>; còn trong Chen ghi <code>1</code> sát <code>DEPARTMENT</code> và <code>N</code> sát <code>EMPLOYEE</code>).</li>
+        </ul>
+      </li>
+      <li><strong>UML Class Diagram (Slide 66–71):</strong> Lớp (class) gồm 3 phần (tên lớp, thuộc tính, phương thức/operations); Association = relationship type; Link = relationship instance; Multiplicities viết dạng <code>min..max</code> (vd <code>0..*</code>, <code>1..1</code> — ghi cùng phía đối diện giống Chen!); hỗ trợ Aggregation, Association có hướng/vô hướng, và mô hình hóa thực thể yếu bằng <em>qualified association</em>.</li>
+    </ul>
+
+    <h4>h. Ràng buộc ngữ nghĩa &amp; Bẫy kết nối (Connection Traps — Slide 73–80)</h4>
+    <ul>
+      <li><strong>Semantic constraints (Ràng buộc ngữ nghĩa):</strong> Các ràng buộc không biểu diễn trực tiếp được bằng ký pháp ERD (vd: tuổi nhân viên &gt; 18, lương trưởng phòng &gt; lương nhân viên). Phải thực thi bằng <em>trigger</em> hoặc chương trình ứng dụng.</li>
+      <li><strong>Fan Trap (Bẫy hình quạt — Slide 76–78):</strong> Xảy ra khi có <strong>hai hay nhiều mối kết hợp <code>1:N</code> tỏa ra từ cùng một thực thể</strong> theo dạng <code>E1 &larr; (N:1) — E2 — (1:N) &rarr; E3</code>, khiến đường đi giữa một thể hiện <code>E1</code> và <code>E3</code> bị <em>mơ hồ</em>. Ví dụ slide 77: <code>STAFF (N) — (1) DIVISION (1) — (N) BRANCH</code> &rarr; không biết nhân viên <code>SG37</code> làm việc ở chi nhánh nào! <em>Cách sửa:</em> Tái cấu trúc mối kết hợp lại cho đúng ngữ nghĩa thực tế (vd: <code>DIVISION (1) — (N) BRANCH (1) — (N) STAFF</code>).</li>
+      <li><strong>Chasm Trap (Bẫy khe nứt — Slide 76, 79–80):</strong> Xảy ra khi sơ đồ gợi ý có đường đi giữa các thực thể nhưng thực tế <strong>một đoạn đường có tham gia tùy chọn (partial participation, <code>min = 0</code>)</strong> nên một số thực thể bị mất kết nối hoàn toàn. Ví dụ slide 79: <code>BRANCH (1) — (0..N) STAFF (0..1) — (0..N) PROPERTY_FOR_RENT</code> &rarr; nếu căn nhà <code>PA14</code> chưa được giao cho nhân viên nào phụ trách thì không truy ra nó thuộc chi nhánh nào! <em>Cách sửa:</em> Bổ sung trực tiếp mối kết hợp bị thiếu (vd: thêm <code>BRANCH (1) — (N) PROPERTY_FOR_RENT</code>).</li>
+    </ul>
+
+    <h3>2.2. Phần 2B — Mô hình ER Mở rộng (EER Model — Slide 4–56)</h3>
+    <ul>
+      <li><strong>Superclass (Lớp cha) &amp; Subclass (Lớp con):</strong> Lớp con là một tập con có ý nghĩa của lớp cha (mối quan hệ <em>IS-A</em>, vd: <code>SECRETARY</code>, <code>ENGINEER</code>, <code>TECHNICIAN</code> là subclass của <code>EMPLOYEE</code>). Một thực thể ở lớp con <em>chính là</em> thực thể đó ở lớp cha nhưng ở vai trò chuyên biệt hơn.</li>
+      <li><strong>Type Inheritance (Tính kế thừa):</strong> Lớp con kế thừa <em>tất cả thuộc tính</em> và <em>tất cả mối kết hợp</em> của lớp cha, ngoài ra có thể có thêm thuộc tính riêng (specific attributes) và mối kết hợp riêng (specific relationships).</li>
+      <li><strong>Specialization (Chuyên biệt hóa — Top-down):</strong> Quá trình định nghĩa tập các lớp con từ một lớp cha dựa trên các đặc điểm phân biệt.</li>
+      <li><strong>Generalization (Tổng quát hóa — Bottom-up):</strong> Quá trình ngược lại — gộp các loại thực thể có thuộc tính/đặc điểm chung thành một lớp cha duy nhất (vd: <code>CAR</code> và <code>TRUCK</code> &rarr; <code>VEHICLE</code>).</li>
+      <li><strong>Cách xác định thành viên lớp con (Slide 21–25):</strong>
+        <ul>
+          <li><em>Predicate-defined (condition-defined):</em> Xác định bằng một điều kiện trên thuộc tính lớp cha (vd: <code>JobType = 'Secretary'</code>). Nếu tất cả lớp con cùng dùng chung 1 thuộc tính phân loại &rarr; gọi là <strong>Attribute-defined specialization</strong> (ghi tên thuộc tính đó trên đường nối tới vòng tròn).</li>
+          <li><em>User-defined:</em> Không có điều kiện tự động; thành viên được người dùng gán thủ công.</li>
+        </ul>
+      </li>
+      <li><strong>Ràng buộc chuyên biệt hóa / tổng quát hóa (Slide 26–32):</strong> Hai ràng buộc <em>độc lập nhau</em> tạo ra <strong>4 tổ hợp</strong>:
+        <ol>
+          <li><strong>Disjointness constraint (Rời nhau vs Chồng lắp):</strong>
+            <ul>
+              <li><em>Disjoint (<code>d</code>):</em> Một thực thể lớp cha chỉ thuộc <strong>tối đa 1</strong> lớp con.</li>
+              <li><em>Overlapping (<code>o</code>):</em> Một thực thể lớp cha có thể thuộc <strong>nhiều</strong> lớp con cùng lúc.</li>
+            </ul>
+          </li>
+          <li><strong>Completeness constraint (Đầy đủ / Toàn bộ vs Từng phần):</strong>
+            <ul>
+              <li><em>Total (nét đôi):</em> Mọi thực thể ở lớp cha <strong>bắt buộc</strong> phải thuộc ít nhất 1 lớp con.</li>
+              <li><em>Partial (nét đơn):</em> Có thể tồn tại thực thể ở lớp cha <strong>không thuộc</strong> lớp con nào.</li>
+            </ul>
+          </li>
+        </ol>
+        &rarr; 4 tổ hợp: <strong>(Disjoint, Total)</strong>, <strong>(Disjoint, Partial)</strong>, <strong>(Overlapping, Total)</strong>, <strong>(Overlapping, Partial)</strong>.
+      </li>
+      <li><strong>Hierarchy vs Lattice &amp; Shared Subclass (Slide 33–35):</strong>
+        <ul>
+          <li><em>Specialization Hierarchy (Cây phân cấp):</em> Mỗi lớp con chỉ có <strong>1</strong> lớp cha trực tiếp (single inheritance).</li>
+          <li><em>Specialization Lattice (Dàn):</em> Một lớp con có thể có <strong>nhiều</strong> lớp cha trực tiếp — gọi là <strong>Shared Subclass</strong> (multiple inheritance, vd: <code>STUDENT_ASSISTANT</code> kế thừa từ cả <code>EMPLOYEE</code> và <code>STUDENT</code>). Nếu cùng kế thừa một thuộc tính từ tổ tiên chung (như <code>PERSON</code>), chỉ kế thừa <strong>một lần</strong>.</li>
+        </ul>
+      </li>
+      <li><strong>Category / Union Type (Kiểu hợp — ký hiệu vòng tròn chữ <code>U</code> — Slide 38–47):</strong> Đại diện cho một tập con của <em>phép hợp</em> các lớp cha khác nhau (vd: <code>OWNER</code> là hợp của <code>PERSON</code>, <code>BANK</code>, <code>COMPANY</code>; <code>REGISTERED_VEHICLE</code> là hợp của <code>CAR</code>, <code>TRUCK</code>).
+        <ul>
+          <li>Có thể là <strong>Total</strong> (nét đôi: mọi thực thể ở mọi lớp cha đều nằm trong category) hoặc <strong>Partial</strong> (nét đơn: chỉ một số thực thể nằm trong category).</li>
+          <li>Điểm khác nhau cốt lõi với Shared Subclass: Thành viên của Category chỉ cần thuộc <strong>ít nhất 1</strong> lớp cha (phép hợp $\cup$) và <em>chỉ kế thừa có chọn lọc</em> thuộc tính/mối kết hợp của đúng lớp cha tương ứng với nó.</li>
+        </ul>
+      </li>
+      <li><strong>Lựa chọn thiết kế (Slide 49–51):</strong> Không nên lạm dụng tạo quá nhiều lớp con nếu chúng chỉ có rất ít thuộc tính riêng (có thể gộp thành thuộc tính phân loại). Nên hạn chế dùng Category / Union type nếu không thật sự cần thiết.</li>
+    </ul>
+
+    <h2 id="muc-3">3. Định nghĩa &amp; công thức hình thức (EER Formal Definitions — Slide 52–56)</h2>
+    <div class="formula-box">
+      <div class="formula-label">Quan hệ Lớp cha – Lớp con (Superclass / Subclass)</div>
+      $$S \subseteq C$$
+    </div>
+    <div class="formula-box">
+      <div class="formula-label">Ràng buộc chuyên biệt hóa $Z = \{S_1, S_2, \dots, S_n\}$ trên lớp cha $G$</div>
+      $$\text{Disjoint (d): } S_i \cap S_j = \emptyset \quad (\forall i \neq j)$$
+      $$\text{Total (nét đôi): } \bigcup_{i=1}^{n} S_i = G$$
+    </div>
+    <div class="formula-box">
+      <div class="formula-label">Category (Union Type) $T$ từ $n$ lớp cha $C_1, C_2, \dots, C_n$</div>
+      $$\text{Partial: } T \subseteq C_1 \cup C_2 \cup \dots \cup C_n$$
+      $$\text{Total: } T = C_1 \cup C_2 \cup \dots \cup C_n$$
+    </div>
+
+    <h2 id="muc-4">4. Bảng so sánh các khái niệm dễ nhầm</h2>
+
+    <h3>4.1. Strong Entity vs Weak Entity</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Tiêu chí</th><th>Strong (Regular) Entity</th><th>Weak Entity</th></tr></thead>
+        <tbody>
+          <tr><td>Khóa riêng</td><td>Có khóa chính riêng (gạch chân nét liền)</td><td>Không có khóa riêng; chỉ có partial key (gạch chân nét đứt)</td></tr>
+          <tr><td>Ký hiệu ERD</td><td>Hình chữ nhật nét đơn</td><td>Hình chữ nhật nét đôi + mối kết hợp định danh hình thoi nét đôi</td></tr>
+          <tr><td>Tham gia</td><td>Có thể Partial hoặc Total</td><td>Luôn <strong>Total participation</strong> vào identifying relationship</td></tr>
+          <tr><td>Định danh</td><td>Tự định danh bằng khóa riêng</td><td>PK = (PK thực thể chủ, Partial key của thực thể yếu)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.2. Ký pháp Chen vs <code>(min, max)</code> vs UML Class Diagram</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Tiêu chí</th><th>Chen truyền thống</th><th><code>(min, max)</code></th><th>UML Class Diagram</th></tr></thead>
+        <tbody>
+          <tr><td>Vị trí ghi bản số</td><td>Ghi ở <em>đầu đối diện</em> (như <code>1</code> bên DEPT, <code>N</code> bên EMP)</td><td>Ghi <em>ngay cạnh thực thể</em> đang xét số lần tham gia</td><td>Ghi ở <em>đầu đối diện</em> dạng <code>min..max</code> (<code>*</code> = nhiều)</td></tr>
+          <tr><td>Ràng buộc tham gia</td><td>Nét đơn (partial) / nét đôi (total)</td><td><code>min = 0</code> (partial) / <code>min &ge; 1</code> (total)</td><td><code>0..*</code> (partial) / <code>1..*</code> (total)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.3. Fan Trap vs Chasm Trap</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Tiêu chí</th><th>Fan Trap (Bẫy hình quạt)</th><th>Chasm Trap (Bẫy khe nứt)</th></tr></thead>
+        <tbody>
+          <tr><td>Dấu hiệu nhận diện</td><td>Hai hay nhiều quan hệ <code>1:N</code> tỏa ra từ cùng 1 thực thể (<code>N:1 — E — 1:N</code>)</td><td>Một chuỗi quan hệ có đoạn <code>partial participation</code> (<code>min = 0</code>)</td></tr>
+          <tr><td>Hậu quả</td><td>Đường đi giữa 2 thực thể ở 2 nhánh bị <strong>mơ hồ</strong> (không xác định chính xác)</td><td>Đường đi bị <strong>đứt gãy</strong> (một số thực thể không nối tới được)</td></tr>
+          <tr><td>Cách khắc phục</td><td>Tái cấu trúc lại hướng nối các mối kết hợp cho đúng thực tế</td><td>Bổ sung trực tiếp mối kết hợp bị thiếu giữa hai thực thể</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.4. Specialization vs Generalization</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Tiêu chí</th><th>Specialization (Chuyên biệt hóa)</th><th>Generalization (Tổng quát hóa)</th></tr></thead>
+        <tbody>
+          <tr><td>Hướng thiết kế</td><td>Từ trên xuống (Top-down)</td><td>Từ dưới lên (Bottom-up)</td></tr>
+          <tr><td>Ý nghĩa</td><td>Tách 1 lớp cha thành các lớp con dựa trên đặc điểm khác biệt</td><td>Gộp nhiều thực thể có thuộc tính chung thành 1 lớp cha</td></tr>
+          <tr><td>Ký hiệu trên EER</td><td>Cùng ký hiệu vòng tròn &amp; đường cong hướng về lớp con</td><td>Không phân biệt được chỉ bằng hình vẽ sau khi hoàn tất</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.5. Shared Subclass (Lattice) vs Category (Union Type)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Tiêu chí</th><th>Shared Subclass (Multiple Inheritance)</th><th>Category / Union Type (U)</th></tr></thead>
+        <tbody>
+          <tr><td>Biểu thức tập hợp</td><td>Là tập con của <strong>phép giao</strong>: $S \subseteq C_1 \cap C_2 \cap \dots$</td><td>Là tập con của <strong>phép hợp</strong>: $T \subseteq C_1 \cup C_2 \cup \dots$</td></tr>
+          <tr><td>Tư cách thành viên</td><td>Phải thuộc <strong>TẤT CẢ</strong> các lớp cha cùng lúc</td><td>Chỉ cần thuộc <strong>ÍT NHẤT 1</strong> lớp cha</td></tr>
+          <tr><td>Kế thừa</td><td>Kế thừa thuộc tính/quan hệ từ <strong>mọi</strong> lớp cha</td><td>Chỉ kế thừa có chọn lọc từ đúng lớp cha của thể hiện đó</td></tr>
+          <tr><td>Khóa của các lớp cha</td><td>Thường có cùng một kiểu khóa (tổ tiên chung)</td><td>Các lớp cha thường có <strong>kiểu khóa khác nhau</strong> (Person/Bank/Company)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="muc-5">5. Cú pháp SQL minh họa (T-SQL)</h2>
+    <h4>Ví dụ 1 — Hiện thực Thực thể yếu <code>DEPENDENT</code></h4>
+    <div class="code-block">
+      <div class="code-header"><span>T-SQL — Weak Entity</span><button class="copy-btn" type="button">Sao chép</button></div>
+      <pre><code>CREATE TABLE EMPLOYEE (
+    SSN   CHAR(9) PRIMARY KEY,
+    Fname VARCHAR(15) NOT NULL
+);
+
+CREATE TABLE DEPENDENT (
+    ESSN           CHAR(9) NOT NULL,
+    Dependent_name VARCHAR(15) NOT NULL,   -- Partial key
+    Sex            CHAR(1),
+    Relationship   VARCHAR(10),
+    PRIMARY KEY (ESSN, Dependent_name),
+    FOREIGN KEY (ESSN) REFERENCES EMPLOYEE(SSN)
+        ON DELETE CASCADE
+);</code></pre>
+    </div>
+    <p><strong>Giải thích:</strong> Vì <code>DEPENDENT</code> phụ thuộc tồn tại hoàn toàn vào <code>EMPLOYEE</code>, khóa chính là tổ hợp <code>(ESSN, Dependent_name)</code> và khóa ngoại dùng <code>ON DELETE CASCADE</code> để khi xóa nhân viên thì các thân nhân tương ứng cũng bị xóa.</p>
+
+    <h4>Ví dụ 2 — Ràng buộc ngữ nghĩa (Semantic Constraint) không vẽ được trên ERD</h4>
+    <div class="code-block">
+      <div class="code-header"><span>T-SQL — CHECK Constraint (Age &gt; 18)</span><button class="copy-btn" type="button">Sao chép</button></div>
+      <pre><code>ALTER TABLE EMPLOYEE
+ADD Bdate DATE,
+    CONSTRAINT CHK_EmpAge CHECK (Bdate &lt;= '2007-01-01');</code></pre>
+    </div>
+    <p><strong>Giải thích:</strong> Slide 74 nêu ràng buộc <em>"tuổi nhân viên &gt; 18"</em> không thể diễn tả trực tiếp trên ERD mà phải thực thi ở tầng CSDL (bằng <code>CHECK</code>/<code>TRIGGER</code>) hoặc ứng dụng.</p>
+
+    <h2 id="muc-6">6. Lỗi thường gặp</h2>
+    <ul>
+      <li><strong>Đọc ngược ký pháp <code>(min, max)</code> với Chen:</strong> Trong <code>(min, max)</code>, cặp số ghi <em>cạnh chính thực thể</em> thể hiện số lần thực thể đó tham gia mối kết hợp. Đừng đọc nhầm sang phía đối diện!</li>
+      <li><strong>Nhầm Fan Trap và Chasm Trap:</strong> <code>1:N</code> tỏa ra 2 bên gây mơ hồ là <em>Fan Trap</em>; đường đi bị đứt do <code>min = 0</code> (partial) là <em>Chasm Trap</em>.</li>
+      <li><strong>Quên Total participation của Weak Entity:</strong> Mọi thực thể yếu bắt buộc phải gắn với một thực thể chủ (nét đôi).</li>
+      <li><strong>Đặt thuộc tính của mối kết hợp 1:N ở phía 1:</strong> Sẽ gây đa trị! Phải đặt ở phía <strong>N</strong> (hoặc giữ trên mối kết hợp nếu là M:N).</li>
+      <li><strong>Nhầm Shared Subclass với Category (Union Type):</strong> Shared subclass = <em>GIAO</em> ($\cap$, phải thuộc mọi lớp cha); Category = <em>HỢP</em> ($\cup$, chỉ thuộc 1 trong các lớp cha).</li>
+    </ul>
+
+    <h2 id="muc-7">7. Mẹo ghi nhớ</h2>
+    <div class="note-box">
+      <div class="note-box-title">Quy tắc nhớ nhanh Chương 2</div>
+      <ul>
+        <li><strong>Oval ERD:</strong> Đơn = nét liền; Đa trị = <strong>nét đôi</strong>; Dẫn xuất = <strong>nét đứt</strong>; Khóa = <strong>gạch chân liền</strong>; Partial key = <strong>gạch chân đứt</strong>.</li>
+        <li><strong>Fan = Quạt = Mơ hồ (tỏa ra 2 nhánh 1:N).</strong> <strong>Chasm = Vực/Khe nứt = Đứt gãy (có <code>min = 0</code>).</strong></li>
+        <li><strong>Shared Subclass = AND (VÀ / $\cap$).</strong> <strong>Category U = OR (HOẶC / $\cup$).</strong></li>
+        <li><strong>4 tổ hợp EER:</strong> <code>d</code> (chữ cái: disjoint, tối đa 1) vs <code>o</code> (overlapping, có thể nhiều) × Nét đơn (partial, có thể 0) vs Nét đôi (total, ít nhất 1).</li>
+      </ul>
+    </div>
+
+    <h2 id="muc-8">8. Câu hỏi tự kiểm tra (8 câu)</h2>
+    <div class="qa-toolbar">
+      <span>Bấm mở từng câu để đối chiếu đáp án và lý do các đáp án khác sai.</span>
+      <button class="doc-btn" type="button" data-toggle-all-answers>Mở tất cả đáp án</button>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 1 (L.O.1.2). Trong mô hình ER, thuộc tính nào sau đây là ví dụ của <em>derived attribute</em> (thuộc tính dẫn xuất)?</div>
+      <ul class="qa-options">
+        <li>A. <code>Address</code> gồm (Street, City, State).</li>
+        <li>B. <code>PhoneNumbers</code> của một nhân viên có nhiều số điện thoại.</li>
+        <li>C. <code>Age</code> được tính từ <code>BirthDate</code> và ngày hiện tại.</li>
+        <li>D. <code>SSN</code> của mỗi nhân viên.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: C.</strong> Giá trị tính toán từ thuộc tính khác là derived attribute (oval nét đứt, slide 24).</p>
+        <ul>
+          <li>A sai: Đây là composite attribute (thuộc tính phức hợp).</li>
+          <li>B sai: Đây là multi-valued attribute (thuộc tính đa trị, oval nét đôi).</li>
+          <li>D sai: Đây là simple, single-valued, key attribute.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 2 (L.O.2.1). Một phòng ban có ít nhất 1 nhân viên và tối đa nhiều nhân viên; mỗi nhân viên bắt buộc làm việc cho đúng 1 phòng ban. Trong ký pháp <code>(min, max)</code>, cặp số ghi ngay cạnh <code>DEPARTMENT</code> và <code>EMPLOYEE</code> lần lượt là:</div>
+      <ul class="qa-options">
+        <li>A. <code>(1, 1)</code> cạnh DEPARTMENT và <code>(1, N)</code> cạnh EMPLOYEE.</li>
+        <li>B. <code>(1, N)</code> cạnh DEPARTMENT và <code>(1, 1)</code> cạnh EMPLOYEE.</li>
+        <li>C. <code>(0, N)</code> cạnh DEPARTMENT và <code>(0, 1)</code> cạnh EMPLOYEE.</li>
+        <li>D. <code>(1, N)</code> cạnh DEPARTMENT và <code>(0, 1)</code> cạnh EMPLOYEE.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B.</strong> Trong <code>(min, max)</code>, ghi sát mỗi thực thể số lần tối thiểu–tối đa thực thể đó tham gia: 1 DEPARTMENT có <code>(1, N)</code> nhân viên; 1 EMPLOYEE tham gia <code>(1, 1)</code> phòng ban.</p>
+        <ul>
+          <li>A sai: Bị ngược vị trí (đây là kiểu nhầm sang ký pháp Chen).</li>
+          <li>C, D sai: Dùng <code>min = 0</code> (partial), trái với đề bài nói "ít nhất 1" và "bắt buộc".</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 3 (L.O.2.1). Thuộc tính <code>StartDate</code> của mối kết hợp 1:N giữa <code>DEPARTMENT (1) — WORKS_FOR — (N) EMPLOYEE</code> (mỗi NV chỉ thuộc 1 phòng) có thể chuyển sang đâu?</div>
+      <ul class="qa-options">
+        <li>A. Chỉ có thể chuyển sang <code>EMPLOYEE</code> (phía N).</li>
+        <li>B. Chỉ có thể chuyển sang <code>DEPARTMENT</code> (phía 1).</li>
+        <li>C. Có thể chuyển sang bất kỳ phía nào.</li>
+        <li>D. Bắt buộc phải tách thành một bảng mới riêng.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: A.</strong> Theo slide 45, thuộc tính của mối kết hợp 1:N chỉ chuyển được sang phía N.</p>
+        <ul>
+          <li>B sai: Một phòng có N nhân viên với N ngày bắt đầu khác nhau nên không lưu đơn trị ở <code>DEPARTMENT</code> được.</li>
+          <li>C sai: Chỉ áp dụng cho mối kết hợp <code>1:1</code>.</li>
+          <li>D sai: Chỉ áp dụng cho mối kết hợp <code>M:N</code>.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 4 (L.O.2.1). Phát biểu nào ĐÚNG về thực thể yếu (weak entity type)?</div>
+      <ul class="qa-options">
+        <li>A. Thực thể yếu có khóa chính riêng được gạch chân nét liền.</li>
+        <li>B. Thực thể yếu có thể tham gia tùy chọn (partial participation) vào identifying relationship.</li>
+        <li>C. Thực thể yếu được định danh bằng sự kết hợp giữa khóa của thực thể chủ và partial key của nó.</li>
+        <li>D. Thực thể yếu không thể có thuộc tính nào khác ngoài partial key.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: C.</strong> Đúng định nghĩa tại slide 47.</p>
+        <ul>
+          <li>A sai: Nó không có khóa riêng; partial key gạch chân nét đứt.</li>
+          <li>B sai: Luôn có ràng buộc tham gia toàn bộ (total participation — nét đôi).</li>
+          <li>D sai: Vẫn có thể có các thuộc tính mô tả khác (vd: <code>Sex</code>, <code>BirthDate</code>, <code>Relationship</code>).</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 5 (L.O.2.1). Sơ đồ có dạng <code>BRANCH (1) — (0..N) STAFF (0..1) — (0..N) PROPERTY_FOR_RENT</code>. Một căn nhà <code>PA14</code> chưa được giao cho nhân viên nào nên không thể biết nó thuộc chi nhánh nào. Đây là bẫy kết nối gì?</div>
+      <ul class="qa-options">
+        <li>A. Fan Trap.</li>
+        <li>B. Chasm Trap.</li>
+        <li>C. Semantic Constraint Trap.</li>
+        <li>D. Specialization Trap.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B (Chasm Trap).</strong> Đường đi giữa <code>BRANCH</code> và <code>PROPERTY_FOR_RENT</code> bị đứt do có tham gia tùy chọn (<code>0..1</code> / <code>0..N</code>). Khắc phục bằng cách thêm mối kết hợp trực tiếp <code>BRANCH — PROPERTY_FOR_RENT</code> (slide 79–80).</p>
+        <ul>
+          <li>A sai: Fan trap là khi 2 mối kết hợp <code>1:N</code> tỏa ra từ cùng 1 thực thể gây mơ hồ (không phải đứt đường).</li>
+          <li>C, D sai: Không phải tên loại connection trap trong slide.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 6 (L.O.2.1). Trong EER, ràng buộc <strong>Disjoint, Total</strong> có nghĩa là:</div>
+      <ul class="qa-options">
+        <li>A. Mỗi thực thể ở lớp cha thuộc tối đa 1 lớp con, và có thể không thuộc lớp con nào.</li>
+        <li>B. Mỗi thực thể ở lớp cha thuộc <strong>đúng 1</strong> lớp con (ít nhất 1 và tối đa 1).</li>
+        <li>C. Mỗi thực thể ở lớp cha có thể thuộc nhiều lớp con cùng lúc, nhưng bắt buộc ít nhất 1.</li>
+        <li>D. Mỗi thực thể ở lớp cha có thể thuộc 0, 1 hoặc nhiều lớp con.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B.</strong> <em>Disjoint</em> $\Rightarrow$ tối đa 1; <em>Total</em> $\Rightarrow$ ít nhất 1. Kết hợp lại là <strong>đúng 1</strong>.</p>
+        <ul>
+          <li>A sai: Mô tả <em>Disjoint, Partial</em>.</li>
+          <li>C sai: Mô tả <em>Overlapping, Total</em>.</li>
+          <li>D sai: Mô tả <em>Overlapping, Partial</em>.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 7 (L.O.2.1). Trong CSDL đăng ký xe, chủ sở hữu <code>OWNER</code> có thể là <code>PERSON</code>, <code>BANK</code> hoặc <code>COMPANY</code>. Khái niệm EER nào mô tả <code>OWNER</code> chính xác nhất?</div>
+      <ul class="qa-options">
+        <li>A. Weak Entity Type.</li>
+        <li>B. Shared Subclass (Multiple Inheritance).</li>
+        <li>C. Category (Union Type).</li>
+        <li>D. Recursive Relationship.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: C (Category / Union Type).</strong> Đây đúng là ví dụ kinh điển ở slide 39–40: một thể hiện <code>OWNER</code> chỉ cần thuộc một trong ba lớp cha (phép hợp $\cup$), và 3 lớp cha có khóa khác nhau.</p>
+        <ul>
+          <li>A sai: <code>OWNER</code> không phụ thuộc tồn tại vào 1 thực thể chủ duy nhất.</li>
+          <li>B sai: Shared subclass yêu cầu thực thể phải đồng thời là Person VÀ Bank VÀ Company (vô lý).</li>
+          <li>D sai: Không phải mối kết hợp tự thân trên cùng 1 loại thực thể.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 8 (L.O.2.1). Nếu <code>STUDENT_ASSISTANT</code> đồng thời là <code>EMPLOYEE</code> và là <code>STUDENT</code> (cả hai đều là subclass của <code>PERSON</code>), phát biểu nào ĐÚNG?</div>
+      <ul class="qa-options">
+        <li>A. <code>STUDENT_ASSISTANT</code> là một Category (Union Type).</li>
+        <li>B. <code>STUDENT_ASSISTANT</code> là Shared Subclass trong một Specialization Lattice và chỉ kế thừa thuộc tính của <code>PERSON</code> một lần.</li>
+        <li>C. <code>STUDENT_ASSISTANT</code> không được phép kế thừa mối kết hợp từ <code>STUDENT</code>.</li>
+        <li>D. <code>STUDENT_ASSISTANT</code> phải tự định nghĩa lại thuộc tính khóa <code>SSN</code> khác hoàn toàn với <code>PERSON</code>.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B.</strong> Đúng ví dụ <code>UNIVERSITY</code> lattice tại slide 34–35.</p>
+        <ul>
+          <li>A sai: Shared subclass thuộc phép giao (vừa là EMPLOYEE vừa là STUDENT), không phải Union type.</li>
+          <li>C sai: Lớp con kế thừa tất cả thuộc tính và mối kết hợp của mọi lớp cha.</li>
+          <li>D sai: Nó kế thừa trực tiếp khóa từ tổ tiên chung <code>PERSON</code>.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <h2 id="muc-9">9. Checklist ôn tập Chương 2</h2>
+    <div class="checklist-status" data-checklist-status>Đã hoàn thành: 0 / 10 (0%)</div>
+    <div class="checklist">
+      <label class="checklist-item"><input type="checkbox" id="c2-1"><span>Phân biệt 6 loại thuộc tính (simple, composite, single-valued, multi-valued, stored, derived) và 3 nghĩa của NULL.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c2-2"><span>Đọc đúng ký pháp ERD chuẩn Chen: thực thể mạnh/yếu, mối kết hợp, thuộc tính, khóa, partial key.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c2-3"><span>Phân biệt cardinality ratio (1:1, 1:N, M:N), participation (total/partial) và vai trò trong quan hệ đệ quy.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c2-4"><span>Thuộc quy tắc chuyển thuộc tính của mối kết hợp 1:1, 1:N, M:N.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c2-5"><span>Chuyển đổi thành thạo giữa ký pháp Chen, <code>(min, max)</code> và UML Class Diagram.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c2-6"><span>Nhận diện và khắc phục được Fan Trap và Chasm Trap.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c2-7"><span>Phân biệt Specialization vs Generalization; Predicate/Attribute/User-defined subclass.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c2-8"><span>Hiểu rõ 4 tổ hợp (Disjoint/Overlapping) × (Total/Partial).</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c2-9"><span>Phân biệt Hierarchy vs Lattice (Shared Subclass) và nguyên tắc kế thừa 1 lần từ tổ tiên chung.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c2-10"><span>Phân biệt rạch ròi Shared Subclass (giao) với Category / Union Type (hợp).</span></label>
+    </div>
+
+    <div class="doc-pager">
+      <a class="doc-btn" href="chuong_1.html">&larr; Chương 1</a>
+      <a class="doc-btn" href="chuong_3.html">Chương 3 (Quan hệ &amp; Đại số quan hệ) &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="doc-footer">CSDL HK261 — Chương 2 / 7</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>

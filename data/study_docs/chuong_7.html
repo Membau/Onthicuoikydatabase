@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Chương 7: Bảo mật Cơ sở dữ liệu — CSDL HK261</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page-id="chuong_7">
+  <nav class="doc-nav" aria-label="Điều hướng chương">
+    <div class="doc-nav-group"><a href="index.html">Mục lục chính</a></div>
+    <div class="doc-nav-group">
+      <a href="chuong_1.html">Ch 1</a>
+      <a href="chuong_2.html">Ch 2</a>
+      <a href="chuong_3.html">Ch 3</a>
+      <a href="chuong_4.html">Ch 4</a>
+      <a href="chuong_5.html">Ch 5</a>
+      <a href="chuong_6.html">Ch 6</a>
+      <a href="chuong_7.html">Ch 7</a>
+      <a href="tong_hop_cheat_sheet.html">Tổng hợp</a>
+    </div>
+  </nav>
+
+  <main class="doc-sheet">
+    <header class="doc-header">
+      <div class="doc-kicker">Chương 7 — Nguồn: 7_DatabaseSecurity.pdf (82 slide)</div>
+      <h1>Bảo mật Cơ sở dữ liệu (Database Security)</h1>
+      <p class="doc-meta">Trọng số đề thi HK261: L.O.3.3 Database Security = 4 / 50 câu (0.8 điểm)</p>
+    </header>
+
+    <div class="doc-toc">
+      <div class="doc-toc-title">Nội dung chương</div>
+      <ol>
+        <li><a href="#muc-1">Mục tiêu chương</a></li>
+        <li><a href="#muc-2">Tóm tắt lý thuyết (100% nội dung slide)</a></li>
+        <li><a href="#muc-3">Định nghĩa &amp; công thức quan trọng (Bell-LaPadula &amp; 3DES)</a></li>
+        <li><a href="#muc-4">Bảng so sánh (Auth, DAC vs MAC vs RBAC, Mã hóa)</a></li>
+        <li><a href="#muc-5">Ví dụ SQL phân quyền DAC &amp; RBAC</a></li>
+        <li><a href="#muc-6">Lỗi thường gặp</a></li>
+        <li><a href="#muc-7">Mẹo ghi nhớ</a></li>
+        <li><a href="#muc-8">Câu hỏi tự kiểm tra (8 câu)</a></li>
+        <li><a href="#muc-9">Checklist ôn tập</a></li>
+      </ol>
+    </div>
+
+    <h2 id="muc-1">1. Mục tiêu chương</h2>
+    <ul>
+      <li>Nắm vững 3 khái niệm (Authentication, Authorization, Access Control), bộ ba mục tiêu <strong>C.I.A</strong>, 4 biện pháp đối phó, vai trò DBA và Audit Trail.</li>
+      <li>Hiểu và vận dụng mô hình <strong>DAC</strong> (Account/Relation level, Access Matrix, View, <code>GRANT/REVOKE</code>, thu hồi dây chuyền, lỗ hổng Trojan Horse).</li>
+      <li>Nắm chắc mô hình <strong>MAC / Bell-LaPadula</strong> (No Read-Up, No Write-Down), Multilevel Relation, Entity Integrity và <strong>Polyinstantiation</strong>.</li>
+      <li>Hiểu <strong>RBAC</strong> (Roles, Hierarchy, Temporal constraints), <strong>Mã hóa đối xứng (DES, 3DES, AES)</strong> vs <strong>Bất đối xứng (RSA, DSA)</strong>, <strong>PKI/CA</strong>, <strong>Digital Signature</strong> và <strong>Digital Certificate</strong>.</li>
+    </ul>
+
+    <h2 id="muc-2">2. Tóm tắt lý thuyết</h2>
+
+    <h3>2.1. Tổng quan bảo mật CSDL (Slide 4–20)</h3>
+    <ul>
+      <li><strong>4 nhóm vấn đề bảo mật:</strong> Legal &amp; ethical, Policy, System-related, Multiple security levels.</li>
+      <li><strong>3 khái niệm nền tảng (Slide 5):</strong>
+        <ol>
+          <li><strong>Authentication (Xác thực):</strong> Xác minh người dùng có đúng là người họ tự nhận không (tài khoản/mật khẩu).</li>
+          <li><strong>Authorization (Ủy quyền):</strong> Cấp quyền/đặc quyền cho chủ thể truy cập hợp pháp vào hệ thống hoặc đối tượng.</li>
+          <li><strong>Access Control (Kiểm soát truy cập):</strong> Cơ chế của DBMS nhằm hạn chế truy cập vào CSDL nói chung.</li>
+        </ol>
+      </li>
+      <li><strong>Bộ ba mục tiêu C.I.A (Slide 9–10):</strong>
+        <ul>
+          <li><strong>Confidentiality (Bảo mật / Bí mật):</strong> Chỉ người được ủy quyền mới xem được thông tin.</li>
+          <li><strong>Integrity (Toàn vẹn):</strong> Dữ liệu chính xác, nhất quán, không bị sửa đổi trái phép.</li>
+          <li><strong>Availability (Sẵn sàng):</strong> Hệ thống luôn sẵn sàng phục vụ người dùng hợp lệ, chống tấn công gây ngừng hoạt động.</li>
+        </ul>
+      </li>
+      <li><strong>4 biện pháp đối phó (Countermeasures — Slide 9, 12–15):</strong>
+        <ol>
+          <li><strong>Access control:</strong> Tạo tài khoản/mật khẩu kiểm soát đăng nhập.</li>
+          <li><strong>Inference control:</strong> Bảo vệ CSDL thống kê (statistical DB), ngăn suy luận ra dữ liệu cá nhân nhạy cảm từ các truy vấn tổng hợp.</li>
+          <li><strong>Flow control:</strong> Ngăn thông tin chảy trái phép tới người không có quyền qua các kênh ẩn (<strong>covert channels</strong>).</li>
+          <li><strong>Encryption (Mã hóa):</strong> Bảo vệ dữ liệu nhạy cảm khi lưu trữ hoặc truyền qua mạng.</li>
+        </ol>
+      </li>
+      <li><strong>4 quyền superuser của DBA (Slide 17):</strong> (1) Account creation <em>(access control)</em>; (2) Privilege granting &amp; (3) Privilege revocation <em>(discretionary)</em>; (4) Security level assignment <em>(mandatory)</em>.</li>
+      <li><strong>System Log, Database Audit &amp; Audit Trail (Slide 19–20):</strong> Nhật ký hệ thống ghi lại mọi thao tác và user thực hiện. Khi nghi ngờ bị xâm nhập, DBA tiến hành <strong>database audit</strong> (kiểm toán CSDL). Log phục vụ chính cho mục đích bảo mật gọi là <strong>audit trail</strong>.</li>
+    </ul>
+
+    <h3>2.2. Discretionary Access Control — DAC (Slide 22–45)</h3>
+    <ul>
+      <li>Người dùng/chủ sở hữu (owner) quyết định ai được truy cập đối tượng của mình và với quyền gì. Thực thi bằng <code>GRANT</code> / <code>REVOKE</code>.</li>
+      <li><strong>2 mức quyền (Slide 23–26):</strong>
+        <ul>
+          <li><strong>Account level:</strong> Quyền độc lập với từng bảng (<code>CREATE SCHEMA</code>, <code>CREATE TABLE</code>, <code>CREATE VIEW</code>, <code>ALTER</code>, <code>DROP</code>, <code>MODIFY</code>, <code>SELECT</code>).</li>
+          <li><strong>Relation level:</strong> Quyền trên từng bảng/view cụ thể: <code>SELECT</code>, <code>REFERENCES</code> (tạo FK ràng buộc, giới hạn được theo cột), <code>MODIFY</code> (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> — trong đó <code>INSERT</code> và <code>UPDATE</code> có thể giới hạn theo <em>từng cột</em>). Muốn tạo view phải có quyền <code>SELECT</code> trên mọi bảng nền.</li>
+        </ul>
+      </li>
+      <li><strong>Access Matrix Model (Slide 27–28):</strong> Ma trận $M(i, j)$ với hàng = <em>Subjects</em> (users/roles, SQL Server: <code>sys.database_principals</code>), cột = <em>Objects</em> (tables/views/schemas, <code>sys.objects, sys.schemas</code>), ô = <em>Access Rights</em> (<code>sys.database_permissions</code>).</li>
+      <li><strong>Views &amp; <code>WITH GRANT OPTION</code> (Slide 30–41):</strong> Dùng View để giới hạn cột/dòng khi cấp quyền <code>SELECT</code>. Nếu cấp kèm <code>WITH GRANT OPTION</code>, người nhận có thể truyền tiếp quyền; khi chủ sở hữu <code>REVOKE</code>, mọi quyền truyền tiếp đều bị <strong>thu hồi dây chuyền</strong>. Có thể kiểm soát <em>horizontal propagation</em> (giới hạn số người nhận) và <em>vertical propagation</em> (giới hạn độ sâu truyền quyền).</li>
+      <li><strong>Nhược điểm cố hữu của DAC — Trojan Horse (Slide 42–45):</strong> DAC không kiểm soát dòng chảy dữ liệu sau khi đọc. Một chương trình độc hại (<strong>Trojan Horse</strong>) chạy dưới quyền người có quyền đọc file bí mật $Y$ có thể lén sao chép nội dung $Y$ sang file $X$ mà kẻ tấn công đọc được!</li>
+    </ul>
+
+    <h3>2.3. Mandatory Access Control — MAC &amp; Bell-LaPadula (Slide 47–61)</h3>
+    <ul>
+      <li>Phân quyền cứng dựa trên <strong>clearance level</strong> của chủ thể (subject) và <strong>sensitivity level</strong> của đối tượng (object). 4 mức chuẩn: <strong>Top Secret ($TS$) &ge; Secret ($S$) &ge; Confidential ($C$) &ge; Unclassified ($U$)</strong>.</li>
+      <li><strong>2 quy tắc Bell-LaPadula:</strong>
+        <ol>
+          <li><strong>Simple Security Property (No Read-Up):</strong> Chủ thể $S$ chỉ được <strong>đọc</strong> đối tượng $O$ khi $\text{class}(S) \ge \text{class}(O)$.</li>
+          <li><strong>Star (`*`) Property (No Write-Down):</strong> Chủ thể $S$ chỉ được <strong>ghi</strong> đối tượng $O$ khi $\text{class}(S) \le \text{class}(O)$. <em>Mục đích:</em> Chống Trojan Horse rò rỉ dữ liệu bí mật xuống cấp thấp hơn!</li>
+        </ol>
+      </li>
+      <li><strong>Multilevel Relation (Slide 52–59):</strong> Gắn nhãn phân loại $C_i$ cho từng thuộc tính và nhãn $TC$ (mức cao nhất trong các $C_i$) cho cả bộ: $R(A_1, C_1, A_2, C_2, \dots, A_n, C_n, TC)$.
+        <ul>
+          <li><strong>Apparent key:</strong> Tập thuộc tính đóng vai trò khóa chính ở bảng thường.</li>
+          <li><strong>Entity integrity trong multilevel relation:</strong> Mọi thuộc tính thuộc apparent key không được NULL và phải có <em>cùng mức nhãn bảo mật</em> trong 1 bộ; mọi thuộc tính khác phải có mức nhãn $\ge$ mức nhãn của apparent key.</li>
+          <li><strong>Polyinstantiation (Đa thể hiện):</strong> Cho phép nhiều bộ có <em>cùng giá trị apparent key</em> nhưng khác giá trị thuộc tính ở các mức bảo mật khác nhau (vd slide 58–59: người mức $C$ sửa đánh giá của <code>Smith</code> từ ẩn sang <code>'Excellent'</code> sẽ sinh thêm 1 dòng mức $C$ để không tiết lộ sự tồn tại của dòng mức $S$!).</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>2.4. Role-Based Access Control — RBAC (Slide 63–65)</h3>
+    <ul>
+      <li>Quyền (permissions) được gán cho <strong>vai trò (roles)</strong>, còn người dùng được gán vào các vai trò phù hợp. Dùng <code>CREATE ROLE</code>, <code>DESTROY ROLE</code>, và <code>GRANT/REVOKE</code>.</li>
+      <li>Hỗ trợ <strong>Role Hierarchy</strong> (phản ánh sơ đồ quyền hạn tổ chức) và <strong>Temporal Constraints</strong> (giới hạn thời gian/thời lượng kích hoạt vai trò). Rất phù hợp với hệ thống doanh nghiệp lớn và ứng dụng Web.</li>
+    </ul>
+
+    <h3>2.5. Encryption &amp; PKI (Slide 67–80)</h3>
+    <ul>
+      <li><strong>Plaintext</strong> (văn bản rõ) &rarr; Mã hóa (Encryption) &rarr; <strong>Ciphertext</strong> (văn bản mã) &rarr; Giải mã (Decryption) &rarr; Plaintext.</li>
+      <li><strong>Symmetric Cryptography (Mã hóa đối xứng / khóa bí mật — $K_E = K_D$):</strong> Nhanh hơn nhưng kém linh hoạt về trao đổi khóa so với bất đối xứng.
+        <ul>
+          <li><strong>DES:</strong> Khối 64-bit, khóa <strong>56-bit</strong> (dễ bị vét cạn brute-force).</li>
+          <li><strong>Triple DES (3DES):</strong> Chạy DES 3 lần (dùng 2 hoặc 3 khóa khác nhau).</li>
+          <li><strong>AES (Rijndael):</strong> Tiêu chuẩn thay thế DES (chọn năm 2000), kích thước khối và khóa có thể chọn độc lập <strong>128, 192 hoặc 256 bit</strong>.</li>
+        </ul>
+      </li>
+      <li><strong>Asymmetric Cryptography (Mã hóa bất đối xứng / khóa công khai — $K_E \neq K_D$):</strong> Ví dụ <strong>RSA</strong> (Rivest–Shamir–Adleman), <strong>DSA</strong>.
+        <ul>
+          <li><strong>Public key (Khóa công khai):</strong> Dùng để <strong>mã hóa</strong> (trong gửi tin mật).</li>
+          <li><strong>Private key (Khóa bí mật):</strong> Dùng để <strong>giải mã</strong>. Chi phí tính toán cao hơn mã hóa đối xứng.</li>
+        </ul>
+      </li>
+      <li><strong>PKI (Public Key Infrastructure) &amp; CA (Certificate Authority):</strong> Hạ tầng quản lý và xác thực khóa công khai qua tổ chức chứng thực CA.</li>
+      <li><strong>Digital Signature (Chữ ký số — Slide 77–78):</strong> Dùng kỹ thuật khóa công khai để xác thực nguồn gốc thông điệp (không thể giả mạo) và chống chối bỏ; mỗi lần ký phải khác nhau (kết hợp nội dung thông điệp + <em>timestamp</em>).</li>
+      <li><strong>Digital Certificate (Chứng chỉ số — Slide 79–80):</strong> Giống "hộ chiếu số" đảm bảo bạn đang dùng đúng public key của đúng người. Gồm <strong>3 thành phần</strong>: (1) Public key; (2) Thông tin định danh (name, ID); (3) Một hoặc nhiều chữ ký số (digital signatures).</li>
+    </ul>
+
+    <h2 id="muc-3">3. Định nghĩa &amp; công thức quan trọng</h2>
+    <div class="formula-box">
+      <div class="formula-label">Mô hình Bell-LaPadula (MAC) với $TS \ge S \ge C \ge U$</div>
+      $$\text{Simple Security (No Read-Up): } \quad \text{Read}(S, O) \iff \text{class}(S) \ge \text{class}(O)$$
+      $$\text{Star Property (No Write-Down): } \quad \text{Write}(S, O) \iff \text{class}(S) \le \text{class}(O)$$
+    </div>
+    <div class="formula-box">
+      <div class="formula-label">Triple DES (2 khóa $k_1, k_2$ — Slide 71)</div>
+      $$c \leftarrow \mathcal{E}_{k_1}\!\left(\mathcal{D}_{k_2}\!\left(\mathcal{E}_{k_1}(m)\right)\right), \qquad m \leftarrow \mathcal{D}_{k_1}\!\left(\mathcal{E}_{k_2}\!\left(\mathcal{D}_{k_1}(c)\right)\right)$$
+      <p style="margin:6px 0 0; font-size:0.86rem;">Tương thích ngược với DES thường khi $k_1 = k_2$.</p>
+    </div>
+
+    <h2 id="muc-4">4. Bảng so sánh</h2>
+    <h3>4.1. DAC vs MAC vs RBAC</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Tiêu chí</th><th>DAC</th><th>MAC</th><th>RBAC</th></tr></thead>
+        <tbody>
+          <tr><td>Cơ sở cấp quyền</td><td>Chủ sở hữu tự cấp (<code>GRANT/REVOKE</code>)</td><td>Nhãn clearance / sensitivity cứng</td><td>Vai trò công việc (Roles)</td></tr>
+          <tr><td>Độ linh hoạt</td><td>Rất cao</td><td>Cứng nhắc (rigid)</td><td>Cao, dễ quản trị quy mô lớn</td></tr>
+          <tr><td>Chống Trojan Horse</td><td><strong>Kém (dễ bị rò rỉ)</strong></td><td><strong>Rất tốt (nhờ No Write-Down)</strong></td><td>Tốt hơn DAC ở quản trị</td></tr>
+          <tr><td>Phù hợp với</td><td>Hệ thống đa dạng thông thường</td><td>Quân sự, chính phủ, bảo mật tuyệt đối</td><td>Doanh nghiệp lớn, ứng dụng Web</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.2. Mã hóa đối xứng (Symmetric) vs Bất đối xứng (Asymmetric)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Tiêu chí</th><th>Symmetric (DES, 3DES, AES)</th><th>Asymmetric (RSA, DSA)</th></tr></thead>
+        <tbody>
+          <tr><td>Số lượng khóa</td><td>1 khóa dùng chung ($K_E = K_D$)</td><td>2 khóa khác nhau ($K_E \neq K_D$): Public &amp; Private</td></tr>
+          <tr><td>Tốc độ</td><td>Nhanh</td><td>Chậm hơn (chi phí tính toán cao)</td></tr>
+          <tr><td>Bảo mật trao đổi khóa</td><td>Kém hơn (phải gửi khóa bí mật an toàn)</td><td>Cao hơn (công khai Public key qua PKI/CA)</td></tr>
+          <tr><td>Kích thước khóa tiêu biểu</td><td>DES: 56-bit; AES: 128/192/256-bit</td><td>Thường lớn hơn nhiều để tương đương độ an toàn</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="muc-5">5. Ví dụ SQL phân quyền DAC &amp; RBAC (T-SQL)</h2>
+    <div class="code-block">
+      <div class="code-header"><span>T-SQL — DAC (View, Column-level, WITH GRANT OPTION)</span><button class="copy-btn" type="button">Sao chép</button></div>
+      <pre><code>-- Tạo View để giới hạn cả cột lẫn dòng cho quyền SELECT
+CREATE VIEW A3_EMPLOYEE AS
+SELECT Fname, Bdate, Address
+FROM EMPLOYEE
+WHERE Dno = 5;
+
+GRANT SELECT ON A3_EMPLOYEE TO A3 WITH GRANT OPTION;
+
+-- Giới hạn quyền UPDATE ở mức cột
+GRANT UPDATE ON EMPLOYEE (Salary) TO A4;</code></pre>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>T-SQL — RBAC (Tạo Role &amp; gán quyền)</span><button class="copy-btn" type="button">Sao chép</button></div>
+      <pre><code>CREATE ROLE HR_Reader;
+GRANT SELECT ON EMPLOYEE TO HR_Reader;
+ALTER ROLE HR_Reader ADD MEMBER user_lan;</code></pre>
+    </div>
+
+    <h2 id="muc-6">6. Lỗi thường gặp</h2>
+    <ul>
+      <li><strong>Nhầm ngược Bell-LaPadula:</strong> Nghĩ người mức cao (<code>TS</code>) được phép <em>ghi xuống</em> mức thấp (<code>U</code>) &rarr; <strong>SAI!</strong> Như vậy sẽ rò rỉ bí mật quốc gia (chống lại bởi <em>No Write-Down</em>: chỉ được ghi lên/ngang).</li>
+      <li><strong>Nhầm Authentication với Authorization:</strong> Đăng nhập đúng mật khẩu là <em>Authentication</em>; được phép sửa bảng điểm hay không là <em>Authorization</em>.</li>
+      <li><strong>Quên nguyên nhân sinh Polyinstantiation:</strong> Do cho phép 2 dòng trùng <em>apparent key</em> ở 2 nhãn bảo mật khác nhau để không làm lộ dữ liệu mức cao.</li>
+      <li><strong>Nhầm công dụng Public Key vs Private Key trong gửi tin mật:</strong> Người gửi mã hóa bằng <strong>Public Key của người nhận</strong>; chỉ người nhận giải mã được bằng <strong>Private Key của chính họ</strong>.</li>
+      <li><strong>Nghĩ <code>SELECT</code> hay <code>DELETE</code> có thể cấp theo cột trực tiếp như <code>UPDATE</code>:</strong> Theo slide 41, chỉ <code>INSERT</code> và <code>UPDATE</code> (và <code>REFERENCES</code>) hỗ trợ cấp theo cột; muốn giới hạn cột cho <code>SELECT</code> phải dùng <strong>View</strong>.</li>
+    </ul>
+
+    <h2 id="muc-7">7. Mẹo ghi nhớ</h2>
+    <div class="note-box">
+      <div class="note-box-title">Quy tắc nhớ nhanh Chương 7</div>
+      <ul>
+        <li><strong>Bell-LaPadula:</strong> <em>"ĐỌC XUỐNG (hoặc ngang), GHI LÊN (hoặc ngang)"</em> — No Read-Up, No Write-Down.</li>
+        <li><strong>C.I.A:</strong> Bí mật (<strong>C</strong>) — Toàn vẹn (<strong>I</strong>) — Sẵn sàng (<strong>A</strong>).</li>
+        <li><strong>RSA bảo mật tin nhắn:</strong> <em>"Public khóa, Private mở"</em>.</li>
+        <li><strong>Chứng chỉ số (3 thành phần):</strong> Public key + Info (tên/ID) + Digital signature.</li>
+      </ul>
+    </div>
+
+    <h2 id="muc-8">8. Câu hỏi tự kiểm tra (8 câu)</h2>
+    <div class="qa-toolbar">
+      <span>Bấm mở từng câu để đối chiếu đáp án và lý do các đáp án khác sai.</span>
+      <button class="doc-btn" type="button" data-toggle-all-answers>Mở tất cả đáp án</button>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 1 (L.O.3.3). Biện pháp bảo vệ CSDL thống kê nhằm ngăn chặn người dùng suy diễn ra thông tin cá nhân từ các truy vấn tổng hợp (như SUM, COUNT) gọi là:</div>
+      <ul class="qa-options">
+        <li>A. Access control.</li>
+        <li>B. Inference control.</li>
+        <li>C. Flow control.</li>
+        <li>D. Encryption.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B (Inference control).</strong> Đúng định nghĩa tại slide 13.</p>
+        <ul>
+          <li>A sai: Access control kiểm soát đăng nhập và quyền truy cập toàn cục.</li>
+          <li>C sai: Flow control ngăn thông tin chảy qua covert channels.</li>
+          <li>D sai: Encryption mã hóa dữ liệu nhạy cảm.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 2 (L.O.3.3). Trong mô hình Bell-LaPadula ($TS \ge S \ge C \ge U$), một người dùng có mức <strong>Confidential ($C$)</strong> được phép thực hiện thao tác nào?</div>
+      <ul class="qa-options">
+        <li>A. Đọc đối tượng mức $S$ và ghi đối tượng mức $U$.</li>
+        <li>B. Đọc đối tượng mức $U$ hoặc $C$; ghi đối tượng mức $C$, $S$ hoặc $TS$.</li>
+        <li>C. Đọc đối tượng mức $C$, $S$, $TS$; ghi đối tượng mức $U$ hoặc $C$.</li>
+        <li>D. Chỉ đọc và ghi đối tượng mức $C$.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B.</strong> No Read-Up ($\text{class}(S) \ge \text{class}(O)$) &rarr; đọc $U, C$. No Write-Down ($\text{class}(S) \le \text{class}(O)$) &rarr; ghi $C, S, TS$.</p>
+        <ul>
+          <li>A, C sai: Vi phạm cả 2 nguyên tắc Bell-LaPadula.</li>
+          <li>D sai: Bỏ sót các mức hợp lệ khác (đọc xuống $U$, ghi lên $S, TS$).</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 3 (L.O.3.3). Vì sao mô hình <strong>DAC</strong> dễ bị tấn công bởi <strong>Trojan Horse</strong>?</div>
+      <ul class="qa-options">
+        <li>A. Vì DAC không hỗ trợ lệnh <code>GRANT</code>.</li>
+        <li>B. Vì DAC cho phép chủ thể sao chép dữ liệu từ đối tượng được phép đọc sang một đối tượng khác không kiểm soát dòng chảy thông tin.</li>
+        <li>C. Vì DAC không dùng mật khẩu đăng nhập.</li>
+        <li>D. Vì DAC bắt buộc mọi bảng phải có polyinstantiation.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B.</strong> Đúng theo slide 42–45.</p>
+        <ul>
+          <li>A, C sai: DAC thực thi chính bằng <code>GRANT/REVOKE</code> và tài khoản/mật khẩu.</li>
+          <li>D sai: Polyinstantiation là khái niệm của <em>MAC</em>.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 4 (L.O.3.3). Trong Multilevel Relation (MAC), hiện tượng nhiều bộ dữ liệu có <strong>cùng apparent key</strong> nhưng mang giá trị khác nhau cho người dùng ở các mức bảo mật khác nhau gọi là:</div>
+      <ul class="qa-options">
+        <li>A. Covert channel.</li>
+        <li>B. Polyinstantiation.</li>
+        <li>C. Audit trail.</li>
+        <li>D. Role hierarchy.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B (Polyinstantiation).</strong> Đúng định nghĩa slide 57–59.</p>
+        <ul>
+          <li>A, C, D sai: Là các khái niệm khác (kênh ẩn, nhật ký kiểm toán, phân cấp vai trò RBAC).</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 5 (L.O.3.3). Trong SQL (DAC), cặp quyền nào có thể được cấp giới hạn theo <strong>từng thuộc tính (cột) cụ thể</strong> của bảng?</div>
+      <ul class="qa-options">
+        <li>A. <code>SELECT</code> và <code>DELETE</code>.</li>
+        <li>B. <code>INSERT</code> và <code>UPDATE</code> (cùng <code>REFERENCES</code>).</li>
+        <li>C. Chỉ duy nhất <code>DELETE</code>.</li>
+        <li>D. Không quyền nào hỗ trợ mức cột.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B.</strong> Đúng theo slide 25, 26 và 41 (<code>GRANT UPDATE ON EMPLOYEE (SALARY) TO A4;</code>). Để giới hạn cột cho <code>SELECT</code> ta dùng <code>VIEW</code>.</p>
+        <ul>
+          <li>A, C, D sai: Trái đặc tả SQL trong slide.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 6 (L.O.3.3). Phát biểu nào ĐÚNG về <strong>AES (Rijndael)</strong> so với <strong>DES</strong>?</div>
+      <ul class="qa-options">
+        <li>A. AES là thuật toán mã hóa bất đối xứng.</li>
+        <li>B. DES dùng khóa 256-bit còn AES chỉ dùng khóa 56-bit.</li>
+        <li>C. AES là mã hóa đối xứng thay thế DES, hỗ trợ kích thước khóa và khối 128, 192 hoặc 256 bit.</li>
+        <li>D. AES chậm hơn RSA rất nhiều.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: C.</strong> Theo slide 71–72.</p>
+        <ul>
+          <li>A sai: AES là đối xứng (symmetric).</li>
+          <li>B sai: Ngược! DES dùng khóa 56-bit (khối 64-bit).</li>
+          <li>D sai: Mã hóa đối xứng (AES) nhanh hơn bất đối xứng (RSA).</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 7 (L.O.3.3). Alice muốn gửi một thông điệp bí mật cho Bob bằng mã hóa bất đối xứng <strong>RSA</strong>. Alice sẽ mã hóa thông điệp bằng khóa nào?</div>
+      <ul class="qa-options">
+        <li>A. Private key của Bob.</li>
+        <li>B. Public key của Bob.</li>
+        <li>C. Public key của Alice.</li>
+        <li>D. Khóa đối xứng DES của Alice không gửi cho Bob.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B (Public key của Bob).</strong> Sau đó chỉ duy nhất Bob có Private key của chính mình để giải mã (slide 73–74).</p>
+        <ul>
+          <li>A sai: Alice không có Private key của Bob.</li>
+          <li>C sai: Nếu mã hóa bằng Public key của Alice thì chính Alice cũng không cho Bob giải mã được bằng Private key của Bob.</li>
+          <li>D sai: Bob sẽ không có khóa để giải mã.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 8 (L.O.3.3). Ba thành phần chính của một <strong>Digital Certificate (Chứng chỉ số)</strong> là:</div>
+      <ul class="qa-options">
+        <li>A. Private key, mật khẩu người dùng, audit trail.</li>
+        <li>B. Public key, thông tin định danh (name, ID), một hoặc nhiều chữ ký số.</li>
+        <li>C. Khóa DES, địa chỉ IP, timestamp.</li>
+        <li>D. Username, Role hierarchy, apparent key.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B.</strong> Đúng theo slide 80.</p>
+        <ul>
+          <li>A, C, D sai: Chứng chỉ số tuyệt đối không bao giờ chứa Private key hay mật khẩu người dùng.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <h2 id="muc-9">9. Checklist ôn tập Chương 7</h2>
+    <div class="checklist-status" data-checklist-status>Đã hoàn thành: 0 / 10 (0%)</div>
+    <div class="checklist">
+      <label class="checklist-item"><input type="checkbox" id="c7-1"><span>Phân biệt Authentication, Authorization, Access Control và bộ ba C.I.A.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c7-2"><span>Thuộc 4 countermeasures (Access/Inference/Flow control &amp; covert channel/Encryption) và Audit Trail.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c7-3"><span>Phân biệt Account-level vs Relation-level privileges và mô hình Access Matrix (kèm catalog views SQL Server).</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c7-4"><span>Nắm cơ chế View, <code>GRANT</code>, <code>REVOKE</code>, <code>WITH GRANT OPTION</code>, thu hồi dây chuyền và cấp quyền theo cột.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c7-5"><span>Giải thích được lỗ hổng Trojan Horse của DAC.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c7-6"><span>Thuộc 2 quy tắc Bell-LaPadula (Simple Security = No Read-Up; Star = No Write-Down).</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c7-7"><span>Hiểu Multilevel Relation, Entity Integrity trong MAC và Polyinstantiation.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c7-8"><span>Hiểu RBAC (Role, Role hierarchy, Temporal constraints) và so sánh DAC vs MAC vs RBAC.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c7-9"><span>Phân biệt mã hóa đối xứng (DES 56-bit, 3DES, AES 128/192/256) vs bất đối xứng (RSA, DSA).</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c7-10"><span>Hiểu PKI/CA, Digital Signature (kèm timestamp) và 3 thành phần của Digital Certificate.</span></label>
+    </div>
+
+    <div class="doc-pager">
+      <a class="doc-btn" href="chuong_6.html">&larr; Chương 6</a>
+      <a class="doc-btn" href="tong_hop_cheat_sheet.html">Tổng hợp &amp; Cheat Sheet &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="doc-footer">CSDL HK261 — Chương 7 / 7</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>

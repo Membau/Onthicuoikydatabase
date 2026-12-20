@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Chương 1: Tổng quan Hệ Cơ Sở Dữ Liệu — CSDL HK261</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page-id="chuong_1">
+  <nav class="doc-nav" aria-label="Điều hướng chương">
+    <div class="doc-nav-group">
+      <a href="index.html">Mục lục chính</a>
+    </div>
+    <div class="doc-nav-group">
+      <a href="chuong_1.html">Ch 1</a>
+      <a href="chuong_2.html">Ch 2</a>
+      <a href="chuong_3.html">Ch 3</a>
+      <a href="chuong_4.html">Ch 4</a>
+      <a href="chuong_5.html">Ch 5</a>
+      <a href="chuong_6.html">Ch 6</a>
+      <a href="chuong_7.html">Ch 7</a>
+      <a href="tong_hop_cheat_sheet.html">Tổng hợp</a>
+    </div>
+  </nav>
+
+  <main class="doc-sheet">
+    <header class="doc-header">
+      <div class="doc-kicker">Chương 1 — Nguồn: 1_DatabaseSystem_Overview.pdf (62 slide)</div>
+      <h1>Tổng quan Hệ Cơ Sở Dữ Liệu (Database Systems Overview)</h1>
+      <p class="doc-meta">Trọng số đề thi HK261: L.O.1.1 (3 câu) + L.O.1.3 (2 câu) = 5 / 50 câu (1.0 điểm)</p>
+    </header>
+
+    <div class="doc-toc">
+      <div class="doc-toc-title">Nội dung chương</div>
+      <ol>
+        <li><a href="#muc-1">Mục tiêu chương</a></li>
+        <li><a href="#muc-2">Tóm tắt lý thuyết (100% nội dung slide)</a></li>
+        <li><a href="#muc-3">Định nghĩa &amp; công thức quan trọng</a></li>
+        <li><a href="#muc-4">Bảng so sánh &amp; sơ đồ</a></li>
+        <li><a href="#muc-5">Cú pháp SQL minh họa (DDL, DML, DCL)</a></li>
+        <li><a href="#muc-6">Lỗi thường gặp</a></li>
+        <li><a href="#muc-7">Mẹo ghi nhớ</a></li>
+        <li><a href="#muc-8">Câu hỏi tự kiểm tra (8 câu)</a></li>
+        <li><a href="#muc-9">Checklist ôn tập</a></li>
+      </ol>
+    </div>
+
+    <h2 id="muc-1">1. Mục tiêu chương</h2>
+    <ul>
+      <li><strong>L.O.1.1 — Khái niệm cơ bản (3 câu):</strong> Phân biệt dữ liệu (data), thông tin (information), tri thức (knowledge), sự khôn ngoan (wisdom); nắm thứ bậc lưu trữ từ bit đến database; định nghĩa cơ sở dữ liệu (database), hệ quản trị cơ sở dữ liệu (DBMS), lược đồ (schema) và thể hiện (instance), ngôn ngữ CSDL và các ứng dụng hiện đại.</li>
+      <li><strong>L.O.1.3 — Kiến trúc &amp; cách tiếp cận (2 câu):</strong> So sánh hướng tập tin (file-based approach), tập tin dùng chung (shared file approach) và hướng CSDL (database approach); hiểu kiến trúc 3 lược đồ (three-schema architecture) và phân biệt tính độc lập dữ liệu logic (logical data independence) với vật lý (physical data independence).</li>
+      <li>Nhận diện các vai trò trong môi trường CSDL và biết các trường hợp không nên dùng DBMS.</li>
+    </ul>
+
+    <h2 id="muc-2">2. Tóm tắt lý thuyết</h2>
+
+    <h3>2.1. Khái niệm cơ bản (Basic concepts — Slide 4–12)</h3>
+    <p>Chuỗi giá trị <strong>DIKW</strong> (minh họa bằng ví dụ TP.HCM – Đà Lạt trong slide 6):</p>
+    <ul>
+      <li><strong>Data (Dữ liệu thô):</strong> Các sự kiện thô có thể ghi nhận được và mang ý nghĩa ngầm định (known facts with implicit meaning). Ví dụ: con số <code>308</code> đứng một mình.</li>
+      <li><strong>Information (Thông tin):</strong> Kết quả phân tích, xử lý và đặt dữ liệu vào ngữ cảnh. Ví dụ: <em>"Khoảng cách từ TP.HCM đến Đà Lạt là khoảng 308 km qua QL20."</em></li>
+      <li><strong>Knowledge (Tri thức):</strong> Thông tin kết hợp với kinh nghiệm và hiểu biết để rút ra kết luận. Ví dụ: <em>"308 km là một quãng đường khá xa."</em></li>
+      <li><strong>Wisdom (Sự khôn ngoan / Phán đoán):</strong> Ra quyết định dựa trên tri thức, kinh nghiệm và cân nhắc đạo đức. Ví dụ: <em>"Đi bộ 308 km rất khó với mọi người, nhưng đi bằng phương tiện giao thông thì ổn."</em></li>
+    </ul>
+
+    <p><strong>Phân cấp tổ chức dữ liệu (Slide 7):</strong></p>
+    <div class="ascii-diagram">Bit  ->  Byte (1 ký tự)  ->  Field (trường)  ->  Record (bản ghi)  ->  File (tập tin)  ->  Database (CSDL)</div>
+
+    <ul>
+      <li><strong>Database (Cơ sở dữ liệu):</strong> Tập hợp dữ liệu có liên quan với nhau và mang ý nghĩa ngầm định. Có 3 tính chất ngầm định bắt buộc (slide 8):
+        <ol>
+          <li>Phản ánh một khía cạnh của thế giới thực, gọi là <strong>thế giới thu nhỏ (miniworld)</strong>.</li>
+          <li>Là một tập hợp mạch lạc về mặt logic (logically coherent collection).</li>
+          <li>Được thiết kế, xây dựng và nạp dữ liệu cho một <strong>mục đích cụ thể</strong>.</li>
+        </ol>
+      </li>
+      <li><strong>Thao tác trên CSDL (Slide 10–11):</strong>
+        <ul>
+          <li><strong>Query (Truy vấn):</strong> Lấy/đọc dữ liệu (vd: xem bảng điểm của <code>Smith</code>, tìm môn tiên quyết của <code>Database</code>).</li>
+          <li><strong>Update (Cập nhật):</strong> Thay đổi dữ liệu phản ánh thế giới thực (vd: đổi năm học của <code>Smith</code>, thêm lớp học phần, nhập điểm <code>A</code>).</li>
+          <li><strong>Transaction (Giao dịch):</strong> Đơn vị xử lý có thể vừa đọc (read) vừa ghi (write) dữ liệu vào CSDL.</li>
+        </ul>
+      </li>
+      <li><strong>DBMS (Database Management System):</strong> Hệ thống phần mềm máy tính dùng để tạo và duy trì CSDL. Chương trình ứng dụng (application program) truy cập dữ liệu bằng cách gửi truy vấn/yêu cầu đến DBMS.</li>
+      <li><strong>Các loại ứng dụng CSDL (Slide 12):</strong> Traditional database (văn bản/số), Multimedia database (ảnh, âm thanh, video), Spatial database (đối tượng hình học), Geographic Information Systems — GIS (bản đồ, thời tiết, ảnh vệ tinh), Temporal database (dữ liệu lịch sử/thời gian).</li>
+    </ul>
+
+    <h3>2.2. Hướng tập tin (File-based) &amp; Tập tin dùng chung (Shared File) (Slide 14–20)</h3>
+    <ul>
+      <li><strong>File-based Approach (Tập tin rời rạc):</strong> Mỗi phòng ban (vd: Sales, Contract) lưu trữ các tập tin riêng và tự viết chương trình xử lý riêng. Hai vấn đề nghiêm trọng:
+        <ol>
+          <li><strong>Data Redundancy (Dư thừa dữ liệu):</strong> Cùng thông tin bị lưu lặp lại nhiều nơi, gây tốn bộ nhớ và nhập liệu trùng lặp.</li>
+          <li><strong>Data Inconsistency (Không nhất quán dữ liệu):</strong> Các bản sao xung đột nhau khi cập nhật thiếu đồng bộ, hoặc khác định dạng.</li>
+        </ol>
+      </li>
+      <li><strong>Shared File Approach (Tập tin dùng chung):</strong> Các ứng dụng dùng chung tập tin, giúp giảm dư thừa và giải quyết mâu thuẫn giữa các phiên bản của cùng một file. Tuy nhiên, phát sinh <strong>3 vấn đề lớn</strong>:
+        <ol>
+          <li><strong>Rigid data structure (Cấu trúc dữ liệu cứng nhắc):</strong> Cấu trúc file hợp ứng dụng này có thể không hợp ứng dụng khác.</li>
+          <li><strong>Physical data dependency (Phụ thuộc dữ liệu vật lý):</strong> Khi thay đổi cấu trúc file, mọi chương trình ứng dụng dùng file đó đều phải sửa theo.</li>
+          <li><strong>No concurrency control (Không hỗ trợ kiểm soát đồng thời):</strong> Khi một ứng dụng đang xử lý file, ứng dụng khác hoặc truy vấn đột xuất (ad hoc queries) không truy cập được.</li>
+        </ol>
+      </li>
+    </ul>
+
+    <h3>2.3. Hướng Cơ sở dữ liệu (Database Approach) &amp; DBMS (Slide 22–35)</h3>
+    <ul>
+      <li>Cung cấp 5 hệ thống kiểm soát: security system, integrity system, concurrency control system, recovery control system, user-accessible catalog.</li>
+      <li><strong>System Catalog (Metadata — Siêu dữ liệu):</strong> Chứa mô tả cấu trúc CSDL (tên bảng, cột, kiểu dữ liệu, ràng buộc), giúp đạt được độc lập chương trình – dữ liệu (program-data independence).</li>
+      <li><strong>6 chức năng của DBMS (Slide 26):</strong> Defining (định nghĩa), Constructing (lưu trữ), Manipulating (truy vấn/cập nhật/báo cáo), Sharing (chia sẻ đa người dùng), Protection (bảo vệ trước sự cố hệ thống &amp; truy cập trái phép), Maintaining (bảo trì, tiến hóa theo thời gian).</li>
+      <li><strong>4 đặc trưng cốt lõi của Database Approach (Slide 27):</strong>
+        <ol>
+          <li>Self-describing nature (tính tự mô tả nhờ catalog/metadata).</li>
+          <li>Insulation between programs and data, and data abstraction (gồm program-data independence và program-operation independence).</li>
+          <li>Support of multiple views of the data (hỗ trợ nhiều góc nhìn).</li>
+          <li>Sharing of data and multi-user transaction processing (chia sẻ và xử lý giao dịch đa người dùng).</li>
+        </ol>
+      </li>
+      <li><strong>Các vai trò trong môi trường CSDL (Slide 30–32):</strong>
+        <ul>
+          <li><em>Nhóm trực tiếp:</em> <strong>DBA</strong> (cấp quyền, giám sát, mua sắm tài nguyên), <strong>Database Designers</strong> (xác định dữ liệu &amp; chọn cấu trúc biểu diễn/lưu trữ), <strong>Software Engineers</strong> (gồm System Analysts xác định yêu cầu người dùng và Application Programmers hiện thực chương trình), <strong>End Users</strong> (người dùng cuối thao tác qua ứng dụng).</li>
+          <li><em>Nhóm hậu trường (Workers behind the scene):</em> <strong>DBMS system designers and implementers</strong> (xây dựng phần mềm DBMS), <strong>Tool developers</strong> (phát triển công cụ hỗ trợ), <strong>Operators and maintenance personnel</strong> (vận hành, bảo trì phần cứng/phần mềm).</li>
+        </ul>
+      </li>
+      <li><strong>Phân loại DBMS (Slide 33):</strong> Theo mô hình dữ liệu (Relational/SQL, Object-oriented, Object-relational, XML-enabled, XML native, Graph...), theo số người dùng (single-user / multiuser), theo kiến trúc (centralized / distributed / parallel), theo chi phí (open source / licensed).</li>
+      <li><strong>9 ưu điểm của hướng DBMS (Slide 34):</strong> Kiểm soát dư thừa; hạn chế truy cập trái phép; lưu trữ bền vững cho đối tượng chương trình; cấu trúc lưu trữ &amp; tìm kiếm hiệu quả; sao lưu &amp; phục hồi (backup &amp; recovery); nhiều giao diện người dùng; biểu diễn quan hệ phức tạp; thực thi ràng buộc toàn vẹn; cho phép suy diễn &amp; hành động bằng rule/trigger.</li>
+      <li><strong>Khi nào KHÔNG nên dùng DBMS (Slide 35):</strong> Chi phí phụ trội (overhead) cao về đầu tư ban đầu, tính tổng quát, bảo mật/đồng thời/phục hồi. Nên dùng file thường khi: (1) ứng dụng đơn giản, rõ ràng, không đổi; (2) yêu cầu thời gian thực (real-time) nghiêm ngặt; (3) hệ thống nhúng (embedded systems) giới hạn dung lượng; (4) không cần đa người dùng.</li>
+    </ul>
+
+    <h3>2.4. Mô hình dữ liệu, Lược đồ &amp; Thể hiện (Slide 37–42)</h3>
+    <ul>
+      <li><strong>Data Model (Mô hình dữ liệu):</strong> Tập khái niệm mô tả cấu trúc CSDL (kiểu dữ liệu, mối quan hệ, ràng buộc) và các phép toán cơ bản. Chia làm 3 loại:
+        <ol>
+          <li><strong>High-level / Conceptual:</strong> Gần với cách người dùng hiểu dữ liệu (vd: ER model, Object-oriented model).</li>
+          <li><strong>Representational / Implementation:</strong> Dễ hiểu với người dùng cuối nhưng gần cách máy lưu trữ (vd: Relational model).</li>
+          <li><strong>Low-level / Physical:</strong> Mô tả chi tiết dữ liệu lưu trữ trên máy tính như thế nào (file, block, index).</li>
+        </ol>
+      </li>
+      <li><strong>Database Schema (Lược đồ CSDL):</strong> Mô tả cấu trúc CSDL, xác định khi thiết kế và hiếm khi thay đổi. Hình vẽ lược đồ gọi là <strong>Schema Diagram</strong>.</li>
+      <li><strong>Database Instance (State / Snapshot — Thể hiện CSDL):</strong> Toàn bộ dữ liệu có trong CSDL tại một thời điểm cụ thể, thay đổi liên tục khi cập nhật.</li>
+    </ul>
+
+    <h3>2.5. Kiến trúc 3 lược đồ &amp; Tính độc lập dữ liệu (Slide 44–49)</h3>
+    <div class="ascii-diagram">[ External Level (View Level) ]   -- Góc nhìn từng người/nhóm người dùng
+              ^
+              |  Logical Data Independence (Độc lập logic)
+              v
+[ Conceptual Level            ]   -- Góc nhìn cộng đồng: WHAT data is stored
+              ^
+              |  Physical Data Independence (Độc lập vật lý)
+              v
+[ Internal Level              ]   -- Biểu diễn vật lý: HOW data is stored</div>
+
+    <ul>
+      <li><strong>Logical Data Independence:</strong> Thay đổi lược đồ quan niệm (vd: thêm/xóa thực thể) mà không cần sửa lược đồ ngoài hay viết lại chương trình ứng dụng.</li>
+      <li><strong>Physical Data Independence:</strong> Thay đổi lược đồ trong (vd: đổi tổ chức file, cấu trúc lưu trữ, thiết bị) mà không cần sửa lược đồ quan niệm hay lược đồ ngoài.</li>
+      <li><strong>Mục tiêu (Slide 49):</strong> Mọi người dùng truy cập chung một dữ liệu; người dùng không cần biết chi tiết lưu trữ vật lý; DBA đổi cấu trúc lưu trữ không ảnh hưởng view; DBA đổi cấu trúc quan niệm không ảnh hưởng toàn bộ người dùng.</li>
+    </ul>
+
+    <h3>2.6. Ngôn ngữ CSDL (Database Languages — Slide 51–52)</h3>
+    <ul>
+      <li><strong>DDL (Data Definition Language):</strong> Mô tả và đặt tên thực thể, thuộc tính, mối quan hệ, ràng buộc toàn vẹn và bảo mật.</li>
+      <li><strong>DML (Data Manipulation Language):</strong> Thao tác dữ liệu (<code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>). Gồm:
+        <ul>
+          <li><em>Procedural DML:</em> Chỉ rõ cách lấy dữ liệu như thế nào (HOW) — vd: Network, Hierarchical DML.</li>
+          <li><em>Non-Procedural DML (Declarative):</em> Chỉ nêu cần dữ liệu gì (WHAT) — vd: SQL, QBE.</li>
+        </ul>
+      </li>
+      <li><strong>DCL (Data Control Language):</strong> Cấp/thu hồi quyền người dùng và xác định khi nào thay đổi được ghi vĩnh viễn.</li>
+      <li><strong>4GLs (Fourth Generation Languages):</strong> Ngôn ngữ phi thủ tục (SQL, QBE), application generators, report generators.</li>
+    </ul>
+
+    <h3>2.7. Các ứng dụng CSDL hiện đại (Slide 54–60)</h3>
+    <ul>
+      <li><strong>DBMS Framework (3 tầng — Slide 54):</strong> Supporting Layer (mạng, lưu trữ lớn, xử lý song song/phân tán) &rarr; Data Management Layer (Layer 1: DB &amp; Distributed DB; Layer 2: Heterogeneous, Client/Server, Multimedia, Legacy; Layer 3: Data Warehouse, Data Mining, Internet DB, P2P/Grid) &rarr; Application Layer (Visualization, Collaborative, Mobile, Knowledge-based).</li>
+      <li><strong>Big Data &amp; NoSQL:</strong> Dữ liệu phi cấu trúc/bán cấu trúc (mạng xã hội, email, cảm biến). Đặc trưng <strong>3V</strong>: <em>Volume</em> (khối lượng PB/EB), <em>Variety</em> (đa dạng), <em>Velocity</em> (tốc độ sinh nhanh).</li>
+      <li><strong>Cloud Storage:</strong> Lưu trữ cung cấp qua Web. <strong>Real-time &amp; Active DB:</strong> Điều khiển công nghiệp, sản xuất.</li>
+      <li><strong>Data Warehouse:</strong> Lưu trữ dữ liệu hiện tại &amp; lịch sử từ nhiều hệ tác nghiệp, chuẩn hóa toàn doanh nghiệp, <em>không bị chỉnh sửa</em>, phục vụ phân tích &amp; báo cáo.</li>
+      <li><strong>Data Mart:</strong> Tập con của Data Warehouse, tập trung một chủ đề hoặc một phòng ban/nghiệp vụ cụ thể.</li>
+      <li><strong>OLAP (Online Analytical Processing):</strong> Phân tích dữ liệu đa chiều (sản phẩm, giá, chi phí, vùng, thời gian) và trả lời nhanh truy vấn ngẫu hứng (ad hoc queries).</li>
+      <li><strong>Data Mining:</strong> Tìm mẫu ẩn và suy luật dự đoán hành vi tương lai. 5 loại thông tin: <em>Associations, Sequences, Classification, Clustering, Forecasting</em>.</li>
+    </ul>
+
+    <h2 id="muc-3">3. Định nghĩa &amp; công thức quan trọng</h2>
+    <div class="formula-box">
+      <div class="formula-label">Hệ Cơ Sở Dữ Liệu</div>
+      $$\text{Database System} = \text{Database} + \text{DBMS Software}$$
+    </div>
+    <div class="formula-box">
+      <div class="formula-label">Trừu tượng hóa dữ liệu (Data Abstraction)</div>
+      $$\text{Data Abstraction} = \text{Program–Data Independence} + \text{Program–Operation Independence}$$
+    </div>
+    <div class="formula-box">
+      <div class="formula-label">Quy đổi đơn vị Big Data (Slide 57)</div>
+      $$1\text{ PB} = 10^{3}\text{ TB} = 10^{6}\text{ GB}, \qquad 1\text{ EB} = 10^{3}\text{ PB}$$
+    </div>
+
+    <h2 id="muc-4">4. Bảng so sánh</h2>
+    <h3>4.1. File-based vs Shared File vs Database Approach</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Tiêu chí</th><th>File-based Approach</th><th>Shared File Approach</th><th>Database Approach</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Dư thừa dữ liệu</td><td>Rất cao</td><td>Giảm bớt</td><td>Được kiểm soát tập trung</td></tr>
+          <tr><td>Không nhất quán</td><td>Rất cao</td><td>Giải quyết giữa các bản sao file</td><td>Hầu như loại bỏ nhờ ràng buộc</td></tr>
+          <tr><td>Cấu trúc dữ liệu</td><td>Riêng lẻ từng ứng dụng</td><td>Cứng nhắc (rigid)</td><td>Linh hoạt nhờ 3 mức lược đồ</td></tr>
+          <tr><td>Phụ thuộc vật lý</td><td>Có</td><td>Có (physical data dependency)</td><td>Không (nhờ catalog/metadata)</td></tr>
+          <tr><td>Kiểm soát đồng thời</td><td>Không</td><td>Không</td><td>Có (multi-user transaction)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.2. Schema vs Instance &amp; Logical vs Physical Data Independence</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Cặp khái niệm</th><th>Thành phần thứ nhất</th><th>Thành phần thứ hai</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Schema vs Instance</strong></td>
+            <td><strong>Schema:</strong> Mô tả cấu trúc, ít khi đổi (vẽ thành Schema Diagram).</td>
+            <td><strong>Instance (State/Snapshot):</strong> Dữ liệu thực tế tại 1 thời điểm, đổi liên tục.</td>
+          </tr>
+          <tr>
+            <td><strong>Logical vs Physical Independence</strong></td>
+            <td><strong>Logical:</strong> Giữa External &amp; Conceptual; đổi lược đồ quan niệm không phải sửa External/app.</td>
+            <td><strong>Physical:</strong> Giữa Conceptual &amp; Internal; đổi tổ chức file/chỉ mục/đĩa không phải sửa Conceptual/External.</td>
+          </tr>
+          <tr>
+            <td><strong>Procedural vs Non-procedural DML</strong></td>
+            <td><strong>Procedural:</strong> Chỉ rõ cả WHAT và HOW (Network, Hierarchical).</td>
+            <td><strong>Non-procedural (Declarative):</strong> Chỉ nêu WHAT (SQL, QBE, 4GL).</td>
+          </tr>
+          <tr>
+            <td><strong>Data Warehouse vs Data Mart</strong></td>
+            <td><strong>Data Warehouse:</strong> Toàn doanh nghiệp, lịch sử + hiện tại, không chỉnh sửa.</td>
+            <td><strong>Data Mart:</strong> Tập con của DW, tập trung 1 chủ đề/bộ phận.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="muc-5">5. Cú pháp SQL minh họa (T-SQL)</h2>
+    <p>Minh họa 3 nhóm ngôn ngữ DDL, Non-procedural DML và DCL trên CSDL <code>UNIVERSITY</code> (slide 9–10):</p>
+
+    <h4>Ví dụ 1 — DDL (Tạo schema bảng)</h4>
+    <div class="code-block">
+      <div class="code-header"><span>T-SQL — DDL</span><button class="copy-btn" type="button">Sao chép</button></div>
+      <pre><code>CREATE TABLE STUDENT (
+    Student_number INT PRIMARY KEY,
+    Name           VARCHAR(50) NOT NULL,
+    Class          INT CHECK (Class BETWEEN 1 AND 4),
+    Major          VARCHAR(10)
+);
+
+CREATE TABLE GRADE_REPORT (
+    Student_number INT,
+    Course_number  VARCHAR(10),
+    Grade          CHAR(1),
+    PRIMARY KEY (Student_number, Course_number),
+    FOREIGN KEY (Student_number) REFERENCES STUDENT(Student_number)
+);</code></pre>
+    </div>
+    <p><strong>Giải thích:</strong> Định nghĩa <em>schema</em> và lưu vào <strong>System Catalog (metadata)</strong>. Thể hiện (instance) ban đầu rỗng.</p>
+
+    <h4>Ví dụ 2 — Non-procedural DML (Nạp dữ liệu &amp; Truy vấn)</h4>
+    <div class="code-block">
+      <div class="code-header"><span>T-SQL — DML</span><button class="copy-btn" type="button">Sao chép</button></div>
+      <pre><code>INSERT INTO STUDENT VALUES (17, 'Smith', 1, 'CS');
+INSERT INTO GRADE_REPORT VALUES (17, 'CS1310', 'B'), (17, 'MATH2410', 'A');
+
+SELECT s.Name, g.Course_number, g.Grade
+FROM STUDENT s
+JOIN GRADE_REPORT g ON s.Student_number = g.Student_number
+WHERE s.Name = 'Smith';</code></pre>
+    </div>
+    <div class="table-scroll">
+      <table class="compact">
+        <thead><tr><th>Name</th><th>Course_number</th><th>Grade</th></tr></thead>
+        <tbody>
+          <tr><td>Smith</td><td>CS1310</td><td>B</td></tr>
+          <tr><td>Smith</td><td>MATH2410</td><td>A</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Giải thích:</strong> <code>INSERT</code> làm đổi <em>instance</em> (không đổi schema). <code>SELECT</code> là phi thủ tục: chỉ nêu WHAT cần lấy, không nêu HOW tìm kiếm.</p>
+
+    <h4>Ví dụ 3 — DCL (Kiểm soát quyền truy cập)</h4>
+    <div class="code-block">
+      <div class="code-header"><span>T-SQL — DCL</span><button class="copy-btn" type="button">Sao chép</button></div>
+      <pre><code>GRANT SELECT ON GRADE_REPORT TO sinh_vien;
+REVOKE SELECT ON GRADE_REPORT FROM sinh_vien;</code></pre>
+    </div>
+    <p><strong>Giải thích:</strong> DBA cấp rồi thu hồi quyền đọc trên bảng <code>GRADE_REPORT</code>.</p>
+
+    <h2 id="muc-6">6. Lỗi thường gặp</h2>
+    <ul>
+      <li><strong>Nhầm Logical và Physical Data Independence:</strong> Đổi file/index/đĩa là <em>Physical</em>; thêm/xóa bảng/cột ở Conceptual là <em>Logical</em>.</li>
+      <li><strong>Nhầm External Level là góc nhìn toàn công ty:</strong> External (= View) là góc nhìn của 1 người/nhóm người dùng; toàn tổ chức là Conceptual Level.</li>
+      <li><strong>Nhầm nhược điểm Shared File với File-based:</strong> Shared file đã giảm dư thừa &amp; mâu thuẫn giữa bản sao file, nhưng vẫn bị <em>rigid data structure</em>, <em>physical data dependency</em> và <em>no concurrency control</em>.</li>
+      <li><strong>Nhầm Schema đổi khi INSERT:</strong> INSERT/UPDATE/DELETE chỉ đổi <em>Instance</em>; chỉ DDL mới đổi <em>Schema</em>.</li>
+      <li><strong>Nhầm DBA với Database Designer:</strong> Designer thiết kế dữ liệu/cấu trúc; DBA cấp quyền, giám sát, mua sắm tài nguyên.</li>
+      <li><strong>Chọn SQL là Procedural DML:</strong> SQL là <em>Non-procedural (Declarative)</em>.</li>
+    </ul>
+
+    <h2 id="muc-7">7. Mẹo ghi nhớ</h2>
+    <div class="note-box">
+      <div class="note-box-title">Quy tắc nhớ nhanh</div>
+      <ul>
+        <li><strong>E – C – I &amp; L – P:</strong> Thứ tự 3 tầng External → Conceptual → Internal. Khoảng trên (E↔C) = <strong>L</strong>ogical; khoảng dưới (C↔I) = <strong>P</strong>hysical.</li>
+        <li><strong>Shared File = R – P – C:</strong> Rigid data structure, Physical data dependency, No Concurrency control.</li>
+        <li><strong>Data Model = C – R – P:</strong> Conceptual (ER/OO) → Representational (Relational) → Physical (lưu trữ đĩa).</li>
+        <li><strong>DIKW:</strong> 308 (D) → 308 km HCM–ĐL (I) → khá xa (K) → nên đi xe (W).</li>
+      </ul>
+    </div>
+
+    <h2 id="muc-8">8. Câu hỏi tự kiểm tra (8 câu)</h2>
+    <div class="qa-toolbar">
+      <span>Bấm vào "Xem đáp án &amp; giải thích" dưới từng câu để tự đối chiếu.</span>
+      <button class="doc-btn" type="button" data-toggle-all-answers>Mở tất cả đáp án</button>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 1 (L.O.1.3). Trong kiến trúc lược đồ 3 lớp (three-schema architecture), phát biểu nào là ĐÚNG?</div>
+      <ul class="qa-options">
+        <li>A. Conceptual level thể hiện góc nhìn CSDL ứng với một người hoặc một nhóm người dùng.</li>
+        <li>B. Internal level mô tả cách dữ liệu được lưu trữ vật lý trên máy tính.</li>
+        <li>C. Hai khái niệm external level và view level là tương đương nhau.</li>
+        <li>D. Cả B và C đều đúng.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: D.</strong> Internal level mô tả lưu trữ vật lý (HOW), còn External level chính là View level (slide 44–45).</p>
+        <ul>
+          <li>A sai: Conceptual level là góc nhìn chung của cả cộng đồng/tổ chức.</li>
+          <li>B, C đúng nhưng mỗi câu chỉ nêu được một nửa đáp án đầy đủ.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 2 (L.O.1.3). Trong cách tiếp cận shared file approach, vấn đề nào sau đây VẪN xảy ra?</div>
+      <ul class="qa-options">
+        <li>A. Mâu thuẫn giữa nhiều bản sao rời rạc của cùng một tập tin ở các phòng ban.</li>
+        <li>B. Mỗi phòng ban sao chép toàn bộ tập tin riêng nên dư thừa không hề giảm.</li>
+        <li>C. Cấu trúc dữ liệu cứng nhắc, phụ thuộc dữ liệu vật lý và không hỗ trợ kiểm soát đồng thời.</li>
+        <li>D. System Catalog (metadata) tự sinh quá lớn.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: C.</strong> Slide 19–20 nêu rõ 3 nhược điểm còn lại của shared file approach.</p>
+        <ul>
+          <li>A, B sai: Shared file đã giảm dư thừa và giải quyết mâu thuẫn giữa các phiên bản của cùng một file.</li>
+          <li>D sai: System Catalog là đặc trưng của hướng DBMS, không phải shared file.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 3 (L.O.1.1). Ví dụ nào sau đây thuộc mức Knowledge (Tri thức) trong chuỗi DIKW?</div>
+      <ul class="qa-options">
+        <li>A. Con số 308.</li>
+        <li>B. Nhận định: "308 km là một quãng đường khá xa".</li>
+        <li>C. "Khoảng cách từ TP.HCM đến Đà Lạt khoảng 308 km theo QL20".</li>
+        <li>D. Quyết định: "Không nên đi bộ 308 km, hãy đi bằng xe khách".</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B.</strong></p>
+        <ul>
+          <li>A sai: Chỉ là Data (dữ liệu thô).</li>
+          <li>C sai: Đã có ngữ cảnh nên là Information (thông tin).</li>
+          <li>D sai: Phán đoán và quyết định hành động là Wisdom.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 4 (L.O.1.3). DBA đổi cách tổ chức file từ heap sang hashed và thêm chỉ mục nhưng không sửa lược đồ quan niệm hay ứng dụng. Đây là:</div>
+      <ul class="qa-options">
+        <li>A. Physical Data Independence.</li>
+        <li>B. Logical Data Independence.</li>
+        <li>C. Program–Operation Independence.</li>
+        <li>D. Data Redundancy Control.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: A.</strong> Thay đổi ở Internal schema không ảnh hưởng Conceptual/External là Physical Data Independence.</p>
+        <ul>
+          <li>B sai: Logical Data Independence là khi thay đổi Conceptual schema không ảnh hưởng External schema/app.</li>
+          <li>C sai: Độc lập chương trình – thao tác là tách giao diện thao tác khỏi cài đặt.</li>
+          <li>D sai: Không liên quan đến kiểm soát dư thừa.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 5 (L.O.1.1). Tình huống nào sau đây PHÙ HỢP nhất để dùng DBMS?</div>
+      <ul class="qa-options">
+        <li>A. Hệ thống nhúng bị giới hạn bộ nhớ lưu trữ nghiêm ngặt.</li>
+        <li>B. Hệ thống thời gian thực cực kỳ khắt khe không chịu nổi overhead.</li>
+        <li>C. Ứng dụng đơn giản, 1 người dùng, cấu trúc cố định không đổi.</li>
+        <li>D. Hệ thống ngân hàng trực tuyến cần đa người dùng đồng thời, bảo mật và phục hồi sự cố.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: D.</strong></p>
+        <ul>
+          <li>A, B, C sai: Đều là các trường hợp slide 35 khuyên KHÔNG nên dùng DBMS vì chi phí overhead cao.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 6 (L.O.1.1). Phát biểu nào sau đây là SAI?</div>
+      <ul class="qa-options">
+        <li>A. Database Schema hiếm khi thay đổi.</li>
+        <li>B. Chèn một dòng mới bằng INSERT làm thay đổi Database Schema.</li>
+        <li>C. Database Instance còn gọi là database state hoặc snapshot.</li>
+        <li>D. Biểu diễn trực quan của schema là Schema Diagram.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B (phát biểu sai).</strong> Lệnh <code>INSERT</code> chỉ thay đổi <em>Instance</em>, không làm đổi cấu trúc bảng (<em>Schema</em>).</p>
+        <ul>
+          <li>A, C, D đúng theo định nghĩa tại slide 39.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 7 (L.O.1.1). Nhóm nào sau đây là "workers behind the scene"?</div>
+      <ul class="qa-options">
+        <li>A. DBA.</li>
+        <li>B. System Analysts và Application Programmers.</li>
+        <li>C. DBMS system designers/implementers, Tool developers, Operators &amp; maintenance personnel.</li>
+        <li>D. Database Designers.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: C.</strong> Đúng theo slide 32.</p>
+        <ul>
+          <li>A, B, D sai: Thuộc nhóm trực tiếp (actors on the scene, slide 31).</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 8 (L.O.1.1). Phát biểu nào đúng về Data Warehouse, Data Mart và OLAP?</div>
+      <ul class="qa-options">
+        <li>A. Data Warehouse tích hợp dữ liệu hiện tại &amp; lịch sử, không chỉnh sửa; OLAP hỗ trợ phân tích đa chiều.</li>
+        <li>B. Data Mart là tập hợp nhiều Data Warehouse của nhiều công ty.</li>
+        <li>C. Data Warehouse được sửa/xóa từng hóa đơn liên tục như hệ tác nghiệp.</li>
+        <li>D. OLAP chuyên lưu ảnh vệ tinh và bản đồ địa lý.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: A.</strong> Theo slide 58–59.</p>
+        <ul>
+          <li>B sai: Data Mart là tập con (subset) của Data Warehouse.</li>
+          <li>C sai: Dữ liệu trong Data Warehouse không bị chỉnh sửa trực tiếp.</li>
+          <li>D sai: Đó là GIS (Geographic Information Systems).</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <h2 id="muc-9">9. Checklist ôn tập Chương 1</h2>
+    <div class="checklist-status" data-checklist-status>Đã hoàn thành: 0 / 10 (0%)</div>
+    <div class="checklist">
+      <label class="checklist-item"><input type="checkbox" id="c1-1"><span>Phân biệt Data, Information, Knowledge, Wisdom (DIKW).</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c1-2"><span>Thuộc thứ bậc Bit → Byte → Field → Record → File → Database.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c1-3"><span>Nắm 3 tính chất ngầm định của Database và phân biệt Query / Update / Transaction.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c1-4"><span>Phân biệt rõ nhược điểm File-based vs Shared File Approach.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c1-5"><span>Thuộc 4 đặc trưng cốt lõi của Database Approach và vai trò của System Catalog (metadata).</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c1-6"><span>Phân biệt các vai trò DBA, Designer, Software Engineers, End Users và Workers behind the scene.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c1-7"><span>Nhớ 4 trường hợp KHÔNG nên dùng DBMS.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c1-8"><span>Phân biệt 3 loại Data Model và Schema vs Instance/State.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c1-9"><span>Nắm vững kiến trúc 3 lược đồ và Logical vs Physical Data Independence.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c1-10"><span>Phân biệt DDL/DML/DCL, Procedural vs Non-procedural DML, Big Data 3V, DW/Data Mart, OLAP, Data Mining.</span></label>
+    </div>
+
+    <div class="doc-pager">
+      <a class="doc-btn" href="index.html">&larr; Mục lục chính</a>
+      <a class="doc-btn" href="chuong_2.html">Chương 2 (ER &amp; EER) &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="doc-footer">CSDL HK261 — Chương 1 / 7</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>

@@ -10,6 +10,7 @@ from streamlit.testing.v1 import AppTest
 
 import exam_generator
 import progress_store
+import study_docs
 
 APP_PATH = Path(__file__).resolve().parent / "app.py"
 QUESTIONS_PATH = Path(__file__).resolve().parent / "data" / "questions.json"
@@ -88,6 +89,30 @@ def test_blueprint_exam_generation() -> None:
     print("test_blueprint_exam_generation PASSED")
 
 
+def test_study_docs() -> None:
+    assert len(study_docs.STUDY_DOCS) == 8
+    for doc in study_docs.STUDY_DOCS:
+        for embedded in (True, False):
+            rendered = study_docs.load_study_html(doc["id"], embedded=embedded)
+            assert "<style>" in rendered, f"Missing inlined CSS in {doc['id']}"
+            assert "<script>" in rendered, f"Missing inlined JS in {doc['id']}"
+            assert 'href="assets/style.css"' not in rendered, f"Relative CSS left in {doc['id']}"
+            assert 'src="assets/app.js"' not in rendered, f"Relative JS left in {doc['id']}"
+            assert 'class="doc-nav"' not in rendered, f"doc-nav left in {doc['id']}"
+            assert 'class="doc-pager"' not in rendered, f"doc-pager left in {doc['id']}"
+            banned = "poly" + "fill.io"
+            assert banned not in rendered.lower(), f"Forbidden dependency found in {doc['id']}"
+            assert "renderMathInElement" in rendered, f"KaTeX runner missing in {doc['id']}"
+            assert "window.addEventListener('load'" in rendered, f"KaTeX load fallback missing in {doc['id']}"
+
+    matches = study_docs.search_study_docs("BCNF")
+    match_ids = {m["id"] for m in matches}
+    assert "chuong_5" in match_ids, f"Expected chuong_5 in BCNF search, got {match_ids}"
+    assert "tong_hop_cheat_sheet" in match_ids, f"Expected tong_hop_cheat_sheet in BCNF search, got {match_ids}"
+    assert study_docs.search_study_docs("   ") == []
+    print("test_study_docs PASSED")
+
+
 def test_streamlit_app() -> None:
     questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
     blueprint = exam_generator.load_blueprint()
@@ -154,6 +179,17 @@ def test_streamlit_app() -> None:
             assert not at.exception
             assert len(at.info) >= 1
 
+            # Switch to "Tài liệu ôn tập", switch chapter, and search "BCNF"
+            at.sidebar.radio(key="nav_mode").set_value("Tài liệu ôn tập").run()
+            assert not at.exception, f"Study guide load exception: {at.exception}"
+            at.selectbox(key="study_doc_id").set_value("tong_hop_cheat_sheet").run()
+            assert not at.exception, f"Study doc select exception: {at.exception}"
+            at.text_input(key="study_search").set_value("BCNF").run()
+            assert not at.exception, f"Study doc search exception: {at.exception}"
+            at.button(key="btn_study_jump_chuong_5").click().run()
+            assert not at.exception, f"Study doc jump exception: {at.exception}"
+            assert at.session_state["study_doc_id"] == "chuong_5"
+
             # Switch to "Tiến trình & Lịch sử" -> 14-LO table, topic table, exam history table
             at.sidebar.radio(key="nav_mode").set_value("Tiến trình & Lịch sử").run()
             assert not at.exception
@@ -168,4 +204,5 @@ def test_streamlit_app() -> None:
 if __name__ == "__main__":
     test_progress_store()
     test_blueprint_exam_generation()
+    test_study_docs()
     test_streamlit_app()

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Chương 4: SQL &amp; Advanced SQL (T-SQL) — CSDL HK261</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page-id="chuong_4">
+  <nav class="doc-nav" aria-label="Điều hướng chương">
+    <div class="doc-nav-group"><a href="index.html">Mục lục chính</a></div>
+    <div class="doc-nav-group">
+      <a href="chuong_1.html">Ch 1</a>
+      <a href="chuong_2.html">Ch 2</a>
+      <a href="chuong_3.html">Ch 3</a>
+      <a href="chuong_4.html">Ch 4</a>
+      <a href="chuong_5.html">Ch 5</a>
+      <a href="chuong_6.html">Ch 6</a>
+      <a href="chuong_7.html">Ch 7</a>
+      <a href="tong_hop_cheat_sheet.html">Tổng hợp</a>
+    </div>
+  </nav>
+
+  <main class="doc-sheet">
+    <header class="doc-header">
+      <div class="doc-kicker">Chương 4 — Nguồn: 4A_SQL.pdf (123 slide) &amp; 4B_AdvancedSQL.pdf (50 slide)</div>
+      <h1>Structured Query Language (SQL) &amp; Advanced SQL (T-SQL / MSSQL)</h1>
+      <p class="doc-meta">Trọng số đề thi HK261: L.O.3.1 SQL (14) + L.O.3.1 Advanced SQL (1) = 15 / 50 câu (3.0 điểm — chiếm 30% tổng điểm)</p>
+    </header>
+
+    <div class="doc-toc">
+      <div class="doc-toc-title">Nội dung chương</div>
+      <ol>
+        <li><a href="#muc-1">Mục tiêu chương</a></li>
+        <li><a href="#muc-2">Tóm tắt lý thuyết (Phần 4A: SQL &amp; Phần 4B: T-SQL)</a></li>
+        <li><a href="#muc-3">Thứ tự thực thi logic &amp; Logic 3 giá trị (NULL)</a></li>
+        <li><a href="#muc-4">Bảng so sánh các khái niệm dễ nhầm</a></li>
+        <li><a href="#muc-5">5 ví dụ cú pháp SQL &amp; T-SQL hoàn chỉnh</a></li>
+        <li><a href="#muc-6">Lỗi thường gặp</a></li>
+        <li><a href="#muc-7">Mẹo ghi nhớ</a></li>
+        <li><a href="#muc-8">Câu hỏi tự kiểm tra phức hợp (10 câu)</a></li>
+        <li><a href="#muc-9">Checklist ôn tập</a></li>
+      </ol>
+    </div>
+
+    <h2 id="muc-1">1. Mục tiêu chương</h2>
+    <ul>
+      <li><strong>L.O.3.1 SQL (14 câu):</strong> Viết, đọc hiểu, phát hiện lỗi cú pháp/logic, dự đoán kết quả, tìm truy vấn tương đương, và kiểm tra vi phạm ràng buộc trên toàn bộ nhóm lệnh <strong>DDL, DML, DQL, View, Assertion, DCL</strong> theo hệ <strong>Microsoft SQL Server (T-SQL)</strong>.</li>
+      <li><strong>L.O.3.1 Advanced SQL (1 câu):</strong> Hiểu cấu trúc lập trình T-SQL (<code>DECLARE</code>, <code>SET</code>, <code>IF...ELSE</code>, <code>WHILE</code>, <code>BREAK</code>, <code>CONTINUE</code>), <strong>Stored Procedure</strong>, <strong>User-Defined Function</strong> (Scalar &amp; Table-Valued), <strong>Trigger</strong> (<code>INSERTED</code>/<code>DELETED</code>, thứ tự kích hoạt), <strong>Cursor</strong> và <strong>Error Handling</strong> (<code>TRY...CATCH</code>, <code>THROW</code>, <code>RAISERROR</code>).</li>
+    </ul>
+
+    <h2 id="muc-2">2. Tóm tắt lý thuyết</h2>
+
+    <h3>2.1. Phần 4A — SQL cơ bản, Truy vấn phức hợp, View &amp; DCL</h3>
+    <p>Trong slide 4, SQL gồm 3 nhóm cơ bản: <strong>DDL</strong> (<code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>), <strong>DML</strong> (<code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>), <strong>DCL</strong> (<code>COMMIT</code>, <code>ROLLBACK</code>, <code>GRANT</code>, <code>REVOKE</code>). Lưu ý: SQL coi một bảng là <strong>multi-set (bag)</strong> — có thể chứa các dòng trùng nhau, trừ khi có <code>PRIMARY KEY</code>, <code>UNIQUE</code> hoặc dùng <code>DISTINCT</code>.</p>
+
+    <h4>a. DDL — Định nghĩa dữ liệu &amp; Ràng buộc (Slide 6–27)</h4>
+    <ul>
+      <li><strong>Schema &amp; Catalog:</strong> <code>CREATE SCHEMA Schema_Name AUTHORIZATION User;</code> — Catalog là tập hợp các schema.</li>
+      <li><strong>Base tables vs Virtual relations (View):</strong> Base table lưu vật lý trên đĩa; View tạo bởi <code>CREATE VIEW</code>.</li>
+      <li><strong>Kiểu dữ liệu cơ bản:</strong> Số nguyên (<code>INT</code>, <code>INTEGER</code>, <code>SMALLINT</code>), số thực (<code>FLOAT</code>/<code>REAL</code>, <code>DOUBLE PRECISION</code>), chuỗi cố định (<code>CHAR(n)</code>), chuỗi biến đổi (<code>VARCHAR(n)</code>), chuỗi bit (<code>BIT(n)</code>, <code>BIT VARYING(n)</code>), Boolean (<code>TRUE/FALSE/NULL</code>), Date-Time (<code>DATE</code>, <code>TIME</code>, <code>TIMESTAMP</code>, <code>INTERVAL</code>).</li>
+      <li><strong>Domain (Slide 14):</strong> <code>CREATE DOMAIN SSN_TYPE AS CHAR(9);</code> (chuẩn SQL2, giúp tái sử dụng kiểu &amp; ràng buộc).</li>
+      <li><strong>Ràng buộc (Constraints):</strong>
+        <ul>
+          <li><code>NOT NULL</code>, <code>DEFAULT &lt;value&gt;</code>, <code>CHECK (condition)</code> (cấp cột hoặc cấp bộ/tuple).</li>
+          <li><code>PRIMARY KEY</code> (khóa chính, ngầm định <code>NOT NULL + UNIQUE</code>).</li>
+          <li><code>UNIQUE</code> (khóa thay thế/alternate key).</li>
+          <li><code>FOREIGN KEY (col) REFERENCES Parent(CK) [ON UPDATE action] [ON DELETE action]</code> với 4 hành động kích hoạt: <strong><code>RESTRICT</code> (mặc định)</strong>, <strong><code>SET NULL</code></strong>, <strong><code>CASCADE</code></strong>, <strong><code>SET DEFAULT</code></strong>.</li>
+          <li><code>CONSTRAINT name ...</code>: đặt tên tùy chọn cho ràng buộc để dễ xóa/thay thế bằng <code>ALTER TABLE</code>.</li>
+        </ul>
+      </li>
+      <li><strong><code>DROP</code> (Slide 25–26):</strong> <code>DROP TABLE T RESTRICT</code> (chỉ xóa khi không có ràng buộc/view nào tham chiếu) vs <code>CASCADE</code> (tự động xóa luôn ràng buộc và view tham chiếu).</li>
+      <li><strong><code>ALTER TABLE</code> (Slide 27):</strong> Thêm cột (<code>ADD col type</code>), xóa cột (<code>DROP COLUMN col CASCADE</code>), đổi mặc định (<code>ALTER COLUMN col SET DEFAULT val</code>), xóa ràng buộc (<code>DROP CONSTRAINT name</code>), thêm khóa ngoại.</li>
+    </ul>
+
+    <h4>b. DML — Truy vấn <code>SELECT</code> đầy đủ (Slide 29–82)</h4>
+    <ul>
+      <li><strong>Cú pháp đầy đủ:</strong> <code>SELECT [DISTINCT | ALL] col_expr [AS alias] FROM Table [alias] [WHERE cond] [GROUP BY cols] [HAVING cond] [ORDER BY cols [ASC|DESC]]</code>.</li>
+      <li><strong>Mơ hồ tên cột &amp; Alias:</strong> Khi 2 bảng có cột cùng tên phải ghi rõ tiền tố <code>Table.Column</code>. Khi tự kết (self-join), <em>bắt buộc</em> dùng alias (vd: <code>Employee E, Employee S</code>).</li>
+      <li><strong>Thiếu <code>WHERE</code>:</strong> Với 1 bảng tương đương <code>WHERE TRUE</code>; với 2+ bảng không có điều kiện kết sẽ sinh <strong>tích Đề-các (Cartesian Product)</strong>.</li>
+      <li><strong>Phép toán tập hợp (Slide 48–49):</strong> <code>UNION</code>, <code>EXCEPT</code>, <code>INTERSECT</code> tự động <strong>loại bỏ dòng trùng</strong>; thêm <code>ALL</code> (<code>UNION ALL</code>...) để <strong>giữ dòng trùng</strong>. Hai vế phải <em>union compatible</em>.</li>
+      <li><strong><code>LIKE</code> &amp; số học (Slide 50–51):</strong> <code>%</code> khớp 0 hoặc nhiều ký tự; <code>_</code> khớp đúng 1 ký tự. Phép số học: <code>+, -, *, /</code>.</li>
+      <li><strong>Truy vấn lồng (Nested &amp; Correlated Subqueries — Slide 54–63):</strong>
+        <ul>
+          <li><code>v IN (set)</code>: Đúng nếu <code>v</code> nằm trong tập trả về. Hỗ trợ cả bộ giá trị <code>(PNO, Hours) IN (...)</code>.</li>
+          <li><strong>Correlated subquery:</strong> Truy vấn con tham chiếu đến cột của truy vấn ngoài (chạy lại cho từng dòng ngoài).</li>
+          <li><code>ANY</code> / <code>SOME</code> và <code>ALL</code> kết hợp với <code>=, &gt;, &gt;=, &lt;, &lt;=, &lt;&gt;</code>. Lưu ý: <code>&gt; ALL (S)</code> nghĩa là lớn hơn mọi phần tử trong <code>S</code> (và trả về TRUE nếu <code>S</code> rỗng!).</li>
+          <li><code>EXISTS(Q)</code> / <code>NOT EXISTS(Q)</code>: Đúng nếu truy vấn con trả về ít nhất 1 dòng / rỗng (0 dòng).</li>
+          <li><code>UNIQUE(Q)</code>: Đúng nếu kết quả truy vấn con không có dòng trùng lặp (chuẩn SQL).</li>
+        </ul>
+      </li>
+      <li><strong>Joined Tables (Slide 64–71):</strong> <code>INNER JOIN</code> (mặc định — chỉ giữ dòng khớp), <code>NATURAL JOIN</code> (tự kết trên cột cùng tên), <code>LEFT OUTER JOIN</code> (giữ toàn bộ bảng trái, bù NULL), <code>RIGHT OUTER JOIN</code> (giữ toàn bộ bảng phải, bù NULL), <code>FULL OUTER JOIN</code> (giữ cả 2 bên).</li>
+      <li><strong>Hàm gộp (Aggregates — Slide 72–73):</strong> <code>COUNT</code>, <code>SUM</code>, <code>MAX</code>, <code>MIN</code>, <code>AVG</code>. <strong>Quan trọng:</strong> Khi áp dụng lên 1 cột, <strong>các giá trị <code>NULL</code> bị bỏ qua</strong> (riêng <code>COUNT(*)</code> đếm tất cả các dòng kể cả dòng chứa NULL).</li>
+      <li><strong><code>GROUP BY</code> &amp; <code>HAVING</code> (Slide 74–79):</strong> Mọi cột không nằm trong hàm gộp ở <code>SELECT</code> đều phải có mặt trong <code>GROUP BY</code>. Nếu cột gom nhóm chứa <code>NULL</code>, tất cả các dòng <code>NULL</code> được gom thành <em>một nhóm riêng</em>. <code>HAVING</code> lọc <em>nhóm</em> (dùng được hàm gộp), còn <code>WHERE</code> lọc <em>dòng</em> trước khi gom nhóm.</li>
+      <li><strong><code>ORDER BY</code> (Slide 80):</strong> Sắp xếp kết quả đầu ra theo thứ tự tăng (<code>ASC</code> — mặc định) hoặc giảm (<code>DESC</code>).</li>
+    </ul>
+
+    <h4>c. DML — Cập nhật dữ liệu (Slide 84–93)</h4>
+    <ul>
+      <li><code>INSERT INTO T (c1, c2) VALUES (v1, v2);</code> — chèn 1 dòng hoặc nhiều dòng <code>VALUES (...), (...);</code> hoặc chèn từ truy vấn <code>INSERT INTO T SELECT ...;</code>.</li>
+      <li><code>DELETE FROM T WHERE cond;</code> — nếu bỏ <code>WHERE</code>, xóa sạch mọi dòng nhưng <em>giữ nguyên cấu trúc bảng</em>.</li>
+      <li><code>UPDATE T SET col = expr WHERE cond;</code> — nếu bỏ <code>WHERE</code>, cập nhật mọi dòng trong bảng.</li>
+    </ul>
+
+    <h4>d. Advanced DDL (Assertion), View &amp; DCL (Slide 94–116)</h4>
+    <ul>
+      <li><strong><code>CREATE ASSERTION</code> (Slide 94–95):</strong> Ràng buộc toàn vẹn tổng quát liên bảng (dạng <code>CHECK (NOT EXISTS (...))</code>).</li>
+      <li><strong>View (Slide 103–105):</strong> Bảng ảo tạo từ câu <code>SELECT</code>. Có thể truy vấn như bảng thường. <em>Tính cập nhật:</em> View tạo từ <strong>1 bảng đơn không chứa hàm gộp</strong> thường cập nhật được; View có <strong><code>JOIN</code> hoặc hàm gộp</strong> thường không cập nhật được vì DBMS không xác định rõ dòng/bảng gốc cần sửa.</li>
+      <li><strong>DCL — <code>GRANT</code> &amp; <code>REVOKE</code> (Slide 107–116):</strong>
+        <ul>
+          <li><code>GRANT privileges ON object TO users [WITH GRANT OPTION];</code></li>
+          <li><code>REVOKE privileges ON object FROM users;</code> — khi thu hồi quyền đã cấp kèm <code>WITH GRANT OPTION</code>, DBMS phải <strong>tự động thu hồi dây chuyền (cascade)</strong> quyền từ những người dùng được cấp tiếp sau đó.</li>
+          <li>Quyền <code>UPDATE</code> và <code>INSERT</code> có thể giới hạn theo <em>từng cột cụ thể</em> (vd: <code>GRANT UPDATE ON EMPLOYEE (SALARY) TO A4;</code>). Các quyền <code>SELECT</code>, <code>DELETE</code> không cấp theo cột trực tiếp (muốn giới hạn cột/dòng cho <code>SELECT</code> thì tạo <strong>View</strong> rồi cấp quyền trên View).</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>2.2. Phần 4B — Advanced SQL (T-SQL trong MSSQL Server — Slide 1–49)</h3>
+    <ul>
+      <li><strong>Biến &amp; Điều khiển luồng (Slide 4–12):</strong>
+        <ul>
+          <li><code>DECLARE @x INT;</code> — nếu không gán mặc định thì khởi tạo là <code>NULL</code>. Gán giá trị bằng <code>SET @x = 10;</code> hoặc <code>SELECT @x = col FROM ...</code>.</li>
+          <li><code>IF cond BEGIN ... END ELSE BEGIN ... END</code></li>
+          <li><code>WHILE cond BEGIN ... END</code> với <code>BREAK</code> (thoát vòng lặp ngay) và <code>CONTINUE</code> (bỏ qua phần còn lại, sang lần lặp kế tiếp).</li>
+        </ul>
+      </li>
+      <li><strong>Stored Procedure (Slide 14–17):</strong> Tập hợp câu lệnh T-SQL được biên dịch sẵn thành một execution plan. Có thể nhận tham số đầu vào, trả nhiều giá trị qua tham số <code>OUTPUT</code>, gọi procedure khác, trả status value. 3 loại: <em>User-defined, Temporary, System</em>. 5 ưu điểm: giảm lưu lượng mạng, bảo mật cao hơn, tái sử dụng code, dễ bảo trì, tăng hiệu năng. Gọi bằng <code>EXEC proc_name @p = val;</code>.</li>
+      <li><strong>User-Defined Function (Slide 19–23):</strong> Luôn trả về giá trị (scalar hoặc bảng). 2 loại tự định nghĩa:
+        <ul>
+          <li><strong>Scalar Function:</strong> Trả về 1 giá trị đơn (mọi kiểu trừ <code>text, ntext, image, cursor, timestamp</code>). Gọi bắt buộc có schema: <code>SELECT dbo.Get_Sal('333445555');</code>.</li>
+          <li><strong>Table-Valued Function:</strong> Trả về kiểu <code>TABLE</code> (<code>RETURNS @tbl TABLE (...)</code>). Gọi trong mệnh đề <code>FROM</code>: <code>SELECT * FROM EmpAndDependent();</code>.</li>
+        </ul>
+      </li>
+      <li><strong>Trigger (Slide 25–30 &amp; 4A slide 96–102):</strong> Thủ tục đặc biệt tự động chạy khi có sự kiện. 3 loại: <strong>DML</strong> (<code>INSERT, UPDATE, DELETE</code>), <strong>DDL</strong> (<code>CREATE, ALTER, DROP</code>), <strong>Logon</strong>.
+        <ul>
+          <li><strong>Thứ tự kích hoạt:</strong> (1) <code>INSTEAD OF</code> trigger &rarr; (2) Các ràng buộc (Constraints) trên bảng &rarr; (3) <code>AFTER</code> (hoặc <code>FOR</code>) trigger. Nếu vi phạm constraint, hành động của <code>INSTEAD OF</code> bị rollback và <code>AFTER</code> không chạy.</li>
+          <li><strong>2 bảng ảo trong Trigger:</strong> <code>INSERTED</code> và <code>DELETED</code> (xem bảng 4.4 bên dưới).</li>
+        </ul>
+      </li>
+      <li><strong>Cursor (Con trỏ — Slide 32–36):</strong> Xử lý tập kết quả <em>từng dòng một (row-by-row)</em> thay vì cả tập.
+        <ul>
+          <li><strong>Vòng đời 5 bước:</strong> <code>DECLARE</code> &rarr; <code>OPEN</code> &rarr; <code>FETCH</code> (lặp khi <code>@@FETCH_STATUS = 0</code>) &rarr; <code>CLOSE</code> &rarr; <code>DEALLOCATE</code>.</li>
+          <li>Các kiểu FETCH: <code>NEXT, PRIOR, FIRST, LAST</code>. Biến/hàm hệ thống: <code>@@CURSOR_ROWS</code> (số dòng trong cursor), <code>@@FETCH_STATUS</code> (0 = thành công), <code>CURSOR_STATUS</code>.</li>
+        </ul>
+      </li>
+      <li><strong>Error Handling (Slide 38–49):</strong>
+        <ul>
+          <li><code>THROW [error_number, message, state];</code> — <code>error_number</code> từ <code>50000</code> đến <code>2147483647</code>; không dùng printf; nếu dùng trong <code>CATCH</code> không tham số sẽ ném lại lỗi gốc (rethrow). Severity mặc định khi tạo mới luôn là <code>16</code>.</li>
+          <li><code>RAISERROR (msg_str | msg_id, severity, state [, arg...]) [WITH option];</code> — hỗ trợ định dạng kiểu printf (<code>%d, %s</code>); nếu dùng <code>msg_id</code> thì phải khai báo trước trong <code>sys.messages</code> (bằng <code>sp_addmessage</code>).</li>
+          <li><code>BEGIN TRY ... END TRY BEGIN CATCH ... END CATCH</code> kết hợp 6 hàm: <code>ERROR_NUMBER()</code>, <code>ERROR_SEVERITY()</code>, <code>ERROR_STATE()</code>, <code>ERROR_PROCEDURE()</code>, <code>ERROR_LINE()</code>, <code>ERROR_MESSAGE()</code>.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2 id="muc-3">3. Thứ tự thực thi logic &amp; Logic 3 giá trị (NULL)</h2>
+    <div class="formula-box">
+      <div class="formula-label">Thứ tự thực thi LOGIC của câu lệnh SELECT (khác thứ tự viết!)</div>
+      $$\text{1. FROM / JOIN} \;\to\; \text{2. WHERE} \;\to\; \text{3. GROUP BY} \;\to\; \text{4. HAVING} \;\to\; \text{5. SELECT} \;\to\; \text{6. DISTINCT} \;\to\; \text{7. ORDER BY}$$
+    </div>
+    <p><em>Hệ quả cực hay ra thi:</em> Không thể dùng alias (bí danh cột) tạo ở <code>SELECT</code> trong mệnh đề <code>WHERE</code>, <code>GROUP BY</code> hay <code>HAVING</code> — nhưng <strong>được phép</strong> dùng trong <code>ORDER BY</code> vì <code>ORDER BY</code> chạy sau <code>SELECT</code>.</p>
+
+    <h3>Bảng chân trị Logic 3 giá trị (Three-Valued Logic — 4A Slide 52)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>A</th><th>B</th><th>A AND B</th><th>A OR B</th><th>NOT A</th></tr></thead>
+        <tbody>
+          <tr><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>FALSE</td></tr>
+          <tr><td>TRUE</td><td>FALSE</td><td>FALSE</td><td>TRUE</td><td>FALSE</td></tr>
+          <tr><td>TRUE</td><td>UNKNOWN</td><td><strong>UNKNOWN</strong></td><td><strong>TRUE</strong></td><td>FALSE</td></tr>
+          <tr><td>FALSE</td><td>UNKNOWN</td><td><strong>FALSE</strong></td><td><strong>UNKNOWN</strong></td><td>TRUE</td></tr>
+          <tr><td>UNKNOWN</td><td>UNKNOWN</td><td>UNKNOWN</td><td>UNKNOWN</td><td>UNKNOWN</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><em>Lưu ý:</em> Mọi phép so sánh <code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code> với <code>NULL</code> đều trả về <code>UNKNOWN</code>. Phải dùng <strong><code>IS NULL</code></strong> hoặc <strong><code>IS NOT NULL</code></strong>. Trong <code>WHERE</code>, chỉ các dòng đánh giá là <strong><code>TRUE</code></strong> mới được giữ lại (<code>FALSE</code> và <code>UNKNOWN</code> đều bị loại).</p>
+
+    <h2 id="muc-4">4. Bảng so sánh các khái niệm dễ nhầm</h2>
+
+    <h3>4.1. <code>WHERE</code> vs <code>HAVING</code></h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Tiêu chí</th><th><code>WHERE</code></th><th><code>HAVING</code></th></tr></thead>
+        <tbody>
+          <tr><td>Thời điểm chạy</td><td>Trước khi <code>GROUP BY</code></td><td>Sau khi <code>GROUP BY</code></td></tr>
+          <tr><td>Đối tượng lọc</td><td>Từng dòng (tuple) riêng lẻ</td><td>Từng nhóm (group) đã gom</td></tr>
+          <tr><td>Hàm gộp (COUNT/SUM/AVG...)</td><td><strong>Không được phép</strong> (trừ trong subquery)</td><td><strong>Được phép</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.2. <code>DELETE</code> vs <code>TRUNCATE</code> vs <code>DROP</code></h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Tiêu chí</th><th><code>DELETE</code> (DML)</th><th><code>TRUNCATE</code> (DDL — Mở rộng ngoài slide)</th><th><code>DROP</code> (DDL)</th></tr></thead>
+        <tbody>
+          <tr><td>Tác dụng</td><td>Xóa dòng theo <code>WHERE</code> (hoặc toàn bộ)</td><td>Xóa nhanh toàn bộ dòng (không có <code>WHERE</code>)</td><td>Xóa toàn bộ dữ liệu + <strong>cấu trúc bảng</strong></td></tr>
+          <tr><td>Cấu trúc bảng</td><td>Giữ nguyên</td><td>Giữ nguyên</td><td>Bị hủy khỏi schema</td></tr>
+          <tr><td>Kích hoạt DML Trigger</td><td>Có</td><td>Không</td><td>Không</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.3. <code>COUNT(*)</code> vs <code>COUNT(col)</code> vs <code>COUNT(DISTINCT col)</code> &amp; Các loại <code>JOIN</code></h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Biểu thức / Phép toán</th><th>Hành vi chính xác</th></tr></thead>
+        <tbody>
+          <tr><td><code>COUNT(*)</code></td><td>Đếm tất cả số dòng trong bảng/nhóm (kể cả dòng có giá trị <code>NULL</code>)</td></tr>
+          <tr><td><code>COUNT(col)</code></td><td>Chỉ đếm số dòng có <code>col IS NOT NULL</code> (bỏ qua <code>NULL</code>)</td></tr>
+          <tr><td><code>COUNT(DISTINCT col)</code></td><td>Đếm số giá trị <strong>khác nhau và khác NULL</strong></td></tr>
+          <tr><td><code>INNER JOIN</code></td><td>Chỉ giữ các cặp dòng thỏa điều kiện nối</td></tr>
+          <tr><td><code>LEFT OUTER JOIN</code></td><td>Giữ mọi dòng bảng trái; thiếu bên phải bù <code>NULL</code></td></tr>
+          <tr><td><code>RIGHT OUTER JOIN</code></td><td>Giữ mọi dòng bảng phải; thiếu bên trái bù <code>NULL</code></td></tr>
+          <tr><td><code>FULL OUTER JOIN</code></td><td>Giữ mọi dòng cả 2 bảng; phía nào thiếu bù <code>NULL</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.4. Bảng ảo <code>INSERTED</code> / <code>DELETED</code> trong Trigger (Slide 4A-101 &amp; 4B-29)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Sự kiện DML</th><th>Bảng <code>INSERTED</code></th><th>Bảng <code>DELETED</code></th></tr></thead>
+        <tbody>
+          <tr><td><code>INSERT</code></td><td>Chứa các dòng <strong>mới được chèn</strong></td><td>Rỗng (empty)</td></tr>
+          <tr><td><code>UPDATE</code></td><td>Chứa giá trị <strong>mới</strong> sau cập nhật</td><td>Chứa giá trị <strong>cũ</strong> trước cập nhật</td></tr>
+          <tr><td><code>DELETE</code></td><td>Rỗng (empty)</td><td>Chứa các dòng <strong>bị xóa</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><em>Lưu ý đính chính slide gốc:</em> Trong bảng ở slide 4A-101 và 4B-29 có sự in đảo nhãn giữa cột <code>INSERTED</code> và <code>DELETED</code> ở dòng <code>UPDATE</code>; chuẩn thực tế của Microsoft SQL Server luôn là: <strong><code>INSERTED</code> = dữ liệu mới (sau UPDATE), <code>DELETED</code> = dữ liệu cũ (trước UPDATE)</strong>.</p>
+
+    <h3>4.5. <code>Stored Procedure</code> vs <code>Function</code> &amp; <code>RAISERROR</code> vs <code>THROW</code></h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Tiêu chí</th><th>Stored Procedure</th><th>User-Defined Function</th></tr></thead>
+        <tbody>
+          <tr><td>Giá trị trả về</td><td>Tùy chọn (0, 1 hoặc nhiều qua <code>OUTPUT</code>)</td><td><strong>Bắt buộc</strong> trả về 1 giá trị (scalar) hoặc 1 bảng</td></tr>
+          <tr><td>Cách gọi</td><td><code>EXEC proc_name ...</code></td><td>Trong câu lệnh <code>SELECT / FROM / WHERE</code></td></tr>
+          <tr><td>Thay đổi dữ liệu (DML)</td><td>Được phép đầy đủ</td><td>Không được phép sửa đổi bảng gốc</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Tiêu chí (4B Slide 49)</th><th><code>RAISERROR</code></th><th><code>THROW</code></th></tr></thead>
+        <tbody>
+          <tr><td><code>error_number</code> / <code>msg_id</code></td><td>Nếu dùng <code>msg_id</code> thì phải khai báo trong <code>sys.messages</code></td><td>Số lỗi 50000–2147483647, <em>không cần</em> trong <code>sys.messages</code></td></tr>
+          <tr><td>Định dạng printf (<code>%d, %s</code>)</td><td>Có hỗ trợ</td><td>Không hỗ trợ</td></tr>
+          <tr><td>Tham số <code>severity</code></td><td>Bắt buộc truyền</td><td>Không có tham số (mặc định 16; rethrow giữ nguyên severity gốc)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="muc-5">5. Ví dụ cú pháp SQL &amp; T-SQL hoàn chỉnh</h2>
+    <p><strong>Lược đồ &amp; Dữ liệu mẫu dùng cho Ví dụ 1–3:</strong></p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>EMP_ID</th><th>ENAME</th><th>DNO</th><th>SALARY</th><th>BONUS</th></tr></thead>
+        <tbody>
+          <tr><td>E1</td><td>An</td><td>1</td><td>30000</td><td>5000</td></tr>
+          <tr><td>E2</td><td>Binh</td><td>1</td><td>40000</td><td>NULL</td></tr>
+          <tr><td>E3</td><td>Cuong</td><td>2</td><td>25000</td><td>2000</td></tr>
+          <tr><td>E4</td><td>Dung</td><td>2</td><td>25000</td><td>NULL</td></tr>
+          <tr><td>E5</td><td>Ha</td><td>NULL</td><td>50000</td><td>NULL</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Ví dụ 1 — <code>GROUP BY</code>, <code>HAVING</code> &amp; xử lý <code>NULL</code> trong hàm gộp</h4>
+    <div class="code-block">
+      <div class="code-header"><span>T-SQL — Multi-clause SELECT</span><button class="copy-btn" type="button">Sao chép</button></div>
+      <pre><code>SELECT DNO,
+       COUNT(*)     AS TotalRows,
+       COUNT(BONUS) AS HasBonus,
+       AVG(SALARY)  AS AvgSal
+FROM EMP
+WHERE SALARY &gt;= 25000
+GROUP BY DNO
+HAVING COUNT(*) &gt;= 2;</code></pre>
+    </div>
+    <div class="table-scroll">
+      <table class="compact">
+        <thead><tr><th>DNO</th><th>TotalRows</th><th>HasBonus</th><th>AvgSal</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>2</td><td>1</td><td>35000</td></tr>
+          <tr><td>2</td><td>2</td><td>1</td><td>25000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Giải thích:</strong> Nhóm <code>DNO = NULL</code> (chỉ có E5) bị loại ở bước <code>HAVING COUNT(*) &gt;= 2</code>. <code>COUNT(BONUS)</code> chỉ đếm các dòng khác NULL nên mỗi nhóm ra <code>1</code> thay vì <code>2</code>.</p>
+
+    <h4>Ví dụ 2 — <code>LEFT OUTER JOIN</code> vs <code>INNER JOIN</code> &amp; <code>NOT EXISTS</code></h4>
+    <div class="code-block">
+      <div class="code-header"><span>T-SQL — Tìm nhân viên không có thân nhân (slide 4A-62)</span><button class="copy-btn" type="button">Sao chép</button></div>
+      <pre><code>SELECT E.Fname, E.Lname
+FROM EMPLOYEE E
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM DEPENDENT D
+    WHERE D.ESSN = E.SSN
+);</code></pre>
+    </div>
+    <p><strong>Giải thích:</strong> Với từng nhân viên <code>E</code>, truy vấn con kiểm tra có dòng thân nhân nào khớp <code>SSN</code> không. Không có &rarr; <code>NOT EXISTS</code> trả về <code>TRUE</code>. Cách này an toàn tuyệt đối ngay cả khi dữ liệu chứa <code>NULL</code> (khác với <code>NOT IN</code> bị bẫy <code>UNKNOWN</code>!).</p>
+
+    <h4>Ví dụ 3 — <code>Stored Procedure</code> với kiểm tra &amp; cập nhật (4B Slide 17)</h4>
+    <div class="code-block">
+      <div class="code-header"><span>T-SQL — Stored Procedure</span><button class="copy-btn" type="button">Sao chép</button></div>
+      <pre><code>CREATE OR ALTER PROCEDURE Update_Sal
+    @p_emp_id CHAR(9),
+    @p_factor NUMERIC(3,2)
+AS
+BEGIN
+    DECLARE @v_count INT;
+    SELECT @v_count = COUNT(*) FROM EMPLOYEE WHERE SSN = @p_emp_id;
+    IF @v_count = 1
+        UPDATE EMPLOYEE SET Salary = Salary * @p_factor WHERE SSN = @p_emp_id;
+END;
+-- Gọi thực thi:
+EXEC Update_Sal '123456789', 1.2;</code></pre>
+    </div>
+
+    <h4>Ví dụ 4 — <code>DML Trigger</code> kiểm tra tuổi &ge; 18 (4B Slide 30)</h4>
+    <div class="code-block">
+      <div class="code-header"><span>T-SQL — Trigger + THROW</span><button class="copy-btn" type="button">Sao chép</button></div>
+      <pre><code>CREATE OR ALTER TRIGGER CHECK_AGE
+ON EMPLOYEE
+FOR INSERT, UPDATE
+AS
+BEGIN
+    IF EXISTS (SELECT 1 FROM INSERTED WHERE DATEADD(YEAR, 18, BDate) &gt; GETDATE())
+    BEGIN
+        ROLLBACK;
+        THROW 51000, 'Employee age must be greater than or equal to 18.', 1;
+    END
+END;</code></pre>
+    </div>
+    <p><strong>Giải thích:</strong> Trigger dùng <code>EXISTS</code> trên bảng ảo <code>INSERTED</code> nên xử lý đúng cả khi chèn/sửa <strong>nhiều dòng cùng lúc</strong> (multi-row DML).</p>
+
+    <h4>Ví dụ 5 — <code>Cursor</code> vòng đời 5 bước</h4>
+    <div class="code-block">
+      <div class="code-header"><span>T-SQL — Cursor</span><button class="copy-btn" type="button">Sao chép</button></div>
+      <pre><code>DECLARE @id CHAR(9), @name VARCHAR(40);
+DECLARE EmpCur CURSOR FOR SELECT SSN, Fname + ' ' + Lname FROM EMPLOYEE;
+OPEN EmpCur;
+FETCH NEXT FROM EmpCur INTO @id, @name;
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    PRINT @id + ' - ' + @name;
+    FETCH NEXT FROM EmpCur INTO @id, @name;   -- Quên dòng này -&gt; lặp vô hạn!
+END
+CLOSE EmpCur;
+DEALLOCATE EmpCur;</code></pre>
+    </div>
+
+    <h2 id="muc-6">6. Lỗi thường gặp</h2>
+    <ul>
+      <li><strong>Dùng hàm gộp trong <code>WHERE</code>:</strong> Ví dụ <code>WHERE COUNT(*) &gt; 2</code> &rarr; <strong>SAI cú pháp!</strong> Phải chuyển sang <code>HAVING COUNT(*) &gt; 2</code>.</li>
+      <li><strong>So sánh <code>NULL</code> bằng dấu <code>=</code> hoặc <code>&lt;&gt;</code>:</strong> <code>WHERE SuperSSN = NULL</code> luôn trả về 0 dòng (vì kết quả là <code>UNKNOWN</code>). Phải viết <code>IS NULL</code> / <code>IS NOT NULL</code>.</li>
+      <li><strong>Bẫy <code>NOT IN</code> khi subquery trả về có chứa <code>NULL</code>:</strong> <code>x NOT IN (1, 2, NULL)</code> luôn là <code>UNKNOWN</code> (trả về rỗng!). Nên thay bằng <code>NOT EXISTS</code> hoặc lọc <code>IS NOT NULL</code> trong subquery.</li>
+      <li><strong>Thiếu cột trong <code>GROUP BY</code>:</strong> Mọi cột ở <code>SELECT</code> không nằm trong hàm gộp đều phải xuất hiện trong <code>GROUP BY</code>.</li>
+      <li><strong>Dùng alias của <code>SELECT</code> trong <code>WHERE</code>/<code>HAVING</code>:</strong> Sai vì <code>SELECT</code> chạy sau <code>WHERE</code>/<code>GROUP BY</code>/<code>HAVING</code>.</li>
+      <li><strong>Quên điều kiện JOIN:</strong> Sinh tích Đề-các làm phình dữ liệu sai hoàn toàn.</li>
+      <li><strong>Quên <code>FETCH NEXT</code> cuối vòng <code>WHILE</code> của Cursor:</strong> Gây vòng lặp vô hạn.</li>
+      <li><strong>Viết Trigger gán biến vô hướng (<code>SELECT @x = col FROM INSERTED</code>):</strong> Chỉ lấy được 1 dòng khi chèn nhiều dòng — nên dùng <code>EXISTS</code> / <code>JOIN</code> trên <code>INSERTED</code>.</li>
+    </ul>
+
+    <h2 id="muc-7">7. Mẹo ghi nhớ</h2>
+    <div class="note-box">
+      <div class="note-box-title">Checklist kiểm tra lỗi SQL trong 10 giây</div>
+      <ol>
+        <li>Thứ tự viết: <strong>S-F-W-G-H-O</strong>. Thứ tự chạy: <strong>F-W-G-H-S-D-O</strong>.</li>
+        <li>Có <code>NULL</code>? Check ngay <code>= NULL</code>, <code>NOT IN</code>, và <code>COUNT(*)</code> vs <code>COUNT(col)</code>.</li>
+        <li>Có <code>GROUP BY</code>? Kiểm tra mọi cột ở <code>SELECT</code> đã vào <code>GROUP BY</code> chưa, hàm gộp có lỡ nằm ở <code>WHERE</code> không.</li>
+        <li>Có 2+ bảng? Kiểm tra đủ <code>n - 1</code> điều kiện nối chưa và đúng loại <code>INNER</code> vs <code>LEFT OUTER JOIN</code> chưa.</li>
+        <li>Có <code>REVOKE</code>? Nhớ quyền cấp qua <code>WITH GRANT OPTION</code> sẽ bị <strong>thu hồi dây chuyền</strong>.</li>
+      </ol>
+    </div>
+
+    <h2 id="muc-8">8. Câu hỏi tự kiểm tra phức hợp (10 câu)</h2>
+    <div class="qa-toolbar">
+      <span>Áp dụng đầy đủ các dạng: lỗi cú pháp, lỗi logic, dự đoán kết quả, truy vấn tương đương, ràng buộc, T-SQL.</span>
+      <button class="doc-btn" type="button" data-toggle-all-answers>Mở tất cả đáp án</button>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 1 (Lỗi cú pháp — L.O.3.1). Xác định lỗi trong câu truy vấn: <code>SELECT Dno, AVG(Salary) AS AvgSal FROM EMPLOYEE WHERE AVG(Salary) &gt; 30000 GROUP BY Dno ORDER BY AvgSal;</code></div>
+      <ul class="qa-options">
+        <li>A. Không được dùng alias <code>AvgSal</code> trong <code>ORDER BY</code>.</li>
+        <li>B. Không được dùng hàm gộp <code>AVG(Salary)</code> trong mệnh đề <code>WHERE</code>; phải chuyển sang <code>HAVING</code>.</li>
+        <li>C. Cột <code>Dno</code> phải được đặt trong hàm <code>COUNT(Dno)</code>.</li>
+        <li>D. Phải đặt <code>GROUP BY Dno</code> trước <code>FROM EMPLOYEE</code>.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B.</strong> <code>WHERE</code> chạy trước <code>GROUP BY</code> nên chưa có nhóm để tính <code>AVG(Salary)</code>. Sửa: <code>SELECT Dno, AVG(Salary) AS AvgSal FROM EMPLOYEE GROUP BY Dno HAVING AVG(Salary) &gt; 30000 ORDER BY AvgSal;</code>.</p>
+        <ul>
+          <li>A sai: <code>ORDER BY</code> chạy sau <code>SELECT</code> nên dùng alias <code>AvgSal</code> hoàn toàn hợp lệ.</li>
+          <li>C sai: <code>Dno</code> là cột gom nhóm trong <code>GROUP BY</code> nên đứng tự do ở <code>SELECT</code> là đúng.</li>
+          <li>D sai: Thứ tự viết luôn là <code>SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY</code>.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 2 (Thứ tự thực thi — L.O.3.1). Thứ tự thực thi logic đúng của các mệnh đề trong <code>SELECT</code> là:</div>
+      <ul class="qa-options">
+        <li>A. <code>SELECT &rarr; FROM &rarr; WHERE &rarr; GROUP BY &rarr; HAVING &rarr; ORDER BY</code></li>
+        <li>B. <code>FROM &rarr; WHERE &rarr; GROUP BY &rarr; HAVING &rarr; SELECT &rarr; ORDER BY</code></li>
+        <li>C. <code>FROM &rarr; GROUP BY &rarr; WHERE &rarr; HAVING &rarr; SELECT &rarr; ORDER BY</code></li>
+        <li>D. <code>FROM &rarr; WHERE &rarr; SELECT &rarr; GROUP BY &rarr; HAVING &rarr; ORDER BY</code></li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B.</strong></p>
+        <ul>
+          <li>A sai: Đây là thứ tự <em>viết</em>, không phải thứ tự <em>thực thi</em>.</li>
+          <li>C sai: <code>WHERE</code> lọc dòng trước khi <code>GROUP BY</code> gom nhóm.</li>
+          <li>D sai: <code>SELECT</code> chỉ tạo kết quả cột sau khi đã gom nhóm và lọc nhóm bằng <code>HAVING</code>.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 3 (Lỗi logic NULL &amp; Dự đoán kết quả — L.O.3.1). Bảng <code>EMP(ID, SuperID)</code> có 3 dòng: <code>(1, NULL), (2, 1), (3, 1)</code>. Câu truy vấn <code>SELECT ID FROM EMP WHERE ID NOT IN (SELECT SuperID FROM EMP);</code> trả về:</div>
+      <ul class="qa-options">
+        <li>A. 2 dòng: <code>2</code> và <code>3</code>.</li>
+        <li>B. 1 dòng: <code>1</code>.</li>
+        <li>C. 0 dòng (tập rỗng).</li>
+        <li>D. Báo lỗi cú pháp vì subquery không có <code>WHERE</code>.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: C (0 dòng!).</strong> Subquery trả về tập <code>{NULL, 1}</code>. Phép <code>ID NOT IN (NULL, 1)</code> tương đương <code>ID &lt;&gt; NULL AND ID &lt;&gt; 1</code>. Với <code>ID = 2</code>: <code>UNKNOWN AND TRUE = UNKNOWN</code> &rarr; bị loại. Mọi dòng đều bị loại!</p>
+        <ul>
+          <li>A sai: Chỉ đúng nếu ta thêm <code>WHERE SuperID IS NOT NULL</code> trong subquery hoặc dùng <code>NOT EXISTS</code>.</li>
+          <li>B sai: <code>1</code> nằm trong tập <code>SuperID</code> nên chắc chắn <code>FALSE</code>.</li>
+          <li>D sai: Subquery hoàn toàn hợp lệ về cú pháp.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 4 (Dự đoán kết quả — L.O.3.1). Bảng <code>T(X, Y)</code> có 4 dòng: <code>(1, 10), (1, NULL), (2, 20), (2, 20)</code>. Kết quả của <code>SELECT COUNT(*), COUNT(Y), COUNT(DISTINCT Y), AVG(Y) FROM T;</code> là:</div>
+      <ul class="qa-options">
+        <li>A. <code>4, 3, 2, 16.67</code> (approx <code>50/3</code>)</li>
+        <li>B. <code>4, 4, 3, 12.5</code></li>
+        <li>C. <code>4, 3, 2, 12.5</code></li>
+        <li>D. <code>3, 3, 2, 16.67</code></li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: A.</strong> <code>COUNT(*) = 4</code>; <code>COUNT(Y) = 3</code> (bỏ NULL); <code>COUNT(DISTINCT Y) = 2</code> (chỉ 10 và 20); <code>AVG(Y) = (10 + 20 + 20) / 3 = 16.67</code> (mẫu số là 3, không phải 4!).</p>
+        <ul>
+          <li>B sai: Đã đếm luôn NULL vào <code>COUNT(Y)</code> và chia cho 4.</li>
+          <li>C sai: Đã chia tổng 50 cho 4 thay vì 3 giá trị khác NULL.</li>
+          <li>D sai: <code>COUNT(*)</code> phải là 4 (không bỏ dòng chứa NULL).</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 5 (Lỗi logic JOIN — L.O.3.1). Muốn liệt kê <em>TẤT CẢ</em> nhân viên kèm tên người giám sát trực tiếp (nếu không có người giám sát thì hiển thị <code>NULL</code>), câu truy vấn nào ĐÚNG?</div>
+      <ul class="qa-options">
+        <li>A. <code>SELECT E.Fname, S.Fname FROM EMPLOYEE E JOIN EMPLOYEE S ON E.SuperSSN = S.SSN;</code></li>
+        <li>B. <code>SELECT E.Fname, S.Fname FROM EMPLOYEE E LEFT OUTER JOIN EMPLOYEE S ON E.SuperSSN = S.SSN;</code></li>
+        <li>C. <code>SELECT E.Fname, S.Fname FROM EMPLOYEE E RIGHT OUTER JOIN EMPLOYEE S ON E.SuperSSN = S.SSN;</code></li>
+        <li>D. <code>SELECT E.Fname, S.Fname FROM EMPLOYEE E, EMPLOYEE S WHERE E.SuperSSN = S.SSN OR E.SuperSSN IS NULL;</code></li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B.</strong> <code>LEFT OUTER JOIN</code> giữ lại mọi nhân viên ở bảng trái <code>E</code> (kể cả sếp lớn có <code>SuperSSN IS NULL</code>) và điền <code>NULL</code> cho cột của <code>S</code> (slide 4A-69).</p>
+        <ul>
+          <li>A sai: <code>INNER JOIN</code> làm mất các nhân viên không có người giám sát.</li>
+          <li>C sai: <code>RIGHT OUTER JOIN</code> lại giữ toàn bộ bảng người giám sát <code>S</code> (kể cả người không giám sát ai), sai mục tiêu.</li>
+          <li>D sai: Điều kiện <code>OR E.SuperSSN IS NULL</code> ghép nhân viên không có sếp với <em>tất cả</em> mọi dòng trong <code>S</code> (sinh dòng rác!).</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 6 (Truy vấn tương đương — L.O.3.1). Cho <code>EMPLOYEE(SSN, Fname, Dno)</code> và <code>DEPARTMENT(Dnumber, Dname)</code> với <code>Dno</code> là FK trỏ tới <code>Dnumber</code> (<code>PK</code>). Hai truy vấn nào trả về kết quả GIỐNG HỆT nhau?</div>
+      <ul class="qa-options">
+        <li>A. <code>SELECT Fname FROM EMPLOYEE WHERE Dno IN (SELECT Dnumber FROM DEPARTMENT WHERE Dname = 'Research');</code> và <code>SELECT Fname FROM EMPLOYEE E JOIN DEPARTMENT D ON E.Dno = D.Dnumber WHERE D.Dname = 'Research';</code></li>
+        <li>B. Câu A và <code>SELECT Fname FROM EMPLOYEE E LEFT JOIN DEPARTMENT D ON E.Dno = D.Dnumber WHERE D.Dname = 'Research';</code> — thực ra câu này KHÁC kết quả với câu A.</li>
+        <li>C. Câu A và <code>SELECT DISTINCT Fname FROM EMPLOYEE ...</code> (giả sử 2 nhân viên khác nhau cùng tên 'John').</li>
+        <li>D. <code>WHERE Dno = 'Research'</code> tương đương <code>WHERE Dno IN (...)</code>.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: A.</strong> Vì <code>Dnumber</code> là PK (duy nhất), mỗi nhân viên chỉ khớp tối đa 1 phòng ban nên <code>IN</code> và <code>INNER JOIN</code> trả về đúng cùng tập dòng (kể cả số lần lặp của tên trùng nhau).</p>
+        <ul>
+          <li>B sai: Thực tế mệnh đề <code>WHERE D.Dname = 'Research'</code> loại bỏ các dòng <code>NULL</code> nên <code>LEFT JOIN</code> ở đây cũng cho cùng kết quả! Vì phát biểu B khẳng định "KHÁC kết quả" nên B sai.</li>
+          <li>C sai: Thêm <code>DISTINCT</code> sẽ gộp 2 nhân viên cùng tên 'John' làm mất 1 dòng.</li>
+          <li>D sai: So sánh <code>Dno</code> (số) với chuỗi <code>'Research'</code> là sai kiểu/sai cột.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 7 (Ràng buộc toàn vẹn — L.O.3.1). Bảng <code>DEPT(Dno PK, Dname UNIQUE)</code> có <code>(1, 'IT')</code>. Bảng <code>EMP(EID PK, Dno FK &rarr; DEPT(Dno) ON DELETE SET NULL)</code> có <code>('E1', 1)</code>. Khi chạy <code>DELETE FROM DEPT WHERE Dno = 1;</code>:</div>
+      <ul class="qa-options">
+        <li>A. Lệnh bị chặn (báo lỗi vi phạm FK).</li>
+        <li>B. Dòng <code>('E1', 1)</code> ở bảng <code>EMP</code> bị xóa luôn.</li>
+        <li>C. Dòng <code>(1, 'IT')</code> bị xóa khỏi <code>DEPT</code> và dòng ở <code>EMP</code> trở thành <code>('E1', NULL)</code>.</li>
+        <li>D. Dòng <code>(1, 'IT')</code> bị xóa và <code>EMP.Dno</code> đổi thành <code>0</code>.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: C.</strong> Hành động <code>ON DELETE SET NULL</code> sẽ gán <code>NULL</code> cho khóa ngoại ở bảng con khi dòng cha bị xóa.</p>
+        <ul>
+          <li>A sai: Chỉ xảy ra với <code>RESTRICT</code> (hoặc <code>NO ACTION</code>).</li>
+          <li>B sai: Chỉ xảy ra với <code>ON DELETE CASCADE</code>.</li>
+          <li>D sai: Chỉ xảy ra với <code>ON DELETE SET DEFAULT</code> (nếu default = 0).</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 8 (DCL thu hồi dây chuyền — L.O.3.1). Chủ sở hữu <code>A1</code> chạy <code>GRANT SELECT ON EMP TO A3 WITH GRANT OPTION;</code>. Sau đó <code>A3</code> chạy <code>GRANT SELECT ON EMP TO A4;</code>. Cuối cùng <code>A1</code> chạy <code>REVOKE SELECT ON EMP FROM A3;</code>. Kết quả:</div>
+      <ul class="qa-options">
+        <li>A. <code>A3</code> mất quyền, nhưng <code>A4</code> vẫn còn quyền <code>SELECT</code> trên <code>EMP</code>.</li>
+        <li>B. Cả <code>A3</code> và <code>A4</code> đều mất quyền <code>SELECT</code> trên <code>EMP</code>.</li>
+        <li>C. <code>A1</code> bị cấm thu hồi vì <code>A3</code> đã cấp cho <code>A4</code>.</li>
+        <li>D. Chỉ <code>A4</code> mất quyền, <code>A3</code> vẫn giữ.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B.</strong> Theo slide 4A-114, quyền của <code>A4</code> bắt nguồn từ <code>A3</code> nên khi <code>A1</code> thu hồi từ <code>A3</code>, DBMS tự động thu hồi luôn của <code>A4</code>.</p>
+        <ul>
+          <li>A, C, D sai: Trái với cơ chế thu hồi dây chuyền của <code>WITH GRANT OPTION</code>.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 9 (T-SQL Trigger — L.O.3.1 Advanced). Trên một bảng có cả <code>INSTEAD OF</code> trigger, ràng buộc <code>CHECK</code> và <code>AFTER</code> trigger. Nếu lệnh <code>INSERT</code> chạy và bị vi phạm ràng buộc <code>CHECK</code> (sau khi <code>INSTEAD OF</code> đã thực thi), điều gì xảy ra?</div>
+      <ul class="qa-options">
+        <li>A. <code>AFTER</code> trigger vẫn chạy bình thường.</li>
+        <li>B. Hành động của <code>INSTEAD OF</code> bị rollback và <code>AFTER</code> trigger không được kích hoạt.</li>
+        <li>C. Ràng buộc <code>CHECK</code> bị bỏ qua vì có <code>INSTEAD OF</code> trigger.</li>
+        <li>D. <code>AFTER</code> trigger chạy trước cả <code>INSTEAD OF</code> trigger.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B.</strong> Theo đúng slide 4B-28: thứ tự là (1) <code>INSTEAD OF</code> &rarr; (2) Constraints &rarr; (3) <code>AFTER</code>. Nếu vi phạm constraint, hành động của <code>INSTEAD OF</code> bị rollback và <code>AFTER</code> không chạy.</p>
+        <ul>
+          <li>A, C, D sai: Trái thứ tự kích hoạt trigger của SQL Server.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 10 (T-SQL Error Handling — L.O.3.1 Advanced). So sánh <code>THROW</code> và <code>RAISERROR</code> trong MSSQL Server, phát biểu nào ĐÚNG?</div>
+      <ul class="qa-options">
+        <li>A. <code>THROW</code> hỗ trợ định dạng chuỗi kiểu printf như <code>%d</code>, <code>%s</code>.</li>
+        <li>B. Khi khởi tạo lỗi mới bằng <code>THROW</code>, mức độ nghiêm trọng (severity) luôn được đặt là <code>16</code>.</li>
+        <li>C. Mã lỗi trong <code>THROW</code> phải được đăng ký trước trong <code>sys.messages</code> bằng <code>sp_addmessage</code>.</li>
+        <li>D. <code>RAISERROR</code> không có tham số <code>severity</code>.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B.</strong> Đúng theo bảng so sánh slide 4B-49.</p>
+        <ul>
+          <li>A sai: <code>RAISERROR</code> mới hỗ trợ printf formatting, <code>THROW</code> thì không.</li>
+          <li>C sai: Đó là yêu cầu của <code>RAISERROR</code> khi truyền <code>msg_id</code>; <code>THROW</code> không cần <code>sys.messages</code>.</li>
+          <li>D sai: <code>RAISERROR</code> có tham số <code>severity</code>; <code>THROW</code> mới không có.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <h2 id="muc-9">9. Checklist ôn tập Chương 4</h2>
+    <div class="checklist-status" data-checklist-status>Đã hoàn thành: 0 / 12 (0%)</div>
+    <div class="checklist">
+      <label class="checklist-item"><input type="checkbox" id="c4-1"><span>Viết và đọc đúng DDL: <code>CREATE TABLE</code>, <code>ALTER</code>, <code>DROP (RESTRICT/CASCADE)</code>, <code>CHECK</code>, <code>UNIQUE</code>, <code>FK actions</code>.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c4-2"><span>Thuộc thứ tự thực thi logic <code>FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY</code>.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c4-3"><span>Thuộc bảng chân trị logic 3 giá trị và cách xử lý <code>NULL</code> (<code>IS NULL</code>, bẫy <code>NOT IN</code>).</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c4-4"><span>Phân biệt <code>WHERE</code> vs <code>HAVING</code>, <code>COUNT(*)</code> vs <code>COUNT(col)</code> vs <code>COUNT(DISTINCT col)</code>.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c4-5"><span>Phân biệt <code>INNER</code>, <code>NATURAL</code>, <code>LEFT</code>, <code>RIGHT</code>, <code>FULL OUTER JOIN</code>.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c4-6"><span>Thành thạo truy vấn lồng &amp; lồng tương quan (<code>IN</code>, <code>ANY/SOME</code>, <code>ALL</code>, <code>EXISTS/NOT EXISTS</code>).</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c4-7"><span>Thành thạo phép tập hợp <code>UNION / EXCEPT / INTERSECT</code> (và bản <code>ALL</code>) &amp; <code>LIKE (%, _)</code>.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c4-8"><span>Nắm <code>INSERT / UPDATE / DELETE</code> (đặc biệt <code>DELETE</code> vs <code>TRUNCATE</code> vs <code>DROP</code>) và tính cập nhật của <code>VIEW</code>.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c4-9"><span>Hiểu cơ chế <code>GRANT</code>, <code>REVOKE</code>, <code>WITH GRANT OPTION</code>, thu hồi dây chuyền và cấp quyền theo cột/View.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c4-10"><span>Phân biệt <code>Stored Procedure</code> vs <code>Scalar Function</code> vs <code>Table-Valued Function</code>.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c4-11"><span>Nắm thứ tự kích hoạt Trigger và bảng ảo <code>INSERTED</code> / <code>DELETED</code>.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c4-12"><span>Nắm vòng đời 5 bước của <code>Cursor</code>, <code>@@FETCH_STATUS</code>, <code>TRY...CATCH</code> và khác biệt <code>RAISERROR</code> vs <code>THROW</code>.</span></label>
+    </div>
+
+    <div class="doc-pager">
+      <a class="doc-btn" href="chuong_3.html">&larr; Chương 3</a>
+      <a class="doc-btn" href="chuong_5.html">Chương 5 (Chuẩn hóa) &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="doc-footer">CSDL HK261 — Chương 4 / 7</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>

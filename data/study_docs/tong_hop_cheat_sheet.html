@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Tổng hợp Cheat Sheet &amp; SQL Quick Reference — CSDL HK261</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page-id="cheat_sheet">
+  <nav class="doc-nav" aria-label="Điều hướng chương">
+    <div class="doc-nav-group"><a href="index.html">Mục lục chính</a></div>
+    <div class="doc-nav-group">
+      <a href="chuong_1.html">Ch 1</a>
+      <a href="chuong_2.html">Ch 2</a>
+      <a href="chuong_3.html">Ch 3</a>
+      <a href="chuong_4.html">Ch 4</a>
+      <a href="chuong_5.html">Ch 5</a>
+      <a href="chuong_6.html">Ch 6</a>
+      <a href="chuong_7.html">Ch 7</a>
+      <a href="tong_hop_cheat_sheet.html">Tổng hợp</a>
+    </div>
+  </nav>
+
+  <main class="doc-sheet">
+    <header class="doc-header">
+      <div class="doc-kicker">Tài liệu tổng hợp cuối kỳ — Dùng để soạn 02 tờ A4 mang vào phòng thi</div>
+      <h1>Cheat Sheet toàn khóa &amp; Tra cứu nhanh SQL (T-SQL)</h1>
+      <p class="doc-meta">Hệ Cơ Sở Dữ Liệu — HK261 | 50 câu trắc nghiệm | 90 phút</p>
+    </header>
+
+    <div class="doc-toc">
+      <div class="doc-toc-title">Mục lục nhanh</div>
+      <ol>
+        <li><a href="#cs-1">One-Page Cheat Sheet (Tóm tắt nhanh 7 chương)</a></li>
+        <li><a href="#cs-2">SQL Syntax Quick-Reference (DDL, DML, DQL, DCL, T-SQL)</a></li>
+        <li><a href="#cs-3">Trọng tâm ôn thi &amp; Chiến lược phân bổ 90 phút</a></li>
+      </ol>
+    </div>
+
+    <h2 id="cs-1">1. One-Page Cheat Sheet (Toàn bộ 7 chương)</h2>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Chương</th><th>Công thức / Quy tắc vàng bắt buộc mang vào phòng thi</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Ch 1<br>(5 câu)</strong></td>
+            <td>
+              <strong>DIKW:</strong> Data (308) &rarr; Info (308 km HCM–ĐL) &rarr; Knowledge (xa) &rarr; Wisdom (đi xe).<br>
+              <strong>Shared File (R-P-C):</strong> Rigid structure, Physical dependency, No Concurrency.<br>
+              <strong>3 Lược đồ:</strong> External (View) $\xleftrightarrow{\text{Logical}}$ Conceptual (Community) $\xleftrightarrow{\text{Physical}}$ Internal (Storage).<br>
+              <strong>SQL = Non-procedural DML.</strong> DW (toàn DN, không sửa) &sup; Data Mart (1 chủ đề). Big Data 3V ($1\text{ PB}=10^3\text{ TB}$, $1\text{ EB}=10^3\text{ PB}$).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Ch 2<br>(10 câu)</strong></td>
+            <td>
+              <strong>ERD:</strong> Đa trị = oval nét đôi; Dẫn xuất = oval nét đứt; Weak entity = CN nét đôi + thoi nét đôi + luôn total + partial key gạch đứt.<br>
+              <strong>Thuộc tính MKH:</strong> 1:1 (bên nào cũng được); 1:N (chỉ bên N); M:N (giữ trên MKH).<br>
+              <strong><code>(min, max)</code>:</strong> Ghi sát thực thể (ngược Chen!). <code>min=0</code> (partial), <code>min&ge;1</code> (total).<br>
+              <strong>Traps:</strong> <em>Fan</em> = 2 nhánh 1:N tỏa ra (mơ hồ) | <em>Chasm</em> = <code>min=0</code> (đứt đường).<br>
+              <strong>EER:</strong> <code>d</code> (tối đa 1) / <code>o</code> (nhiều); Total nét đôi (ít nhất 1) / Partial nét đơn. Shared Subclass = <strong>$\cap$ (AND)</strong>; Category U = <strong>$\cup$ (OR)</strong>.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Ch 3<br>(8 câu)</strong></td>
+            <td>
+              <strong>Entity Integrity:</strong> PK không NULL. <strong>DELETE</strong> chỉ có thể vi phạm Referential Integrity.<br>
+              <strong>Mapping 9 bước:</strong> B1 Strong | B2 Weak (PK chủ + partial) | B3 1:1 (FK bên total / Merge / Cross-ref) | B4 1:N (FK bên N) | B5 M:N (bảng mới) | B6 Đa trị (bảng mới) | B7 N-ary (bảng mới) | B8 EER: <strong>8A</strong> mọi TH, <strong>8B</strong> Total, <strong>8C</strong> Disjoint (1 cột Type), <strong>8D</strong> Overlapping (cột cờ) | B9 Category (Surrogate Key).<br>
+              <strong>Đại số QH:</strong> Tập đầy đủ $\{\sigma, \pi, \cup, -, \times\}$. $\pi$ luôn loại trùng. $|R \times S| = |R|\cdot|S|$, cột $= n+m$. Natural join cột $= n+m-k$. "TẤT CẢ" &rarr; phép chia ($\div$).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Ch 4<br>(15 câu)</strong></td>
+            <td>
+              <strong>Thứ tự chạy:</strong> <code>FROM/JOIN &rarr; WHERE &rarr; GROUP BY &rarr; HAVING &rarr; SELECT &rarr; DISTINCT &rarr; ORDER BY</code>.<br>
+              <strong>NULL (3VL):</strong> <code>T AND U = U</code>; <code>F AND U = F</code>; <code>T OR U = T</code>; <code>F OR U = U</code>; <code>NOT U = U</code>. Luôn dùng <code>IS NULL</code>; tránh <code>NOT IN</code> có NULL.<br>
+              <strong>Aggregates:</strong> <code>COUNT(*)</code> đếm cả NULL; <code>COUNT/AVG/SUM(col)</code> bỏ qua NULL.<br>
+              <strong>DCL:</strong> <code>REVOKE</code> thu hồi dây chuyền quyền cấp qua <code>WITH GRANT OPTION</code>.<br>
+              <strong>Trigger:</strong> <code>INSTEAD OF &rarr; Constraints &rarr; AFTER</code>; <code>INSERTED</code> = mới, <code>DELETED</code> = cũ.<br>
+              <strong>Cursor:</strong> <code>DECLARE &rarr; OPEN &rarr; FETCH (@@FETCH_STATUS=0) &rarr; CLOSE &rarr; DEALLOCATE</code>.<br>
+              <strong>THROW</strong> (50000+, sev=16, không printf) vs <strong>RAISERROR</strong> (có printf, có sev, msg_id cần <code>sys.messages</code>).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Ch 5<br>(6 câu)</strong></td>
+            <td>
+              <strong>Armstrong:</strong> IR1 ($Y\subseteq X\Rightarrow X\to Y$), IR2 ($X\to Y\Rightarrow XZ\to YZ$), IR3 ($X\to Y, Y\to Z\Rightarrow X\to Z$).<br>
+              <strong>Tìm mọi khóa:</strong> $U_L$ (chỉ trái + cô lập) luôn trong mọi khóa; $U_R$ (chỉ phải) không bao giờ; $U_B$ (cả 2) thử ghép tập con.<br>
+              <strong>1NF:</strong> Nguyên tử | <strong>2NF:</strong> Không phụ thuộc bộ phận | <strong>3NF:</strong> $X$ superkey HOẶC $A$ prime (luôn Lossless + Bảo toàn FD) | <strong>BCNF:</strong> $X$ bắt buộc superkey (luôn Lossless, có thể mất FD).<br>
+              <strong>Lossless 2 bảng:</strong> $(R_1\cap R_2)\to(R_1-R_2)$ hoặc $\to(R_2-R_1)$.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Ch 6<br>(2 câu)</strong></td>
+            <td>
+              <strong>Công thức:</strong> $bfr = \lfloor B/R \rfloor$, $b = \lceil r/bfr \rceil$, $R_i = V+P$, $bfr_i = \lfloor B/R_i \rfloor$, $b_i = \lceil n/bfr_i \rceil$.<br>
+              <strong>Chi phí:</strong> Heap $b/2$ | Ordered $\lceil \log_2 b \rceil$ | 1-level Index $\lceil \log_2 b_i \rceil + 1$ | Multilevel $t+1$.<br>
+              <strong>Chỉ mục:</strong> Primary (key, ordered, sparse, $b$ entries) | Clustering (non-key, ordered, sparse) | Secondary (unordered, nhiều).<br>
+              <strong>RAID:</strong> 0 (striping), 1 (mirror), 3 (1 parity), 5 (distributed parity), 6 (P+Q, chịu 2 đĩa).<br>
+              <strong>B+-Tree:</strong> Con trỏ dữ liệu chỉ ở nút lá &rarr; ít tầng hơn B-Tree, nhanh range query.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Ch 7<br>(4 câu)</strong></td>
+            <td>
+              <strong>CIA:</strong> Confidentiality, Integrity, Availability. <strong>Inference control</strong> bảo vệ CSDL thống kê.<br>
+              <strong>DAC:</strong> <code>GRANT/REVOKE</code>; cấp cột chỉ cho <code>INSERT/UPDATE/REFERENCES</code>; lỗ hổng <strong>Trojan Horse</strong>.<br>
+              <strong>MAC (Bell-LaPadula):</strong> No Read-Up ($\text{class}(S)\ge\text{class}(O)$); No Write-Down ($\text{class}(S)\le\text{class}(O)$); <strong>Polyinstantiation</strong>.<br>
+              <strong>RBAC:</strong> Role, Hierarchy, Temporal constraints.<br>
+              <strong>Mã hóa:</strong> Đối xứng ($K_E=K_D$: DES 56-bit, 3DES, AES 128/192/256) | Bất đối xứng ($K_E\neq K_D$: RSA, DSA; Public khóa, Private mở).<br>
+              <strong>Digital Certificate:</strong> Public key + Info (tên/ID) + Digital signature.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="cs-2">2. SQL Syntax Quick-Reference (Microsoft SQL Server / T-SQL)</h2>
+    <div class="code-block">
+      <div class="code-header"><span>T-SQL — Mẫu cú pháp DDL / DML / DQL / DCL / VIEW</span><button class="copy-btn" type="button">Sao chép</button></div>
+      <pre><code>-- DDL
+CREATE TABLE T (
+    id   INT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL UNIQUE,
+    age  INT DEFAULT 18 CHECK (age &gt;= 18),
+    pid  INT,
+    CONSTRAINT FK_T_P FOREIGN KEY (pid) REFERENCES P(id)
+        ON DELETE SET NULL ON UPDATE CASCADE
+);
+ALTER TABLE T ADD note VARCHAR(100);
+DROP TABLE T;   -- DROP TABLE T CASCADE / RESTRICT (chuẩn SQL)
+
+-- DQL (đầy đủ)
+SELECT [DISTINCT] col1, COUNT(*) AS cnt
+FROM T1
+LEFT OUTER JOIN T2 ON T1.id = T2.id
+WHERE T1.age &gt;= 18 AND T1.note IS NOT NULL
+GROUP BY col1
+HAVING COUNT(*) &gt; 2
+ORDER BY cnt DESC;
+
+-- Set ops: UNION | UNION ALL | INTERSECT | EXCEPT
+-- Subquery: IN | NOT EXISTS (SELECT 1 FROM ... WHERE ...) | &gt; ALL (...)
+
+-- DML
+INSERT INTO T (id, name) VALUES (1, 'An'), (2, 'Binh');
+UPDATE T SET age = age + 1 WHERE id = 1;
+DELETE FROM T WHERE id = 2;
+
+-- VIEW &amp; DCL
+CREATE VIEW V_T AS SELECT id, name FROM T WHERE age &gt;= 20;
+GRANT SELECT ON V_T TO u1 WITH GRANT OPTION;
+GRANT UPDATE ON T (age) TO u2;
+REVOKE SELECT ON V_T FROM u1;</code></pre>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><span>T-SQL — Stored Procedure, Function, Trigger, Cursor, Error Handling</span><button class="copy-btn" type="button">Sao chép</button></div>
+      <pre><code>-- Stored Procedure
+CREATE OR ALTER PROCEDURE P_Demo @id INT, @out INT OUTPUT AS
+BEGIN
+    SELECT @out = COUNT(*) FROM T WHERE id = @id;
+END;
+-- EXEC P_Demo @id = 1, @out = @res OUTPUT;
+
+-- Scalar Function
+CREATE OR ALTER FUNCTION dbo.F_Scalar(@x INT) RETURNS INT AS
+BEGIN RETURN @x * 2; END;
+
+-- Table-Valued Function
+CREATE OR ALTER FUNCTION dbo.F_Tbl()
+RETURNS @res TABLE (id INT, name VARCHAR(50)) AS
+BEGIN
+    INSERT INTO @res SELECT id, name FROM T;
+    RETURN;
+END;
+
+-- Trigger
+CREATE OR ALTER TRIGGER TRG_Demo ON T FOR INSERT, UPDATE AS
+BEGIN
+    IF EXISTS (SELECT 1 FROM INSERTED WHERE age &lt; 0)
+    BEGIN ROLLBACK; THROW 50001, 'Invalid age', 1; END
+END;
+
+-- Error Handling
+BEGIN TRY
+    -- statements
+END TRY
+BEGIN CATCH
+    SELECT ERROR_NUMBER(), ERROR_MESSAGE(), ERROR_LINE();
+    THROW;
+END CATCH;</code></pre>
+    </div>
+
+    <h2 id="cs-3">3. Trọng tâm ôn thi &amp; Chiến lược 90 phút theo Ma trận HK261</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Ưu tiên</th><th>Chủ đề</th><th>Số câu (Điểm)</th><th>Thời gian khuyến nghị</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1 (Cao nhất)</strong></td><td>Ch 4: SQL (14) + Advanced SQL (1)</td><td>15 câu (3.0đ — 30%)</td><td>32 phút</td></tr>
+          <tr><td><strong>2</strong></td><td>Ch 2: ER Concepts (1) + ERD (6) + EERD (3)</td><td>10 câu (2.0đ — 20%)</td><td>18 phút</td></tr>
+          <tr><td><strong>3</strong></td><td>Ch 3: Mapping (5) + Algebra (2) + Overview (1)</td><td>8 câu (1.6đ — 16%)</td><td>14 phút</td></tr>
+          <tr><td><strong>4</strong></td><td>Ch 5: FD &amp; Keys (3) + Normalization (3)</td><td>6 câu (1.2đ — 12%)</td><td>12 phút</td></tr>
+          <tr><td><strong>5</strong></td><td>Ch 1: DB Concepts (3) + Architecture (2)</td><td>5 câu (1.0đ — 10%)</td><td>5 phút</td></tr>
+          <tr><td><strong>6</strong></td><td>Ch 7: Database Security</td><td>4 câu (0.8đ — 8%)</td><td>5 phút</td></tr>
+          <tr><td><strong>7</strong></td><td>Ch 6: Data Storage &amp; Indexing</td><td>2 câu (0.4đ — 4%)</td><td>4 phút</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><em>Chiến thuật:</em> Làm nhanh nhóm câu lý thuyết dễ ăn điểm trước (Ch 1, Ch 7, Ch 2 concepts) trong 10–12 phút đầu; dành thời gian đọc thật kỹ các câu bẫy SQL (NULL, GROUP BY, JOIN, thứ tự thực thi, constraint), câu đếm khóa/dạng chuẩn Ch 5 và câu ánh xạ EER Ch 3.</p>
+
+    <div class="doc-pager">
+      <a class="doc-btn" href="chuong_7.html">&larr; Chương 7</a>
+      <a class="doc-btn" href="index.html">Về Mục lục chính</a>
+    </div>
+  </main>
+
+  <footer class="doc-footer">CSDL HK261 — Cheat Sheet &amp; Tra cứu nhanh</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>

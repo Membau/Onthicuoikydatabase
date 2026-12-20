@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Chương 6: Lưu trữ dữ liệu &amp; Cấu trúc chỉ mục — CSDL HK261</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page-id="chuong_6">
+  <nav class="doc-nav" aria-label="Điều hướng chương">
+    <div class="doc-nav-group"><a href="index.html">Mục lục chính</a></div>
+    <div class="doc-nav-group">
+      <a href="chuong_1.html">Ch 1</a>
+      <a href="chuong_2.html">Ch 2</a>
+      <a href="chuong_3.html">Ch 3</a>
+      <a href="chuong_4.html">Ch 4</a>
+      <a href="chuong_5.html">Ch 5</a>
+      <a href="chuong_6.html">Ch 6</a>
+      <a href="chuong_7.html">Ch 7</a>
+      <a href="tong_hop_cheat_sheet.html">Tổng hợp</a>
+    </div>
+  </nav>
+
+  <main class="doc-sheet">
+    <header class="doc-header">
+      <div class="doc-kicker">Chương 6 — Nguồn: 6_DataStorageIndexingStructures.pdf (83 slide)</div>
+      <h1>Lưu trữ dữ liệu &amp; Cấu trúc chỉ mục (Data Storage &amp; Indexing)</h1>
+      <p class="doc-meta">Trọng số đề thi HK261: L.O.1.2 Data Storage &amp; Indexing Structures = 2 / 50 câu (0.4 điểm)</p>
+    </header>
+
+    <div class="doc-toc">
+      <div class="doc-toc-title">Nội dung chương</div>
+      <ol>
+        <li><a href="#muc-1">Mục tiêu chương</a></li>
+        <li><a href="#muc-2">Tóm tắt lý thuyết (Phần 1: Lưu trữ &amp; Phần 2: Chỉ mục)</a></li>
+        <li><a href="#muc-3">Định nghĩa &amp; công thức tính toán (bfr, b, chi phí truy cập block)</a></li>
+        <li><a href="#muc-4">Bảng so sánh</a></li>
+        <li><a href="#muc-5">Ví dụ SQL tạo chỉ mục (Mở rộng ngoài slide)</a></li>
+        <li><a href="#muc-6">Lỗi thường gặp</a></li>
+        <li><a href="#muc-7">Mẹo ghi nhớ</a></li>
+        <li><a href="#muc-8">Câu hỏi tự kiểm tra (8 câu)</a></li>
+        <li><a href="#muc-9">Checklist ôn tập</a></li>
+      </ol>
+    </div>
+
+    <h2 id="muc-1">1. Mục tiêu chương</h2>
+    <ul>
+      <li>Nắm cấu tạo đĩa từ, khái niệm record/blocking/spanned vs unspanned, 10 phép toán tập tin, và 3 cách tổ chức tập tin (Unordered/Heap, Ordered/Sequential, Hashed).</li>
+      <li>Phân biệt các cấp độ <strong>RAID (0–6)</strong> và khái niệm <strong>SAN</strong>.</li>
+      <li>Phân biệt <strong>Dense vs Sparse</strong>; <strong>Primary, Clustering, Secondary Index</strong> (key &amp; non-key); <strong>Multilevel Index</strong>; <strong>B-Tree vs B+-Tree</strong>.</li>
+      <li>Tính chính xác <strong>blocking factor ($bfr$)</strong>, số block dữ liệu ($b$), số block chỉ mục ($b_i$) và <strong>số lần truy cập block</strong> để tìm một bản ghi.</li>
+    </ul>
+
+    <h2 id="muc-2">2. Tóm tắt lý thuyết</h2>
+
+    <h3>2.1. Phần 1 — Lưu trữ dữ liệu (Data Storage — Slide 5–39)</h3>
+    <ul>
+      <li><strong>Đĩa từ (Disk Storage Devices — Slide 5–10):</strong> Gồm nhiều đĩa quay quanh trục (spindle). Mỗi mặt đĩa chia thành các vòng tròn đồng tâm gọi là <strong>track</strong> (4–50 KB); mỗi track chia thành các <strong>block / sector</strong> (kích thước cố định $B$, thường 512B – 4096B). Toàn bộ một block được truyền giữa đĩa và RAM cùng lúc. Địa chỉ vật lý gồm: <code>(cylinder, track/surface, block)</code>. Thời gian đọc/ghi tốn kém chủ yếu vì <strong>seek time ($s$)</strong> và <strong>rotational delay / latency ($rd$)</strong>. Dùng <strong>double buffering</strong> để tăng tốc truyền các block liên tiếp.</li>
+      <li><strong>Bản ghi &amp; Blocking (Slide 12–17):</strong>
+        <ul>
+          <li><em>Fixed-length record:</em> Mọi bản ghi cùng kích thước &amp; định dạng (thường dùng unspanned).</li>
+          <li><em>Variable-length record:</em> Chứa trường độ dài thay đổi, cần ký tự phân cách (separator) hoặc trường độ dài (length field) để phân tách (thường dùng spanned).</li>
+          <li><strong>Blocking factor ($bfr$):</strong> Số bản ghi lưu trong một block đĩa.</li>
+          <li><strong>Unspanned:</strong> Không bản ghi nào được phép vắt qua 2 block (có thể dư khoảng trống cuối block).</li>
+          <li><strong>Spanned:</strong> Một bản ghi có thể nằm trải trên nhiều block liên tiếp.</li>
+          <li><strong>File descriptor (header):</strong> Chứa thông tin mô tả file (tên trường, kiểu dữ liệu, địa chỉ block trên đĩa). Các block cấp phát có thể <em>contiguous, linked</em> hoặc <em>indexed</em>.</li>
+        </ul>
+      </li>
+      <li><strong>10 phép toán trên tập tin (Slide 19–20):</strong> <code>OPEN</code>, <code>FIND</code>, <code>FINDNEXT</code>, <code>READ</code>, <code>INSERT</code>, <code>DELETE</code> (thường đánh dấu xóa — deletion marker), <code>MODIFY</code>, <code>CLOSE</code>, <code>REORGANIZE</code> (xóa vật lý các bản ghi đã đánh dấu xóa), <code>READ_ORDERED</code>.</li>
+      <li><strong>3 cách tổ chức tập tin (Slide 22–30):</strong>
+        <ol>
+          <li><strong>Unordered File (Heap / Pile):</strong> Chèn mới vào cuối file (rất nhanh). Tìm kiếm phải quét tuyến tính (linear search), trung bình đọc <strong>$b/2$</strong> block. Đọc theo thứ tự phải sắp xếp lại.</li>
+          <li><strong>Ordered File (Sequential):</strong> Sắp xếp theo trường ordering field. Tìm nhị phân trên ordering field tốn <strong>$\lceil \log_2 b \rceil$</strong> block. Chèn mới tốn kém nên thường giữ thêm <em>overflow (transaction) file</em> không sắp xếp rồi định kỳ gộp lại.</li>
+          <li><strong>Hashed File (External Hashing):</strong> Chia file thành $M$ bucket ($bucket_0 \dots bucket_{M-1}$). Địa chỉ bucket tính bởi $i = h(K)$. Tìm kiếm theo hash key rất nhanh (~1 block nếu không tràn). Khi đầy sinh <strong>collision (đụng độ)</strong>, có 3 cách xử lý:
+            <ul>
+              <li><em>Open addressing:</em> Dò tuyến tính sang các vị trí kế tiếp còn trống (vd slide 28: $h(K) = K \bmod 7$).</li>
+              <li><em>Chaining:</em> Dùng vùng overflow và con trỏ liên kết các bản ghi cùng giá trị băm.</li>
+              <li><em>Multiple hashing:</em> Áp dụng hàm băm thứ 2 (hoặc thứ 3) nếu hàm đầu đụng độ.</li>
+            </ul>
+          </li>
+        </ol>
+      </li>
+      <li><strong>Công nghệ RAID (Slide 32–37):</strong> <em>Redundant Arrays of Inexpensive Disks</em> — dùng <strong>data striping</strong> để truy cập song song nhiều đĩa nhỏ như 1 đĩa logic nhanh và tin cậy:
+        <ul>
+          <li><strong>RAID 0:</strong> Striping, <em>không dự phòng</em> (ghi nhanh nhất, không chịu lỗi).</li>
+          <li><strong>RAID 1:</strong> Mirroring (nhân bản đĩa — khôi phục dễ nhất, dùng cho logs).</li>
+          <li><strong>RAID 2:</strong> Mã Hamming (sửa &amp; phát hiện lỗi kiểu bộ nhớ — ít dùng thực tế).</li>
+          <li><strong>RAID 3:</strong> 1 đĩa parity duy nhất (controller phát hiện đĩa lỗi; băng thông truyền cao).</li>
+          <li><strong>RAID 4 &amp; 5:</strong> Striping theo mức block; <strong>RAID 5</strong> phân tán parity đều ra tất cả các đĩa (rất phổ biến).</li>
+          <li><strong>RAID 6:</strong> Cơ chế dự phòng kép <strong>P + Q (Reed-Solomon)</strong>, chịu được lỗi đồng thời tới <strong>2 đĩa</strong>.</li>
+        </ul>
+      </li>
+      <li><strong>SAN (Storage Area Networks — Slide 38–39):</strong> Mạng lưu trữ tốc độ cao kết nối linh hoạt nhiều–nhiều (many-to-many) giữa server và thiết bị lưu trữ qua cáp quang (khoảng cách tới 10 km), dễ cô lập và mở rộng.</li>
+    </ul>
+
+    <h3>2.2. Phần 2 — Cấu trúc chỉ mục (Indexing Structures — Slide 41–77)</h3>
+    <ul>
+      <li><strong>Chỉ mục đơn cấp (Single-level Ordered Index):</strong> Tập tin phụ gồm các cặp <code>&lt;field_value, pointer&gt;</code> được sắp xếp theo <code>field_value</code> để tăng tốc tìm kiếm (access path).</li>
+      <li><strong>Dense vs Sparse (Nondense) Index (Slide 42):</strong>
+        <ul>
+          <li><strong>Dense index (Chỉ mục dày):</strong> Có 1 mục chỉ mục (entry) cho <em>mỗi bản ghi / mỗi giá trị khóa tìm kiếm</em> trong file dữ liệu.</li>
+          <li><strong>Sparse / Nondense index (Chỉ mục thưa):</strong> Chỉ có mục chỉ mục cho <em>một số</em> giá trị (thường là bản ghi đầu mỗi block — <em>block anchor</em>).</li>
+        </ul>
+      </li>
+      <li><strong>3 loại Single-level Ordered Index (Slide 44–65):</strong>
+        <ol>
+          <li><strong>Primary Index (Chỉ mục chính):</strong> File dữ liệu <em>được sắp xếp theo trường khóa (key)</em>. Lưu 1 entry cho mỗi block dữ liệu (<strong>block anchor</strong>) &rarr; <strong>Nondense</strong>, số entry = <strong>$b$</strong> (số block dữ liệu).</li>
+          <li><strong>Clustering Index (Chỉ mục gom cụm):</strong> File dữ liệu <em>được sắp xếp theo trường KHÔNG phải khóa (non-key)</em>. Lưu 1 entry cho mỗi giá trị phân biệt, trỏ đến block đầu tiên chứa giá trị đó &rarr; <strong>Nondense</strong>, số entry = số giá trị phân biệt. <em>Lưu ý:</em> Một file có <strong>tối đa 1 Primary Index HOẶC 1 Clustering Index</strong> (không thể có cả hai cùng lúc vì file chỉ sắp xếp theo 1 thứ tự!).</li>
+          <li><strong>Secondary Index (Chỉ mục phụ):</strong> File dữ liệu <em>KHÔNG sắp xếp</em> theo trường đánh chỉ mục. Một file có thể có <strong>nhiều</strong> secondary index:
+            <ul>
+              <li>Trên <em>key field</em>: <strong>Dense</strong>, số entry = <strong>$r$</strong> (tổng số bản ghi).</li>
+              <li>Trên <em>non-key field</em>: 3 phương án — (1) lặp entry trùng (dense), (2) danh sách con trỏ, (3) <strong>1 entry/giá trị phân biệt + thêm 1 tầng gián tiếp (indirection block)</strong> (phổ biến nhất).</li>
+            </ul>
+          </li>
+        </ol>
+      </li>
+      <li><strong>Chỉ mục đa cấp (Multilevel Index — Slide 67–71):</strong> Vì bản thân file chỉ mục cấp 1 là file có thứ tự nên ta tạo tiếp primary index cấp 2, cấp 3... cho đến khi cấp trên cùng vừa gọn trong <strong>1 block đĩa</strong> (giống ISAM). Nhược điểm: chèn/xóa rất tốn kém vì mọi cấp đều là file sắp xếp tĩnh.</li>
+      <li><strong>Chỉ mục động B-Tree &amp; B+-Tree (Slide 73–77):</strong>
+        <ul>
+          <li>Mỗi nút (node) tương ứng 1 block đĩa và luôn được duy trì đầy từ <strong>một nửa ($\frac{1}{2}$) đến đầy hoàn toàn</strong>.</li>
+          <li>Khi chèn vào nút đầy &rarr; <strong>tách (split)</strong> nút (có thể lan lên gốc). Khi xóa làm nút dưới nửa đầy &rarr; <strong>gộp (merge)</strong> với nút kề.</li>
+          <li><strong>Khác biệt cốt lõi B-Tree vs B+-Tree (Slide 75):</strong>
+            <ul>
+              <li><strong>B-Tree:</strong> Con trỏ tới bản ghi dữ liệu (data record pointers) nằm ở <strong>mọi tầng</strong> của cây.</li>
+              <li><strong>B+-Tree:</strong> <em>Tất cả</em> con trỏ tới bản ghi dữ liệu đều chỉ nằm ở <strong>nút lá (leaf nodes)</strong> &rarr; các nút trong chứa được nhiều giá trị khóa hơn &rarr; <strong>số tầng thấp hơn (hoặc dung lượng lớn hơn)</strong> so với B-Tree tương ứng! Các nút lá liên kết nhau rất tiện cho truy vấn khoảng (range query).</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2 id="muc-3">3. Định nghĩa &amp; công thức tính toán (Trọng tâm bài tập slide 48–50, 61–62, 80–83)</h2>
+    <div class="formula-box">
+      <div class="formula-label">Tổ chức file dữ liệu (Unspanned, fixed-length)</div>
+      $$bfr = \left\lfloor \frac{B}{R} \right\rfloor \quad (\text{bản ghi / block}), \qquad b = \left\lceil \frac{r}{bfr} \right\rceil \quad (\text{block dữ liệu})$$
+    </div>
+    <div class="formula-box">
+      <div class="formula-label">Tổ chức file chỉ mục đơn cấp</div>
+      $$R_i = V + P \quad (\text{Primary/Clustering dùng } P_B,\; \text{Secondary dùng } P_R)$$
+      $$bfr_i = \left\lfloor \frac{B}{R_i} \right\rfloor, \qquad b_i = \left\lceil \frac{n_{\text{entries}}}{bfr_i} \right\rceil$$
+      <p style="margin:6px 0 0; font-size:0.88rem;">Trong đó: $n_{\text{entries}} = b$ với Primary Index; $n_{\text{entries}} = r$ với Dense / Secondary (key) Index.</p>
+    </div>
+    <div class="formula-box">
+      <div class="formula-label">Số lần truy cập block để tìm 1 bản ghi</div>
+      $$\text{Heap (linear search): } \approx \frac{b}{2} \qquad \text{Ordered (binary search): } \lceil \log_2 b \rceil$$
+      $$\text{Single-level Index: } \lceil \log_2 b_i \rceil + 1 \qquad \text{Multilevel Index ($t$ cấp): } t + 1$$
+    </div>
+
+    <h2 id="muc-4">4. Bảng so sánh</h2>
+    <h3>4.1. Primary vs Clustering vs Secondary Index</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Loại chỉ mục</th><th>File dữ liệu có sắp xếp?</th><th>Trường chỉ mục</th><th>Dense / Nondense</th><th>Số lượng entry</th><th>Tối đa / file</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Primary Index</strong></td><td>Có</td><td>Key (duy nhất)</td><td>Nondense (Sparse)</td><td>$b$ (số block)</td><td>1 (hoặc Clustering)</td></tr>
+          <tr><td><strong>Clustering Index</strong></td><td>Có</td><td>Non-key (trùng)</td><td>Nondense (Sparse)</td><td>Số giá trị phân biệt</td><td>1 (hoặc Primary)</td></tr>
+          <tr><td><strong>Secondary (key)</strong></td><td>Không</td><td>Key (duy nhất)</td><td>Dense</td><td>$r$ (số bản ghi)</td><td>Nhiều</td></tr>
+          <tr><td><strong>Secondary (non-key)</strong></td><td>Không</td><td>Non-key (trùng)</td><td>Dense / Nondense (opt 3)</td><td>$r$ hoặc số giá trị phân biệt</td><td>Nhiều</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.2. So sánh RAID phổ biến &amp; B-Tree vs B+-Tree</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Mức RAID</th><th>Kỹ thuật chính</th><th>Chịu lỗi tối đa</th><th>Ưu / Nhược điểm nổi bật</th></tr></thead>
+        <tbody>
+          <tr><td>RAID 0</td><td>Data striping</td><td>0 đĩa</td><td>Tốc độ ghi tốt nhất; mất 1 đĩa mất hết dữ liệu</td></tr>
+          <tr><td>RAID 1</td><td>Mirroring</td><td>1 đĩa (cặp)</td><td>Khôi phục dễ nhất, dùng cho logs; tốn gấp đôi dung lượng</td></tr>
+          <tr><td>RAID 3</td><td>Single parity disk</td><td>1 đĩa</td><td>Tốc độ truyền cao; nút thắt tại đĩa parity</td></tr>
+          <tr><td>RAID 5</td><td>Block striping + distributed parity</td><td>1 đĩa</td><td>Cân bằng tốt hiệu năng &amp; chi phí (rất phổ biến)</td></tr>
+          <tr><td>RAID 6</td><td>P + Q redundancy (Reed-Solomon)</td><td><strong>2 đĩa</strong></td><td>An toàn rất cao; chi phí 2 đĩa dự phòng</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Tiêu chí</th><th>B-Tree</th><th>B+-Tree</th></tr></thead>
+        <tbody>
+          <tr><td>Vị trí con trỏ dữ liệu</td><td>Ở <strong>tất cả các mức</strong> (root, internal, leaf)</td><td>Chỉ ở <strong>nút lá (leaf nodes)</strong></td></tr>
+          <tr><td>Bậc / sức chứa nút trong</td><td>Nhỏ hơn (tốn chỗ cho con trỏ dữ liệu)</td><td><strong>Lớn hơn</strong> &rarr; cây ít tầng hơn</td></tr>
+          <tr><td>Truy cập tuần tự / range query</td><td>Phải duyệt trung thứ tự phức tạp</td><td>Rất nhanh (các nút lá nối liên tiếp nhau)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="muc-5">5. Ví dụ SQL tạo chỉ mục (Mở rộng — ngoài slide)</h2>
+    <div class="code-block">
+      <div class="code-header"><span>T-SQL — Mở rộng (ngoài slide)</span><button class="copy-btn" type="button">Sao chép</button></div>
+      <pre><code>-- Chỉ mục gom cụm (tương tự Primary/Clustering — tối đa 1 trên mỗi bảng)
+CREATE CLUSTERED INDEX IX_Emp_SSN ON EMPLOYEE(SSN);
+
+-- Chỉ mục phụ (tương tự Secondary Index — có thể tạo nhiều)
+CREATE NONCLUSTERED INDEX IX_Emp_Dno ON EMPLOYEE(Dno);</code></pre>
+    </div>
+
+    <h2 id="muc-6">6. Lỗi thường gặp</h2>
+    <ul>
+      <li><strong>Lấy trần thay vì sàn khi tính $bfr$:</strong> Một block chỉ chứa nguyên bản ghi (nếu unspanned) nên $bfr = \lfloor B/R \rfloor$. Ngược lại, số block cần dùng luôn lấy <strong>trần</strong> $b = \lceil r/bfr \rceil$.</li>
+      <li><strong>Quên cộng <code>+ 1</code> lần truy cập block dữ liệu:</strong> Sau khi tìm nhị phân $\lceil \log_2 b_i \rceil$ trên file chỉ mục, vẫn phải đọc thêm <strong>1 block của file dữ liệu</strong>.</li>
+      <li><strong>Quên cộng 1 byte deletion marker</strong> khi tính kích thước bản ghi $R$ (như bài tập slide 80).</li>
+      <li><strong>Nhầm số entry của Primary Index là $r$:</strong> Phải là <strong>$b$</strong> (mỗi block dữ liệu 1 entry — block anchor).</li>
+      <li><strong>Nghĩ 1 bảng có thể có đồng thời Primary Index và Clustering Index:</strong> Không thể, vì file dữ liệu chỉ sắp xếp vật lý theo 1 tiêu chí duy nhất.</li>
+    </ul>
+
+    <h2 id="muc-7">7. Mẹo ghi nhớ</h2>
+    <div class="note-box">
+      <div class="note-box-title">Quy tắc nhớ nhanh Chương 6</div>
+      <ul>
+        <li><strong>Sức chứa lấy SÀN ($\lfloor B/R \rfloor$), số lượng block lấy TRẦN ($\lceil r/bfr \rceil$).</strong></li>
+        <li><strong>Primary = Key + Ordered + Sparse ($b$ entries).</strong></li>
+        <li><strong>Clustering = Non-key + Ordered + Sparse.</strong></li>
+        <li><strong>Secondary = Unordered + Nhiều chỉ mục.</strong></li>
+        <li><strong>B+-Tree = "+" thêm liên kết lá, dữ liệu chỉ nằm ở lá, ít tầng hơn B-Tree.</strong></li>
+      </ul>
+    </div>
+
+    <h2 id="muc-8">8. Câu hỏi tự kiểm tra (8 câu)</h2>
+    <div class="qa-toolbar">
+      <span>Bấm mở từng câu để đối chiếu đáp án và lý do các đáp án khác sai.</span>
+      <button class="doc-btn" type="button" data-toggle-all-answers>Mở tất cả đáp án</button>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 1 (L.O.1.2). Một file có $r = 30,000$ bản ghi độ dài cố định $R = 150$ bytes, kích thước block $B = 512$ bytes, lưu theo kiểu unspanned. Giá trị $bfr$ và số block $b$ lần lượt là:</div>
+      <ul class="qa-options">
+        <li>A. $bfr = 3,\; b = 10,000$</li>
+        <li>B. $bfr = 4,\; b = 7,500$</li>
+        <li>C. $bfr = 3,\; b = 9,999$</li>
+        <li>D. $bfr = 3.41,\; b = 8,790$</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: A.</strong> Theo ví dụ slide 48: $bfr = \lfloor 512 / 150 \rfloor = \lfloor 3.41 \rfloor = 3$; $b = \lceil 30,000 / 3 \rceil = 10,000$ block.</p>
+        <ul>
+          <li>B sai: Làm tròn lên (trần) cho $bfr$ — 4 bản ghi = 600 bytes vượt quá block 512 bytes.</li>
+          <li>C sai: Tính sai phép chia $30,000 / 3$.</li>
+          <li>D sai: Lưu unspanned không cắt lẻ bản ghi giữa các block.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 2 (L.O.1.2). Với bài trên ($b = 10,000$, $B = 512$), xây Primary Index trên trường <code>SSN</code> ($V = 9$ bytes) với con trỏ block ($P_B = 6$ bytes). Tổng số block truy cập để tìm 1 bản ghi bằng Primary Index là:</div>
+      <ul class="qa-options">
+        <li>A. 9 block accesses.</li>
+        <li>B. 10 block accesses.</li>
+        <li>C. 14 block accesses.</li>
+        <li>D. 5,000 block accesses.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B (10).</strong> Đúng slide 50: $R_i = 9 + 6 = 15$; $bfr_i = \lfloor 512 / 15 \rfloor = 34$; $b_i = \lceil 10,000 / 34 \rceil = 295$ block. Tìm nhị phân trên index: $\lceil \log_2 295 \rceil = 9$ block. Cộng <strong>1</strong> block đọc dữ liệu &rarr; $9 + 1 = 10$.</p>
+        <ul>
+          <li>A sai: Quên cộng 1 lần truy cập data block.</li>
+          <li>C sai: 14 là chi phí tìm nhị phân trực tiếp trên file dữ liệu có thứ tự ($\lceil \log_2 10,000 \rceil$).</li>
+          <li>D sai: 5,000 là chi phí tìm tuyến tính trung bình ($b/2$).</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 3 (L.O.1.2). Phát biểu nào sau đây ĐÚNG về <strong>Clustering Index</strong>?</div>
+      <ul class="qa-options">
+        <li>A. Xây dựng trên file dữ liệu không sắp xếp.</li>
+        <li>B. Xây dựng trên trường ordering field không phải khóa (non-key).</li>
+        <li>C. Một file dữ liệu có thể có cùng lúc 1 Primary Index và 1 Clustering Index.</li>
+        <li>D. Là chỉ mục dày (dense) có đúng $r$ mục chỉ mục.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B.</strong> Theo slide 51–54.</p>
+        <ul>
+          <li>A sai: File dữ liệu bắt buộc phải được sắp xếp theo clustering field.</li>
+          <li>C sai: Tối đa 1 Primary HOẶC 1 Clustering, không thể cả hai.</li>
+          <li>D sai: Clustering Index là nondense, có 1 entry cho mỗi giá trị phân biệt.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 4 (L.O.1.2). Trong một file dữ liệu, loại chỉ mục nào có thể được tạo <strong>NHIỀU</strong> chỉ mục khác nhau trên cùng một file?</div>
+      <ul class="qa-options">
+        <li>A. Primary Index.</li>
+        <li>B. Clustering Index.</li>
+        <li>C. Secondary Index.</li>
+        <li>D. Cả A và B.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: C.</strong> Vì secondary index không đòi hỏi file dữ liệu phải sắp xếp theo trường chỉ mục (slide 55).</p>
+        <ul>
+          <li>A, B, D sai: Primary và Clustering đều phụ thuộc thứ tự vật lý duy nhất của file dữ liệu.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 5 (L.O.1.2). Khác biệt chính xác nhất giữa <strong>B-Tree</strong> và <strong>B+-Tree</strong> là:</div>
+      <ul class="qa-options">
+        <li>A. B+-Tree lưu con trỏ bản ghi dữ liệu ở mọi mức; B-Tree chỉ lưu ở lá.</li>
+        <li>B. B-Tree lưu con trỏ bản ghi dữ liệu ở mọi mức; B+-Tree chỉ lưu ở nút lá nên thường ít tầng hơn.</li>
+        <li>C. B+-Tree không cho phép chèn hoặc xóa động.</li>
+        <li>D. Các nút của B-Tree không tương ứng với block đĩa.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B.</strong> Đúng theo slide 75.</p>
+        <ul>
+          <li>A sai: Bị đảo ngược hai khái niệm.</li>
+          <li>C sai: Cả hai đều là cấu trúc chỉ mục đa cấp <em>động</em>.</li>
+          <li>D sai: Cả hai đều thiết kế mỗi nút = 1 block đĩa.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 6 (L.O.1.2). Mức RAID nào sử dụng cơ chế <strong>P + Q redundancy (Reed-Solomon)</strong> cho phép chịu được hỏng đồng thời tới 2 đĩa?</div>
+      <ul class="qa-options">
+        <li>A. RAID 0.</li>
+        <li>B. RAID 1.</li>
+        <li>C. RAID 5.</li>
+        <li>D. RAID 6.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: D (RAID 6).</strong> Theo slide 36.</p>
+        <ul>
+          <li>A sai: RAID 0 không có dữ liệu dự phòng.</li>
+          <li>B sai: RAID 1 dùng mirroring.</li>
+          <li>C sai: RAID 5 phân tán 1 parity, chịu lỗi tối đa 1 đĩa.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 7 (L.O.1.2). Trong kỹ thuật External Hashing, khi bản ghi mới băm vào một bucket đã đầy (collision), phương pháp kiểm tra tuần tự các vị trí kế tiếp cho đến khi gặp ô trống gọi là:</div>
+      <ul class="qa-options">
+        <li>A. Chaining.</li>
+        <li>B. Open addressing.</li>
+        <li>C. Multiple hashing.</li>
+        <li>D. Double buffering.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B (Open addressing).</strong> Theo slide 28.</p>
+        <ul>
+          <li>A sai: Chaining dùng vùng overflow kèm con trỏ liên kết.</li>
+          <li>C sai: Multiple hashing áp dụng thêm hàm băm thứ 2/3.</li>
+          <li>D sai: Double buffering dùng để tăng tốc đọc các block đĩa liên tiếp.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 8 (L.O.1.2). Dùng <strong>Overflow (transaction) file</strong> không sắp xếp giúp cải thiện hiệu năng thao tác nào trên <em>Ordered (Sequential) File</em>?</div>
+      <ul class="qa-options">
+        <li>A. Tìm kiếm nhị phân (binary search).</li>
+        <li>B. Chèn bản ghi mới (INSERT).</li>
+        <li>C. Đọc toàn bộ file theo thứ tự khóa.</li>
+        <li>D. Loại bỏ nhu cầu về block đĩa.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B (INSERT).</strong> Theo slide 23, chèn trực tiếp vào file có thứ tự rất tốn kém nên ta ghi tạm vào overflow file không sắp xếp rồi định kỳ gộp lại.</p>
+        <ul>
+          <li>A, C sai: Overflow file không cải thiện tốc độ tìm nhị phân hay đọc tuần tự (thậm chí làm phải kiểm tra thêm).</li>
+          <li>D sai: Không liên quan.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <h2 id="muc-9">9. Checklist ôn tập Chương 6</h2>
+    <div class="checklist-status" data-checklist-status>Đã hoàn thành: 0 / 10 (0%)</div>
+    <div class="checklist">
+      <label class="checklist-item"><input type="checkbox" id="c6-1"><span>Hiểu track, sector/block, cylinder, seek time, rotational delay, double buffering.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c6-2"><span>Phân biệt fixed/variable-length, spanned vs unspanned, file descriptor.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c6-3"><span>So sánh được Unordered (Heap), Ordered (Sequential + overflow), Hashed file.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c6-4"><span>Phân biệt 3 cách xử lý đụng độ băm: Open addressing, Chaining, Multiple hashing.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c6-5"><span>Phân biệt các mức RAID 0, 1, 2, 3, 4, 5, 6 và SAN.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c6-6"><span>Phân biệt Dense vs Sparse (Nondense) index.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c6-7"><span>Phân biệt Primary, Clustering, Secondary Index (key &amp; non-key 3 options).</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c6-8"><span>Tính đúng $bfr$, $b$, $R_i$, $bfr_i$, $b_i$ và số block accesses ($\lceil \log_2 b_i \rceil + 1$).</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c6-9"><span>Hiểu Multilevel index (dừng khi cấp trên cùng vừa 1 block) và hạn chế chèn/xóa.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c6-10"><span>Phân biệt rõ B-Tree vs B+-Tree (vị trí con trỏ dữ liệu, số tầng, nút đầy ít nhất một nửa).</span></label>
+    </div>
+
+    <div class="doc-pager">
+      <a class="doc-btn" href="chuong_5.html">&larr; Chương 5</a>
+      <a class="doc-btn" href="chuong_7.html">Chương 7 (Bảo mật CSDL) &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="doc-footer">CSDL HK261 — Chương 6 / 7</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>

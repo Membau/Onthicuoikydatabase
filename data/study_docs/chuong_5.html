@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Chương 5: Phụ thuộc hàm &amp; Chuẩn hóa — CSDL HK261</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page-id="chuong_5">
+  <nav class="doc-nav" aria-label="Điều hướng chương">
+    <div class="doc-nav-group"><a href="index.html">Mục lục chính</a></div>
+    <div class="doc-nav-group">
+      <a href="chuong_1.html">Ch 1</a>
+      <a href="chuong_2.html">Ch 2</a>
+      <a href="chuong_3.html">Ch 3</a>
+      <a href="chuong_4.html">Ch 4</a>
+      <a href="chuong_5.html">Ch 5</a>
+      <a href="chuong_6.html">Ch 6</a>
+      <a href="chuong_7.html">Ch 7</a>
+      <a href="tong_hop_cheat_sheet.html">Tổng hợp</a>
+    </div>
+  </nav>
+
+  <main class="doc-sheet">
+    <header class="doc-header">
+      <div class="doc-kicker">Chương 5 — Nguồn: 5_Normalization.pdf (85 slide)</div>
+      <h1>Phụ thuộc hàm &amp; Chuẩn hóa Cơ sở dữ liệu (Normalization)</h1>
+      <p class="doc-meta">Trọng số đề thi HK261: L.O.2.3 FDs &amp; Keys (3) + L.O.2.3 Normalization (3) = 6 / 50 câu (1.2 điểm)</p>
+    </header>
+
+    <div class="doc-toc">
+      <div class="doc-toc-title">Nội dung chương</div>
+      <ol>
+        <li><a href="#muc-1">Mục tiêu chương</a></li>
+        <li><a href="#muc-2">Tóm tắt lý thuyết (100% nội dung slide)</a></li>
+        <li><a href="#muc-3">Định nghĩa &amp; công thức quan trọng (Armstrong, $X^+$, $U_L/U_R/U_B$)</a></li>
+        <li><a href="#muc-4">Bảng so sánh các dạng chuẩn &amp; thuật toán</a></li>
+        <li><a href="#muc-5">Ví dụ SQL minh họa trước &amp; sau khi chuẩn hóa</a></li>
+        <li><a href="#muc-6">Lỗi thường gặp</a></li>
+        <li><a href="#muc-7">Mẹo ghi nhớ</a></li>
+        <li><a href="#muc-8">Câu hỏi tự kiểm tra (8 câu)</a></li>
+        <li><a href="#muc-9">Checklist ôn tập</a></li>
+      </ol>
+    </div>
+
+    <h2 id="muc-1">1. Mục tiêu chương</h2>
+    <ul>
+      <li><strong>L.O.2.3 Functional Dependencies &amp; Keys (3 câu):</strong> Tính thành thạo bao đóng tập thuộc tính $X^+$, kiểm tra thành viên $F \models X \to Y$, tương đương 2 tập FD, tìm phủ tối thiểu (minimal cover), tìm 1 khóa và <strong>tất cả khóa ứng viên</strong> bằng thuật toán $U_L, U_R, U_B$.</li>
+      <li><strong>L.O.2.3 Normalization (3 câu):</strong> Nhận diện bất thường cập nhật, bộ giả (spurious tuples); xác định chính xác dạng chuẩn cao nhất (<strong>1NF, 2NF, 3NF, BCNF</strong>); phân rã bảo toàn thông tin (lossless join) và bảo toàn phụ thuộc hàm (dependency preserving).</li>
+    </ul>
+
+    <h2 id="muc-2">2. Tóm tắt lý thuyết</h2>
+
+    <h3>2.1. Bốn tiêu chuẩn đánh giá thiết kế phi hình thức (Slide 4–16)</h3>
+    <ol>
+      <li><strong>Ngữ nghĩa rõ ràng của thuộc tính (Semantics):</strong> Mỗi quan hệ chỉ nên diễn tả một khái niệm thực thể hoặc mối kết hợp mạch lạc.</li>
+      <li><strong>Giảm dư thừa dữ liệu &amp; tránh 3 bất thường cập nhật (Update Anomalies):</strong>
+        <ul>
+          <li><em>Modification anomaly (Bất thường sửa):</em> Đổi trưởng phòng phải sửa hàng loạt dòng nhân viên; sửa sót sẽ gây mâu thuẫn.</li>
+          <li><em>Deletion anomaly (Bất thường xóa):</em> Xóa nhân viên duy nhất của phòng 1 sẽ làm mất luôn thông tin sự tồn tại của phòng 1.</li>
+          <li><em>Insertion anomaly (Bất thường chèn):</em> Không thể thêm một phòng ban mới nếu chưa có nhân viên nào làm việc ở đó.</li>
+        </ul>
+      </li>
+      <li><strong>Giảm giá trị <code>NULL</code>:</strong> <code>NULL</code> có 3 nghĩa (không áp dụng, không biết, chưa ghi nhận), gây lãng phí chỗ, khó hiểu khi JOIN và phức tạp khi tính <code>COUNT/SUM</code>.</li>
+      <li><strong>Ngăn chặn sinh bộ giả (Spurious Tuples):</strong> Thiết kế bảng sao cho chỉ thực hiện JOIN trên các cặp <strong>PK – FK</strong>. Nếu tách sai rồi JOIN trên thuộc tính không phải khóa (vd: <code>PLocation</code>), kết quả sẽ sinh các bộ giả không có thật trong thế giới thực.</li>
+    </ol>
+
+    <h3>2.2. Phụ thuộc hàm (Functional Dependencies — FD — Slide 18–42)</h3>
+    <ul>
+      <li><strong>Định nghĩa:</strong> $X \to Y$ ($X$ xác định hàm $Y$) đúng trên lược đồ $R$ nếu với mọi thể hiện hợp lệ $r(R)$ và mọi cặp bộ $t_1, t_2 \in r(R)$: nếu $t_1[X] = t_2[X]$ thì $t_1[Y] = t_2[Y]$. <em>Lưu ý:</em> FD được xác định từ <strong>ngữ nghĩa nghiệp vụ</strong>, không thể suy ra tự động chỉ từ 1 thể hiện dữ liệu cụ thể.</li>
+      <li><strong>Ba loại phụ thuộc:</strong>
+        <ul>
+          <li><strong>Direct / Fully functional dependency (Đầy đủ):</strong> Thuộc tính phụ thuộc vào <em>toàn bộ</em> khóa chính (không phụ thuộc vào tập con thực sự nào của khóa).</li>
+          <li><strong>Partial dependency (Bộ phận):</strong> Khóa là tổ hợp (composite key), thuộc tính chỉ phụ thuộc vào <em>một phần</em> của khóa (vd: trong <code>EMP_PROJ(SSN, PNumber, Hours, EName, PName)</code> có <code>SSN &rarr; EName</code>).</li>
+          <li><strong>Indirect / Transitive dependency (Bắc cầu):</strong> Thuộc tính không khóa phụ thuộc vào khóa chính thông qua một thuộc tính <em>không phải khóa ứng viên</em> (vd: <code>SSN &rarr; DNO &rarr; DName</code>).</li>
+        </ul>
+      </li>
+      <li><strong>Bao đóng tập FD ($F^+$) &amp; Bao đóng tập thuộc tính ($X^+$):</strong> Thuật toán 16.1 (slide 32) bắt đầu $X^+ := X$, lặp lại việc duyệt từng $Y \to Z \in F$: nếu $Y \subseteq X^+$ thì thêm $Z$ vào $X^+$ cho tới khi không thêm được nữa.</li>
+      <li><strong>Kiểm tra thành viên ($F \models X \to Y$):</strong> Đúng khi và chỉ khi $Y \subseteq X^+_F$.</li>
+      <li><strong>Bao phủ &amp; Tương đương:</strong> $F$ phủ $E$ nếu mọi FD của $E$ đều suy ra được từ $F$ (mọi vế trái của $E$ có bao đóng dưới $F$ chứa vế phải tương ứng). $E$ và $F$ <strong>tương đương</strong> khi $E^+ = F^+$ ($F$ phủ $E$ và $E$ phủ $F$).</li>
+      <li><strong>Phủ tối thiểu (Minimal Cover — Slide 39–41):</strong> Tập FD $F$ là tối thiểu nếu thỏa 3 điều kiện: (1) vế phải mỗi FD chỉ gồm <em>1 thuộc tính đơn</em>; (2) không thể bỏ bất kỳ thuộc tính thừa nào ở <em>vế trái</em>; (3) không thể xóa bất kỳ FD thừa nào trong $F$ mà vẫn giữ nguyên bao đóng.</li>
+    </ul>
+
+    <h3>2.3. Chuẩn hóa: Tính chất &amp; 4 dạng chuẩn (Slide 44–71)</h3>
+    <ul>
+      <li><strong>Hai tính chất của phép phân rã:</strong>
+        <ol>
+          <li><strong>Non-additive / Lossless Join (Bảo toàn thông tin):</strong> JOIN lại các bảng con phải thu đúng bảng gốc, không sinh bộ giả. <strong>Bắt buộc — KHÔNG được hy sinh!</strong></li>
+          <li><strong>Dependency Preservation (Bảo toàn phụ thuộc hàm):</strong> Mọi FD gốc đều kiểm tra được nội bộ từng bảng con mà không cần JOIN. Ít nghiêm ngặt hơn (đôi khi phải hy sinh để đạt BCNF).</li>
+        </ol>
+      </li>
+      <li><strong>Superkey, Key, Prime vs Non-prime:</strong>
+        <ul>
+          <li><em>Superkey:</em> Tập thuộc tính phân biệt duy nhất mọi bộ.</li>
+          <li><em>Candidate Key (Key):</em> Superkey tối tiểu (bỏ bất kỳ thuộc tính nào ra cũng mất tính duy nhất).</li>
+          <li><em>Prime attribute (Thuộc tính khóa):</em> Thuộc tính nằm trong <em>ít nhất một</em> khóa ứng viên.</li>
+          <li><em>Non-prime attribute (Thuộc tính không khóa):</em> Không nằm trong bất kỳ khóa ứng viên nào.</li>
+        </ul>
+      </li>
+      <li><strong>1NF (First Normal Form):</strong> Tại mỗi giao điểm hàng–cột chỉ có <strong>1 giá trị nguyên tử (atomic)</strong>. Cấm thuộc tính phức hợp, đa trị và quan hệ lồng (nested relation).</li>
+      <li><strong>2NF (Second Normal Form):</strong> Đạt 1NF và <em>mọi thuộc tính không khóa phụ thuộc hàm đầy đủ vào mọi khóa ứng viên</em> (triệt tiêu <strong>phụ thuộc bộ phận — partial dependency</strong>). Nếu tất cả khóa ứng viên đều chỉ gồm 1 thuộc tính đơn &rarr; tự động đạt 2NF.</li>
+      <li><strong>3NF (Third Normal Form):</strong> Đạt 2NF và không có thuộc tính không khóa nào phụ thuộc bắc cầu vào khóa (triệt tiêu <strong>phụ thuộc bắc cầu — transitive dependency</strong>). Theo định nghĩa tổng quát (slide 63): với mọi FD không tầm thường $X \to A$ đúng trên $R$, hoặc <strong>(a) $X$ là superkey của $R$</strong>, hoặc <strong>(b) $A$ là prime attribute của $R$</strong>.</li>
+      <li><strong>BCNF (Boyce-Codd Normal Form):</strong> Nghiêm ngặt hơn 3NF (slide 68): với mọi FD không tầm thường $X \to A$ đúng trên $R$, <strong>$X$ BẮT BUỘC phải là superkey của $R$</strong> (bỏ điều kiện "(b) $A$ là prime attribute"). Ví dụ kinh điển slide 70: <code>TEACH(Student, Course, Instructor)</code> với <code>{Student, Course} &rarr; Instructor</code> và <code>Instructor &rarr; Course</code> đạt <strong>3NF</strong> nhưng <strong>không đạt BCNF</strong> vì <code>Instructor</code> không phải superkey.</li>
+    </ul>
+
+    <h3>2.4. Thuật toán tìm khóa &amp; phân rã (Slide 73–85)</h3>
+    <ul>
+      <li><strong>Thuật toán 1 — Tìm 1 khóa (Elmasri &amp; Navathe — Slide 73):</strong> Khởi tạo $K := R$. Duyệt từng thuộc tính $A \in K$: nếu $(K - \{A\})^+ = R$ thì loại $A$ khỏi $K$. <em>Nhược điểm:</em> chỉ trả về 1 khóa, phụ thuộc thứ tự duyệt.</li>
+      <li><strong>Thuật toán 2 — Tìm TẤT CẢ khóa ứng viên (Saiedian &amp; Spencer — Slide 75–77):</strong> Phân hoạch tập thuộc tính $U$ của $R$ thành:
+        <ul>
+          <li><strong>$U_L$:</strong> Các thuộc tính <em>chỉ xuất hiện vế trái</em> (hoặc <em>không xuất hiện ở vế nào cả!</em>) &rarr; <strong>Bắt buộc nằm trong mọi khóa ứng viên</strong>.</li>
+          <li><strong>$U_R$:</strong> Các thuộc tính <em>chỉ xuất hiện vế phải</em> &rarr; <strong>Không bao giờ nằm trong bất kỳ khóa nào</strong>.</li>
+          <li><strong>$U_B$:</strong> Các thuộc tính xuất hiện ở <em>cả hai vế</em>.</li>
+        </ul>
+        <ol>
+          <li>Tính $U_L^+$. Nếu $U_L^+ = U$ &rarr; $U_L$ là <strong>khóa ứng viên duy nhất</strong>, dừng!</li>
+          <li>Ngược lại, xét lần lượt từng tập con $U_{Bi} \subseteq U_B$ (từ nhỏ đến lớn). Nếu $(U_L \cup U_{Bi})^+ = U$ thì $K_i = U_L \cup U_{Bi}$ là một khóa ứng viên (và bỏ qua mọi tập cha của $U_{Bi}$ để đảm bảo tính tối tiểu).</li>
+        </ol>
+      </li>
+      <li><strong>Phân rã về 3NF (Slide 79):</strong> Luôn tồn tại phân rã vừa <strong>Lossless Join</strong> vừa <strong>Dependency Preserving</strong> (dựa trên Minimal Cover $F_c$: tạo bảng cho mỗi nhóm $X \to A_1 \dots A_k$; nếu chưa bảng nào chứa khóa của $R$ thì thêm 1 bảng chỉ gồm 1 khóa của $R$).</li>
+      <li><strong>Phân rã về BCNF (Slide 79):</strong> Luôn tồn tại phân rã <strong>Lossless Join</strong> (tìm FD vi phạm $X \to Y$ với $X$ không là superkey, tách thành $R_1 = X \cup Y$ và $R_2 = R - Y$ rồi lặp lại), nhưng <strong>không phải lúc nào cũng bảo toàn được phụ thuộc hàm</strong> (ví dụ <code>TEACH</code> làm mất FD1).</li>
+    </ul>
+
+    <h2 id="muc-3">3. Định nghĩa &amp; công thức quan trọng</h2>
+    <div class="formula-box">
+      <div class="formula-label">Tiên đề Armstrong (IR1–IR3) &amp; Luật dẫn xuất (IR4–IR6)</div>
+      $$\text{IR1 (Reflexive): } Y \subseteq X \implies X \to Y$$
+      $$\text{IR2 (Augmentation): } X \to Y \implies XZ \to YZ$$
+      $$\text{IR3 (Transitive): } X \to Y \land Y \to Z \implies X \to Z$$
+      $$\text{IR4 (Decomposition): } X \to YZ \implies X \to Y \land X \to Z$$
+      $$\text{IR5 (Union): } X \to Y \land X \to Z \implies X \to YZ$$
+      $$\text{IR6 (Pseudotransitivity): } X \to Y \land WY \to Z \implies WX \to Z$$
+    </div>
+    <div class="formula-box">
+      <div class="formula-label">Định nghĩa tổng quát 3NF &amp; BCNF (với mọi FD không tầm thường $X \to A$)</div>
+      $$\text{3NF: } \quad X \text{ là superkey} \;\lor\; A \text{ là prime attribute}$$
+      $$\text{BCNF: } \quad X \text{ là superkey}$$
+    </div>
+    <div class="formula-box">
+      <div class="formula-label">Phân rã nhị phân $R = R_1 \cup R_2$ bảo toàn thông tin (Lossless Join)</div>
+      $$(R_1 \cap R_2) \to (R_1 - R_2) \quad \lor \quad (R_1 \cap R_2) \to (R_2 - R_1)$$
+    </div>
+
+    <h2 id="muc-4">4. Bảng so sánh</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Dạng chuẩn</th><th>Vấn đề giải quyết</th><th>Điều kiện cốt lõi</th><th>Lossless</th><th>Bảo toàn FD</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1NF</strong></td><td>Thuộc tính đa trị / phức hợp / lồng</td><td>Mọi giá trị đều nguyên tử (atomic)</td><td>—</td><td>—</td></tr>
+          <tr><td><strong>2NF</strong></td><td>Phụ thuộc bộ phận (Partial FD)</td><td>1NF + mọi non-prime phụ thuộc đầy đủ vào mọi khóa</td><td>Có</td><td>Có</td></tr>
+          <tr><td><strong>3NF</strong></td><td>Phụ thuộc bắc cầu (Transitive FD)</td><td>Với mọi $X \to A$: $X$ là superkey <strong>HOẶC</strong> $A$ là prime</td><td><strong>Luôn có</strong></td><td><strong>Luôn có</strong></td></tr>
+          <tr><td><strong>BCNF</strong></td><td>Mọi yếu tố quyết định không phải siêu khóa</td><td>Với mọi $X \to A$: $X$ <strong>BẮT BUỘC</strong> là superkey</td><td><strong>Luôn có</strong></td><td><em>Không đảm bảo</em></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><em>Quan hệ bao hàm:</em> $\text{BCNF} \subset \text{3NF} \subset \text{2NF} \subset \text{1NF}$.</p>
+
+    <h3>4.2. Ví dụ tìm Phủ tối thiểu (Minimal Cover — Slide 41)</h3>
+    <p>Cho $E = \{B \to A,\; D \to A,\; AB \to D\}$:</p>
+    <ol>
+      <li><strong>Bước 1 (Tách vế phải đơn):</strong> Đã đơn sẵn.</li>
+      <li><strong>Bước 2 (Loại thuộc tính thừa ở vế trái):</strong> Xét $AB \to D$. Thử bỏ $A$ còn $B \to D$: vì $B \to A$ (đã có), nên từ $B$ suy ra $AB$ rồi suy ra $D$ &rarr; $A$ thừa! Thay $AB \to D$ bằng $B \to D$. Tập mới: $\{B \to A,\; D \to A,\; B \to D\}$.</li>
+      <li><strong>Bước 3 (Loại FD thừa):</strong> Xét $B \to A$: bỏ nó còn $\{D \to A,\; B \to D\}$, tính $B^+ = \{B, D, A\} \ni A$ &rarr; $B \to A$ thừa! Kết quả phủ tối thiểu: <strong>$F_c = \{B \to D,\; D \to A\}$</strong>.</li>
+    </ol>
+
+    <h2 id="muc-5">5. Ví dụ SQL minh họa trước &amp; sau khi chuẩn hóa 3NF</h2>
+    <div class="code-block">
+      <div class="code-header"><span>T-SQL — Trước chuẩn hóa (1 bảng gây bất thường sửa/xóa/chèn)</span><button class="copy-btn" type="button">Sao chép</button></div>
+      <pre><code>CREATE TABLE EMP_DEPT_BAD (
+    SSN      CHAR(9) PRIMARY KEY,
+    EName    VARCHAR(50),
+    DNO      INT,
+    DName    VARCHAR(30),   -- Transitive FD: SSN -&gt; DNO -&gt; DName
+    DMgrSSN  CHAR(9)        -- Transitive FD: SSN -&gt; DNO -&gt; DMgrSSN
+);</code></pre>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>T-SQL — Sau khi chuẩn hóa về 3NF (Lossless + Dependency Preserving)</span><button class="copy-btn" type="button">Sao chép</button></div>
+      <pre><code>CREATE TABLE DEPARTMENT (
+    DNO     INT PRIMARY KEY,
+    DName   VARCHAR(30) NOT NULL UNIQUE,
+    DMgrSSN CHAR(9)
+);
+
+CREATE TABLE EMPLOYEE (
+    SSN   CHAR(9) PRIMARY KEY,
+    EName VARCHAR(50) NOT NULL,
+    DNO   INT,
+    FOREIGN KEY (DNO) REFERENCES DEPARTMENT(DNO)
+);</code></pre>
+    </div>
+    <p><strong>Giải thích:</strong> Tách phụ thuộc bắc cầu <code>DNO &rarr; {DName, DMgrSSN}</code> ra bảng <code>DEPARTMENT</code> giúp thêm phòng mới chưa có nhân viên (hết Insertion anomaly), xóa nhân viên cuối vẫn còn phòng (hết Deletion anomaly), đổi trưởng phòng chỉ sửa 1 dòng (hết Modification anomaly).</p>
+
+    <h2 id="muc-6">6. Lỗi thường gặp</h2>
+    <ul>
+      <li><strong>Quên thuộc tính "cô lập" (không xuất hiện ở cả 2 vế FD) khi tìm khóa:</strong> Thuộc tính không nằm ở vế trái hay vế phải nào đều <em>không thể được suy ra bởi ai</em>, nên nó bắt buộc nằm trong nhóm $U_L$ (có mặt trong <strong>mọi</strong> khóa ứng viên!).</li>
+      <li><strong>Nhầm siêu khóa (superkey) với khóa ứng viên (candidate key):</strong> Nếu $\{A, B\}$ đã là khóa thì $\{A, B, C\}$ chỉ là superkey, không phải candidate key.</li>
+      <li><strong>Áp dụng nhầm 3NF khi có nhiều khóa ứng viên:</strong> Nhiều bạn chỉ xét theo PK và quên điều kiện "(b) $A$ là prime attribute".</li>
+      <li><strong>Tưởng mọi bảng 3NF đều là BCNF:</strong> Phản ví dụ kinh điển là <code>TEACH(Student, Course, Instructor)</code>.</li>
+      <li><strong>Cho rằng phân rã BCNF luôn bảo toàn phụ thuộc hàm:</strong> Sai! Chỉ 3NF mới luôn bảo toàn đồng thời cả Lossless lẫn Dependency Preservation.</li>
+    </ul>
+
+    <h2 id="muc-7">7. Mẹo ghi nhớ</h2>
+    <div class="note-box">
+      <div class="note-box-title">Quy tắc nhớ nhanh Chương 5</div>
+      <ul>
+        <li><strong>Câu thần chú 1NF–2NF–3NF–BCNF:</strong> Mỗi thuộc tính không khóa phải phụ thuộc vào <em>"Khóa (1NF/2NF), toàn bộ Khóa (2NF), và chỉ mỗi Khóa (3NF)"</em>; BCNF mở rộng cho <em>mọi vế trái</em>.</li>
+        <li><strong>Phân loại $U_L, U_R, U_B$:</strong> "Chỉ Trái (hoặc Vắng mặt) = Chắc chắn trong Khóa; Chỉ Phải = Không bao giờ trong Khóa; Hai bên = Thử ghép."</li>
+        <li><strong>Dừng sớm:</strong> Nếu $U_L^+ = U$ thì không cần thử thêm bất kỳ thuộc tính nào ở $U_B$.</li>
+      </ul>
+    </div>
+
+    <h2 id="muc-8">8. Câu hỏi tự kiểm tra (8 câu)</h2>
+    <div class="qa-toolbar">
+      <span>Bấm mở từng câu để đối chiếu đáp án và lý do các đáp án khác sai.</span>
+      <button class="doc-btn" type="button" data-toggle-all-answers>Mở tất cả đáp án</button>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 1 (L.O.2.3). Cho $R(A, B, C, D, E)$ và $F = \{AB \to C,\; CD \to E,\; DE \to B\}$. Bao đóng $\{A, B, D\}^+$ là:</div>
+      <ul class="qa-options">
+        <li>A. $\{A, B, C, D\}$</li>
+        <li>B. $\{A, B, D, E\}$</li>
+        <li>C. $\{A, B, C, D, E\}$</li>
+        <li>D. $\{A, B, D\}$</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: C.</strong> Bắt đầu $\{A, B, D\}$. Dùng $AB \to C \Rightarrow \{A, B, C, D\}$. Dùng $CD \to E \Rightarrow \{A, B, C, D, E\}$ (slide 33). Vậy $\{A, B, D\}$ là siêu khóa (thậm chí là khóa ứng viên).</p>
+        <ul>
+          <li>A sai: Chưa áp dụng $CD \to E$.</li>
+          <li>B, D sai: Chưa áp dụng $AB \to C$.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 2 (L.O.2.3). Cho $R(A, B, C, D, E, G)$ và $F = \{A \to B,\; BC \to D,\; D \to E\}$. Nhóm thuộc tính nào bắt buộc có mặt trong <strong>mọi</strong> khóa ứng viên của $R$?</div>
+      <ul class="qa-options">
+        <li>A. $\{A, C\}$</li>
+        <li>B. $\{A, C, G\}$</li>
+        <li>C. $\{A, B, C, G\}$</li>
+        <li>D. $\{G\}$</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B.</strong> <code>A</code> và <code>C</code> chỉ xuất hiện vế trái; <code>G</code> không xuất hiện ở vế nào (cũng thuộc nhóm bắt buộc có mặt). Kiểm tra: $\{A, C, G\}^+ = \{A, C, G, B, D, E\} = U$, nên $\{A, C, G\}$ là khóa ứng viên duy nhất.</p>
+        <ul>
+          <li>A sai: Thiếu thuộc tính cô lập <code>G</code>.</li>
+          <li>C sai: <code>B</code> nằm trong $U_B$ (suy ra từ <code>A</code>) nên không bắt buộc.</li>
+          <li>D sai: Thiếu <code>A</code> và <code>C</code>.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 3 (L.O.2.3). Cho $E = \{B \to A,\; D \to A,\; AB \to D\}$. Phủ tối thiểu (minimal cover) của $E$ là:</div>
+      <ul class="qa-options">
+        <li>A. $\{B \to A,\; D \to A,\; B \to D\}$</li>
+        <li>B. $\{B \to D,\; D \to A\}$</li>
+        <li>C. $\{B \to A,\; D \to A\}$</li>
+        <li>D. $\{A \to D,\; D \to B\}$</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B.</strong> Đúng ví dụ slide 41: (1) bỏ <code>A</code> thừa ở $AB \to D$ thành $B \to D$; (2) bỏ $B \to A$ thừa vì suy ra qua $B \to D \to A$.</p>
+        <ul>
+          <li>A sai: Còn dư FD $B \to A$.</li>
+          <li>C sai: Không suy ra được $B \to D$ (mất tương đương).</li>
+          <li>D sai: Đảo ngược chiều các phụ thuộc hàm.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 4 (L.O.2.3). Cho lược đồ <code>EMP_PROJ(SSN, PNumber, Hours, EName, PName, PLocation)</code> (các giá trị đều nguyên tử) với $F = \{\{SSN, PNumber\} \to Hours;\; SSN \to EName;\; PNumber \to \{PName, PLocation\}\}$. Dạng chuẩn cao nhất của lược đồ là:</div>
+      <ul class="qa-options">
+        <li>A. 1NF.</li>
+        <li>B. 2NF.</li>
+        <li>C. 3NF.</li>
+        <li>D. BCNF.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: A (1NF).</strong> Khóa duy nhất là $\{SSN, PNumber\}$. Tồn tại phụ thuộc bộ phận $SSN \to EName$ và $PNumber \to \{PName, PLocation\}$ &rarr; vi phạm 2NF!</p>
+        <ul>
+          <li>B, C, D sai: Không đạt 2NF nên không thể đạt 3NF hay BCNF.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 5 (L.O.2.3). Lược đồ <code>EMP_DEPT(SSN, EName, BDate, Address, DNO, DName, DMgrSSN)</code> với khóa chính <code>SSN</code> và các FD: <code>SSN &rarr; {EName, BDate, Address, DNO}</code>, <code>DNO &rarr; {DName, DMgrSSN}</code>. Dạng chuẩn cao nhất là:</div>
+      <ul class="qa-options">
+        <li>A. 1NF.</li>
+        <li>B. 2NF.</li>
+        <li>C. 3NF.</li>
+        <li>D. BCNF.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: B (2NF).</strong> Vì khóa chính chỉ có 1 thuộc tính <code>SSN</code> nên tự động không có phụ thuộc bộ phận &rarr; đạt 2NF. Tuy nhiên có phụ thuộc bắc cầu $SSN \to DNO \to DName$ (với <code>DNO</code> không phải khóa ứng viên) &rarr; vi phạm 3NF.</p>
+        <ul>
+          <li>A sai: Nó đã đạt cao hơn 1NF (đạt 2NF).</li>
+          <li>C, D sai: Vi phạm 3NF do phụ thuộc bắc cầu.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 6 (L.O.2.3). Lược đồ <code>TEACH(Student, Course, Instructor)</code> với <code>{Student, Course} &rarr; Instructor</code> và <code>Instructor &rarr; Course</code>. Phát biểu nào ĐÚNG?</div>
+      <ul class="qa-options">
+        <li>A. Đạt BCNF.</li>
+        <li>B. Chỉ đạt 2NF, chưa đạt 3NF.</li>
+        <li>C. Đạt 3NF nhưng KHÔNG đạt BCNF.</li>
+        <li>D. Không đạt 1NF.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: C.</strong> Hai khóa ứng viên là <code>{Student, Course}</code> và <code>{Student, Instructor}</code> &rarr; <code>Course</code> là <em>prime attribute</em>. Vì vậy FD <code>Instructor &rarr; Course</code> thỏa điều kiện 3NF (vế phải là prime), nhưng vi phạm BCNF (vế trái <code>Instructor</code> không phải superkey) — slide 70.</p>
+        <ul>
+          <li>A sai: Vi phạm BCNF.</li>
+          <li>B sai: Đã đạt 3NF vì <code>Course</code> là prime attribute.</li>
+          <li>D sai: Đủ 1NF nguyên tử.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 7 (L.O.2.3). Phát biểu nào ĐÚNG về hai tính chất của phép phân rã?</div>
+      <ul class="qa-options">
+        <li>A. Dependency preservation quan trọng hơn Lossless join.</li>
+        <li>B. Mọi lược đồ đều có thể phân rã về BCNF sao cho vừa Lossless vừa Dependency preserving.</li>
+        <li>C. Mọi lược đồ đều có thể phân rã về 3NF sao cho vừa Lossless vừa Dependency preserving.</li>
+        <li>D. Lossless join có thể hy sinh để giảm số bảng.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: C.</strong> Theo slide 51 &amp; 79.</p>
+        <ul>
+          <li>A, D sai: <em>Lossless join</em> là bắt buộc, tuyệt đối không được hy sinh.</li>
+          <li>B sai: Phân rã BCNF luôn Lossless nhưng có thể <em>làm mất</em> phụ thuộc hàm (vd: <code>TEACH</code>).</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-question">Câu 8 (L.O.2.3). Phân rã $R(A, B, C)$ với $F = \{B \to C\}$ thành $R_1(A, B)$ và $R_2(B, C)$ có tính Lossless Join không?</div>
+      <ul class="qa-options">
+        <li>A. Có, vì $R_1 \cap R_2 = \{B\}$ xác định $R_2 - R_1 = \{C\}$ ($B \to C$).</li>
+        <li>B. Không, vì $B$ không phải khóa của $R_1$.</li>
+        <li>C. Không, vì làm mất phụ thuộc hàm $B \to C$.</li>
+        <li>D. Có, vì mọi phép phân rã 2 bảng đều lossless.</li>
+      </ul>
+      <details class="qa-answer"><summary>Xem đáp án &amp; giải thích</summary><div class="qa-explain">
+        <p><strong>Đáp án đúng: A.</strong> Điều kiện cần và đủ cho phân rã nhị phân lossless là $(R_1 \cap R_2) \to (R_1 - R_2)$ hoặc $(R_1 \cap R_2) \to (R_2 - R_1)$. Ở đây $B$ là khóa của $R_2$ ($B \to C$).</p>
+        <ul>
+          <li>B sai: Chỉ cần xác định được 1 trong 2 bảng con (không cần cả 2).</li>
+          <li>C sai: $B \to C$ nằm trọn trong $R_2$ nên được bảo toàn.</li>
+          <li>D sai: Rất nhiều phép phân rã 2 bảng bị lossy (sinh bộ giả).</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <h2 id="muc-9">9. Checklist ôn tập Chương 5</h2>
+    <div class="checklist-status" data-checklist-status>Đã hoàn thành: 0 / 10 (0%)</div>
+    <div class="checklist">
+      <label class="checklist-item"><input type="checkbox" id="c5-1"><span>Phân biệt 3 bất thường cập nhật (Modification, Deletion, Insertion) và spurious tuples.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c5-2"><span>Hiểu định nghĩa FD và phân biệt phụ thuộc đầy đủ, bộ phận, bắc cầu.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c5-3"><span>Thuộc 3 tiên đề Armstrong (IR1–IR3) và 3 luật dẫn xuất (IR4–IR6).</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c5-4"><span>Tính nhanh bao đóng thuộc tính $X^+$ và kiểm tra $F \models X \to Y$.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c5-5"><span>Chứng minh được 2 tập FD tương đương ($E^+ = F^+$).</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c5-6"><span>Tìm được Phủ tối thiểu (Minimal Cover) qua 3 bước.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c5-7"><span>Tìm được tất cả khóa ứng viên bằng thuật toán $U_L, U_R, U_B$ (không bỏ sót thuộc tính cô lập).</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c5-8"><span>Phân biệt Superkey, Candidate Key, Prime vs Non-prime attribute.</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c5-9"><span>Xác định chính xác dạng chuẩn cao nhất 1NF / 2NF / 3NF / BCNF (kể cả khi nhiều khóa ứng viên).</span></label>
+      <label class="checklist-item"><input type="checkbox" id="c5-10"><span>Kiểm tra được Lossless Join và hiểu khác biệt phân rã 3NF vs BCNF.</span></label>
+    </div>
+
+    <div class="doc-pager">
+      <a class="doc-btn" href="chuong_4.html">&larr; Chương 4</a>
+      <a class="doc-btn" href="chuong_6.html">Chương 6 (Lưu trữ &amp; Chỉ mục) &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="doc-footer">CSDL HK261 — Chương 5 / 7</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>

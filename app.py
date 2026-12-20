@@ -10,6 +10,7 @@ import streamlit as st
 
 import exam_generator
 import progress_store
+import study_docs
 
 BASE_DIR = Path(__file__).resolve().parent
 QUESTIONS_PATH = BASE_DIR / "data" / "questions.json"
@@ -30,6 +31,21 @@ def load_questions() -> list[dict[str, Any]]:
 @st.cache_data
 def load_blueprint() -> dict[str, Any]:
     return exam_generator.load_blueprint()
+
+
+@st.cache_data
+def load_embedded_study_html(doc_id: str) -> str:
+    return study_docs.load_study_html(doc_id, embedded=True)
+
+
+@st.cache_data
+def load_standalone_study_html(doc_id: str) -> str:
+    return study_docs.load_study_html(doc_id, embedded=False)
+
+
+@st.cache_data
+def run_study_search(keyword: str) -> list[dict[str, str]]:
+    return study_docs.search_study_docs(keyword)
 
 
 def _init_session_state() -> None:
@@ -63,6 +79,8 @@ def _init_session_state() -> None:
         st.session_state.review_page = 1
     if "rev_page_input" not in st.session_state:
         st.session_state.rev_page_input = 1
+    if "study_doc_id" not in st.session_state:
+        st.session_state.study_doc_id = study_docs.STUDY_DOCS[0]["id"]
 
 
 def _start_new_exam(
@@ -167,7 +185,7 @@ def render_sidebar(questions: list[dict[str, Any]], progress: dict[str, Any]) ->
 
         mode = st.radio(
             "Chế độ học tập",
-            options=["Random 50 câu", "Ôn tập & Tìm kiếm", "Tiến trình & Lịch sử"],
+            options=["Random 50 câu", "Ôn tập & Tìm kiếm", "Tài liệu ôn tập", "Tiến trình & Lịch sử"],
             key="nav_mode",
         )
 
@@ -775,6 +793,128 @@ def render_progress_mode(
             st.rerun()
 
 
+def _set_study_doc(doc_id: str) -> None:
+    st.session_state.study_doc_id = doc_id
+
+
+def render_study_guide_mode() -> None:
+    st.header("Tài liệu ôn tập CSDL (HK261)")
+    st.caption(
+        "Bản tài liệu dark mode đơn sắc kiểu .docx — tối ưu hiển thị trên iPhone 15 Safari "
+        "(công thức KaTeX, bảng cuộn ngang mượt, ẩn/hiện đáp án tự kiểm tra)."
+    )
+
+    doc_ids = [doc["id"] for doc in study_docs.STUDY_DOCS]
+    if st.session_state.study_doc_id not in doc_ids:
+        st.session_state.study_doc_id = doc_ids[0]
+
+    cur_idx = doc_ids.index(st.session_state.study_doc_id)
+    cur_doc = study_docs.STUDY_DOCS[cur_idx]
+    prev_id = doc_ids[cur_idx - 1] if cur_idx > 0 else None
+    next_id = doc_ids[cur_idx + 1] if cur_idx < len(doc_ids) - 1 else None
+
+    with st.container(border=True):
+        c_sel, c_search = st.columns([1.6, 1.4], vertical_alignment="bottom")
+        c_sel.selectbox(
+            "Chọn chương / tài liệu",
+            options=doc_ids,
+            format_func=lambda did: (
+                f"{study_docs.STUDY_DOC_BY_ID[did]['title']} — "
+                f"{study_docs.STUDY_DOC_BY_ID[did]['weight']}"
+            ),
+            key="study_doc_id",
+        )
+        keyword = c_search.text_input(
+            "Tìm nhanh trong cả 8 tài liệu",
+            placeholder="Ví dụ: BCNF, B+-Tree, HAVING, DAC...",
+            key="study_search",
+        ).strip()
+
+        # Re-read in case selectbox updated session state during this rerun
+        cur_idx = doc_ids.index(st.session_state.study_doc_id)
+        cur_doc = study_docs.STUDY_DOCS[cur_idx]
+        prev_id = doc_ids[cur_idx - 1] if cur_idx > 0 else None
+        next_id = doc_ids[cur_idx + 1] if cur_idx < len(doc_ids) - 1 else None
+
+        n1, n2, n3 = st.columns([1, 1, 1.4], vertical_alignment="bottom")
+        n1.button(
+            "Chương trước",
+            icon=":material/arrow_back:",
+            disabled=prev_id is None,
+            width="stretch",
+            key="btn_study_prev_top",
+            on_click=_set_study_doc,
+            args=(prev_id,) if prev_id else (doc_ids[0],),
+        )
+        n2.button(
+            "Chương tiếp",
+            icon=":material/arrow_forward:",
+            disabled=next_id is None,
+            width="stretch",
+            key="btn_study_next_top",
+            on_click=_set_study_doc,
+            args=(next_id,) if next_id else (doc_ids[-1],),
+        )
+        standalone_html = load_standalone_study_html(cur_doc["id"])
+        n3.download_button(
+            "Tải HTML (mở Safari)",
+            data=standalone_html.encode("utf-8"),
+            file_name=cur_doc["filename"],
+            mime="text/html",
+            icon=":material/download:",
+            width="stretch",
+            key="btn_study_download",
+        )
+
+    if keyword:
+        matches = run_study_search(keyword)
+        with st.container(border=True):
+            if not matches:
+                st.caption(f"Không tìm thấy từ khóa \"{keyword}\" trong 8 tài liệu ôn tập.")
+            else:
+                st.caption(f"Tìm thấy **{len(matches)}** tài liệu khớp từ khóa \"{keyword}\":")
+                for m in matches:
+                    mc1, mc2 = st.columns([3.5, 1.1], vertical_alignment="center")
+                    with mc1:
+                        st.markdown(f"**{m['title']}**")
+                        st.caption(m["snippet"])
+                    mc2.button(
+                        f"Mở {m['short_label']}",
+                        width="stretch",
+                        key=f"btn_study_jump_{m['id']}",
+                        on_click=_set_study_doc,
+                        args=(m["id"],),
+                    )
+
+    embedded_html = load_embedded_study_html(cur_doc["id"])
+    st.iframe(
+        embedded_html,
+        width="stretch",
+        height="content",
+        alt=f"Tài liệu ôn tập {cur_doc['title']}",
+    )
+
+    b1, b2 = st.columns([1, 1], vertical_alignment="bottom")
+    b1.button(
+        "Chương trước",
+        icon=":material/arrow_back:",
+        disabled=prev_id is None,
+        width="stretch",
+        key="btn_study_prev_bottom",
+        on_click=_set_study_doc,
+        args=(prev_id,) if prev_id else (doc_ids[0],),
+    )
+    b2.button(
+        "Chương tiếp",
+        icon=":material/arrow_forward:",
+        disabled=next_id is None,
+        width="stretch",
+        key="btn_study_next_bottom",
+        on_click=_set_study_doc,
+        args=(next_id,) if next_id else (doc_ids[-1],),
+    )
+
+
 def main() -> None:
     questions = load_questions()
     blueprint = load_blueprint()
@@ -787,6 +927,8 @@ def main() -> None:
         render_random_50_mode(questions, q_by_id, progress, blueprint)
     elif mode == "Ôn tập & Tìm kiếm":
         render_review_mode(questions, progress, blueprint)
+    elif mode == "Tài liệu ôn tập":
+        render_study_guide_mode()
     else:
         render_progress_mode(questions, progress, blueprint)
 
