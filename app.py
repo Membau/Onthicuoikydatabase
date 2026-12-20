@@ -44,6 +44,11 @@ def load_standalone_study_html(doc_id: str) -> str:
 
 
 @st.cache_data
+def load_standalone_exam_html(filename: str) -> str:
+    return study_docs.load_standalone_html_file(filename)
+
+
+@st.cache_data
 def run_study_search(keyword: str) -> list[dict[str, str]]:
     return study_docs.search_study_docs(keyword)
 
@@ -81,6 +86,30 @@ def _init_session_state() -> None:
         st.session_state.rev_page_input = 1
     if "study_doc_id" not in st.session_state:
         st.session_state.study_doc_id = study_docs.STUDY_DOCS[0]["id"]
+    if "preset_exam_code" not in st.session_state:
+        st.session_state.preset_exam_code = exam_generator.PRESET_EXAMS[0]["code"]
+    if "preset_loaded_code" not in st.session_state:
+        st.session_state.preset_loaded_code = None
+    if "preset_exam_ids" not in st.session_state:
+        st.session_state.preset_exam_ids = []
+    if "preset_exam_answers" not in st.session_state:
+        st.session_state.preset_exam_answers = {}
+    if "preset_exam_recorded" not in st.session_state:
+        st.session_state.preset_exam_recorded = {}
+    if "preset_exam_idx" not in st.session_state:
+        st.session_state.preset_exam_idx = 0
+    if "preset_exam_jump_select" not in st.session_state:
+        st.session_state.preset_exam_jump_select = 0
+    if "preset_exam_submitted" not in st.session_state:
+        st.session_state.preset_exam_submitted = False
+    if "preset_exam_start_ts" not in st.session_state:
+        st.session_state.preset_exam_start_ts = time.time()
+    if "preset_exam_duration_sec" not in st.session_state:
+        st.session_state.preset_exam_duration_sec = 0
+    if "preset_exam_order_mode" not in st.session_state:
+        st.session_state.preset_exam_order_mode = "Giữ nguyên thứ tự đề gốc"
+    if "preset_exam_feedback_mode" not in st.session_state:
+        st.session_state.preset_exam_feedback_mode = "Hiện giải thích ngay sau khi chọn"
 
 
 def _start_new_exam(
@@ -110,6 +139,34 @@ def _start_new_exam(
     st.session_state.exam_order_mode = order_mode
     for qid in exam_ids:
         key = f"exam_radio_{qid}"
+        if key in st.session_state:
+            del st.session_state[key]
+
+
+def _start_preset_exam(
+    questions: list[dict[str, Any]],
+    exam_code: str,
+    order_mode: str,
+) -> None:
+    shuffle_order = order_mode == "Trộn ngẫu nhiên câu hỏi"
+    old_ids = st.session_state.get("preset_exam_ids", [])
+    exam_ids = exam_generator.build_preset_exam(
+        questions=questions,
+        exam_code=exam_code,
+        shuffle_order=shuffle_order,
+    )
+    st.session_state.preset_loaded_code = exam_code
+    st.session_state.preset_exam_ids = exam_ids
+    st.session_state.preset_exam_answers = {}
+    st.session_state.preset_exam_recorded = {}
+    st.session_state.preset_exam_idx = 0
+    st.session_state.preset_exam_jump_select = 0
+    st.session_state.preset_exam_submitted = False
+    st.session_state.preset_exam_start_ts = time.time()
+    st.session_state.preset_exam_duration_sec = 0
+    st.session_state.preset_exam_order_mode = order_mode
+    for qid in set(old_ids) | set(exam_ids):
+        key = f"preset_radio_{qid}"
         if key in st.session_state:
             del st.session_state[key]
 
@@ -185,7 +242,13 @@ def render_sidebar(questions: list[dict[str, Any]], progress: dict[str, Any]) ->
 
         mode = st.radio(
             "Chế độ học tập",
-            options=["Random 50 câu", "Ôn tập & Tìm kiếm", "Tài liệu ôn tập", "Tiến trình & Lịch sử"],
+            options=[
+                "Random 50 câu",
+                "Bộ đề mẫu HK261",
+                "Ôn tập & Tìm kiếm",
+                "Tài liệu ôn tập",
+                "Tiến trình & Lịch sử",
+            ],
             key="nav_mode",
         )
 
@@ -210,6 +273,257 @@ def render_sidebar(questions: list[dict[str, Any]], progress: dict[str, Any]) ->
             )
 
     return mode
+
+
+def _render_exam_runner(
+    *,
+    prefix: str,
+    state_prefix: str,
+    q_by_id: dict[int, dict[str, Any]],
+    progress: dict[str, Any],
+    blueprint: dict[str, Any],
+    time_limit_minutes: int,
+    history_mode_label: str,
+    result_title: str,
+    show_blueprint_expander: bool = True,
+) -> None:
+    ids_key = f"{state_prefix}_ids"
+    answers_key = f"{state_prefix}_answers"
+    recorded_key = f"{state_prefix}_recorded"
+    idx_key = f"{state_prefix}_idx"
+    jump_key = f"{state_prefix}_jump_select"
+    submitted_key = f"{state_prefix}_submitted"
+    start_ts_key = f"{state_prefix}_start_ts"
+    duration_key = f"{state_prefix}_duration_sec"
+    feedback_key = f"{state_prefix}_feedback_mode"
+
+    exam_ids: list[int] = st.session_state[ids_key]
+    exam_answers: dict[int, str] = st.session_state[answers_key]
+    answered_count = sum(1 for qid in exam_ids if qid in exam_answers)
+    st.progress(
+        answered_count / len(exam_ids),
+        text=f"Tiến độ đề hiện tại: {answered_count}/{len(exam_ids)} câu đã chọn đáp án",
+    )
+
+    immediate_mode = st.session_state[feedback_key] == "Hiện giải thích ngay sau khi chọn"
+    submitted = st.session_state[submitted_key]
+
+    if show_blueprint_expander:
+        bp_exp = st.expander(
+            "Xem phân bổ 14 mục L.O. của đề hiện tại (CauTrucDeThi HK261)",
+            on_change="rerun",
+            key=f"exp_bp_{prefix}",
+        )
+        if bp_exp.open:
+            sec_rows = []
+            for sec in blueprint["sections"]:
+                code = sec["lo_code"]
+                sec_qids = [qid for qid in exam_ids if q_by_id[qid]["lo_code"] == code]
+                sec_answered = sum(1 for qid in sec_qids if qid in exam_answers)
+                row: dict[str, Any] = {
+                    "STT": sec["stt"],
+                    "Chủ đề (L.O.)": sec["lo_title"],
+                    "Chuẩn đề": sec["count"],
+                    "Trong đề này": len(sec_qids),
+                    "Đã trả lời": sec_answered,
+                }
+                if immediate_mode or submitted:
+                    row["Số câu đúng"] = sum(
+                        1 for qid in sec_qids if exam_answers.get(qid) == q_by_id[qid]["answer"]
+                    )
+                sec_rows.append(row)
+            st.dataframe(
+                pd.DataFrame(sec_rows),
+                alt="Bảng phân bổ 14 mục L.O. theo cấu trúc đề thi HK261",
+                hide_index=True,
+                width="stretch",
+            )
+
+    def _status_label(idx: int) -> str:
+        qid = exam_ids[idx]
+        chosen = exam_answers.get(qid)
+        if chosen is None:
+            tag = "Chưa làm"
+        elif immediate_mode or submitted:
+            tag = "Đúng" if chosen == q_by_id[qid]["answer"] else "Sai"
+        else:
+            tag = f"Đã chọn {chosen.upper()}"
+        return f"Câu {idx + 1} (#{qid}) — {tag}"
+
+    def _on_jump_change() -> None:
+        st.session_state[idx_key] = int(st.session_state[jump_key])
+
+    def _go_prev() -> None:
+        st.session_state[idx_key] = max(0, st.session_state[idx_key] - 1)
+        st.session_state[jump_key] = st.session_state[idx_key]
+
+    def _go_next() -> None:
+        st.session_state[idx_key] = min(len(exam_ids) - 1, st.session_state[idx_key] + 1)
+        st.session_state[jump_key] = st.session_state[idx_key]
+
+    st.session_state[jump_key] = st.session_state[idx_key]
+    nav_col1, nav_col2, nav_col3, nav_col4 = st.columns([3, 1, 1, 1.4], vertical_alignment="bottom")
+    nav_col1.selectbox(
+        "Chuyển nhanh đến câu",
+        options=list(range(len(exam_ids))),
+        format_func=_status_label,
+        on_change=_on_jump_change,
+        key=jump_key,
+    )
+
+    nav_col2.button(
+        "Câu trước",
+        icon=":material/arrow_back:",
+        disabled=st.session_state[idx_key] <= 0,
+        on_click=_go_prev,
+        width="stretch",
+        key=f"btn_{prefix}_prev",
+    )
+
+    nav_col3.button(
+        "Câu tiếp",
+        icon=":material/arrow_forward:",
+        disabled=st.session_state[idx_key] >= len(exam_ids) - 1,
+        on_click=_go_next,
+        width="stretch",
+        key=f"btn_{prefix}_next",
+    )
+
+    if nav_col4.button(
+        "Nộp bài & Chấm điểm",
+        type="primary",
+        icon=":material/task_alt:",
+        disabled=submitted,
+        width="stretch",
+        key=f"btn_submit_{prefix}",
+    ):
+        score = 0
+        for qid in exam_ids:
+            q_item = q_by_id[qid]
+            chosen = exam_answers.get(qid)
+            if chosen is not None:
+                is_corr = chosen == q_item["answer"]
+                if is_corr:
+                    score += 1
+                if st.session_state[recorded_key].get(qid) != chosen:
+                    progress_store.record_answer(qid, chosen, is_corr)
+                    st.session_state[recorded_key][qid] = chosen
+        duration_sec = int(time.time() - st.session_state[start_ts_key])
+        st.session_state[duration_key] = duration_sec
+        st.session_state[submitted_key] = True
+        progress_store.record_exam(score, len(exam_ids), duration_sec, history_mode_label)
+        st.rerun()
+
+    cur_idx = st.session_state[idx_key]
+    cur_qid = exam_ids[cur_idx]
+    cur_q = q_by_id[cur_qid]
+    q_entry = progress.get("questions", {}).get(str(cur_qid), {})
+    is_bookmarked = bool(q_entry.get("bookmarked", False))
+
+    with st.container(border=True):
+        top_l, top_r = st.columns([4, 1], vertical_alignment="center")
+        top_l.caption(
+            f"**Câu {cur_idx + 1}/{len(exam_ids)}** (Mã câu: **#{cur_qid}** • {_source_badge_text(cur_q)}) • "
+            f"**{cur_q['lo_title']}**"
+        )
+        bm_label = "Đã đánh dấu sao" if is_bookmarked else "Đánh dấu sao"
+        bm_icon = ":material/star:" if is_bookmarked else ":material/star_border:"
+        if top_r.button(bm_label, icon=bm_icon, width="stretch", key=f"bm_{prefix}_{cur_qid}"):
+            progress_store.toggle_bookmark(cur_qid)
+            st.rerun()
+
+        st.subheader(cur_q["question"])
+
+        opt_keys = ["a", "b", "c", "d"]
+        prev_choice = exam_answers.get(cur_qid)
+        default_idx = opt_keys.index(prev_choice) if prev_choice in opt_keys else None
+
+        chosen_opt = st.radio(
+            "Chọn một đáp án",
+            options=opt_keys,
+            index=default_idx,
+            format_func=lambda k: f"[{k.upper()}] {cur_q['options'][k]}",
+            disabled=submitted,
+            label_visibility="collapsed",
+            key=f"{prefix}_radio_{cur_qid}",
+        )
+
+        if chosen_opt is not None and chosen_opt != prev_choice:
+            exam_answers[cur_qid] = chosen_opt
+            if immediate_mode:
+                is_corr = chosen_opt == cur_q["answer"]
+                progress_store.record_answer(cur_qid, chosen_opt, is_corr)
+                st.session_state[recorded_key][cur_qid] = chosen_opt
+            st.rerun()
+
+        if (immediate_mode and cur_qid in exam_answers) or submitted:
+            _render_result_and_explanation(cur_q, exam_answers.get(cur_qid))
+
+    if submitted:
+        st.divider()
+        correct_items = []
+        wrong_items = []
+        unanswered_items = []
+        for idx, qid in enumerate(exam_ids, start=1):
+            q_item = q_by_id[qid]
+            chosen = exam_answers.get(qid)
+            if chosen is None:
+                unanswered_items.append((idx, q_item, None))
+            elif chosen == q_item["answer"]:
+                correct_items.append((idx, q_item, chosen))
+            else:
+                wrong_items.append((idx, q_item, chosen))
+
+        total = len(exam_ids)
+        score = len(correct_items)
+        pct = round((score / total) * 100, 1)
+        dur = st.session_state[duration_key]
+        time_text = (
+            f"{_format_duration(dur)} / {time_limit_minutes}:00"
+            if time_limit_minutes > 0
+            else _format_duration(dur)
+        )
+
+        st.subheader(result_title)
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Điểm số", f"{score}/{total}")
+        m2.metric("Tỷ lệ đúng", f"{pct}%")
+        m3.metric("Câu sai / Bỏ trống", f"{len(wrong_items)} sai / {len(unanswered_items)} trống")
+        m4.metric("Thời gian làm", time_text)
+
+        lo_result_rows = []
+        for sec in blueprint["sections"]:
+            code = sec["lo_code"]
+            sec_qids = [qid for qid in exam_ids if q_by_id[qid]["lo_code"] == code]
+            if not sec_qids:
+                continue
+            sec_correct = sum(1 for qid in sec_qids if exam_answers.get(qid) == q_by_id[qid]["answer"])
+            lo_result_rows.append(
+                {
+                    "STT": sec["stt"],
+                    "Mục L.O.": sec["lo_title"],
+                    "Số câu trong đề": len(sec_qids),
+                    "Số câu đúng": sec_correct,
+                    "Tỷ lệ đúng (%)": round((sec_correct / len(sec_qids)) * 100, 1),
+                }
+            )
+        st.dataframe(
+            pd.DataFrame(lo_result_rows),
+            alt=f"Phân tích điểm theo từng mục L.O. — {history_mode_label}",
+            hide_index=True,
+            width="stretch",
+        )
+
+        review_targets = wrong_items + unanswered_items
+        if not review_targets:
+            st.success(f"Xuất sắc! MemBau trả lời đúng toàn bộ {total}/{total} câu.", title="Hoàn hảo")
+        else:
+            st.subheader(f"Xem lại {len(review_targets)} câu chưa đúng hoặc bỏ trống")
+            for idx, q_item, chosen in review_targets:
+                with st.container(border=True):
+                    st.markdown(f"**Câu {idx} (#{q_item['id']})** — *{q_item['lo_title']}*")
+                    st.write(q_item["question"])
+                    _render_result_and_explanation(q_item, chosen)
 
 
 def render_random_50_mode(
@@ -259,224 +573,116 @@ def render_random_50_mode(
     if not st.session_state.exam_ids:
         _start_new_exam(questions, progress, blueprint, source_mode, order_mode)
 
-    exam_ids: list[int] = st.session_state.exam_ids
-    exam_answers: dict[int, str] = st.session_state.exam_answers
-    answered_count = sum(1 for qid in exam_ids if qid in exam_answers)
-    st.progress(
-        answered_count / len(exam_ids),
-        text=f"Tiến độ đề hiện tại: {answered_count}/{len(exam_ids)} câu đã chọn đáp án",
+    _render_exam_runner(
+        prefix="exam",
+        state_prefix="exam",
+        q_by_id=q_by_id,
+        progress=progress,
+        blueprint=blueprint,
+        time_limit_minutes=time_limit,
+        history_mode_label=st.session_state.exam_source_mode,
+        result_title="Kết quả bài thi 50 câu",
+        show_blueprint_expander=True,
     )
 
-    immediate_mode = st.session_state.exam_feedback_mode == "Hiện giải thích ngay sau khi chọn"
-    submitted = st.session_state.exam_submitted
 
-    bp_exp = st.expander("Xem phân bổ 14 mục L.O. của đề hiện tại (CauTrucDeThi HK261)", on_change="rerun")
-    if bp_exp.open:
-        sec_rows = []
-        for sec in blueprint["sections"]:
-            code = sec["lo_code"]
-            sec_qids = [qid for qid in exam_ids if q_by_id[qid]["lo_code"] == code]
-            sec_answered = sum(1 for qid in sec_qids if qid in exam_answers)
-            row: dict[str, Any] = {
-                "STT": sec["stt"],
-                "Chủ đề (L.O.)": sec["lo_title"],
-                "Chuẩn đề": sec["count"],
-                "Trong đề này": len(sec_qids),
-                "Đã trả lời": sec_answered,
-            }
-            if immediate_mode or submitted:
-                row["Số câu đúng"] = sum(
-                    1 for qid in sec_qids if exam_answers.get(qid) == q_by_id[qid]["answer"]
-                )
-            sec_rows.append(row)
-        st.dataframe(
-            pd.DataFrame(sec_rows),
-            alt="Bảng phân bổ 14 mục L.O. theo cấu trúc đề thi HK261",
-            hide_index=True,
-            width="stretch",
-        )
-
-    def _status_label(idx: int) -> str:
-        qid = exam_ids[idx]
-        chosen = exam_answers.get(qid)
-        if chosen is None:
-            tag = "Chưa làm"
-        elif immediate_mode or submitted:
-            tag = "Đúng" if chosen == q_by_id[qid]["answer"] else "Sai"
-        else:
-            tag = f"Đã chọn {chosen.upper()}"
-        return f"Câu {idx + 1} (#{qid}) — {tag}"
-
-    def _on_jump_change() -> None:
-        st.session_state.exam_idx = int(st.session_state.exam_jump_select)
-
-    def _go_prev() -> None:
-        st.session_state.exam_idx = max(0, st.session_state.exam_idx - 1)
-        st.session_state.exam_jump_select = st.session_state.exam_idx
-
-    def _go_next() -> None:
-        st.session_state.exam_idx = min(len(exam_ids) - 1, st.session_state.exam_idx + 1)
-        st.session_state.exam_jump_select = st.session_state.exam_idx
-
-    st.session_state.exam_jump_select = st.session_state.exam_idx
-    nav_col1, nav_col2, nav_col3, nav_col4 = st.columns([3, 1, 1, 1.4], vertical_alignment="bottom")
-    nav_col1.selectbox(
-        "Chuyển nhanh đến câu",
-        options=list(range(len(exam_ids))),
-        format_func=_status_label,
-        on_change=_on_jump_change,
-        key="exam_jump_select",
+def render_preset_exams_mode(
+    questions: list[dict[str, Any]],
+    q_by_id: dict[int, dict[str, Any]],
+    progress: dict[str, Any],
+    blueprint: dict[str, Any],
+) -> None:
+    st.header("Bộ đề mẫu HK261 (7 mã đề + Đề ôn tập tổng hợp)")
+    st.caption(
+        "7 mã đề chuẩn ma trận 14 mục L.O. (**101–107**, 50 câu / 90 phút, mỗi mã là một miền dữ liệu riêng) "
+        "và **1 đề ôn tập tổng hợp** (79 câu không giới hạn thời gian). Có giải thích chi tiết từng đáp án sai."
     )
 
-    nav_col2.button(
-        "Câu trước",
-        icon=":material/arrow_back:",
-        disabled=st.session_state.exam_idx <= 0,
-        on_click=_go_prev,
-        width="stretch",
-        key="btn_exam_prev",
-    )
+    qmap = progress.get("questions", {})
+    codes = [e["code"] for e in exam_generator.PRESET_EXAMS]
+    if st.session_state.preset_exam_code not in codes:
+        st.session_state.preset_exam_code = codes[0]
 
-    nav_col3.button(
-        "Câu tiếp",
-        icon=":material/arrow_forward:",
-        disabled=st.session_state.exam_idx >= len(exam_ids) - 1,
-        on_click=_go_next,
-        width="stretch",
-        key="btn_exam_next",
-    )
-
-    if nav_col4.button(
-        "Nộp bài & Chấm điểm",
-        type="primary",
-        icon=":material/task_alt:",
-        disabled=submitted,
-        width="stretch",
-        key="btn_submit_exam",
-    ):
-        score = 0
-        for qid in exam_ids:
-            q_item = q_by_id[qid]
-            chosen = exam_answers.get(qid)
-            if chosen is not None:
-                is_corr = chosen == q_item["answer"]
-                if is_corr:
-                    score += 1
-                if st.session_state.exam_recorded.get(qid) != chosen:
-                    progress_store.record_answer(qid, chosen, is_corr)
-                    st.session_state.exam_recorded[qid] = chosen
-        duration_sec = int(time.time() - st.session_state.exam_start_ts)
-        st.session_state.exam_duration_sec = duration_sec
-        st.session_state.exam_submitted = True
-        progress_store.record_exam(score, len(exam_ids), duration_sec, st.session_state.exam_source_mode)
-        st.rerun()
-
-    cur_idx = st.session_state.exam_idx
-    cur_qid = exam_ids[cur_idx]
-    cur_q = q_by_id[cur_qid]
-    q_entry = progress.get("questions", {}).get(str(cur_qid), {})
-    is_bookmarked = bool(q_entry.get("bookmarked", False))
+    def _format_preset(code: str) -> str:
+        meta = exam_generator.PRESET_EXAM_BY_CODE[code]
+        e_qids = [
+            q["id"]
+            for q in questions
+            if q.get("question_source") == "hk261_exams" and q.get("exam_code") == code
+        ]
+        done = sum(1 for qid in e_qids if qmap.get(str(qid), {}).get("last_correct") is True)
+        return f"{meta['label']} — {len(e_qids)} câu (Đúng gần nhất: {done}/{len(e_qids)})"
 
     with st.container(border=True):
-        top_l, top_r = st.columns([4, 1], vertical_alignment="center")
-        top_l.caption(
-            f"**Câu {cur_idx + 1}/{len(exam_ids)}** (Mã câu: **#{cur_qid}** • {_source_badge_text(cur_q)}) • "
-            f"**{cur_q['lo_title']}**"
+        c1, c2 = st.columns([2.2, 1.2], vertical_alignment="bottom")
+        selected_code = c1.selectbox(
+            "Chọn mã đề",
+            options=codes,
+            format_func=_format_preset,
+            key="preset_exam_code",
         )
-        bm_label = "Đã đánh dấu sao" if is_bookmarked else "Đánh dấu sao"
-        bm_icon = ":material/star:" if is_bookmarked else ":material/star_border:"
-        if top_r.button(bm_label, icon=bm_icon, width="stretch", key=f"bm_exam_{cur_qid}"):
-            progress_store.toggle_bookmark(cur_qid)
-            st.rerun()
-
-        st.subheader(cur_q["question"])
-
-        opt_keys = ["a", "b", "c", "d"]
-        prev_choice = exam_answers.get(cur_qid)
-        default_idx = opt_keys.index(prev_choice) if prev_choice in opt_keys else None
-
-        chosen_opt = st.radio(
-            "Chọn một đáp án",
-            options=opt_keys,
-            index=default_idx,
-            format_func=lambda k: f"[{k.upper()}] {cur_q['options'][k]}",
-            disabled=submitted,
-            label_visibility="collapsed",
-            key=f"exam_radio_{cur_qid}",
+        order_mode = c2.selectbox(
+            "Thứ tự câu hỏi",
+            options=["Giữ nguyên thứ tự đề gốc", "Trộn ngẫu nhiên câu hỏi"],
+            key="ui_preset_order_mode",
         )
 
-        if chosen_opt is not None and chosen_opt != prev_choice:
-            exam_answers[cur_qid] = chosen_opt
-            if immediate_mode:
-                is_corr = chosen_opt == cur_q["answer"]
-                progress_store.record_answer(cur_qid, chosen_opt, is_corr)
-                st.session_state.exam_recorded[cur_qid] = chosen_opt
-            st.rerun()
+        feedback_mode = st.segmented_control(
+            "Chế độ hiển thị đáp án",
+            options=["Hiện giải thích ngay sau khi chọn", "Nộp bài mới chấm & hiện giải thích"],
+            default=st.session_state.preset_exam_feedback_mode,
+            key="ui_preset_feedback_mode",
+        )
+        if feedback_mode is not None:
+            st.session_state.preset_exam_feedback_mode = feedback_mode
 
-        if (immediate_mode and cur_qid in exam_answers) or submitted:
-            _render_result_and_explanation(cur_q, exam_answers.get(cur_qid))
-
-    if submitted:
-        st.divider()
-        correct_items = []
-        wrong_items = []
-        unanswered_items = []
-        for idx, qid in enumerate(exam_ids, start=1):
-            q_item = q_by_id[qid]
-            chosen = exam_answers.get(qid)
-            if chosen is None:
-                unanswered_items.append((idx, q_item, None))
-            elif chosen == q_item["answer"]:
-                correct_items.append((idx, q_item, chosen))
-            else:
-                wrong_items.append((idx, q_item, chosen))
-
-        total = len(exam_ids)
-        score = len(correct_items)
-        pct = round((score / total) * 100, 1)
-        dur = st.session_state.exam_duration_sec
-
-        st.subheader("Kết quả bài thi 50 câu")
-        m1, m2, m3, m4 = st.columns(4)
-        m1.metric("Điểm số", f"{score}/{total}")
-        m2.metric("Tỷ lệ đúng", f"{pct}%")
-        m3.metric("Câu sai / Bỏ trống", f"{len(wrong_items)} sai / {len(unanswered_items)} trống")
-        m4.metric("Thời gian làm", f"{_format_duration(dur)} / {time_limit}:00")
-
-        # Per-L.O. breakdown
-        lo_result_rows = []
-        for sec in blueprint["sections"]:
-            code = sec["lo_code"]
-            sec_qids = [qid for qid in exam_ids if q_by_id[qid]["lo_code"] == code]
-            if not sec_qids:
-                continue
-            sec_correct = sum(1 for qid in sec_qids if exam_answers.get(qid) == q_by_id[qid]["answer"])
-            lo_result_rows.append(
-                {
-                    "STT": sec["stt"],
-                    "Mục L.O.": sec["lo_title"],
-                    "Số câu trong đề": len(sec_qids),
-                    "Số câu đúng": sec_correct,
-                    "Tỷ lệ đúng (%)": round((sec_correct / len(sec_qids)) * 100, 1),
-                }
-            )
-        st.dataframe(
-            pd.DataFrame(lo_result_rows),
-            alt="Phân tích điểm theo từng mục L.O. của bài thi 50 câu",
-            hide_index=True,
+        cur_meta = exam_generator.PRESET_EXAM_BY_CODE[selected_code]
+        a1, a2 = st.columns([1.2, 1.2], vertical_alignment="bottom")
+        restart_clicked = a1.button(
+            "Bắt đầu / Làm lại đề này",
+            type="primary",
+            icon=":material/replay:",
             width="stretch",
+            key="btn_start_preset_exam",
+        )
+        standalone_html = load_standalone_exam_html(cur_meta["html_filename"])
+        a2.download_button(
+            "Tải đề HTML (mở Safari)",
+            data=standalone_html.encode("utf-8"),
+            file_name=cur_meta["html_filename"],
+            mime="text/html",
+            icon=":material/download:",
+            width="stretch",
+            key="btn_preset_download",
         )
 
-        review_targets = wrong_items + unanswered_items
-        if not review_targets:
-            st.success("Xuất sắc! MemBau trả lời đúng toàn bộ 50/50 câu.", title="Hoàn hảo")
-        else:
-            st.subheader(f"Xem lại {len(review_targets)} câu chưa đúng hoặc bỏ trống")
-            for idx, q_item, chosen in review_targets:
-                with st.container(border=True):
-                    st.markdown(f"**Câu {idx} (#{q_item['id']})** — *{q_item['lo_title']}*")
-                    st.write(q_item["question"])
-                    _render_result_and_explanation(q_item, chosen)
+    if (
+        restart_clicked
+        or not st.session_state.preset_exam_ids
+        or st.session_state.preset_loaded_code != selected_code
+    ):
+        _start_preset_exam(questions, selected_code, order_mode)
+        if restart_clicked:
+            st.rerun()
+
+    cur_meta = exam_generator.PRESET_EXAM_BY_CODE[selected_code]
+    time_limit = int(cur_meta["time_limit_minutes"])
+    limit_text = f"{time_limit} phút" if time_limit > 0 else "Không giới hạn thời gian"
+    st.caption(
+        f"Đang mở: **{cur_meta['label']}** • **{len(st.session_state.preset_exam_ids)} câu** • **{limit_text}**"
+    )
+
+    _render_exam_runner(
+        prefix="preset",
+        state_prefix="preset_exam",
+        q_by_id=q_by_id,
+        progress=progress,
+        blueprint=blueprint,
+        time_limit_minutes=time_limit,
+        history_mode_label=f"Bộ đề mẫu HK261 — {cur_meta['label']}",
+        result_title=f"Kết quả: {cur_meta['label']}",
+        show_blueprint_expander=(selected_code != "on_tap"),
+    )
 
 
 def render_review_mode(
@@ -788,6 +994,8 @@ def render_progress_mode(
             progress_store.reset_progress()
             st.session_state.exam_recorded = {}
             st.session_state.exam_answers = {}
+            st.session_state.preset_exam_recorded = {}
+            st.session_state.preset_exam_answers = {}
             st.session_state.review_checked = {}
             st.session_state.review_revealed = set()
             st.rerun()
@@ -925,6 +1133,8 @@ def main() -> None:
     mode = render_sidebar(questions, progress)
     if mode == "Random 50 câu":
         render_random_50_mode(questions, q_by_id, progress, blueprint)
+    elif mode == "Bộ đề mẫu HK261":
+        render_preset_exams_mode(questions, q_by_id, progress, blueprint)
     elif mode == "Ôn tập & Tìm kiếm":
         render_review_mode(questions, progress, blueprint)
     elif mode == "Tài liệu ôn tập":

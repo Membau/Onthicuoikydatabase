@@ -113,6 +113,40 @@ def test_study_docs() -> None:
     print("test_study_docs PASSED")
 
 
+def test_preset_exams() -> None:
+    questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
+    blueprint = exam_generator.load_blueprint()
+    q_by_id = {q["id"]: q for q in questions}
+    expected_counts = {sec["lo_code"]: sec["count"] for sec in blueprint["sections"]}
+
+    assert len(exam_generator.PRESET_EXAMS) == 8
+    banned = "poly" + "fill.io"
+    for meta in exam_generator.PRESET_EXAMS:
+        code = meta["code"]
+        ids = exam_generator.build_preset_exam(questions, code, shuffle_order=False)
+        assert len(ids) == meta["count"], f"{code}: expected {meta['count']}, got {len(ids)}"
+        assert len(set(ids)) == meta["count"], f"{code}: duplicate IDs"
+        lo_counts = Counter(q_by_id[qid]["lo_code"] for qid in ids)
+        if code == "on_tap":
+            assert set(lo_counts.keys()) == set(expected_counts.keys()), f"on_tap missing L.O.s: {lo_counts}"
+        else:
+            assert dict(lo_counts) == expected_counts, f"{code} LO mismatch: {lo_counts}"
+
+        shuffled_ids = exam_generator.build_preset_exam(questions, code, shuffle_order=True, rng=random.Random(99))
+        assert set(shuffled_ids) == set(ids) and len(shuffled_ids) == len(ids)
+
+        html_out = study_docs.load_standalone_html_file(meta["html_filename"])
+        assert "<style>" in html_out, f"Missing CSS in {meta['html_filename']}"
+        assert "<script>" in html_out, f"Missing JS in {meta['html_filename']}"
+        assert 'href="assets/style.css"' not in html_out
+        assert 'src="assets/app.js"' not in html_out
+        assert 'class="doc-nav"' not in html_out
+        assert 'class="doc-pager"' not in html_out
+        assert banned not in html_out.lower(), f"Banned lib in {meta['html_filename']}"
+
+    print("test_preset_exams PASSED")
+
+
 def test_streamlit_app() -> None:
     questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
     blueprint = exam_generator.load_blueprint()
@@ -170,6 +204,26 @@ def test_streamlit_app() -> None:
             assert len(at.dataframe) >= 1
             assert len(progress_store.load_progress(tmp_prog)["exam_history"]) == 1
 
+            # Switch to "Bộ đề mẫu HK261" -> test exam 101, answer Q1, switch to on_tap (79), submit
+            at.sidebar.radio(key="nav_mode").set_value("Bộ đề mẫu HK261").run()
+            assert not at.exception, f"Preset exams load exception: {at.exception}"
+            assert len(at.session_state["preset_exam_ids"]) == 50
+            assert at.session_state["preset_loaded_code"] == "101"
+            p_first = at.session_state["preset_exam_ids"][0]
+            at.radio(key=f"preset_radio_{p_first}").set_value("a").run()
+            assert not at.exception
+            assert p_first in at.session_state["preset_exam_answers"]
+
+            at.selectbox(key="preset_exam_code").set_value("on_tap").run()
+            assert not at.exception, f"Preset switch to on_tap exception: {at.exception}"
+            assert at.session_state["preset_loaded_code"] == "on_tap"
+            assert len(at.session_state["preset_exam_ids"]) == 79
+
+            at.button(key="btn_submit_preset").click().run()
+            assert not at.exception, f"Preset submit exception: {at.exception}"
+            assert at.session_state["preset_exam_submitted"] is True
+            assert len(progress_store.load_progress(tmp_prog)["exam_history"]) == 2
+
             # Switch to "Ôn tập & Tìm kiếm" and search supplemental Q380
             at.sidebar.radio(key="nav_mode").set_value("Ôn tập & Tìm kiếm").run()
             assert not at.exception
@@ -205,4 +259,5 @@ if __name__ == "__main__":
     test_progress_store()
     test_blueprint_exam_generation()
     test_study_docs()
+    test_preset_exams()
     test_streamlit_app()

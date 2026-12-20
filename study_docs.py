@@ -149,16 +149,14 @@ def get_doc_meta(doc_id: str) -> dict[str, str]:
     return STUDY_DOC_BY_ID[doc_id]
 
 
-def load_study_html(doc_id: str, embedded: bool = True) -> str:
-    """Load a self-contained monochrome dark-mode HTML study guide document."""
-    doc = get_doc_meta(doc_id)
-    raw_html = (STUDY_DOCS_DIR / doc["filename"]).read_text(encoding="utf-8")
+def _inline_html_file(filename: str, embedded: bool = True) -> str:
+    raw_html = (STUDY_DOCS_DIR / filename).read_text(encoding="utf-8")
     css_text = (ASSETS_DIR / "style.css").read_text(encoding="utf-8")
     js_text = (ASSETS_DIR / "app.js").read_text(encoding="utf-8")
 
     # Combine base stylesheet with iPhone 15 embedded/standalone overflow rules.
     extra_css = f"\n\n{_EMBEDDED_MOBILE_CSS}" if embedded else (
-        "\n\n.table-wrap, pre, .ascii-diagram, .katex-display { "
+        "\n\n.table-wrap, .table-scroll, pre, .ascii-diagram, .katex-display { "
         "max-width: 100%; overflow-x: auto; overflow-y: hidden; "
         "-webkit-overflow-scrolling: touch; }"
     )
@@ -173,6 +171,20 @@ def load_study_html(doc_id: str, embedded: bool = True) -> str:
     out = _CSS_LINK_RE.sub(lambda _: style_tag, out)
     out = _JS_SCRIPT_RE.sub(lambda _: script_tag, out)
     return out
+
+
+def load_study_html(doc_id: str, embedded: bool = True) -> str:
+    """Load a self-contained monochrome dark-mode HTML study guide document."""
+    doc = get_doc_meta(doc_id)
+    return _inline_html_file(doc["filename"], embedded=embedded)
+
+
+def load_standalone_html_file(filename: str) -> str:
+    """Load any HTML file in STUDY_DOCS_DIR (e.g. de_101.html) as standalone offline HTML."""
+    path = (STUDY_DOCS_DIR / filename).resolve()
+    if path.parent != STUDY_DOCS_DIR.resolve() or not path.is_file():
+        raise ValueError(f"HTML file not found in study_docs: {filename}")
+    return _inline_html_file(path.name, embedded=False)
 
 
 def _extract_plain_text(doc_id: str) -> str:

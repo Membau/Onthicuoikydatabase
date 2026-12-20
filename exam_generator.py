@@ -17,6 +17,75 @@ EXAM_SOURCE_MODES = [
     MODE_FREE_RANDOM,
 ]
 
+PRESET_EXAMS: list[dict[str, Any]] = [
+    {
+        "code": "101",
+        "label": "Mã đề 101 — Bệnh viện (HOSPITAL)",
+        "domain": "HOSPITAL",
+        "count": 50,
+        "time_limit_minutes": 90,
+        "html_filename": "de_101.html",
+    },
+    {
+        "code": "102",
+        "label": "Mã đề 102 — Thương mại điện tử (ECOMMERCE)",
+        "domain": "ECOMMERCE",
+        "count": 50,
+        "time_limit_minutes": 90,
+        "html_filename": "de_102.html",
+    },
+    {
+        "code": "103",
+        "label": "Mã đề 103 — Hàng không (AIRLINE)",
+        "domain": "AIRLINE",
+        "count": 50,
+        "time_limit_minutes": 90,
+        "html_filename": "de_103.html",
+    },
+    {
+        "code": "104",
+        "label": "Mã đề 104 — Thư viện (LIBRARY)",
+        "domain": "LIBRARY",
+        "count": 50,
+        "time_limit_minutes": 90,
+        "html_filename": "de_104.html",
+    },
+    {
+        "code": "105",
+        "label": "Mã đề 105 — Ngân hàng (BANKING)",
+        "domain": "BANKING",
+        "count": 50,
+        "time_limit_minutes": 90,
+        "html_filename": "de_105.html",
+    },
+    {
+        "code": "106",
+        "label": "Mã đề 106 — Rạp chiếu phim (CINEMA)",
+        "domain": "CINEMA",
+        "count": 50,
+        "time_limit_minutes": 90,
+        "html_filename": "de_106.html",
+    },
+    {
+        "code": "107",
+        "label": "Mã đề 107 — Đào tạo đại học (ACADEMIC)",
+        "domain": "ACADEMIC",
+        "count": 50,
+        "time_limit_minutes": 90,
+        "html_filename": "de_107.html",
+    },
+    {
+        "code": "on_tap",
+        "label": "Đề ôn tập tổng hợp — Không giới hạn",
+        "domain": "COMPREHENSIVE",
+        "count": 79,
+        "time_limit_minutes": 0,
+        "html_filename": "de_on_tap.html",
+    },
+]
+
+PRESET_EXAM_BY_CODE: dict[str, dict[str, Any]] = {e["code"]: e for e in PRESET_EXAMS}
+
 
 def load_blueprint(path: Path = BLUEPRINT_PATH) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
@@ -82,3 +151,25 @@ def build_exam_50(
     if shuffle_order:
         r.shuffle(selected)
     return selected
+
+
+def build_preset_exam(
+    questions: list[dict[str, Any]],
+    exam_code: str,
+    shuffle_order: bool = False,
+    rng: random.Random | None = None,
+) -> list[int]:
+    """Return ordered question IDs for one of the pre-generated HK261 exams."""
+    if exam_code not in PRESET_EXAM_BY_CODE:
+        raise ValueError(f"Unknown preset exam code: {exam_code}")
+    ids = sorted(
+        q["id"]
+        for q in questions
+        if q.get("question_source") == "hk261_exams" and q.get("exam_code") == exam_code
+    )
+    if not ids:
+        raise ValueError(f"Không tìm thấy câu hỏi nào cho mã đề {exam_code}.")
+    if shuffle_order:
+        r = rng or random.Random()
+        r.shuffle(ids)
+    return ids

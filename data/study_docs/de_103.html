@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mã đề 103 — Đề thi mẫu cuối kỳ Hệ Cơ Sở Dữ Liệu (Hàng không) — CSDL HK261</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page-id="de_103">
+  <nav class="doc-nav" aria-label="Điều hướng bộ đề">
+    <div class="doc-nav-group"><a href="index.html">Mục lục chính</a></div>
+    <div class="doc-nav-group">
+      <a href="de_101.html">Đề 101</a>
+      <a href="de_102.html">Đề 102</a>
+      <a href="de_103.html">Đề 103</a>
+      <a href="de_104.html">Đề 104</a>
+      <a href="de_105.html">Đề 105</a>
+      <a href="de_106.html">Đề 106</a>
+      <a href="de_107.html">Đề 107</a>
+      <a href="de_on_tap.html">Đề ôn tập</a>
+    </div>
+  </nav>
+
+  <main class="doc-sheet">
+    <header class="doc-header">
+      <div class="doc-kicker">Đề thi mẫu HK261 — Hệ Cơ Sở Dữ Liệu | Mã đề 103</div>
+      <h1>Mã đề 103 — Đề thi mẫu cuối kỳ Hệ Cơ Sở Dữ Liệu (Hàng không)</h1>
+      <p class="doc-meta">Số câu: 50 câu | Thời gian: 90 phút | Ngữ cảnh lược đồ: AIRLINE (Quản lý Hàng không)</p>
+    </header>
+
+    <div class="note-box">
+      <div class="note-box-title">Hướng dẫn làm bài</div>
+      <p>Sinh viên được tham khảo 02 tờ A4. Chọn 1 (MỘT) đáp án ĐÚNG NHẤT cho mỗi câu hỏi. Các câu SQL tuân theo cú pháp <strong>Microsoft SQL Server (T-SQL)</strong>. Bấm vào mục <em>"Xem đáp án &amp; giải thích"</em> ngay dưới mỗi câu để kiểm tra đáp án đúng và lý do các đáp án còn lại sai.</p>
+    </div>
+
+    <h2>Lược đồ CSDL tham chiếu cho các câu SQL trong đề</h2><p>Hệ quản trị: <strong>Microsoft SQL Server (T-SQL)</strong>. Các câu SQL của mã đề này sử dụng lược đồ sau (trừ khi câu hỏi nêu lược đồ và dữ liệu riêng):</p><div class="code-block"><div class="code-header"><span>T-SQL — Schema AIRLINE (Quản lý Hàng không)</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>CREATE TABLE AIRCRAFT (
+    ACID     CHAR(5) PRIMARY KEY,
+    Model    VARCHAR(30) NOT NULL,
+    Capacity INT CHECK (Capacity &gt; 0),
+    RangeKm  INT CHECK (RangeKm &gt; 0)
+);
+CREATE TABLE PILOT (
+    PilotID   CHAR(5) PRIMARY KEY,
+    PilotName VARCHAR(50) NOT NULL,
+    LicenseNo VARCHAR(15) UNIQUE NOT NULL,
+    FlightHrs INT DEFAULT 0 CHECK (FlightHrs &gt;= 0),
+    LeadID    CHAR(5) NULL REFERENCES PILOT(PilotID)
+);
+CREATE TABLE FLIGHT (
+    FlightID  VARCHAR(8) PRIMARY KEY,
+    Origin    CHAR(3) NOT NULL,
+    Dest      CHAR(3) NOT NULL,
+    DepDate   DATE NOT NULL,
+    ACID      CHAR(5) REFERENCES AIRCRAFT(ACID),
+    PilotID   CHAR(5) REFERENCES PILOT(PilotID),
+    CHECK (Origin &lt;&gt; Dest)
+);
+CREATE TABLE PASSENGER (
+    PaxID     CHAR(6) PRIMARY KEY,
+    PaxName   VARCHAR(50) NOT NULL,
+    Tier      VARCHAR(12) NULL
+);
+CREATE TABLE BOOKING (
+    FlightID  VARCHAR(8) REFERENCES FLIGHT(FlightID),
+    PaxID     CHAR(6) REFERENCES PASSENGER(PaxID),
+    SeatNo    VARCHAR(4) NOT NULL,
+    Fare      DECIMAL(10,2) NULL,
+    Status    VARCHAR(15) NOT NULL,
+    PRIMARY KEY (FlightID, PaxID),
+    UNIQUE (FlightID, SeatNo)
+);</code></pre></div>
+
+    <h2>Phần I. Câu hỏi trắc nghiệm (50 câu)</h2>
+    <div class="qa-toolbar">
+      <span>Chọn 1 đáp án ĐÚNG NHẤT cho mỗi câu hỏi.</span>
+      <button class="doc-btn" type="button" data-toggle-all-answers>Mở tất cả đáp án</button>
+    </div>
+
+    <div class="qa-block" id="cau-1">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 1 | Chương 1 | L.O.1.1 Database System Concepts (Chapter 1) | Lý thuyết | Nhận biết</div>
+      <div class="qa-question">Câu 1. Một hãng hàng không lưu dữ liệu hành trình bay lịch sử của máy bay trong 10 năm kèm tọa độ đường bay và bản đồ thời tiết để phục vụ dẫn đường. Hai loại CSDL phù hợp nhất lần lượt là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Temporal database và GIS (Geographic Information System)</li>
+        <li>B. Traditional database và Multimedia database</li>
+        <li>C. Data Mart và Relational database thuần túy</li>
+        <li>D. NoSQL và Sequential file</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 1)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Temporal database chuyên lưu dữ liệu lịch sử theo thời gian; GIS chuyên lưu và phân tích bản đồ, dữ liệu thời tiết và ảnh vệ tinh (slide 1-12).</p>
+          <ul>
+          <li><strong>B sai:</strong> Multimedia dùng cho ảnh/âm thanh/video, không chuyên bản đồ và thời tiết.</li>
+          <li><strong>C sai:</strong> Data Mart không phải loại CSDL chuyên xử lý bản đồ tọa độ.</li>
+          <li><strong>D sai:</strong> Sequential file là cấu trúc lưu trữ mức vật lý, không phải phân loại ứng dụng.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-2">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 2 | Chương 1 | L.O.1.1 Database System Concepts (Chapter 1) | Lý thuyết | Thông hiểu</div>
+      <div class="qa-question">Câu 2. Hệ thống khai phá dữ liệu (Data Mining) phát hiện quy luật: 'Khách đặt vé hạng Thương gia đi Tokyo có 72% khả năng mua thêm gói bảo hiểm và xe đưa đón sân bay'. Đây là loại thông tin nào?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Clustering (Phân cụm)</li>
+        <li>B. Associations (Luật kết hợp)</li>
+        <li>C. Classification (Phân lớp)</li>
+        <li>D. Data Warehouse consolidation</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 2)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Associations tìm mối liên hệ xuất hiện đồng thời giữa các sản phẩm/dịch vụ (slide 1-60).</p>
+          <ul>
+          <li><strong>A sai:</strong> Clustering gom nhóm các đối tượng giống nhau mà không tìm luật kéo theo.</li>
+          <li><strong>C sai:</strong> Classification gán đối tượng vào một nhãn lớp định sẵn.</li>
+          <li><strong>D sai:</strong> Consolidation là bước tích hợp dữ liệu vào kho, không phải khai phá luật.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-3">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 3 | Chương 1 | L.O.1.1 Database System Concepts (Chapter 1) | Lý thuyết | Thông hiểu</div>
+      <div class="qa-question">Câu 3. Phát biểu nào sau đây mô tả ĐÚNG về **Data Mart**?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Là nơi lưu trữ toàn bộ dữ liệu gốc của tất cả phòng ban và cho phép sửa trực tiếp từng vé máy bay.</li>
+        <li>B. Là một tập con (subset) của Data Warehouse, tập trung dữ liệu tóm tắt cho một chủ đề hoặc một bộ phận nghiệp vụ cụ thể.</li>
+        <li>C. Là bản sao lưu dự phòng trên đĩa RAID 1.</li>
+        <li>D. Là ngôn ngữ truy vấn phi thủ tục thay thế SQL.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 3)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Đúng định nghĩa Data Mart tại slide 1-58.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đó là hệ tác nghiệp (OLTP); dữ liệu Data Warehouse/Mart không bị chỉnh sửa trực tiếp.</li>
+          <li><strong>C sai:</strong> RAID 1 là kỹ thuật nhân bản đĩa phần cứng.</li>
+          <li><strong>D sai:</strong> Data Mart là kho dữ liệu, không phải ngôn ngữ truy vấn.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-4">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 4 | Chương 1 | L.O.1.3 Database System Architecture and Approaches (Chapter 1) | Lý thuyết | Thông hiểu</div>
+      <div class="qa-question">Câu 4. Trong kiến trúc hệ CSDL, nhóm nào sau đây đảm nhận việc thiết kế mô hình ER, xác định dữ liệu cần lưu trữ và lựa chọn cấu trúc biểu diễn phù hợp?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Database Designers</li>
+        <li>B. Operators and maintenance personnel</li>
+        <li>C. Tool developers</li>
+        <li>D. Casual end users</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 4)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Slide 1-31 xác định rõ vai trò của Database Designers là xác định dữ liệu cần lưu và chọn cấu trúc phù hợp.</p>
+          <ul>
+          <li><strong>B sai:</strong> Operators/maintenance lo vận hành và bảo trì phần cứng/phần mềm.</li>
+          <li><strong>C sai:</strong> Tool developers là nhóm hậu trường viết công cụ phát triển/báo cáo.</li>
+          <li><strong>D sai:</strong> End users chỉ truy vấn dữ liệu qua ứng dụng.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-5">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 5 | Chương 1 | L.O.1.3 Database System Architecture and Approaches (Chapter 1) | Lý thuyết | Vận dụng</div>
+      <div class="qa-question">Câu 5. Hãng hàng không nâng cấp tầng lưu trữ (Internal Schema) bằng cách nén dữ liệu và tạo chỉ mục B+-Tree mới cho bảng <code>FLIGHT</code>. Nhờ cơ chế nào mà **cả** lược đồ quan niệm lẫn phần mềm đặt vé của đại lý đều không cần thay đổi?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Logical Data Independence</li>
+        <li>B. Physical Data Independence</li>
+        <li>C. Data Integrity Control</li>
+        <li>D. File-based Approach</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 5)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Thay đổi ở Internal Schema (nén dữ liệu, đổi chỉ mục/file) mà không sửa Conceptual Schema là Physical Data Independence (slide 1-47).</p>
+          <ul>
+          <li><strong>A sai:</strong> Logical Data Independence áp dụng khi đổi Conceptual Schema.</li>
+          <li><strong>C sai:</strong> Integrity control kiểm soát tính đúng đắn của dữ liệu theo ràng buộc.</li>
+          <li><strong>D sai:</strong> File-based approach bị phụ thuộc dữ liệu vật lý rất nặng.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-6">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 6 | Chương 2 | L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2) | Lý thuyết | Nhận biết</div>
+      <div class="qa-question">Câu 6. Trong ERD chuẩn Chen, một thực thể <code>AIRCRAFT</code> có thuộc tính khóa <code>ACID</code>, thuộc tính đa trị <code>Amenities</code> (các tiện ích trên máy bay) và thuộc tính dẫn xuất <code>AgeYears</code>. Ba thuộc tính này được vẽ lần lượt là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Gạch chân nét liền; oval nét đôi; oval nét đứt</li>
+        <li>B. Gạch chân nét đứt; oval nét đứt; oval nét đôi</li>
+        <li>C. Gạch chân nét liền; oval nét đứt; oval nét đôi</li>
+        <li>D. Hình chữ nhật nét đôi; oval nét đơn; oval nét đôi</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 6)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Key attribute gạch chân nét liền; Multi-valued attribute vẽ oval nét đôi; Derived attribute vẽ oval nét đứt (slide 2A-24, 2A-28).</p>
+          <ul>
+          <li><strong>B sai:</strong> Gạch chân nét đứt là partial key của thực thể yếu; đảo nét đứt và nét đôi.</li>
+          <li><strong>C sai:</strong> Đảo ngược ký hiệu multi-valued và derived.</li>
+          <li><strong>D sai:</strong> Hình chữ nhật nét đôi là weak entity, không phải thuộc tính.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-7">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 7 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 7. Mỗi chuyến bay <code>FLIGHT</code> có thể có 0 đến 2 phi công phụ trách, nhưng để bay chính thức theo thiết kế tối giản của đề bài, mỗi <code>FLIGHT</code> được điều hành bởi **đúng 1** phi công trưởng (<code>PILOT</code>) và một <code>PILOT</code> có thể điều hành **0 hoặc nhiều** <code>FLIGHT</code>. Theo ký pháp Chen truyền thống, tỷ số lực lượng và kiểu nét tham gia là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>1</code> bên <code>PILOT</code> (nét đơn) — <code>N</code> bên <code>FLIGHT</code> (nét đôi)</li>
+        <li>B. <code>N</code> bên <code>PILOT</code> (nét đôi) — <code>1</code> bên <code>FLIGHT</code> (nét đơn)</li>
+        <li>C. <code>1</code> bên <code>PILOT</code> (nét đôi) — <code>N</code> bên <code>FLIGHT</code> (nét đơn)</li>
+        <li>D. <code>M</code> bên <code>PILOT</code> — <code>N</code> bên <code>FLIGHT</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 7)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Trong Chen, 1 <code>PILOT</code> điều hành N <code>FLIGHT</code> nên ghi <code>1</code> sát <code>PILOT</code> và <code>N</code> sát <code>FLIGHT</code>. Phi công mới có thể chưa bay (partial → nét đơn); chuyến bay bắt buộc có phi công (total → nét đôi).</p>
+          <ul>
+          <li><strong>B sai:</strong> Đảo ngược cả tỷ số lực lượng lẫn kiểu nét tham gia.</li>
+          <li><strong>C sai:</strong> Đảo ngược kiểu nét tham gia (total/partial).</li>
+          <li><strong>D sai:</strong> Sai bản số vì mỗi chuyến bay chỉ có đúng 1 phi công trưởng.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-8">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 8 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | ERD | Vận dụng</div>
+      <div class="qa-question">Câu 8. Ký pháp <code>1..1</code> đặt sát <code>FLIGHT</code> và <code>0..*</code> đặt sát <code>BOOKING</code> trong sơ đồ <code>(min, max)</code> bị một sinh viên nhầm sang UML. Phát biểu nào sau đây DIỄN GIẢI ĐÚNG ý nghĩa <code>(min, max)</code> đó?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Mỗi <code>FLIGHT</code> chỉ có đúng 1 <code>BOOKING</code>.</li>
+        <li>B. Trong <code>(min, max)</code>, <code>FLIGHT</code> tham gia đúng 1 lần vào mối kết hợp với <code>BOOKING</code>, còn mỗi <code>BOOKING</code> tham gia 0 đến nhiều lần — tức mỗi <code>BOOKING</code> có thể chứa nhiều chuyến bay nhưng mỗi chuyến bay chỉ thuộc đúng 1 booking.</li>
+        <li>C. Hai ký pháp UML và <code>(min, max)</code> luôn đặt các cặp số ở cùng một phía.</li>
+        <li>D. <code>0..*</code> nghĩa là bắt buộc tham gia tối thiểu 1 lần.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 8)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Đọc đúng theo quy tắc <code>(min, max)</code>: cặp số đặt sát thực thể nào mô tả số lần chính thực thể đó tham gia mối kết hợp.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đó là cách đọc ngược kiểu Chen/UML (đặt bên đối diện).</li>
+          <li><strong>C sai:</strong> Sai: <code>(min, max)</code> đặt sát chính thực thể, còn UML đặt ở đầu đối diện.</li>
+          <li><strong>D sai:</strong> <code>min = 0</code> là tham gia tùy chọn (partial).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-9">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 9 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | ERD | Vận dụng</div>
+      <div class="qa-question">Câu 9. Trong mô hình <code>AIRLINE (1) — (N) HUB_AIRPORT</code> và <code>AIRLINE (1) — (N) FLIGHT_CREW</code>, khi không có liên kết trực tiếp giữa <code>HUB_AIRPORT</code> và <code>FLIGHT_CREW</code>, ta không biết một phi hành đoàn cụ thể đóng quân ở sân bay nào. Lỗi này là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Fan Trap (hai quan hệ 1:N tỏa ra từ cùng thực thể <code>AIRLINE</code>)</li>
+        <li>B. Chasm Trap</li>
+        <li>C. Ternary Trap</li>
+        <li>D. Entity Integrity Violation</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 9)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Hai nhánh <code>1:N</code> tỏa ra từ <code>AIRLINE</code> làm đường nối giữa <code>HUB_AIRPORT</code> và <code>FLIGHT_CREW</code> bị mơ hồ — đúng định nghĩa Fan Trap (slide 2A-76).</p>
+          <ul>
+          <li><strong>B sai:</strong> Chasm Trap xảy ra do có đoạn tham gia tùy chọn (<code>min = 0</code>) làm đứt đường đi.</li>
+          <li><strong>C sai:</strong> Không có khái niệm Ternary Trap trong slide.</li>
+          <li><strong>D sai:</strong> Entity Integrity thuộc mô hình quan hệ (khóa chính không NULL).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-10">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 10 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 10. Mỗi ghế <code>SEAT</code> trên máy bay chỉ có nghĩa khi gắn với một loại tàu bay <code>AIRCRAFT</code> và được đánh số <code>SeatNo</code> (vd: <code>'12A'</code>) lặp lại giữa các máy bay khác nhau. Khi đó <code>SeatNo</code> được gọi là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Candidate Key của strong entity</li>
+        <li>B. Partial Key (Discriminator) của weak entity <code>SEAT</code></li>
+        <li>C. Foreign Key toàn cục</li>
+        <li>D. Derived Attribute</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 10)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> <code>SeatNo</code> chỉ phân biệt duy nhất các ghế trong cùng 1 <code>AIRCRAFT</code>, nên nó là partial key (gạch chân nét đứt) của thực thể yếu <code>SEAT</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Không duy nhất toàn cục trên mọi máy bay.</li>
+          <li><strong>C sai:</strong> Foreign key là khái niệm trong mô hình quan hệ (chương 3), không phải số ghế nội bộ.</li>
+          <li><strong>D sai:</strong> <code>SeatNo</code> là giá trị lưu trực tiếp, không tính từ cột khác.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-11">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 11 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 11. Trong UML Class Diagram, mối kết hợp toàn thể–bộ phận (whole–part) kiểu 'một <code>AIRCRAFT</code> được cấu tạo từ các bộ phận <code>CABIN_ZONE</code>' được biểu diễn bằng loại quan hệ nào?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Aggregation</li>
+        <li>B. Recursive key</li>
+        <li>C. Disjoint specialization</li>
+        <li>D. Union type</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 11)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Slide 2A-70 nêu rõ UML Class Diagram hỗ trợ hai loại relationship: association và aggregation (quan hệ toàn thể–bộ phận).</p>
+          <ul>
+          <li><strong>B sai:</strong> Không phải khái niệm quan hệ toàn thể–bộ phận trong UML.</li>
+          <li><strong>C sai:</strong> Specialization là quan hệ 'là một' (IS-A), không phải 'gồm có'.</li>
+          <li><strong>D sai:</strong> Union type là phép hợp nhiều lớp cha khác loại.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-12">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 12 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 12. Phát biểu nào sau đây về mối kết hợp bậc ba (ternary relationship) là ĐÚNG?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Luôn có thể thay thế một mối kết hợp bậc 3 bằng 3 mối kết hợp nhị phân mà không bao giờ mất thông tin.</li>
+        <li>B. Chỉ dùng khi có sự liên kết đồng thời giữa 3 loại thực thể mà việc tách thành các mối nhị phân có thể làm mất/sai ngữ nghĩa.</li>
+        <li>C. Không được phép có thuộc tính riêng trên mối kết hợp bậc 3.</li>
+        <li>D. Luôn có khóa chính chỉ gồm 1 thuộc tính đơn.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 12)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Slide 2A-52 đến 53 minh họa mối kết hợp bậc 3 biểu diễn ràng buộc đồng thời giữa 3 thực thể mà các mối nhị phân rời rạc không diễn đạt đủ.</p>
+          <ul>
+          <li><strong>A sai:</strong> Tách sai sẽ làm mất thông tin hoặc sinh bộ giả khi nối lại.</li>
+          <li><strong>C sai:</strong> Mối kết hợp bậc 3 hoàn toàn có thể có thuộc tính riêng (vd: <code>Quantity</code>, <code>AssignedDate</code>).</li>
+          <li><strong>D sai:</strong> Khóa chính thường là tổ hợp 2 hoặc 3 FK tùy bản số.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-13">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 13 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | EERD | Thông hiểu</div>
+      <div class="qa-question">Câu 13. Trên máy bay, lớp cha <code>EMPLOYEE</code> chuyên biệt hóa thành <code>PILOT</code>, <code>FLIGHT_ATTENDANT</code>, <code>MECHANIC</code> với ký hiệu vòng tròn <code>d</code> và **đường nét đơn** từ <code>EMPLOYEE</code> xuống vòng tròn. Ý nghĩa là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Mỗi nhân viên bắt buộc thuộc đúng 1 trong 3 vai trò.</li>
+        <li>B. Mỗi nhân viên thuộc tối đa 1 trong 3 vai trò, và có thể có nhân viên (vd: nhân viên bán vé) không thuộc vai trò nào trong 3 vai trò đó.</li>
+        <li>C. Một nhân viên có thể vừa là phi công vừa là thợ máy.</li>
+        <li>D. Mọi nhân viên đều phải là cả 3 vai trò.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 13)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> <code>d</code> = Disjoint (tối đa 1 lớp con); nét đơn = Partial (có thể không thuộc lớp con nào).</p>
+          <ul>
+          <li><strong>A sai:</strong> Đó là ý nghĩa của Disjoint, Total (nét đôi).</li>
+          <li><strong>C sai:</strong> Overlapping (<code>o</code>) mới cho phép thuộc nhiều lớp con.</li>
+          <li><strong>D sai:</strong> Vô lý và trái ký hiệu <code>d</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-14">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 14 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | EERD | Vận dụng</div>
+      <div class="qa-question">Câu 14. Trong mô hình EER của hãng bay, một thành viên của lớp con <code>SENIOR_CAPTAIN</code> kế thừa từ lớp cha <code>PILOT</code>, và <code>PILOT</code> lại kế thừa từ <code>CREW_MEMBER</code>. Khi thiết kế câu hỏi về thuộc tính, phát biểu nào ĐÚNG?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>SENIOR_CAPTAIN</code> chỉ kế thừa thuộc tính của <code>PILOT</code>, không kế thừa từ <code>CREW_MEMBER</code>.</li>
+        <li>B. <code>SENIOR_CAPTAIN</code> kế thừa tất cả thuộc tính và mối kết hợp của cả <code>PILOT</code> lẫn <code>CREW_MEMBER</code>.</li>
+        <li>C. <code>CREW_MEMBER</code> kế thừa ngược thuộc tính riêng từ <code>SENIOR_CAPTAIN</code>.</li>
+        <li>D. Phải vẽ lại toàn bộ thuộc tính của <code>CREW_MEMBER</code> vào <code>SENIOR_CAPTAIN</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 14)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Tính kế thừa có tính bắc cầu trong specialization hierarchy/lattice (slide 2B-34): lớp con kế thừa từ mọi tổ tiên của nó.</p>
+          <ul>
+          <li><strong>A sai:</strong> Kế thừa luôn lan truyền lên các lớp tổ tiên.</li>
+          <li><strong>C sai:</strong> Kế thừa chỉ đi từ lớp cha xuống lớp con, không bao giờ đi ngược.</li>
+          <li><strong>D sai:</strong> Không cần (và không nên) lặp lại thuộc tính đã kế thừa.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-15">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 15 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | EERD | Thông hiểu</div>
+      <div class="qa-question">Câu 15. Một lớp con <code>ENGINEER_PILOT</code> được phép hình thành từ cả 2 lớp cha trực tiếp <code>ENGINEER</code> và <code>PILOT</code> (tức một cá nhân phải vừa là kỹ sư vừa là phi công). Cấu trúc EER này là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Specialization Hierarchy (cây đơn kế thừa)</li>
+        <li>B. Specialization Lattice với Shared Subclass (đa kế thừa)</li>
+        <li>C. Partial Category (Union Type)</li>
+        <li>D. Weak Entity</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 15)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Lớp con có hơn 1 lớp cha trực tiếp và mang ngữ nghĩa giao (phải thuộc cả 2 lớp cha) là Shared Subclass trong một Lattice (slide 2B-33).</p>
+          <ul>
+          <li><strong>A sai:</strong> Hierarchy chỉ cho phép mỗi lớp con có đúng 1 lớp cha.</li>
+          <li><strong>C sai:</strong> Category là phép hợp (chỉ cần thuộc 1 trong các lớp cha).</li>
+          <li><strong>D sai:</strong> Không phải thực thể yếu.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-16">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 16 | Chương 3 | L.O.1.2 Relational Data Model Overview (Chapter 3) | Lý thuyết | Nhận biết</div>
+      <div class="qa-question">Câu 16. Trong bảng thuật ngữ đối chiếu của mô hình quan hệ (slide 3A-13), thuật ngữ chính thức (formal) nào tương ứng với **'row / record'** (một dòng dữ liệu)?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Domain</li>
+        <li>B. Attribute</li>
+        <li>C. Tuple</li>
+        <li>D. Degree</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 16)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Row = Tuple (bộ); Column = Attribute (thuộc tính); Table = Relation (quan hệ).</p>
+          <ul>
+          <li><strong>A sai:</strong> Domain là miền giá trị hợp lệ của một thuộc tính.</li>
+          <li><strong>B sai:</strong> Attribute là cột (thuộc tính).</li>
+          <li><strong>D sai:</strong> Degree là số lượng thuộc tính (bậc).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-17">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 17 | Chương 3 | L.O.2.2 Relational Mapping (Chapter 3) | Ánh xạ | Vận dụng</div>
+      <div class="qa-question">Câu 17. Một chuyến bay <code>FLIGHT</code> (total participation) và phi hành trình bay <code>FLIGHT_PLAN</code> (total participation) có mối kết hợp <code>1:1</code>. Cách ánh xạ gọn nhất không cần JOIN khi cả 2 cùng tham gia toàn bộ là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Merged relation approach (gộp 2 thực thể và thuộc tính của mối kết hợp thành 1 bảng duy nhất)</li>
+        <li>B. Bắt buộc tạo 3 bảng riêng biệt</li>
+        <li>C. Chuyển <code>FLIGHT_PLAN</code> thành thuộc tính đa trị</li>
+        <li>D. Tạo Surrogate Key theo Bước 9</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 17)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Bước 3 (slide 3A-47) khuyến nghị Merged relation approach khi cả hai thực thể trong quan hệ <code>1:1</code> đều có total participation.</p>
+          <ul>
+          <li><strong>B sai:</strong> 3 bảng (cross-reference) thường chỉ dùng khi cả hai đều partial.</li>
+          <li><strong>C sai:</strong> Quan hệ 1:1 không phải thuộc tính đa trị.</li>
+          <li><strong>D sai:</strong> Bước 9 chỉ dùng cho Union Type (Category).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-18">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 18 | Chương 3 | L.O.2.2 Relational Mapping (Chapter 3) | Ánh xạ | Vận dụng</div>
+      <div class="qa-question">Câu 18. Cho quan hệ <code>1:N</code> giữa <code>AIRCRAFT(ACID)</code> (phía 1) và <code>FLIGHT(FlightID)</code> (phía N). Khi ánh xạ theo Bước 4, cột khóa ngoại được đặt ở đâu?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Đặt <code>FlightID</code> làm FK trong <code>AIRCRAFT</code></li>
+        <li>B. Đặt <code>ACID</code> làm FK trong <code>FLIGHT</code></li>
+        <li>C. Đặt cả <code>ACID</code> và <code>FlightID</code> làm FK ở cả 2 bảng</li>
+        <li>D. Tạo bảng mới chỉ chứa <code>ACID</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 18)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Theo Bước 4, khóa chính của phía 1 (<code>ACID</code>) được đưa sang làm khóa ngoại ở phía N (<code>FLIGHT</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> Một máy bay thực hiện nhiều chuyến bay nên không lưu đơn trị <code>FlightID</code> ở <code>AIRCRAFT</code> được.</li>
+          <li><strong>C sai:</strong> Tạo FK ngược ở phía 1 là sai và dư thừa.</li>
+          <li><strong>D sai:</strong> Tạo bảng mới chỉ gồm <code>ACID</code> làm mất liên kết với <code>FLIGHT</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-19">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 19 | Chương 3 | L.O.2.2 Relational Mapping (Chapter 3) | Ánh xạ | Vận dụng</div>
+      <div class="qa-question">Câu 19. Một chuyên biệt hóa EER <code>TICKET → {ECONOMY, BUSINESS, FIRST}</code> có ràng buộc **Overlapping, Partial** (1 vé nâng hạng có thể giữ lịch sử cả 2 hạng). Phương án nào trong Bước 8 ĐẢM BẢO không mất dữ liệu và biểu diễn được chính xác?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Option 8A (superclass + subclasses) hoặc Option 8D (single relation + 3 cờ Boolean)</li>
+        <li>B. Option 8B (chỉ 3 bảng con, bỏ bảng cha)</li>
+        <li>C. Option 8C (1 bảng + 1 cột <code>TicketType</code> duy nhất)</li>
+        <li>D. Không thể ánh xạ được</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 19)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Option 8A luôn đúng cho mọi trường hợp; Option 8D hỗ trợ tốt Overlapping và Partial (nếu tất cả cờ đều false thì là thực thể chỉ ở lớp cha).</p>
+          <ul>
+          <li><strong>B sai:</strong> Option 8B làm mất thực thể thuộc lớp cha nhưng không thuộc lớp con (Partial) và lặp dữ liệu (Overlapping).</li>
+          <li><strong>C sai:</strong> Option 8C chỉ áp dụng cho Disjoint (1 cột duy nhất không ghi được 2 hạng cùng lúc).</li>
+          <li><strong>D sai:</strong> EER hoàn toàn ánh xạ được bằng Bước 8.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-20">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 20 | Chương 3 | L.O.2.2 Relational Mapping (Chapter 3) | Ánh xạ | Vận dụng</div>
+      <div class="qa-question">Câu 20. Cho <code>PILOT(PilotID, Name)</code> có mối kết hợp đệ quy <code>1:1</code> (tùy chọn cả hai bên) <code>CO_PILOT_PAIR</code> ghép cặp 2 phi công thân thiết. Nếu muốn tránh <code>NULL</code> ở quá nhiều dòng chưa ghép cặp, cách ánh xạ nào trong slide 3A-60 được áp dụng?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Cross-reference table riêng (vd: <code>PAIR(PilotID1, PilotID2)</code>)</li>
+        <li>B. Nhét 10 cột <code>PartnerID</code> vào <code>PILOT</code></li>
+        <li>C. Biến <code>PILOT</code> thành weak entity</li>
+        <li>D. Dùng <code>ORDER BY</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 20)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Theo Bước 3 (cross-reference approach) và slide 3A-60, khi cả hai bên tham gia tùy chọn (optional/partial), tách bảng mối kết hợp riêng sẽ tránh sinh nhiều NULL.</p>
+          <ul>
+          <li><strong>B sai:</strong> Sai hoàn toàn thiết kế quan hệ và dư thừa cột.</li>
+          <li><strong>C sai:</strong> Phi công tồn tại độc lập, không phải thực thể yếu.</li>
+          <li><strong>D sai:</strong> <code>ORDER BY</code> không liên quan ánh xạ lược đồ.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-21">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 21 | Chương 3 | L.O.2.2 Relational Mapping (Chapter 3) | Ánh xạ | Thông hiểu</div>
+      <div class="qa-question">Câu 21. Khi ánh xạ một thực thể mạnh <code>PASSENGER</code> có thuộc tính phức hợp <code>FullName(First, Middle, Last)</code>, Bước 1 quy định xử lý <code>FullName</code> như thế nào?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Trải phẳng thành 3 thuộc tính đơn <code>First</code>, <code>Middle</code>, <code>Last</code> trong bảng <code>PASSENGER</code>.</li>
+        <li>B. Bắt buộc tạo bảng mới <code>PASSENGER_NAME</code>.</li>
+        <li>C. Bỏ qua thuộc tính <code>FullName</code> không lưu.</li>
+        <li>D. Gộp thêm cả <code>Phone</code> vào <code>FullName</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 21)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Theo Bước 1 (slide 3A-40), thuộc tính phức hợp được chuyển thành các thuộc tính thành phần đơn (atomic) ngay trong bảng của thực thể đó.</p>
+          <ul>
+          <li><strong>B sai:</strong> Chỉ thuộc tính đa trị (Bước 6) mới tách bảng mới, không phải composite đơn trị.</li>
+          <li><strong>C sai:</strong> Bỏ qua làm mất thông tin tên hành khách.</li>
+          <li><strong>D sai:</strong> Sai ngữ nghĩa thuộc tính.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-22">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 22 | Chương 3 | L.O.1.2 Relational Algebra (Chapter 3) | Đại số quan hệ | Thông hiểu</div>
+      <div class="qa-question">Câu 22. Trong Cây truy vấn (Query Tree — slide 3B-57), các **nút lá (leaf nodes)** và **các nút trong (internal nodes)** lần lượt biểu diễn gì?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Nút lá = phép toán đại số; nút trong = bảng đầu vào</li>
+        <li>B. Nút lá = các quan hệ (bảng) đầu vào; nút trong = các phép toán đại số quan hệ</li>
+        <li>C. Nút lá = ràng buộc khóa ngoại; nút trong = khóa chính</li>
+        <li>D. Cả nút lá và nút trong đều chỉ là chỉ mục B-Tree</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 22)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Đúng định nghĩa Query Tree tại slide 3B-57.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đảo ngược vai trò lá và nút trong.</li>
+          <li><strong>C sai:</strong> Query Tree biểu diễn truy vấn, không phải ràng buộc FK/PK.</li>
+          <li><strong>D sai:</strong> Không phải cây chỉ mục vật lý B-Tree.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-23">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 23 | Chương 3 | L.O.1.2 Relational Algebra (Chapter 3) | Đại số quan hệ | Vận dụng</div>
+      <div class="qa-question">Câu 23. Quan hệ <code>BOOKING</code> có 4 dòng với cột <code>(FlightID, PaxID)</code>: <code>{('VN1', 'P1'), ('VN1', 'P2'), ('VN2', 'P1'), ('VN2', 'P3')}</code>. Biểu thức $\pi_{PaxID}(BOOKING)$ trả về bao nhiêu bộ?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. 4 bộ</li>
+        <li>B. 3 bộ</li>
+        <li>C. 2 bộ</li>
+        <li>D. 1 bộ</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 23)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Phép chiếu $\pi$ trong đại số quan hệ luôn loại bỏ dòng trùng lặp: <code>{'P1', 'P2', 'P3'}</code> = 3 bộ.</p>
+          <ul>
+          <li><strong>A sai:</strong> 4 bộ chỉ xảy ra trong SQL <code>SELECT PaxID</code> (không có <code>DISTINCT</code>).</li>
+          <li><strong>C sai:</strong> Nhầm với số giá trị <code>FlightID</code> phân biệt (<code>VN1, VN2</code>).</li>
+          <li><strong>D sai:</strong> Đếm sai số hành khách phân biệt.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-24">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 24 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Dự đoán kết quả | Vận dụng</div>
+      <div class="qa-question">Câu 24. Cho dữ liệu bảng <code>BOOKING</code> dưới đây. Kết quả câu truy vấn sau là gì?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT FlightID, COUNT(*) AS TotalSeats, COUNT(Fare) AS PricedSeats, MAX(Fare) AS MaxFare
+FROM BOOKING
+WHERE Status = 'Confirmed'
+GROUP BY FlightID
+HAVING COUNT(*) &gt;= 2;</code></pre></div>
+      <div class="ascii-diagram">FlightID | PaxID | Status    | Fare
+VN101    | P01   | Confirmed | 1200
+VN101    | P02   | Confirmed | NULL
+VN101    | P03   | Cancelled | 1500
+VN102    | P01   | Confirmed | 900
+VN102    | P04   | Cancelled | 800</div>
+      <ul class="qa-options">
+        <li>A. <code>(VN101, 2, 1, 1200)</code></li>
+        <li>B. <code>(VN101, 3, 2, 1500)</code></li>
+        <li>C. <code>(VN101, 2, 1, 1200)</code> và <code>(VN102, 1, 1, 900)</code></li>
+        <li>D. <code>(VN101, 2, 2, 1200)</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 24)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> <code>WHERE Status = 'Confirmed'</code> chỉ giữ dòng 1, 2, 4. <code>VN101</code> có 2 dòng (<code>COUNT(*)=2</code>, <code>COUNT(Fare)=1</code>, <code>MAX(Fare)=1200</code>). <code>VN102</code> chỉ còn 1 dòng nên bị loại bởi <code>HAVING COUNT(*) &gt;= 2</code>.</p>
+          <ul>
+          <li><strong>B sai:</strong> Quên lọc <code>WHERE Status = 'Confirmed'</code>.</li>
+          <li><strong>C sai:</strong> Quên lọc <code>HAVING COUNT(*) &gt;= 2</code>.</li>
+          <li><strong>D sai:</strong> <code>COUNT(Fare)</code> bỏ qua <code>NULL</code> nên phải là 1, không phải 2.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-25">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 25 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Ràng buộc toàn vẹn | Vận dụng</div>
+      <div class="qa-question">Câu 25. Với bảng <code>FLIGHT</code> (<code>CHECK (Origin &lt;&gt; Dest)</code>) và <code>BOOKING</code> (<code>UNIQUE (FlightID, SeatNo)</code>, <code>PRIMARY KEY (FlightID, PaxID)</code>), giả sử đã có dòng <code>('VN101', 'P01', '12A', 1000, 'Confirmed')</code>. Lệnh nào sau đây THẤT BẠI?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>INSERT INTO BOOKING VALUES ('VN101', 'P02', '12B', NULL, 'Confirmed');</code></li>
+        <li>B. <code>INSERT INTO BOOKING VALUES ('VN101', 'P02', '12A', 950, 'Confirmed');</code></li>
+        <li>C. <code>INSERT INTO FLIGHT VALUES ('VN202', 'SGN', 'HAN', '2026-12-25', NULL, NULL);</code></li>
+        <li>D. <code>INSERT INTO PASSENGER VALUES ('P99', 'Nguyen Nam', NULL);</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 25)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Vi phạm ràng buộc <code>UNIQUE (FlightID, SeatNo)</code> vì ghế <code>'12A'</code> trên chuyến <code>'VN101'</code> đã được <code>'P01'</code> đặt rồi.</p>
+          <ul>
+          <li><strong>A sai:</strong> Ghế khác (<code>12B</code>), <code>PaxID</code> khác (<code>P02</code>), <code>Fare</code> cho phép <code>NULL</code> → hợp lệ.</li>
+          <li><strong>C sai:</strong> <code>SGN &lt;&gt; HAN</code>, <code>ACID</code> và <code>PilotID</code> cho phép <code>NULL</code> → hợp lệ.</li>
+          <li><strong>D sai:</strong> <code>Tier</code> cho phép <code>NULL</code> → hợp lệ.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-26">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 26 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Truy vấn tương đương | Vận dụng cao</div>
+      <div class="qa-question">Câu 26. Tìm <code>PilotID</code> của phi công **đã lái ít nhất 1 chuyến bay** (<code>FLIGHT.PilotID</code> có thể chứa <code>NULL</code>). Truy vấn nào ĐÚNG về logic?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>Q1: SELECT PilotID FROM PILOT P WHERE EXISTS (SELECT 1 FROM FLIGHT F WHERE F.PilotID = P.PilotID);
+Q2: SELECT PilotID FROM PILOT WHERE PilotID IN (SELECT PilotID FROM FLIGHT);
+Q3: SELECT DISTINCT P.PilotID FROM PILOT P JOIN FLIGHT F ON P.PilotID = F.PilotID;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Cả Q1, Q2 và Q3 đều trả về kết quả giống hệt nhau.</li>
+        <li>B. Chỉ Q1 và Q3 đúng; Q2 bị lỗi bẫy NULL trả về rỗng.</li>
+        <li>C. Chỉ Q2 đúng.</li>
+        <li>D. Q3 thiếu phi công có 2 chuyến bay.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 26)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Khác với <code>NOT IN</code>, toán tử **<code>IN</code>** với giá trị <code>NULL</code> vẫn trả về <code>TRUE</code> khi khớp với bất kỳ phần tử khác NULL nào (<code>TRUE OR UNKNOWN = TRUE</code>). Nên cả Q1, Q2, Q3 đều đúng!</p>
+          <ul>
+          <li><strong>B sai:</strong> Chỉ <code>NOT IN</code> mới bị bẫy trả về rỗng khi có NULL; <code>IN</code> vẫn hoạt động đúng.</li>
+          <li><strong>C sai:</strong> Q1 và Q3 cũng hoàn toàn chính xác.</li>
+          <li><strong>D sai:</strong> <code>DISTINCT</code> chỉ gom các <code>PilotID</code> trùng về 1 dòng, vẫn giữ phi công bay 2 chuyến.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-27">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 27 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Sai cú pháp | Vận dụng</div>
+      <div class="qa-question">Câu 27. Câu truy vấn sau báo lỗi cú pháp/ngữ nghĩa khi chạy trên SQL Server. Nguyên nhân là gì?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT F.FlightID, F.Origin, COUNT(B.PaxID) AS PaxCnt
+FROM FLIGHT F
+LEFT JOIN BOOKING B ON F.FlightID = B.FlightID
+GROUP BY F.FlightID
+ORDER BY PaxCnt DESC;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Cột <code>F.Origin</code> nằm trong <code>SELECT</code> nhưng thiếu trong <code>GROUP BY</code> (và không nằm trong hàm gộp).</li>
+        <li>B. Không được dùng <code>COUNT(B.PaxID)</code> với <code>LEFT JOIN</code>.</li>
+        <li>C. Không được dùng alias <code>PaxCnt</code> trong <code>ORDER BY</code>.</li>
+        <li>D. Phải dùng <code>HAVING</code> thay cho <code>ORDER BY</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 27)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Quy tắc SQL chuẩn bắt buộc mọi cột không gộp trong <code>SELECT</code> phải có mặt trong <code>GROUP BY</code> (<code>GROUP BY F.FlightID, F.Origin</code>).</p>
+          <ul>
+          <li><strong>B sai:</strong> Dùng <code>COUNT(B.PaxID)</code> với <code>LEFT JOIN</code> là cách chuẩn để trả 0 khi không có booking.</li>
+          <li><strong>C sai:</strong> <code>ORDER BY</code> chạy sau <code>SELECT</code> nên dùng alias <code>PaxCnt</code> hoàn toàn hợp lệ.</li>
+          <li><strong>D sai:</strong> <code>HAVING</code> dùng để lọc nhóm, không thay thế việc sắp xếp <code>ORDER BY</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-28">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 28 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Lỗi logic | Vận dụng</div>
+      <div class="qa-question">Câu 28. Bảng <code>FLIGHT</code> có các chuyến bay từ <code>SGN</code> tới <code>HAN</code>. Muốn lấy **tên máy bay (<code>Model</code>)** của các chuyến bay đi <code>'HAN'</code> có sức chứa &gt; 180 hành khách và **không bị trùng lặp tên model**. Câu truy vấn nào ĐÚNG?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>SELECT DISTINCT A.Model FROM AIRCRAFT A JOIN FLIGHT F ON A.ACID = F.ACID WHERE F.Dest = 'HAN' AND A.Capacity &gt; 180;</code></li>
+        <li>B. <code>SELECT A.Model FROM AIRCRAFT A, FLIGHT F WHERE F.Dest = 'HAN' AND A.Capacity &gt; 180;</code></li>
+        <li>C. <code>SELECT DISTINCT A.Model FROM AIRCRAFT A JOIN FLIGHT F ON A.ACID = F.FlightID WHERE F.Dest = 'HAN';</code></li>
+        <li>D. <code>SELECT A.Model FROM AIRCRAFT A JOIN FLIGHT F ON A.ACID = F.ACID WHERE F.Dest = 'HAN' OR A.Capacity &gt; 180;</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 28)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Đủ điều kiện nối <code>A.ACID = F.ACID</code>, lọc <code>AND</code>, và <code>DISTINCT</code> để không lặp tên model.</p>
+          <ul>
+          <li><strong>B sai:</strong> Thiếu điều kiện JOIN (sinh tích Đề-các) và thiếu <code>DISTINCT</code>.</li>
+          <li><strong>C sai:</strong> Nối sai cột (<code>A.ACID = F.FlightID</code>) và thiếu <code>A.Capacity &gt; 180</code>.</li>
+          <li><strong>D sai:</strong> Sai toán tử logic (<code>OR</code> thay vì <code>AND</code>) và thiếu <code>DISTINCT</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-29">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 29 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Dự đoán kết quả | Vận dụng</div>
+      <div class="qa-question">Câu 29. Cho <code>AIRCRAFT</code> có 3 dòng: <code>('A1', 'B737', 160), ('A2', 'A320', 180), ('A3', 'A350', 300)</code>. Câu lệnh <code>SELECT ACID FROM AIRCRAFT WHERE Capacity BETWEEN 160 AND 200 AND Model LIKE 'A%';</code> trả về:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>A1</code> và <code>A2</code></li>
+        <li>B. <code>A2</code></li>
+        <li>C. <code>A2</code> và <code>A3</code></li>
+        <li>D. Tập rỗng</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 29)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> <code>BETWEEN 160 AND 200</code> chọn <code>A1</code> và <code>A2</code>; điều kiện <code>Model LIKE 'A%'</code> loại <code>B737</code>, chỉ còn lại <code>A2</code> (<code>A320</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>B737</code> không bắt đầu bằng <code>'A'</code>.</li>
+          <li><strong>C sai:</strong> <code>A3</code> có sức chứa <code>300</code> nằm ngoài khoảng <code>[160, 200]</code>.</li>
+          <li><strong>D sai:</strong> <code>A2</code> thỏa đồng thời cả 2 điều kiện.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-30">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 30 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Tình huống nhiều bảng | Vận dụng</div>
+      <div class="qa-question">Câu 30. Muốn lấy <code>PilotName</code> của các phi công **chưa bao giờ** lái máy bay loại <code>'A350'</code>, câu truy vấn nào CHÍNH XÁC nhất?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>SELECT P.PilotName FROM PILOT P WHERE NOT EXISTS (SELECT 1 FROM FLIGHT F JOIN AIRCRAFT A ON F.ACID = A.ACID WHERE F.PilotID = P.PilotID AND A.Model = 'A350');</code></li>
+        <li>B. <code>SELECT DISTINCT P.PilotName FROM PILOT P JOIN FLIGHT F ON P.PilotID = F.PilotID JOIN AIRCRAFT A ON F.ACID = A.ACID WHERE A.Model &lt;&gt; 'A350';</code></li>
+        <li>C. <code>SELECT P.PilotName FROM PILOT P JOIN FLIGHT F ON P.PilotID = F.PilotID WHERE F.ACID = NULL;</code></li>
+        <li>D. <code>SELECT P.PilotName FROM PILOT P WHERE P.PilotID IN (SELECT F.PilotID FROM FLIGHT F JOIN AIRCRAFT A ON F.ACID = A.ACID WHERE A.Model &lt;&gt; 'A350');</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 30)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Dùng <code>NOT EXISTS</code> kiểm tra không tồn tại chuyến bay nào của phi công <code>P</code> dùng máy bay <code>'A350'</code> (giữ cả phi công chưa bay lần nào và loại phi công từng bay cả <code>'A350'</code> lẫn <code>'A320'</code>).</p>
+          <ul>
+          <li><strong>B sai:</strong> Sai logic kinh điển: nếu phi công từng bay 1 chuyến <code>A350</code> và 1 chuyến <code>A320</code>, dòng <code>A320</code> thỏa <code>&lt;&gt; 'A350'</code> nên họ vẫn bị lấy nhầm; đồng thời mất phi công chưa bay.</li>
+          <li><strong>C sai:</strong> Sai <code>= NULL</code> và sai yêu cầu.</li>
+          <li><strong>D sai:</strong> Mắc đúng lỗi logic như phương án B.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-31">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 31 | Chương 4 | L.O.3.1 SQL (Chapter 4) | DML Delete | Thông hiểu</div>
+      <div class="qa-question">Câu 31. So sánh <code>DELETE FROM BOOKING;</code> và <code>DROP TABLE BOOKING;</code>, phát biểu nào ĐÚNG?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Cả hai đều xóa luôn cấu trúc bảng <code>BOOKING</code> khỏi schema.</li>
+        <li>B. <code>DELETE FROM BOOKING;</code> xóa toàn bộ dòng nhưng giữ nguyên cấu trúc bảng; <code>DROP TABLE BOOKING;</code> xóa cả dữ liệu lẫn định nghĩa bảng.</li>
+        <li>C. <code>DROP TABLE BOOKING;</code> có thể dùng mệnh đề <code>WHERE</code>.</li>
+        <li>D. <code>DELETE FROM BOOKING;</code> chỉ xóa được 1 dòng mỗi lần chạy.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 31)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Đúng khác biệt giữa DML <code>DELETE</code> (không có <code>WHERE</code> → bảng rỗng) và DDL <code>DROP TABLE</code> (hủy hoàn toàn bảng).</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>DELETE</code> giữ nguyên cấu trúc bảng.</li>
+          <li><strong>C sai:</strong> <code>DROP TABLE</code> không hỗ trợ mệnh đề <code>WHERE</code>.</li>
+          <li><strong>D sai:</strong> Thiếu <code>WHERE</code>, <code>DELETE</code> xóa toàn bộ các dòng.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-32">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 32 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Phép toán tập hợp | Thông hiểu</div>
+      <div class="qa-question">Câu 32. Điều kiện bắt buộc để thực hiện được <code>(SELECT ... FROM T1) UNION (SELECT ... FROM T2)</code> là gì?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Hai bảng phải có khóa ngoại nối với nhau.</li>
+        <li>B. Hai kết quả truy vấn phải tương thích kiểu (cùng số cột và kiểu dữ liệu từng cặp cột tương ứng tương thích).</li>
+        <li>C. Tên các cột ở hai câu <code>SELECT</code> bắt buộc phải giống hệt nhau.</li>
+        <li>D. Không được dùng <code>ORDER BY</code> ở cuối toàn bộ câu truy vấn.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 32)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Điều kiện union compatible theo slide 4A-48 đòi hỏi cùng bậc (số cột) và cùng miền/kiểu tương thích theo vị trí.</p>
+          <ul>
+          <li><strong>A sai:</strong> Không cần quan hệ khóa ngoại.</li>
+          <li><strong>C sai:</strong> Tên cột có thể khác (kết quả sẽ lấy tên cột của câu <code>SELECT</code> đầu tiên).</li>
+          <li><strong>D sai:</strong> Được phép đặt <code>ORDER BY</code> ở cuối câu lệnh <code>UNION</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-33">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 33 | Chương 4 | L.O.3.1 SQL (Chapter 4) | DML Insert | Vận dụng</div>
+      <div class="qa-question">Câu 33. Cho bảng <code>ROUTE_STAT(Origin CHAR(3), FlightCnt INT)</code>. Câu lệnh nào chèn đồng thời kết quả thống kê số chuyến bay theo từng điểm đi từ bảng <code>FLIGHT</code>?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>INSERT INTO ROUTE_STAT (Origin, FlightCnt) SELECT Origin, COUNT(*) FROM FLIGHT GROUP BY Origin;</code></li>
+        <li>B. <code>INSERT INTO ROUTE_STAT VALUES (SELECT Origin, COUNT(*) FROM FLIGHT);</code></li>
+        <li>C. <code>SELECT Origin, COUNT(*) INTO VALUES ROUTE_STAT FROM FLIGHT GROUP BY Origin;</code></li>
+        <li>D. <code>UPDATE ROUTE_STAT INSERT Origin, COUNT(*) FROM FLIGHT;</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 33)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Cú pháp chuẩn <code>INSERT INTO T (cols) SELECT ...;</code> được minh họa tại slide 4A-88.</p>
+          <ul>
+          <li><strong>B sai:</strong> Không kết hợp <code>VALUES</code> với câu <code>SELECT</code> đa dòng và thiếu <code>GROUP BY</code>.</li>
+          <li><strong>C sai:</strong> Sai cú pháp (<code>INTO VALUES</code> không tồn tại).</li>
+          <li><strong>D sai:</strong> Sai cú pháp (<code>UPDATE ... INSERT</code> không tồn tại).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-34">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 34 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Điền khuyết | Vận dụng</div>
+      <div class="qa-question">Câu 34. Để lấy tất cả hành khách có tên chứa chuỗi <code>'Minh'</code> và kết thúc bằng đúng 2 ký tự bất kỳ, điền mẫu <code>LIKE</code> nào?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT PaxName FROM PASSENGER WHERE PaxName LIKE ______;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. <code>'%Minh__'</code></li>
+        <li>B. <code>'%Minh%'</code></li>
+        <li>C. <code>'_Minh__'</code></li>
+        <li>D. <code>'Minh__'</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 34)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> <code>%</code> khớp 0 hoặc nhiều ký tự phía trước, <code>'Minh'</code> khớp chính xác, <code>__</code> (hai dấu gạch dưới) khớp đúng 2 ký tự ở cuối.</p>
+          <ul>
+          <li><strong>B sai:</strong> Cho phép 0, 1 hoặc nhiều hơn 2 ký tự ở cuối.</li>
+          <li><strong>C sai:</strong> Chỉ cho phép đúng 1 ký tự trước <code>'Minh'</code>.</li>
+          <li><strong>D sai:</strong> Bắt buộc tên phải bắt đầu ngay bằng <code>'Minh'</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-35">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 35 | Chương 4 | L.O.3.1 SQL (Chapter 4) | DCL | Thông hiểu</div>
+      <div class="qa-question">Câu 35. Khi chủ sở hữu muốn thu hồi quyền <code>SELECT</code> của <code>u_agent</code> trên bảng <code>BOOKING</code>, đồng thời muốn cho <code>u_agent</code> **chỉ xem được <code>FlightID, SeatNo</code>** của các vé đã xác nhận (<code>Confirmed</code>), cần làm gì?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>GRANT SELECT ON BOOKING (FlightID, SeatNo) TO u_agent;</code></li>
+        <li>B. Tạo <code>VIEW</code> lọc cột &amp; dòng (<code>WHERE Status = 'Confirmed'</code>), sau đó <code>GRANT SELECT ON &lt;view&gt; TO u_agent;</code></li>
+        <li>C. Dùng <code>GRANT UPDATE ON BOOKING (FlightID, SeatNo) TO u_agent;</code></li>
+        <li>D. Chạy <code>REVOKE ALL</code> và không thể cấp lại quyền đọc hạn chế.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 35)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Theo slide 4A-115, <code>SELECT</code> không cấp giới hạn theo cột/dòng trực tiếp; giải pháp chuẩn trong SQL là tạo View rồi cấp <code>SELECT</code> trên View đó.</p>
+          <ul>
+          <li><strong>A sai:</strong> Quyền <code>SELECT</code> trong chuẩn SQL của slide không hỗ trợ danh sách cột trực tiếp.</li>
+          <li><strong>C sai:</strong> Sai loại quyền (<code>UPDATE</code> là sửa, không phải đọc).</li>
+          <li><strong>D sai:</strong> Hoàn toàn có thể cấp lại qua cơ chế View.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-36">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 36 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Lỗi logic | Vận dụng</div>
+      <div class="qa-question">Câu 36. Câu truy vấn <code>SELECT COUNT(*) FROM AIRCRAFT, FLIGHT;</code> chạy khi bảng <code>AIRCRAFT</code> có 10 dòng và <code>FLIGHT</code> có 50 dòng. Kết quả trả về là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. 50</li>
+        <li>B. 60</li>
+        <li>C. 500</li>
+        <li>D. Báo lỗi thiếu <code>ON</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 36)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Hai bảng viết cách nhau bằng dấu phẩy mà không có điều kiện nối trong <code>WHERE</code> sẽ tạo tích Đề-các: <code>10 × 50 = 500</code> dòng (slide 4A-43).</p>
+          <ul>
+          <li><strong>A sai:</strong> 50 là số dòng nếu có điều kiện nối <code>AIRCRAFT.ACID = FLIGHT.ACID</code> (và không có <code>ACID</code> NULL).</li>
+          <li><strong>B sai:</strong> Nhầm phép cộng <code>10 + 50</code> thay vì phép nhân.</li>
+          <li><strong>D sai:</strong> Cú pháp dấu phẩy (ANSI-89) không bắt buộc từ khóa <code>ON</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-37">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 37 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Lỗi logic | Vận dụng</div>
+      <div class="qa-question">Câu 37. Để hiển thị **tên 1 chuyến bay mới nhất** có <code>Origin = 'SGN'</code> bằng T-SQL (SQL Server), câu nào ĐÚNG?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>SELECT TOP 1 FlightID FROM FLIGHT WHERE Origin = 'SGN' ORDER BY DepDate DESC;</code></li>
+        <li>B. <code>SELECT TOP 1 FlightID FROM FLIGHT WHERE Origin = 'SGN' ORDER BY DepDate ASC;</code></li>
+        <li>C. <code>SELECT MAX(FlightID) FROM FLIGHT WHERE Origin = 'SGN';</code></li>
+        <li>D. <code>SELECT FlightID FROM FLIGHT WHERE Origin = 'SGN' HAVING MAX(DepDate);</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 37)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Sắp xếp ngày giảm dần (<code>ORDER BY DepDate DESC</code>) và lấy dòng đầu (<code>TOP 1</code>) sẽ trả về chuyến có ngày khởi hành mới nhất.</p>
+          <ul>
+          <li><strong>B sai:</strong> <code>ASC</code> trả về chuyến *cũ nhất*.</li>
+          <li><strong>C sai:</strong> <code>MAX(FlightID)</code> lấy mã chuyến lớn nhất theo bảng chữ cái, không phải ngày mới nhất.</li>
+          <li><strong>D sai:</strong> Lỗi cú pháp: <code>HAVING MAX(DepDate)</code> không phải điều kiện Boolean.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-38">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 38 | Chương 4 | L.O.3.1 Advanced SQL (Chapter 4) | T-SQL Function | Vận dụng</div>
+      <div class="qa-question">Câu 38. Trong MSSQL Server, cho hai hàm tự định nghĩa: <code>dbo.Fn_GetFare(@fid, @pid)</code> là **Scalar Function** trả về <code>DECIMAL(10,2)</code>, và <code>dbo.Fn_FlightList(@origin)</code> là **Table-Valued Function**. Cách gọi ĐÚNG lần lượt là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>EXEC dbo.Fn_GetFare('VN1', 'P1');</code> và <code>SELECT dbo.Fn_FlightList('SGN');</code></li>
+        <li>B. <code>SELECT dbo.Fn_GetFare('VN1', 'P1');</code> và <code>SELECT * FROM dbo.Fn_FlightList('SGN');</code></li>
+        <li>C. <code>SELECT * FROM dbo.Fn_GetFare('VN1', 'P1');</code> và <code>EXEC dbo.Fn_FlightList('SGN');</code></li>
+        <li>D. Cả hai đều bắt buộc gọi bằng lệnh <code>EXEC</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 38)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Theo slide 4B-22 và 4B-23: Scalar function gọi như biểu thức trong <code>SELECT</code> (kèm schema <code>dbo.</code>), còn Table-valued function trả về bảng nên gọi trong mệnh đề <code>FROM</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>EXEC</code> dùng cho Stored Procedure, không phải cách chuẩn lấy giá trị scalar/table.</li>
+          <li><strong>C sai:</strong> Đảo ngược cách gọi giữa Scalar và Table-Valued Function.</li>
+          <li><strong>D sai:</strong> Sai: Function được gọi trong câu SQL (<code>SELECT</code> / <code>FROM</code>).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-39">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 39 | Chương 5 | L.O.2.3 Functional Dependencies and Keys (Chapter 5) | Tìm khóa | Vận dụng</div>
+      <div class="qa-question">Câu 39. Cho $R(A, B, C, D, E)$ và $F = \{A \to C,\; B \to D,\; CD \to E\}$. Tất cả khóa ứng viên của $R$ là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>{A, B}</code></li>
+        <li>B. <code>{C, D}</code></li>
+        <li>C. <code>{A, C}</code> và <code>{B, D}</code></li>
+        <li>D. <code>{A, B, C}</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 39)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> $U_L = \{A, B\}$, $U_R = \{E\}$, $U_B = \{C, D\}$. Tính $\{A, B\}^+ = \{A, B, C, D, E\} = U$, nên <code>{A, B}</code> là khóa ứng viên duy nhất.</p>
+          <ul>
+          <li><strong>B sai:</strong> <code>{C, D}^+ = {C, D, E}</code>, thiếu <code>A</code> và <code>B</code>.</li>
+          <li><strong>C sai:</strong> Thiếu một trong hai thuộc tính bắt buộc thuộc $U_L$ (<code>A</code> hoặc <code>B</code>).</li>
+          <li><strong>D sai:</strong> Chỉ là superkey vì dư <code>C</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-40">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 40 | Chương 5 | L.O.2.3 Functional Dependencies and Keys (Chapter 5) | Tương đương FD | Vận dụng cao</div>
+      <div class="qa-question">Câu 40. Cho $F = \{A \to B,\; B \to C,\; C \to A\}$ và $G = \{A \to C,\; C \to B,\; B \to A\}$. Phát biểu nào ĐÚNG?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. $F$ và $G$ tương đương nhau ($F^+ = G^+$).</li>
+        <li>B. $F$ phủ $G$ nhưng $G$ không phủ $F$.</li>
+        <li>C. $G$ phủ $F$ nhưng $F$ không phủ $G$.</li>
+        <li>D. Hai tập FD hoàn toàn không liên quan.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 40)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Trong $F$: $A^+=B^+=C^+=\{A,B,C\}$, nên mọi FD của $G$ đều suy ra từ $F$. Ngược lại trong $G$: $A^+=B^+=C^+=\{A,B,C\}$, nên mọi FD của $F$ đều suy ra từ $G$. Vậy $F^+ = G^+$.</p>
+          <ul>
+          <li><strong>B sai:</strong> Sai vì $G$ cũng suy ra đủ $F$.</li>
+          <li><strong>C sai:</strong> Sai vì $F$ cũng suy ra đủ $G$.</li>
+          <li><strong>D sai:</strong> Sai: hai chu trình ngược chiều trên cùng 3 thuộc tính luôn tương đương.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-41">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 41 | Chương 5 | L.O.2.3 Functional Dependencies and Keys (Chapter 5) | Armstrong | Vận dụng</div>
+      <div class="qa-question">Câu 41. Trong thuật toán tìm **phủ tối thiểu (Minimal Cover — Algorithm 16.2)**, bước đầu tiên sau khi gán $F := E$ là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Tách mọi FD có vế phải nhiều thuộc tính $X \to \{A_1, \dots, A_n\}$ thành $n$ FD có vế phải đơn $X \to A_i$.</li>
+        <li>B. Xóa ngay mọi FD có vế trái chỉ có 1 thuộc tính.</li>
+        <li>C. Thêm tất cả các FD phản xạ $A \to A$ vào $F$.</li>
+        <li>D. Gộp mọi FD có cùng vế trái thành 1 FD vế phải phức hợp.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 41)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Đúng theo Algorithm 16.2 tại slide 5-40: Bước 2 tách vế phải đơn, Bước 3 loại thuộc tính thừa vế trái, Bước 4 loại FD thừa.</p>
+          <ul>
+          <li><strong>B sai:</strong> Xóa FD vế trái đơn sẽ làm mất phụ thuộc hàm quan trọng.</li>
+          <li><strong>C sai:</strong> FD tầm thường không bao giờ nằm trong phủ tối thiểu.</li>
+          <li><strong>D sai:</strong> Đó là phép Union (ngược với yêu cầu vế phải đơn của minimal cover).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-42">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 42 | Chương 5 | L.O.2.3 Normalization (Chapter 5) | Chuẩn hóa | Vận dụng</div>
+      <div class="qa-question">Câu 42. Cho <code>BOOK_FLAT(FlightID, PaxID, SeatNo, PaxName, Tier)</code> có khóa <code>(FlightID, PaxID)</code> và FD: <code>{FlightID, PaxID} → SeatNo</code>, <code>PaxID → {PaxName, Tier}</code>. Khi chuẩn hóa về **2NF**, ta tách thành:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>R1(FlightID, PaxID, SeatNo)</code> và <code>R2(PaxID, PaxName, Tier)</code></li>
+        <li>B. <code>R1(FlightID, SeatNo)</code> và <code>R2(PaxID, PaxName, Tier)</code></li>
+        <li>C. <code>R1(FlightID, PaxID, PaxName)</code> và <code>R2(SeatNo, Tier)</code></li>
+        <li>D. Không cần tách vì đã đạt 2NF.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 42)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Tách phụ thuộc bộ phận <code>PaxID → {PaxName, Tier}</code> sang <code>R2</code> và giữ khóa gốc cùng thuộc tính phụ thuộc đầy đủ <code>{FlightID, PaxID} → SeatNo</code> ở <code>R1</code> (slide 5-60).</p>
+          <ul>
+          <li><strong>B sai:</strong> Làm mất mối liên kết giữa hành khách <code>PaxID</code> và chỗ ngồi <code>SeatNo</code> (mất lossless).</li>
+          <li><strong>C sai:</strong> Tách sai ngữ nghĩa và sinh bộ giả.</li>
+          <li><strong>D sai:</strong> Vi phạm 2NF rõ ràng bởi <code>PaxID → {PaxName, Tier}</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-43">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 43 | Chương 5 | L.O.2.3 Normalization (Chapter 5) | Chuẩn hóa | Vận dụng</div>
+      <div class="qa-question">Câu 43. Cho <code>EMP_RANK(EmpID, EmpCode, Salary)</code> trong đó cả <code>EmpID</code> và <code>EmpCode</code> đều là **candidate keys** (FD: <code>EmpID → EmpCode</code>, <code>EmpCode → EmpID</code>, <code>EmpCode → Salary</code>). Dạng chuẩn cao nhất của lược đồ là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. 1NF</li>
+        <li>B. 2NF</li>
+        <li>C. 3NF (không đạt BCNF)</li>
+        <li>D. BCNF</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 43)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Mọi vế trái (<code>EmpID</code>, <code>EmpCode</code>) đều là siêu khóa (candidate key) nên lược đồ đạt tới **BCNF** (xem lưu ý slide 5-64: nếu Y trong X→Y→Z là candidate key thì không có vấn đề!).</p>
+          <ul>
+          <li><strong>A sai:</strong> Không có thuộc tính đa trị, đạt cao hơn 1NF.</li>
+          <li><strong>B sai:</strong> Không có phụ thuộc bắc cầu sang non-prime thông qua thuộc tính không khóa.</li>
+          <li><strong>C sai:</strong> Mọi vế trái đều là candidate key nên thỏa cả BCNF.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-44">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 44 | Chương 5 | L.O.2.3 Normalization (Chapter 5) | Chuẩn hóa | Thông hiểu</div>
+      <div class="qa-question">Câu 44. Vì sao khi thiết kế CSDL quan hệ, ta KHÔNG được nối hai bảng qua một thuộc tính không phải khóa (cũng không phải khóa ngoại)?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Vì sẽ có nguy cơ sinh ra các bộ giả (spurious tuples) không có thật trong thế giới thực.</li>
+        <li>B. Vì SQL cấm hoàn toàn mọi phép <code>JOIN</code> trên cột chuỗi.</li>
+        <li>C. Vì sẽ biến bảng thành 1NF.</li>
+        <li>D. Vì làm tăng bậc của phép chiếu.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 44)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Đúng tiêu chuẩn thiết kế phi hình thức số 4 tại slide 5-12.</p>
+          <ul>
+          <li><strong>B sai:</strong> SQL vẫn cho phép JOIN về mặt cú pháp, chỉ là kết quả sai logic.</li>
+          <li><strong>C sai:</strong> 1NF nói về tính nguyên tử của ô dữ liệu, không phải điều kiện JOIN.</li>
+          <li><strong>D sai:</strong> Không liên quan bậc phép chiếu.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-45">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 45 | Chương 6 | L.O.1.2 Data Storage and Indexing Structures (Chapter 6) | Tính toán | Vận dụng</div>
+      <div class="qa-question">Câu 45. Một file <code>FLIGHT</code> có thứ tự gồm $b = 4,096$ block dữ liệu. Số lần truy cập block trung bình nếu tìm bằng **Linear Search** (nếu coi như chưa có thứ tự) so với **Binary Search** trên ordering field lần lượt là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. 2,048 và 12</li>
+        <li>B. 4,096 và 12</li>
+        <li>C. 2,048 và 13</li>
+        <li>D. 512 và 10</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 45)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Linear search trung bình $= b/2 = 4,096/2 = 2,048$ block. Binary search $= \lceil \log_2 4,096 \rceil = \log_2(2^{12}) = 12$ block.</p>
+          <ul>
+          <li><strong>B sai:</strong> 4,096 là trường hợp xấu nhất (worst-case), không phải trung bình.</li>
+          <li><strong>C sai:</strong> $\log_2 4,096 = 12$ chẵn, không phải 13.</li>
+          <li><strong>D sai:</strong> Sai hoàn toàn phép chia và logarit.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-46">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 46 | Chương 6 | L.O.1.2 Data Storage and Indexing Structures (Chapter 6) | Lý thuyết | Thông hiểu</div>
+      <div class="qa-question">Câu 46. Hệ thống lưu trữ **SAN (Storage Area Network)** có ưu điểm nổi bật nào sau đây (slide 6-39)?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Kết nối linh hoạt nhiều–nhiều (many-to-many) qua switch cáp quang, khoảng cách xa tới 10 km và dễ thêm thiết bị mà không gián đoạn.</li>
+        <li>B. Chỉ cho phép 1 máy tính kết nối duy nhất 1 ổ cứng qua cáp SATA.</li>
+        <li>C. Tự động thay thế toàn bộ câu lệnh SQL.</li>
+        <li>D. Không bao giờ gặp vấn đề tương thích giữa các nhà cung cấp (multi-vendor).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 46)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Đúng 3 ưu điểm liệt kê tại slide 6-39.</p>
+          <ul>
+          <li><strong>B sai:</strong> Trái với bản chất mạng lưu trữ linh hoạt many-to-many của SAN.</li>
+          <li><strong>C sai:</strong> SAN là hạ tầng lưu trữ vật lý, không phải ngôn ngữ truy vấn.</li>
+          <li><strong>D sai:</strong> Slide 6-39 nêu rõ nhược điểm của SAN chính là khó tích hợp thiết bị từ nhiều vendor.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-47">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 47 | Chương 7 | L.O.3.3 Database Security (Chapter 7) | Bảo mật | Thông hiểu</div>
+      <div class="qa-question">Câu 47. Đường truyền ngầm cho phép thông tin rò rỉ gián tiếp theo cách vi phạm chính sách bảo mật (như thời gian phản hồi, khóa tài nguyên) gọi là gì?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Covert channel (Kênh ẩn)</li>
+        <li>B. Audit trail</li>
+        <li>C. Digital certificate</li>
+        <li>D. Primary index</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 47)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Theo slide 7-14, biện pháp flow control nhằm ngăn chặn covert channels.</p>
+          <ul>
+          <li><strong>B sai:</strong> Audit trail là nhật ký ghi nhận truy cập để kiểm toán.</li>
+          <li><strong>C sai:</strong> Digital certificate xác thực khóa công khai.</li>
+          <li><strong>D sai:</strong> Primary index là cấu trúc chỉ mục ở Chương 6.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-48">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 48 | Chương 7 | L.O.3.3 Database Security (Chapter 7) | Bảo mật | Thông hiểu</div>
+      <div class="qa-question">Câu 48. Khi so sánh **DAC** và **MAC**, phát biểu nào sau đây ĐÚNG?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. DAC bảo mật tuyệt đối hơn MAC trước Trojan Horse.</li>
+        <li>B. MAC rất linh hoạt, phù hợp mọi ứng dụng dân sự nhỏ.</li>
+        <li>C. DAC linh hoạt hơn nhưng dễ bị tấn công Trojan Horse; MAC bảo vệ dòng thông tin chặt chẽ hơn nhưng cứng nhắc.</li>
+        <li>D. Cả hai đều không cần tài khoản người dùng.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 48)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Đúng tổng kết so sánh DAC vs MAC tại slide 7-60 và 7-61.</p>
+          <ul>
+          <li><strong>A sai:</strong> Ngược lại: MAC chống Trojan Horse tốt hơn hẳn DAC nhờ No Write-Down.</li>
+          <li><strong>B sai:</strong> MAC quá cứng nhắc nên chỉ phù hợp môi trường đặc thù (quân sự, chính phủ).</li>
+          <li><strong>D sai:</strong> Cả hai đều yêu cầu xác thực danh tính người dùng.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-49">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 49 | Chương 7 | L.O.3.3 Database Security (Chapter 7) | Bảo mật | Thông hiểu</div>
+      <div class="qa-question">Câu 49. Trong mô hình **Multilevel Relation** (MAC), thuộc tính <code>TC</code> (Tuple Classification) của mỗi bộ có giá trị bằng gì?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Giá trị thấp nhất trong các nhãn thuộc tính $C_i$ của bộ đó.</li>
+        <li>B. Giá trị &lt;strong&gt;cao nhất&lt;/strong&gt; trong tất cả các nhãn thuộc tính $C_i$ của bộ đó.</li>
+        <li>C. Luôn cố định là <code>Unclassified (U)</code>.</li>
+        <li>D. Ngẫu nhiên do người dùng chọn.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 49)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Theo slide 7-52: $TC$ là mức phân loại tổng thể của cả bộ, bằng mức cao nhất của mọi thuộc tính $C_i$ trong bộ đó.</p>
+          <ul>
+          <li><strong>A sai:</strong> Nếu lấy mức thấp nhất thì người có quyền thấp có thể nhìn thấy nhãn mức cao.</li>
+          <li><strong>C sai:</strong> Sai vì vi phạm nguyên tắc bảo mật.</li>
+          <li><strong>D sai:</strong> Phải tuân theo quy tắc xác định từ $C_i$.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-50">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 50 | Chương 7 | L.O.3.3 Database Security (Chapter 7) | Bảo mật | Nhận biết</div>
+      <div class="qa-question">Câu 50. Tổ chức tin cậy đứng ra phát hành và ký xác thực chứng chỉ số (Digital Certificate) trong hạ tầng **PKI** được gọi là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. DBA</li>
+        <li>B. CA (Certificate Authority)</li>
+        <li>C. AES</li>
+        <li>D. RBAC</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 50)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Theo slide 7-75, CA (Certificate Authority) là cơ quan chứng thực khóa công khai trong PKI.</p>
+          <ul>
+          <li><strong>A sai:</strong> DBA là quản trị viên cơ sở dữ liệu.</li>
+          <li><strong>C sai:</strong> AES là thuật toán mã hóa đối xứng.</li>
+          <li><strong>D sai:</strong> RBAC là mô hình kiểm soát truy cập theo vai trò.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <h2>Phần II. Bảng tra cứu nhanh đáp án — Mã đề 103</h2>
+    <div class="table-scroll">
+      <table class="compact">
+        <thead><tr><th>Câu</th><th>Đáp án</th><th>Chương</th><th>Mã L.O.</th></tr></thead>
+        <tbody>
+                    <tr><td><a href="#cau-1">Câu 1</a></td><td><strong>A</strong></td><td>Chương 1</td><td>lo_1_1_db_concepts</td></tr>
+          <tr><td><a href="#cau-2">Câu 2</a></td><td><strong>B</strong></td><td>Chương 1</td><td>lo_1_1_db_concepts</td></tr>
+          <tr><td><a href="#cau-3">Câu 3</a></td><td><strong>B</strong></td><td>Chương 1</td><td>lo_1_1_db_concepts</td></tr>
+          <tr><td><a href="#cau-4">Câu 4</a></td><td><strong>A</strong></td><td>Chương 1</td><td>lo_1_3_db_arch</td></tr>
+          <tr><td><a href="#cau-5">Câu 5</a></td><td><strong>B</strong></td><td>Chương 1</td><td>lo_1_3_db_arch</td></tr>
+          <tr><td><a href="#cau-6">Câu 6</a></td><td><strong>A</strong></td><td>Chương 2</td><td>lo_1_2_er_concepts</td></tr>
+          <tr><td><a href="#cau-7">Câu 7</a></td><td><strong>A</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-8">Câu 8</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-9">Câu 9</a></td><td><strong>A</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-10">Câu 10</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-11">Câu 11</a></td><td><strong>A</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-12">Câu 12</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-13">Câu 13</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-14">Câu 14</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-15">Câu 15</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-16">Câu 16</a></td><td><strong>C</strong></td><td>Chương 3</td><td>lo_1_2_rel_overview</td></tr>
+          <tr><td><a href="#cau-17">Câu 17</a></td><td><strong>A</strong></td><td>Chương 3</td><td>lo_2_2_rel_mapping</td></tr>
+          <tr><td><a href="#cau-18">Câu 18</a></td><td><strong>B</strong></td><td>Chương 3</td><td>lo_2_2_rel_mapping</td></tr>
+          <tr><td><a href="#cau-19">Câu 19</a></td><td><strong>A</strong></td><td>Chương 3</td><td>lo_2_2_rel_mapping</td></tr>
+          <tr><td><a href="#cau-20">Câu 20</a></td><td><strong>A</strong></td><td>Chương 3</td><td>lo_2_2_rel_mapping</td></tr>
+          <tr><td><a href="#cau-21">Câu 21</a></td><td><strong>A</strong></td><td>Chương 3</td><td>lo_2_2_rel_mapping</td></tr>
+          <tr><td><a href="#cau-22">Câu 22</a></td><td><strong>B</strong></td><td>Chương 3</td><td>lo_1_2_rel_algebra</td></tr>
+          <tr><td><a href="#cau-23">Câu 23</a></td><td><strong>B</strong></td><td>Chương 3</td><td>lo_1_2_rel_algebra</td></tr>
+          <tr><td><a href="#cau-24">Câu 24</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-25">Câu 25</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-26">Câu 26</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-27">Câu 27</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-28">Câu 28</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-29">Câu 29</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-30">Câu 30</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-31">Câu 31</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-32">Câu 32</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-33">Câu 33</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-34">Câu 34</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-35">Câu 35</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-36">Câu 36</a></td><td><strong>C</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-37">Câu 37</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-38">Câu 38</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_adv_sql</td></tr>
+          <tr><td><a href="#cau-39">Câu 39</a></td><td><strong>A</strong></td><td>Chương 5</td><td>lo_2_3_fd_keys</td></tr>
+          <tr><td><a href="#cau-40">Câu 40</a></td><td><strong>A</strong></td><td>Chương 5</td><td>lo_2_3_fd_keys</td></tr>
+          <tr><td><a href="#cau-41">Câu 41</a></td><td><strong>A</strong></td><td>Chương 5</td><td>lo_2_3_fd_keys</td></tr>
+          <tr><td><a href="#cau-42">Câu 42</a></td><td><strong>A</strong></td><td>Chương 5</td><td>lo_2_3_normalization</td></tr>
+          <tr><td><a href="#cau-43">Câu 43</a></td><td><strong>D</strong></td><td>Chương 5</td><td>lo_2_3_normalization</td></tr>
+          <tr><td><a href="#cau-44">Câu 44</a></td><td><strong>A</strong></td><td>Chương 5</td><td>lo_2_3_normalization</td></tr>
+          <tr><td><a href="#cau-45">Câu 45</a></td><td><strong>A</strong></td><td>Chương 6</td><td>lo_1_2_storage_indexing</td></tr>
+          <tr><td><a href="#cau-46">Câu 46</a></td><td><strong>A</strong></td><td>Chương 6</td><td>lo_1_2_storage_indexing</td></tr>
+          <tr><td><a href="#cau-47">Câu 47</a></td><td><strong>A</strong></td><td>Chương 7</td><td>lo_3_3_security</td></tr>
+          <tr><td><a href="#cau-48">Câu 48</a></td><td><strong>C</strong></td><td>Chương 7</td><td>lo_3_3_security</td></tr>
+          <tr><td><a href="#cau-49">Câu 49</a></td><td><strong>B</strong></td><td>Chương 7</td><td>lo_3_3_security</td></tr>
+          <tr><td><a href="#cau-50">Câu 50</a></td><td><strong>B</strong></td><td>Chương 7</td><td>lo_3_3_security</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Phần III. Bảng kiểm chứng tuân thủ Ma trận đề thi (CauTrucDeThi.pdf)</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>STT</th><th>Chương</th><th>Chủ đề / Chuẩn đầu ra (L.O.)</th><th>Yêu cầu</th><th>Thực tế</th><th>Điểm</th><th>Trạng thái</th></tr></thead>
+        <tbody>
+                    <tr><td>1</td><td>Chương 1</td><td>L.O.1.1 Database System Concepts (Chapter 1)</td><td>3</td><td>3</td><td>0.6</td><td>Đạt</td></tr>
+          <tr><td>2</td><td>Chương 1</td><td>L.O.1.3 Database System Architecture and Approaches (Chapter 1)</td><td>2</td><td>2</td><td>0.4</td><td>Đạt</td></tr>
+          <tr><td>3</td><td>Chương 2</td><td>L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2)</td><td>1</td><td>1</td><td>0.2</td><td>Đạt</td></tr>
+          <tr><td>4</td><td>Chương 2</td><td>L.O.2.1 Entity-Relationship Diagram (Chapter 2)</td><td>6</td><td>6</td><td>1.2</td><td>Đạt</td></tr>
+          <tr><td>5</td><td>Chương 2</td><td>L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)</td><td>3</td><td>3</td><td>0.6</td><td>Đạt</td></tr>
+          <tr><td>6</td><td>Chương 3</td><td>L.O.1.2 Relational Data Model Overview (Chapter 3)</td><td>1</td><td>1</td><td>0.2</td><td>Đạt</td></tr>
+          <tr><td>7</td><td>Chương 3</td><td>L.O.2.2 Relational Mapping (Chapter 3)</td><td>5</td><td>5</td><td>1.0</td><td>Đạt</td></tr>
+          <tr><td>8</td><td>Chương 3</td><td>L.O.1.2 Relational Algebra (Chapter 3)</td><td>2</td><td>2</td><td>0.4</td><td>Đạt</td></tr>
+          <tr><td>9</td><td>Chương 4</td><td>L.O.3.1 SQL (Chapter 4)</td><td>14</td><td>14</td><td>2.8</td><td>Đạt</td></tr>
+          <tr><td>10</td><td>Chương 4</td><td>L.O.3.1 Advanced SQL (Chapter 4)</td><td>1</td><td>1</td><td>0.2</td><td>Đạt</td></tr>
+          <tr><td>11</td><td>Chương 5</td><td>L.O.2.3 Functional Dependencies and Keys (Chapter 5)</td><td>3</td><td>3</td><td>0.6</td><td>Đạt</td></tr>
+          <tr><td>12</td><td>Chương 5</td><td>L.O.2.3 Normalization (Chapter 5)</td><td>3</td><td>3</td><td>0.6</td><td>Đạt</td></tr>
+          <tr><td>13</td><td>Chương 6</td><td>L.O.1.2 Data Storage and Indexing Structures (Chapter 6)</td><td>2</td><td>2</td><td>0.4</td><td>Đạt</td></tr>
+          <tr><td>14</td><td>Chương 7</td><td>L.O.3.3 Database Security (Chapter 7)</td><td>4</td><td>4</td><td>0.8</td><td>Đạt</td></tr>
+          <tr>
+            <td><strong>Tổng</strong></td><td><strong>7 chương</strong></td><td><strong>14 mục L.O.</strong></td>
+            <td><strong>50</strong></td>
+            <td><strong>50</strong></td>
+            <td><strong>10.0</strong></td>
+            <td><strong>Đạt 100%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="doc-pager">
+      <a class="doc-btn" href="index.html">&larr; Về Mục lục chính</a>
+      <a class="doc-btn" href="tong_hop_cheat_sheet.html">Xem Cheat Sheet &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="doc-footer">CSDL HK261 — Mã đề 103 — Đề thi mẫu cuối kỳ Hệ Cơ Sở Dữ Liệu (Hàng không) | Tài liệu đen trắng nền tối (DOCX HTML)</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mã đề 101 — Đề thi mẫu cuối kỳ Hệ Cơ Sở Dữ Liệu (Bệnh viện) — CSDL HK261</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page-id="de_101">
+  <nav class="doc-nav" aria-label="Điều hướng bộ đề">
+    <div class="doc-nav-group"><a href="index.html">Mục lục chính</a></div>
+    <div class="doc-nav-group">
+      <a href="de_101.html">Đề 101</a>
+      <a href="de_102.html">Đề 102</a>
+      <a href="de_103.html">Đề 103</a>
+      <a href="de_104.html">Đề 104</a>
+      <a href="de_105.html">Đề 105</a>
+      <a href="de_106.html">Đề 106</a>
+      <a href="de_107.html">Đề 107</a>
+      <a href="de_on_tap.html">Đề ôn tập</a>
+    </div>
+  </nav>
+
+  <main class="doc-sheet">
+    <header class="doc-header">
+      <div class="doc-kicker">Đề thi mẫu HK261 — Hệ Cơ Sở Dữ Liệu | Mã đề 101</div>
+      <h1>Mã đề 101 — Đề thi mẫu cuối kỳ Hệ Cơ Sở Dữ Liệu (Bệnh viện)</h1>
+      <p class="doc-meta">Số câu: 50 câu | Thời gian: 90 phút | Ngữ cảnh lược đồ: HOSPITAL (Quản lý Bệnh viện)</p>
+    </header>
+
+    <div class="note-box">
+      <div class="note-box-title">Hướng dẫn làm bài</div>
+      <p>Sinh viên được tham khảo 02 tờ A4. Chọn 1 (MỘT) đáp án ĐÚNG NHẤT cho mỗi câu hỏi. Các câu SQL tuân theo cú pháp <strong>Microsoft SQL Server (T-SQL)</strong>. Bấm vào mục <em>"Xem đáp án &amp; giải thích"</em> ngay dưới mỗi câu để kiểm tra đáp án đúng và lý do các đáp án còn lại sai.</p>
+    </div>
+
+    <h2>Lược đồ CSDL tham chiếu cho các câu SQL trong đề</h2><p>Hệ quản trị: <strong>Microsoft SQL Server (T-SQL)</strong>. Các câu SQL của mã đề này sử dụng lược đồ sau (trừ khi câu hỏi nêu lược đồ và dữ liệu riêng):</p><div class="code-block"><div class="code-header"><span>T-SQL — Schema HOSPITAL (Quản lý Bệnh viện)</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>CREATE TABLE DEPT (
+    DeptID    INT PRIMARY KEY,
+    DeptName  VARCHAR(40) NOT NULL UNIQUE,
+    HeadDocID CHAR(5) NULL
+);
+CREATE TABLE DOCTOR (
+    DocID     CHAR(5) PRIMARY KEY,
+    DocName   VARCHAR(50) NOT NULL,
+    Specialty VARCHAR(30),
+    Salary    DECIMAL(10,2) CHECK (Salary &gt; 0),
+    DeptID    INT REFERENCES DEPT(DeptID),
+    MentorID  CHAR(5) NULL REFERENCES DOCTOR(DocID)
+);
+CREATE TABLE PATIENT (
+    PatID     CHAR(5) PRIMARY KEY,
+    PatName   VARCHAR(50) NOT NULL,
+    BirthYear INT,
+    Phone     VARCHAR(15)
+);
+CREATE TABLE APPOINTMENT (
+    AppID     INT PRIMARY KEY,
+    DocID     CHAR(5) NOT NULL REFERENCES DOCTOR(DocID),
+    PatID     CHAR(5) NOT NULL REFERENCES PATIENT(PatID),
+    AppDate   DATE NOT NULL,
+    Fee       DECIMAL(10,2),
+    Status    VARCHAR(15)
+);
+CREATE TABLE PRESCRIPTION (
+    AppID     INT REFERENCES APPOINTMENT(AppID),
+    MedCode   VARCHAR(10),
+    Dosage    VARCHAR(30),
+    PRIMARY KEY (AppID, MedCode)
+);</code></pre></div>
+
+    <h2>Phần I. Câu hỏi trắc nghiệm (50 câu)</h2>
+    <div class="qa-toolbar">
+      <span>Chọn 1 đáp án ĐÚNG NHẤT cho mỗi câu hỏi.</span>
+      <button class="doc-btn" type="button" data-toggle-all-answers>Mở tất cả đáp án</button>
+    </div>
+
+    <div class="qa-block" id="cau-1">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 1 | Chương 1 | L.O.1.1 Database System Concepts (Chapter 1) | Lý thuyết | Nhận biết</div>
+      <div class="qa-question">Câu 1. Trong chuỗi giá trị DIKW, báo cáo bệnh viện kết luận 'Tỷ lệ tái khám tăng 18% trong tháng mưa là do thời tiết lạnh ẩm' thuộc mức nào?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Data (Dữ liệu thô)</li>
+        <li>B. Information (Thông tin)</li>
+        <li>C. Knowledge (Tri thức)</li>
+        <li>D. Wisdom (Sự khôn ngoan)</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 1)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Kết hợp thông tin thống kê với hiểu biết/kinh nghiệm để giải thích nguyên nhân và rút ra kết luận là đặc trưng của Knowledge.</p>
+          <ul>
+          <li><strong>A sai:</strong> Data chỉ là các con số/sự kiện thô chưa gắn ngữ cảnh.</li>
+          <li><strong>B sai:</strong> Information chỉ mô tả dữ liệu đã xử lý (vd: 'tháng mưa tăng 18%'), chưa suy luận nguyên nhân.</li>
+          <li><strong>D sai:</strong> Wisdom là bước ra quyết định/hành động (vd: 'cần tăng trực ca đêm và nhập thêm thuốc cảm').</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-2">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 2 | Chương 1 | L.O.1.1 Database System Concepts (Chapter 1) | Lý thuyết | Thông hiểu</div>
+      <div class="qa-question">Câu 2. Loại cơ sở dữ liệu nào phù hợp nhất để lưu trữ ảnh chụp X-quang, bản ghi siêu âm và video nội soi của bệnh nhân?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Traditional database</li>
+        <li>B. Multimedia database</li>
+        <li>C. Temporal database</li>
+        <li>D. Geographic Information System (GIS)</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 2)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Multimedia database được thiết kế để lưu trữ hình ảnh, âm thanh và luồng video.</p>
+          <ul>
+          <li><strong>A sai:</strong> Traditional database chủ yếu lưu dữ liệu văn bản và số.</li>
+          <li><strong>C sai:</strong> Temporal database tập trung lưu trữ dữ liệu lịch sử gắn mốc thời gian.</li>
+          <li><strong>D sai:</strong> GIS dùng để lưu bản đồ, dữ liệu thời tiết và ảnh vệ tinh.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-3">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 3 | Chương 1 | L.O.1.1 Database System Concepts (Chapter 1) | Lý thuyết | Thông hiểu</div>
+      <div class="qa-question">Câu 3. Hoạt động nào sau đây trong Data Mining tìm ra các nhóm bệnh nhân có triệu chứng giống nhau mà KHÔNG cần nhãn bệnh định sẵn?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Classification (Phân lớp)</li>
+        <li>B. Clustering (Phân cụm)</li>
+        <li>C. Forecasting (Dự báo)</li>
+        <li>D. OLAP đa chiều</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 3)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Clustering (phân cụm) gom các đối tượng có đặc điểm tương đồng thành từng cụm từ dữ liệu chưa gán nhãn.</p>
+          <ul>
+          <li><strong>A sai:</strong> Classification cần các lớp/nhãn bệnh đã biết trước để học phân loại.</li>
+          <li><strong>C sai:</strong> Forecasting dự đoán giá trị số/xu hướng trong tương lai theo thời gian.</li>
+          <li><strong>D sai:</strong> OLAP dùng để tổng hợp và phân tích đa chiều theo truy vấn, không phải gom cụm ẩn.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-4">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 4 | Chương 1 | L.O.1.3 Database System Architecture and Approaches (Chapter 1) | Lý thuyết | Thông hiểu</div>
+      <div class="qa-question">Câu 4. Bệnh viện muốn tách một bảng hồ sơ lớn thành hai bảng nhỏ hơn ở tầng quan niệm (Conceptual Schema) mà các phần mềm quầy lễ tân vẫn chạy không cần viết lại mã nguồn. Khả năng này gọi là gì?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Physical Data Independence</li>
+        <li>B. Logical Data Independence</li>
+        <li>C. Data Redundancy Control</li>
+        <li>D. Concurrency Control</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 4)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Thay đổi ở Conceptual Schema (tách/thêm/xóa bảng, cột) mà không làm sửa External Schema hoặc chương trình ứng dụng là định nghĩa của Logical Data Independence.</p>
+          <ul>
+          <li><strong>A sai:</strong> Physical Data Independence chỉ áp dụng khi đổi Internal Schema (cấu trúc file, chỉ mục, thiết bị lưu trữ).</li>
+          <li><strong>C sai:</strong> Data Redundancy Control là kiểm soát dư thừa dữ liệu.</li>
+          <li><strong>D sai:</strong> Concurrency Control là kiểm soát nhiều giao dịch chạy đồng thời.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-5">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 5 | Chương 1 | L.O.1.3 Database System Architecture and Approaches (Chapter 1) | Lý thuyết | Nhận biết</div>
+      <div class="qa-question">Câu 5. Trong kiến trúc DBMS, thành phần nào lưu mô tả cấu trúc các bảng, kiểu dữ liệu và ràng buộc để đảm bảo tính tự mô tả (self-describing nature)?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. System Catalog (Metadata)</li>
+        <li>B. Database Instance</li>
+        <li>C. Overflow File</li>
+        <li>D. Audit Trail</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 5)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> System Catalog lưu metadata (siêu dữ liệu mô tả chính CSDL), giúp hệ thống tự mô tả và độc lập chương trình – dữ liệu.</p>
+          <ul>
+          <li><strong>B sai:</strong> Database Instance là tập dữ liệu nghiệp vụ thực tế tại một thời điểm.</li>
+          <li><strong>C sai:</strong> Overflow File là vùng lưu tạm bản ghi tràn trong tổ chức file có thứ tự/băm.</li>
+          <li><strong>D sai:</strong> Audit Trail là nhật ký dùng cho kiểm toán bảo mật.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-6">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 6 | Chương 2 | L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2) | Lý thuyết | Nhận biết</div>
+      <div class="qa-question">Câu 6. Trong thực thể <code>DOCTOR</code>, thuộc tính <code>YearsOfExp</code> được tính bằng <code>(năm hiện tại - StartYear)</code> và thuộc tính <code>Languages</code> ghi nhiều ngoại ngữ bác sĩ biết. Hai thuộc tính này lần lượt là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Stored và Composite</li>
+        <li>B. Derived và Multi-valued</li>
+        <li>C. Composite và Derived</li>
+        <li>D. Derived và Simple</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 6)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> <code>YearsOfExp</code> được tính từ thuộc tính khác nên là Derived (oval nét đứt); <code>Languages</code> chứa nhiều giá trị nên là Multi-valued (oval nét đôi).</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>YearsOfExp</code> không lưu cứng (stored), và <code>Languages</code> không phải thuộc tính ghép thành phần (composite).</li>
+          <li><strong>C sai:</strong> Bị đảo thứ tự và nhầm Multi-valued thành Composite.</li>
+          <li><strong>D sai:</strong> <code>Languages</code> không phải thuộc tính đơn trị/simple vì một bác sĩ có thể biết nhiều ngoại ngữ.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-7">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 7 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 7. Mỗi ca trực <code>SHIFT</code> của bệnh viện chỉ tồn tại khi gắn với một khoa <code>DEPT</code> và được phân biệt bởi số thứ tự ca <code>ShiftNo</code> (chỉ duy nhất trong từng khoa). Trong ERD chuẩn Chen, <code>SHIFT</code> phải được vẽ là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Strong entity với <code>ShiftNo</code> gạch chân nét liền</li>
+        <li>B. Weak entity (hình chữ nhật nét đôi) với <code>ShiftNo</code> gạch chân nét đứt và tham gia nét đôi vào identifying relationship</li>
+        <li>C. Thuộc tính phức hợp của <code>DEPT</code></li>
+        <li>D. Category (Union type) ký hiệu vòng tròn chữ U</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 7)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> <code>SHIFT</code> không tự định danh được toàn cục nếu thiếu <code>DEPT</code>, nên là thực thể yếu; <code>ShiftNo</code> là partial key (gạch chân nét đứt) và bắt buộc total participation (nét đôi).</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>ShiftNo</code> không duy nhất toàn bệnh viện nên không thể làm khóa của strong entity.</li>
+          <li><strong>C sai:</strong> Ca trực có đời sống và mối kết hợp riêng nên không thể là thuộc tính phức hợp đơn giản.</li>
+          <li><strong>D sai:</strong> Union type dùng để hợp nhiều lớp cha khác loại.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-8">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 8 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | ERD | Vận dụng</div>
+      <div class="qa-question">Câu 8. Quy định bệnh viện: mỗi <code>PATIENT</code> có thể đặt 0 hoặc nhiều <code>APPOINTMENT</code>; mỗi <code>APPOINTMENT</code> bắt buộc thuộc về đúng 1 <code>PATIENT</code>. Theo ký pháp <code>(min, max)</code>, cặp số đặt sát <code>PATIENT</code> và sát <code>APPOINTMENT</code> lần lượt là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>(1, 1)</code> sát <code>PATIENT</code>, <code>(0, N)</code> sát <code>APPOINTMENT</code></li>
+        <li>B. <code>(0, N)</code> sát <code>PATIENT</code>, <code>(1, 1)</code> sát <code>APPOINTMENT</code></li>
+        <li>C. <code>(1, N)</code> sát <code>PATIENT</code>, <code>(0, 1)</code> sát <code>APPOINTMENT</code></li>
+        <li>D. <code>(0, 1)</code> sát <code>PATIENT</code>, <code>(1, N)</code> sát <code>APPOINTMENT</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 8)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Trong <code>(min, max)</code>, ghi sát thực thể số lần tối thiểu–tối đa thực thể đó tham gia: 1 <code>PATIENT</code> có 0..N lịch hẹn; 1 <code>APPOINTMENT</code> gắn với đúng 1..1 bệnh nhân.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đặt ngược vị trí (đây là lỗi nhầm sang vị trí ghi của ký pháp Chen).</li>
+          <li><strong>C sai:</strong> Sai bản chất: bệnh nhân mới có thể chưa có lịch hẹn (<code>min=0</code>), còn lịch hẹn phải có bệnh nhân (<code>min=1</code>).</li>
+          <li><strong>D sai:</strong> Cả hai cặp số đều sai hoàn toàn về min và max.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-9">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 9 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 9. Mối kết hợp <code>MENTORS</code> nối từ <code>DOCTOR</code> sang chính <code>DOCTOR</code> (một bác sĩ hướng dẫn nhiều bác sĩ nội trú, mỗi bác sĩ nội trú có tối đa 1 người hướng dẫn). Đây là loại mối kết hợp nào và cần ghi thêm gì?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Ternary relationship, cần thêm thực thể thứ ba</li>
+        <li>B. Recursive relationship (bậc 2 đệ quy), cần ghi rõ role names (vd: <code>mentor</code> và <code>mentee</code>)</li>
+        <li>C. Identifying relationship, biến <code>DOCTOR</code> thành thực thể yếu</li>
+        <li>D. Fan Trap không thể sửa được</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 9)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Cùng một entity type tham gia 2 lần ở hai vai trò khác nhau là recursive relationship; bắt buộc gắn nhãn vai trò (role names) để tránh mơ hồ.</p>
+          <ul>
+          <li><strong>A sai:</strong> Số entity type tham gia là 1 (đóng 2 vai), không phải 3 loại khác nhau.</li>
+          <li><strong>C sai:</strong> Bác sĩ tồn tại độc lập, không phải thực thể yếu.</li>
+          <li><strong>D sai:</strong> Đây là thiết kế hợp lệ, không phải Fan Trap.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-10">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 10 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | ERD | Vận dụng</div>
+      <div class="qa-question">Câu 10. Mô hình có dạng <code>NURSE (N) — (1) HOSPITAL_BRANCH (1) — (N) WARD</code>. Từ một y tá cụ thể không thể xác định chính xác y tá đó trực ở phòng bệnh (<code>WARD</code>) nào. Lỗi này là gì và cách khắc phục đúng?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Fan Trap; tái cấu trúc thành <code>HOSPITAL_BRANCH (1) — (N) WARD (1) — (N) NURSE</code></li>
+        <li>B. Chasm Trap; thêm liên kết từ <code>HOSPITAL_BRANCH</code> đến <code>NURSE</code></li>
+        <li>C. Chasm Trap; xóa thực thể <code>WARD</code></li>
+        <li>D. Semantic Constraint; chỉ cần thêm <code>CHECK</code> constraint</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 10)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Hai mối kết hợp 1:N tỏa ra từ cùng một thực thể <code>HOSPITAL_BRANCH</code> gây đường đi mơ hồ giữa <code>NURSE</code> và <code>WARD</code> — đúng định nghĩa Fan Trap.</p>
+          <ul>
+          <li><strong>B sai:</strong> Chasm Trap xảy ra khi đường đi bị đứt bởi tham gia tùy chọn (<code>min=0</code>), không phải do 2 nhánh 1:N tỏa ra.</li>
+          <li><strong>C sai:</strong> Xóa <code>WARD</code> làm mất thông tin nghiệp vụ cần lưu trữ.</li>
+          <li><strong>D sai:</strong> <code>CHECK</code> constraint không giải quyết được sự mơ hồ đường đi trong cấu trúc ERD.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-11">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 11 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 11. Thuộc tính <code>Dosage</code> (liều dùng) thuộc về mối kết hợp M:N giữa <code>APPOINTMENT</code> và <code>MEDICINE</code>. Phát biểu nào sau đây ĐÚNG?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Nên chuyển <code>Dosage</code> sang thực thể <code>APPOINTMENT</code>.</li>
+        <li>B. Nên chuyển <code>Dosage</code> sang thực thể <code>MEDICINE</code>.</li>
+        <li>C. Bắt buộc giữ <code>Dosage</code> trên chính mối kết hợp M:N (không chuyển sang thực thể nào).</li>
+        <li>D. Phải biến <code>MEDICINE</code> thành thuộc tính dẫn xuất.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 11)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Với mối kết hợp M:N, thuộc tính mô tả cặp liên kết (liều dùng cho từng loại thuốc trong từng lần khám) không thể dời sang 1 phía riêng lẻ.</p>
+          <ul>
+          <li><strong>A sai:</strong> Một lần khám kê nhiều thuốc với các liều khác nhau nên không lưu đơn trị ở <code>APPOINTMENT</code> được.</li>
+          <li><strong>B sai:</strong> Cùng 1 loại thuốc có liều khác nhau cho từng bệnh nhân/lần khám.</li>
+          <li><strong>D sai:</strong> <code>MEDICINE</code> là thực thể độc lập, không phải thuộc tính dẫn xuất.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-12">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 12 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 12. Ràng buộc 'Tổng chi phí trong một đơn thuốc không được vượt quá hạn mức bảo hiểm của bệnh nhân' trong quy trình thiết kế ERD được xếp vào loại nào?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Cardinality ratio</li>
+        <li>B. Participation constraint</li>
+        <li>C. Semantic constraint (ràng buộc ngữ nghĩa, cần trigger hoặc ứng dụng kiểm soát)</li>
+        <li>D. Uniqueness constraint</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 12)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Các ràng buộc nghiệp vụ tính toán liên thực thể không diễn tả được bằng ký pháp ERD nên gọi là semantic constraints.</p>
+          <ul>
+          <li><strong>A sai:</strong> Cardinality ratio chỉ giới hạn số lượng tối đa liên kết (1:1, 1:N, M:N).</li>
+          <li><strong>B sai:</strong> Participation constraint chỉ xét bắt buộc (total) hay tùy chọn (partial).</li>
+          <li><strong>D sai:</strong> Uniqueness constraint chỉ đảm bảo giá trị khóa không trùng.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-13">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 13 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | EERD | Thông hiểu</div>
+      <div class="qa-question">Câu 13. Tại bệnh viện, mọi <code>STAFF</code> đều phải thuộc ít nhất một trong các vai trò <code>DOCTOR</code>, <code>NURSE</code>, <code>ADMIN</code>, và một bác sĩ có thể kiêm nhiệm vị trí <code>ADMIN</code>. Ràng buộc EER nào mô tả chính xác?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Disjoint, Total</li>
+        <li>B. Overlapping, Partial</li>
+        <li>C. Overlapping, Total</li>
+        <li>D. Disjoint, Partial</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 13)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> 'Mọi STAFF đều phải thuộc ít nhất một vai trò' là Total (nét đôi); 'kiêm nhiệm cả DOCTOR và ADMIN' là Overlapping (chữ <code>o</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> Disjoint cấm một nhân viên vừa là bác sĩ vừa làm quản lý.</li>
+          <li><strong>B sai:</strong> Partial cho phép có nhân viên không thuộc bất kỳ vai trò nào trong 3 vai trò trên.</li>
+          <li><strong>D sai:</strong> Sai cả tính chồng lắp lẫn tính đầy đủ.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-14">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 14 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | EERD | Vận dụng</div>
+      <div class="qa-question">Câu 14. Tất cả các lớp con <code>OUTPATIENT</code> và <code>INPATIENT</code> đều được xác định dựa trên giá trị của đúng một thuộc tính <code>PatientType</code> ở lớp cha <code>PATIENT</code>. Đây là loại chuyên biệt hóa nào?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. User-defined specialization</li>
+        <li>B. Attribute-defined specialization</li>
+        <li>C. Union type (Category)</li>
+        <li>D. Multiple inheritance lattice</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 14)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Khi điều kiện thành viên của mọi lớp con cùng dựa trên một thuộc tính duy nhất của lớp cha, ta gọi là attribute-defined specialization.</p>
+          <ul>
+          <li><strong>A sai:</strong> User-defined là khi không có điều kiện tự động, phải gán thủ công.</li>
+          <li><strong>C sai:</strong> Category (Union type) là tập con của phép hợp nhiều lớp cha khác nhau.</li>
+          <li><strong>D sai:</strong> Lattice đòi hỏi có lớp con kế thừa từ nhiều lớp cha.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-15">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 15 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | EERD | Thông hiểu</div>
+      <div class="qa-question">Câu 15. Đơn vị thanh toán <code>PAYER</code> có thể là <code>PATIENT</code>, <code>INSURANCE_CO</code> hoặc <code>CHARITY_FUND</code>. Mô hình EER nào đúng và biểu thức tập hợp tương ứng là gì?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Shared Subclass: $\text{PAYER} \subseteq \text{PATIENT} \cap \text{INSURANCE\_CO} \cap \text{CHARITY\_FUND}$</li>
+        <li>B. Category (Union Type): $\text{PAYER} \subseteq \text{PATIENT} \cup \text{INSURANCE\_CO} \cup \text{CHARITY\_FUND}$</li>
+        <li>C. Weak Entity phụ thuộc đồng thời cả 3 thực thể</li>
+        <li>D. Recursive Relationship bậc 3</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 15)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Mỗi đối tượng <code>PAYER</code> chỉ cần thuộc một trong ba loại tổ chức/cá nhân nên đây là Category (Union Type) với phép hợp $\cup$.</p>
+          <ul>
+          <li><strong>A sai:</strong> Phép giao đòi hỏi một thực thể phải vừa là bệnh nhân vừa là công ty bảo hiểm vừa là quỹ từ thiện.</li>
+          <li><strong>C sai:</strong> Weak entity không dùng cho mối quan hệ phân loại đa lớp cha kiểu 'hoặc'.</li>
+          <li><strong>D sai:</strong> Ba thực thể là ba loại khác nhau nên không phải quan hệ đệ quy.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-16">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 16 | Chương 3 | L.O.1.2 Relational Data Model Overview (Chapter 3) | Lý thuyết | Nhận biết</div>
+      <div class="qa-question">Câu 16. Bảng <code>APPOINTMENT(AppID, DocID, PatID, AppDate, Fee, Status)</code> hiện có 250 dòng. Khi đó bậc (degree) và lực lượng (cardinality) của quan hệ lần lượt là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Degree = 250, Cardinality = 6</li>
+        <li>B. Degree = 6, Cardinality = 250</li>
+        <li>C. Degree = 5, Cardinality = 250</li>
+        <li>D. Degree = 6, Cardinality = 6</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 16)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Degree là số thuộc tính (6 cột); Cardinality là số bộ (250 dòng hiện có).</p>
+          <ul>
+          <li><strong>A sai:</strong> Đảo ngược hai khái niệm degree và cardinality.</li>
+          <li><strong>C sai:</strong> Đếm thiếu 1 cột trong 6 cột của bảng.</li>
+          <li><strong>D sai:</strong> Cardinality là số dòng, không phải số cột.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-17">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 17 | Chương 3 | L.O.2.2 Relational Mapping (Chapter 3) | Ánh xạ | Vận dụng</div>
+      <div class="qa-question">Câu 17. Một phòng bệnh <code>ROOM(RoomNo)</code> có khóa phụ <code>WardID</code> từ thực thể chủ <code>WARD(WardID, WardName)</code>. Khi ánh xạ thực thể yếu <code>ROOM</code> (Bước 2), khóa chính của bảng <code>ROOM</code> là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>RoomNo</code></li>
+        <li>B. <code>WardID</code></li>
+        <li>C. <code>(WardID, RoomNo)</code></li>
+        <li>D. <code>(WardID, WardName, RoomNo)</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 17)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Theo Bước 2, bảng thực thể yếu chứa khóa chính thực thể chủ (<code>WardID</code>, đồng thời là FK) ghép với partial key (<code>RoomNo</code>) để làm khóa chính.</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>RoomNo</code> chỉ duy nhất trong từng khoa/phòng, dễ trùng giữa hai <code>WARD</code> khác nhau.</li>
+          <li><strong>B sai:</strong> Mỗi <code>WARD</code> có nhiều phòng nên <code>WardID</code> một mình không duy nhất.</li>
+          <li><strong>D sai:</strong> Dư thuộc tính không khóa <code>WardName</code> (vi phạm tính tối tiểu của khóa chính).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-18">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 18 | Chương 3 | L.O.2.2 Relational Mapping (Chapter 3) | Ánh xạ | Vận dụng</div>
+      <div class="qa-question">Câu 18. Mối kết hợp <code>1:1</code> giữa <code>DOCTOR</code> (partial participation) và <code>HEAD_OFFICE</code> (total participation — phòng làm việc nào cũng có đúng 1 trưởng khoa sử dụng). Cách ánh xạ Foreign Key ít sinh <code>NULL</code> nhất là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Đặt <code>OfficeID</code> làm FK trong bảng <code>DOCTOR</code></li>
+        <li>B. Đặt <code>DocID</code> làm FK trong bảng <code>HEAD_OFFICE</code></li>
+        <li>C. Tạo thêm bảng thứ ba <code>MANAGE_OFFICE(DocID, OfficeID)</code></li>
+        <li>D. Đặt FK hai chiều ở cả <code>DOCTOR</code> và <code>HEAD_OFFICE</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 18)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Trong Bước 3, đặt FK ở phía tham gia toàn bộ (total — <code>HEAD_OFFICE</code>) sẽ không bao giờ có <code>NULL</code> ở cột <code>DocID</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Nhiều bác sĩ không có phòng riêng nên cột <code>OfficeID</code> ở bảng <code>DOCTOR</code> sẽ chứa rất nhiều <code>NULL</code>.</li>
+          <li><strong>C sai:</strong> Cross-reference tốn thêm bảng và JOIN không cần thiết khi đã có một phía total.</li>
+          <li><strong>D sai:</strong> Tạo FK dư thừa hai chiều dễ gây mâu thuẫn dữ liệu.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-19">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 19 | Chương 3 | L.O.2.2 Relational Mapping (Chapter 3) | Ánh xạ | Vận dụng</div>
+      <div class="qa-question">Câu 19. Một chuyên biệt hóa EER <code>MEDICAL_STAFF → {SURGEON, THERAPIST}</code> có ràng buộc **Disjoint, Partial** và hai lớp con chỉ có 1–2 thuộc tính riêng. Nếu muốn tránh <code>JOIN</code> khi truy vấn, phương án nào trong Bước 8 là hợp lý nhất?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Option 8B (chỉ tạo bảng con, bỏ bảng cha)</li>
+        <li>B. Option 8C (1 bảng duy nhất kèm 1 cột phân loại <code>StaffType</code>)</li>
+        <li>C. Option 8A (3 bảng riêng)</li>
+        <li>D. Bước 9 (tạo Surrogate Key)</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 19)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Option 8C dùng 1 bảng duy nhất với 1 cột <code>StaffType</code> (có thể <code>NULL</code> cho nhân viên không thuộc lớp con nào), rất phù hợp với Disjoint và tránh JOIN.</p>
+          <ul>
+          <li><strong>A sai:</strong> Option 8B chỉ tốt cho Total; vì đây là Partial nên sẽ làm mất các nhân viên chỉ thuộc lớp cha.</li>
+          <li><strong>C sai:</strong> Option 8A tuy đúng nhưng vẫn cần JOIN khi lấy đủ thông tin (không đạt yêu cầu tránh JOIN của đề).</li>
+          <li><strong>D sai:</strong> Bước 9 áp dụng cho Union Type (Category), không phải chuyên biệt hóa thường.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-20">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 20 | Chương 3 | L.O.2.2 Relational Mapping (Chapter 3) | Ánh xạ | Vận dụng</div>
+      <div class="qa-question">Câu 20. Khi ánh xạ mối kết hợp bậc ba <code>TREATMENT(DOCTOR, PATIENT, EQUIPMENT)</code> trong đó biết cặp <code>(PATIENT, EQUIPMENT)</code> xác định duy nhất <code>DOCTOR</code>, khóa chính tối tiểu của bảng <code>TREATMENT</code> (Bước 7) là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>(DocID, PatID, EquipID)</code></li>
+        <li>B. <code>(PatID, EquipID)</code></li>
+        <li>C. <code>(DocID, PatID)</code></li>
+        <li>D. <code>(DocID, EquipID)</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 20)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Vì <code>(PatID, EquipID) → DocID</code>, nên <code>DocID</code> bị loại khỏi tổ hợp khóa chính; khóa chính tối tiểu là <code>(PatID, EquipID)</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đây là superkey nhưng không tối tiểu vì dư <code>DocID</code>.</li>
+          <li><strong>C sai:</strong> Một bác sĩ và một bệnh nhân có thể dùng nhiều thiết bị khác nhau.</li>
+          <li><strong>D sai:</strong> Một bác sĩ dùng cùng thiết bị cho nhiều bệnh nhân khác nhau.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-21">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 21 | Chương 3 | L.O.2.2 Relational Mapping (Chapter 3) | Ánh xạ | Thông hiểu</div>
+      <div class="qa-question">Câu 21. Khi ánh xạ Category <code>PAYER</code> từ 3 lớp cha có khóa khác kiểu nhau (<code>PATIENT(PatID CHAR(5))</code>, <code>INSURANCE_CO(TaxCode VARCHAR(12))</code>, <code>CHARITY_FUND(RegNo INT)</code>), ta áp dụng Bước 9 như thế nào?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Tạo một Surrogate Key (vd: <code>PayerID INT</code>) làm PK cho bảng <code>PAYER</code> và thêm <code>PayerID</code> làm FK ở 3 bảng lớp cha.</li>
+        <li>B. Đặt cả 3 cột <code>(PatID, TaxCode, RegNo)</code> làm khóa chính của <code>PAYER</code>.</li>
+        <li>C. Chọn <code>PatID</code> làm khóa chính chung cho cả công ty bảo hiểm và quỹ từ thiện.</li>
+        <li>D. Gộp cả 4 bảng thành 1 bảng duy nhất không có khóa.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 21)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Bước 9 quy định khi các lớp cha khác khóa, tạo surrogate key cho bảng category rồi đặt làm FK trỏ về từ mỗi lớp cha.</p>
+          <ul>
+          <li><strong>B sai:</strong> Vi phạm Entity Integrity vì mỗi dòng chỉ có 1 trong 3 khóa khác NULL.</li>
+          <li><strong>C sai:</strong> Sai miền giá trị đối với <code>INSURANCE_CO</code> và <code>CHARITY_FUND</code>.</li>
+          <li><strong>D sai:</strong> Không thể thiếu khóa chính và gây cực nhiều NULL/bất thường.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-22">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 22 | Chương 3 | L.O.1.2 Relational Algebra (Chapter 3) | Đại số quan hệ | Vận dụng</div>
+      <div class="qa-question">Câu 22. Cho <code>DOCTOR</code> và <code>APPOINTMENT</code>. Biểu thức đại số quan hệ nào tìm <code>PatID</code> của bệnh nhân đã từng khám bởi **TẤT CẢ** bác sĩ chuyên khoa <code>'Cardiology'</code>?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. $\pi_{PatID, DocID}(APPOINTMENT) \div \pi_{DocID}(\sigma_{Specialty='Cardiology'}(DOCTOR))$</li>
+        <li>B. $\pi_{PatID}(\sigma_{Specialty='Cardiology'}(DOCTOR \bowtie APPOINTMENT))$</li>
+        <li>C. $\pi_{PatID}(APPOINTMENT) \cup \pi_{DocID}(DOCTOR)$</li>
+        <li>D. $\pi_{DocID}(APPOINTMENT) \div \pi_{PatID}(PATIENT)$</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 22)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Câu hỏi dạng 'TẤT CẢ' (for all) dùng phép chia ($\div$): lấy cặp <code>(PatID, DocID)</code> chia cho tập <code>DocID</code> của các bác sĩ tim mạch, còn lại <code>PatID</code>.</p>
+          <ul>
+          <li><strong>B sai:</strong> Chỉ tìm bệnh nhân đã khám *ít nhất 1* bác sĩ tim mạch, không phải *tất cả*.</li>
+          <li><strong>C sai:</strong> Sai cả phép toán (union) lẫn tính tương thích kiểu.</li>
+          <li><strong>D sai:</strong> Chia ngược vai trò giữa bệnh nhân và bác sĩ.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-23">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 23 | Chương 3 | L.O.1.2 Relational Algebra (Chapter 3) | Đại số quan hệ | Thông hiểu</div>
+      <div class="qa-question">Câu 23. Quan hệ $R(A, B)$ có 3 bộ: <code>{(1, 2), (2, 3), (3, 4)}</code>. Quan hệ $S(B, C)$ có 2 bộ: <code>{(2, 10), (5, 20)}</code>. Kết quả của $R \mathbin{\text{LEFT OUTER JOIN}} S$ (theo $R.B = S.B$) có bao nhiêu bộ và bao nhiêu cột?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. 1 bộ, 3 cột</li>
+        <li>B. 3 bộ, 4 cột</li>
+        <li>C. 3 bộ, 3 cột</li>
+        <li>D. 4 bộ, 4 cột</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 23)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Giữ toàn bộ 3 bộ của $R$: chỉ <code>(1,2)</code> khớp <code>(2,10)</code>; <code>(2,3)</code> và <code>(3,4)</code> được bù <code>NULL</code> ở cột <code>S.B, S.C</code>. Theo định nghĩa outer join tổng quát (không natural), giữ đủ 4 cột <code>(A, R.B, S.B, C)</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> 1 bộ là kết quả của INNER JOIN.</li>
+          <li><strong>C sai:</strong> 3 cột chỉ đúng nếu là Natural Left Outer Join.</li>
+          <li><strong>D sai:</strong> 4 bộ là kết quả của FULL OUTER JOIN (thêm cả dòng <code>(5,20)</code> của $S$).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-24">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 24 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Thứ tự thực thi | Vận dụng</div>
+      <div class="qa-question">Câu 24. Câu truy vấn sau báo lỗi biên dịch trên SQL Server. Vì sao?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT DeptID, AVG(Salary) AS AvgSal
+FROM DOCTOR
+WHERE Status = 'Active'
+GROUP BY DeptID
+HAVING AvgSal &gt; 20000
+ORDER BY AvgSal DESC;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Vì không được dùng <code>AVG(Salary)</code> khi có <code>WHERE</code>.</li>
+        <li>B. Vì <code>HAVING</code> được thực thi TRƯỚC <code>SELECT</code>, nên alias <code>AvgSal</code> chưa tồn tại ở bước <code>HAVING</code>.</li>
+        <li>C. Vì <code>ORDER BY</code> không được dùng alias <code>AvgSal</code>.</li>
+        <li>D. Vì <code>GROUP BY DeptID</code> phải viết sau <code>HAVING</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 24)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Thứ tự logic là <code>FROM -&gt; WHERE -&gt; GROUP BY -&gt; HAVING -&gt; SELECT -&gt; ORDER BY</code>. Vì vậy <code>HAVING</code> không nhận alias <code>AvgSal</code> tạo ở <code>SELECT</code>; phải viết <code>HAVING AVG(Salary) &gt; 20000</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Hoàn toàn được dùng hàm gộp khi có <code>WHERE</code> (miễn <code>WHERE</code> không chứa hàm gộp).</li>
+          <li><strong>C sai:</strong> <code>ORDER BY</code> chạy sau <code>SELECT</code> nên dùng alias <code>AvgSal</code> hoàn toàn hợp lệ.</li>
+          <li><strong>D sai:</strong> Thứ tự viết chuẩn bắt buộc <code>GROUP BY</code> trước <code>HAVING</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-25">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 25 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Dự đoán kết quả | Vận dụng</div>
+      <div class="qa-question">Câu 25. Cho dữ liệu bảng <code>APPOINTMENT</code> bên dưới. Kết quả của câu truy vấn sau là gì?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT DocID, COUNT(*) AS Cnt, COUNT(Fee) AS PaidCnt, SUM(Fee) AS TotalFee
+FROM APPOINTMENT
+WHERE Status &lt;&gt; 'Cancelled'
+GROUP BY DocID
+HAVING COUNT(Fee) &gt;= 1;</code></pre></div>
+      <div class="ascii-diagram">AppID | DocID | Status    | Fee
+1     | D01   | Done      | 200
+2     | D01   | Done      | NULL
+3     | D01   | Cancelled | 500
+4     | D02   | Done      | NULL
+5     | D03   | Pending   | 300</div>
+      <ul class="qa-options">
+        <li>A. <code>(D01, 2, 1, 200)</code> và <code>(D03, 1, 1, 300)</code></li>
+        <li>B. <code>(D01, 3, 2, 700)</code>, <code>(D02, 1, 0, NULL)</code>, <code>(D03, 1, 1, 300)</code></li>
+        <li>C. <code>(D01, 2, 1, 200)</code>, <code>(D02, 1, 0, NULL)</code>, <code>(D03, 1, 1, 300)</code></li>
+        <li>D. <code>(D01, 1, 1, 200)</code> và <code>(D03, 1, 1, 300)</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 25)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Lọc <code>WHERE Status &lt;&gt; 'Cancelled'</code> loại dòng 3. Nhóm <code>D01</code> còn dòng 1 &amp; 2 (<code>Cnt=2</code>, <code>PaidCnt=1</code> vì bỏ NULL, <code>TotalFee=200</code>). Nhóm <code>D02</code> có <code>COUNT(Fee)=0</code> nên bị loại bởi <code>HAVING</code>. Nhóm <code>D03</code> còn dòng 5 (<code>Cnt=1</code>, <code>PaidCnt=1</code>, <code>TotalFee=300</code>).</p>
+          <ul>
+          <li><strong>B sai:</strong> Chưa lọc <code>WHERE Status &lt;&gt; 'Cancelled'</code> và chưa lọc <code>HAVING</code>.</li>
+          <li><strong>C sai:</strong> Chưa lọc <code>HAVING COUNT(Fee) &gt;= 1</code> nên vẫn giữ <code>D02</code>.</li>
+          <li><strong>D sai:</strong> Đếm sai <code>Cnt</code> của <code>D01</code> (quên <code>COUNT(*)</code> vẫn đếm dòng có <code>Fee IS NULL</code>).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-26">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 26 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Lỗi logic NULL | Vận dụng cao</div>
+      <div class="qa-question">Câu 26. Bảng <code>DOCTOR</code> có 4 dòng với <code>(DocID, MentorID)</code>: <code>('D01', NULL), ('D02', 'D01'), ('D03', 'D01'), ('D04', 'D02')</code>. Câu truy vấn <code>SELECT DocID FROM DOCTOR WHERE DocID NOT IN (SELECT MentorID FROM DOCTOR);</code> trả về:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>D03</code> và <code>D04</code></li>
+        <li>B. <code>D01</code>, <code>D03</code> và <code>D04</code></li>
+        <li>C. Tập rỗng (0 dòng)</li>
+        <li>D. <code>D04</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 26)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Subquery trả về <code>{NULL, 'D01', 'D02'}</code>. Trong logic 3 giá trị, <code>DocID NOT IN (NULL, 'D01', 'D02')</code> chứa <code>DocID &lt;&gt; NULL</code> luôn là <code>UNKNOWN</code>, nên <code>TRUE AND UNKNOWN = UNKNOWN</code> và mọi dòng đều bị loại.</p>
+          <ul>
+          <li><strong>A sai:</strong> Chỉ đúng nếu thêm <code>WHERE MentorID IS NOT NULL</code> vào subquery hoặc đổi sang <code>NOT EXISTS</code>.</li>
+          <li><strong>B sai:</strong> <code>D01</code> là <code>MentorID</code> của <code>D02</code> và <code>D03</code> nên không thể nằm trong kết quả.</li>
+          <li><strong>D sai:</strong> <code>D03</code> và <code>D04</code> đều có vai trò giống nhau; cả hai đều bị loại do bẫy NULL.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-27">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 27 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Chọn truy vấn đúng | Vận dụng</div>
+      <div class="qa-question">Câu 27. Muốn lấy danh sách TẤT CẢ bác sĩ (kể cả bác sĩ chưa có ca khám nào) và tổng số ca khám hoàn tất (<code>Status = 'Done'</code>) của họ trong năm 2026, truy vấn nào ĐÚNG?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>-- Phương án A:
+SELECT D.DocID, COUNT(A.AppID) AS DoneCnt
+FROM DOCTOR D LEFT JOIN APPOINTMENT A ON D.DocID = A.DocID
+WHERE A.Status = 'Done' AND YEAR(A.AppDate) = 2026
+GROUP BY D.DocID;
+-- Phương án B:
+SELECT D.DocID, COUNT(A.AppID) AS DoneCnt
+FROM DOCTOR D LEFT JOIN APPOINTMENT A
+  ON D.DocID = A.DocID AND A.Status = 'Done' AND YEAR(A.AppDate) = 2026
+GROUP BY D.DocID;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Phương án A đúng</li>
+        <li>B. Phương án B đúng</li>
+        <li>C. Cả A và B đều cho kết quả giống nhau</li>
+        <li>D. Phương án B sai vì phải dùng <code>COUNT(*)</code> để ra 0</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 27)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Trong <code>LEFT JOIN</code>, đặt điều kiện lọc bảng phải (<code>A.Status</code>, <code>A.AppDate</code>) vào mệnh đề <code>ON</code> sẽ giữ lại bác sĩ không có ca khám hoàn tất với <code>COUNT(A.AppID) = 0</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đặt <code>A.Status = 'Done'</code> ở <code>WHERE</code> sẽ loại bỏ các dòng <code>NULL</code> do <code>LEFT JOIN</code> sinh ra, biến nó thành <code>INNER JOIN</code>.</li>
+          <li><strong>C sai:</strong> Hai câu trả về số dòng khác nhau khi có bác sĩ chưa có ca khám hoàn tất.</li>
+          <li><strong>D sai:</strong> Nếu dùng <code>COUNT(*)</code>, dòng bù <code>NULL</code> vẫn bị đếm thành <code>1</code> thay vì <code>0</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-28">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 28 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Truy vấn tương đương | Vận dụng</div>
+      <div class="qa-question">Câu 28. Cho <code>DOCTOR(DocID, DeptID, Salary)</code> (các cột đều <code>NOT NULL</code>). Truy vấn nào trả về kết quả TƯƠNG ĐƯƠNG với câu sau?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT DocID, Salary
+FROM DOCTOR
+WHERE Salary &gt; ALL (SELECT Salary FROM DOCTOR WHERE DeptID = 2);</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. <code>SELECT DocID, Salary FROM DOCTOR WHERE Salary &gt; (SELECT MIN(Salary) FROM DOCTOR WHERE DeptID = 2);</code></li>
+        <li>B. <code>SELECT DocID, Salary FROM DOCTOR WHERE Salary &gt; (SELECT MAX(Salary) FROM DOCTOR WHERE DeptID = 2);</code> (giả sử khoa 2 có ít nhất 1 bác sĩ)</li>
+        <li>C. <code>SELECT DocID, Salary FROM DOCTOR WHERE Salary &gt;= (SELECT MAX(Salary) FROM DOCTOR WHERE DeptID = 2);</code></li>
+        <li>D. <code>SELECT DocID, Salary FROM DOCTOR WHERE DeptID &lt;&gt; 2 AND Salary &gt; ANY (SELECT Salary FROM DOCTOR WHERE DeptID = 2);</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 28)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Lớn hơn TẤT CẢ giá trị trong tập khác rỗng tương đương lớn hơn giá trị lớn nhất (<code>MAX</code>) của tập đó.</p>
+          <ul>
+          <li><strong>A sai:</strong> Lớn hơn <code>MIN</code> tương đương <code>&gt; ANY</code>, không phải <code>&gt; ALL</code>.</li>
+          <li><strong>C sai:</strong> <code>&gt;=</code> sẽ lấy thêm cả bác sĩ có lương bằng đúng mức cao nhất khoa 2.</li>
+          <li><strong>D sai:</strong> Chỉ cần lớn hơn 1 người (<code>&gt; ANY</code>) là sai yêu cầu lớn hơn tất cả.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-29">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 29 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Lỗi logic JOIN | Vận dụng</div>
+      <div class="qa-question">Câu 29. Một sinh viên viết truy vấn tính tổng doanh thu (<code>SUM(A.Fee)</code>) của từng bệnh nhân kèm tổng số loại thuốc đã kê cho họ. Vì sao kết quả <code>TotalFee</code> bị nhân bội sai lệch?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT P.PatID, SUM(A.Fee) AS TotalFee, COUNT(PR.MedCode) AS TotalMeds
+FROM PATIENT P
+JOIN APPOINTMENT A ON P.PatID = A.PatID
+JOIN PRESCRIPTION PR ON A.AppID = PR.AppID
+GROUP BY P.PatID;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Vì thiếu <code>DISTINCT</code> trong <code>GROUP BY</code>.</li>
+        <li>B. Vì 1 lịch hẹn (<code>APPOINTMENT</code>) có $k$ dòng thuốc trong <code>PRESCRIPTION</code>, nên khi JOIN trực tiếp, <code>A.Fee</code> bị lặp lại $k$ lần trước khi <code>SUM</code>.</li>
+        <li>C. Vì <code>COUNT(PR.MedCode)</code> phải đổi thành <code>SUM(PR.MedCode)</code>.</li>
+        <li>D. Vì không được JOIN 3 bảng cùng lúc trong SQL Server.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 29)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Đây là lỗi fan-out JOIN kinh điển: nối bảng <code>1</code> (<code>APPOINTMENT</code>) sang bảng <code>N</code> (<code>PRESCRIPTION</code>) làm mỗi dòng <code>A.Fee</code> bị nhân bản theo số thuốc trong đơn.</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>GROUP BY</code> đã tự gom nhóm, không có cú pháp <code>GROUP BY DISTINCT</code>.</li>
+          <li><strong>C sai:</strong> <code>MedCode</code> là chuỗi (<code>VARCHAR</code>), không dùng <code>SUM</code> được.</li>
+          <li><strong>D sai:</strong> SQL Server hoàn toàn cho phép JOIN nhiều bảng.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-30">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 30 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Sai cú pháp | Vận dụng</div>
+      <div class="qa-question">Câu 30. Câu truy vấn tự kết (self-join) sau nhằm lấy tên bác sĩ và tên người hướng dẫn. Lỗi nằm ở đâu?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT D.DocName, M.DocName AS MentorName
+FROM DOCTOR D, DOCTOR M
+WHERE DocID = M.DocID;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Không thể đặt alias không có từ khóa <code>AS</code>.</li>
+        <li>B. Hai lỗi: (1) <code>DocID</code> bị mơ hồ (ambiguous column name), (2) điều kiện nối sai logic (<code>D.MentorID = M.DocID</code>, không phải <code>D.DocID = M.DocID</code>).</li>
+        <li>C. Không thể JOIN một bảng với chính nó.</li>
+        <li>D. Phải dùng <code>UNION</code> thay cho dấu phẩy trong <code>FROM</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 30)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Cột <code>DocID</code> không ghi tiền tố bảng nên mơ hồ; ngoài ra muốn tìm mentor phải nối <code>D.MentorID = M.DocID</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> SQL chuẩn cho phép alias không cần <code>AS</code> (vd: <code>FROM DOCTOR D</code>).</li>
+          <li><strong>C sai:</strong> Self-join là kỹ thuật rất phổ biến.</li>
+          <li><strong>D sai:</strong> <code>UNION</code> xếp chồng dọc các dòng, không nối ngang cặp (bác sĩ, người hướng dẫn).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-31">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 31 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Ràng buộc toàn vẹn | Vận dụng</div>
+      <div class="qa-question">Câu 31. Với lược đồ <code>HOSPITAL</code> ở đầu đề, lệnh nào sau đây CHẮC CHẮN thất bại (giả sử khoa <code>10</code> đang có 3 bác sĩ và chưa tồn tại khoa <code>99</code>)?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>INSERT INTO DOCTOR (DocID, DocName, Salary, DeptID) VALUES ('D99', 'Le An', 15000, 10);</code></li>
+        <li>B. <code>INSERT INTO DOCTOR (DocID, DocName, Salary, DeptID) VALUES ('D98', 'Tran B', -500, 10);</code></li>
+        <li>C. <code>INSERT INTO DOCTOR (DocID, DocName, Salary, DeptID) VALUES ('D97', 'Vo C', 12000, NULL);</code></li>
+        <li>D. <code>UPDATE DOCTOR SET Salary = 18000 WHERE DocID = 'D99';</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 31)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Cột <code>Salary</code> có ràng buộc <code>CHECK (Salary &gt; 0)</code>, nên giá trị <code>-500</code> bị từ chối ngay lập tức.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đầy đủ <code>PK</code>, <code>NOT NULL</code>, <code>Salary &gt; 0</code>, <code>DeptID = 10</code> hợp lệ (trừ khi trùng <code>'D99'</code> đã có).</li>
+          <li><strong>C sai:</strong> <code>DeptID</code> không khai báo <code>NOT NULL</code> nên FK được phép nhận <code>NULL</code>.</li>
+          <li><strong>D sai:</strong> Lệnh <code>UPDATE</code> trên 0 dòng hoặc dòng hợp lệ không vi phạm ràng buộc.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-32">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 32 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Điền khuyết | Vận dụng</div>
+      <div class="qa-question">Câu 32. Điền vào chỗ trống để tìm các bệnh nhân có tên bắt đầu bằng <code>'Nguyen'</code> và kết thúc bằng đúng 1 ký tự số hoặc chữ sau chữ <code>'An '</code> (tức <code>'Nguyen%An_'</code>):</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT PatID, PatName
+FROM PATIENT
+WHERE PatName ______ 'Nguyen%An_';</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. <code>=</code></li>
+        <li>B. <code>IN</code></li>
+        <li>C. <code>LIKE</code></li>
+        <li>D. <code>CONTAINS</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 32)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Toán tử <code>LIKE</code> hỗ trợ ký tự đại diện <code>%</code> (0 hoặc nhiều ký tự) và <code>_</code> (đúng 1 ký tự).</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>=</code> so sánh chính xác chuỗi ký tự nghĩa đen, không hiểu <code>%</code> và <code>_</code>.</li>
+          <li><strong>B sai:</strong> <code>IN</code> kiểm tra phần tử thuộc tập liệt kê.</li>
+          <li><strong>D sai:</strong> <code>CONTAINS</code> là hàm tìm kiếm toàn văn (full-text search), không dùng ký tự <code>%</code> / <code>_</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-33">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 33 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Tình huống nhiều bảng | Vận dụng</div>
+      <div class="qa-question">Câu 33. Truy vấn nào trả về đúng <code>DeptName</code> và số lượng bác sĩ của những khoa có **hơn 5 bác sĩ** VÀ **mức lương trung bình của khoa lớn hơn 25000**?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>SELECT DP.DeptName, COUNT(DR.DocID) FROM DEPT DP JOIN DOCTOR DR ON DP.DeptID = DR.DeptID GROUP BY DP.DeptName HAVING COUNT(DR.DocID) &gt; 5 AND AVG(DR.Salary) &gt; 25000;</code></li>
+        <li>B. <code>SELECT DP.DeptName, COUNT(DR.DocID) FROM DEPT DP JOIN DOCTOR DR ON DP.DeptID = DR.DeptID WHERE COUNT(DR.DocID) &gt; 5 GROUP BY DP.DeptName HAVING AVG(DR.Salary) &gt; 25000;</code></li>
+        <li>C. <code>SELECT DP.DeptName, COUNT(DR.DocID) FROM DEPT DP JOIN DOCTOR DR ON DP.DeptID = DR.DeptID GROUP BY DP.DeptID HAVING COUNT(DR.DocID) &gt; 5 AND AVG(DR.Salary) &gt; 25000;</code></li>
+        <li>D. <code>SELECT DP.DeptName, COUNT(DR.DocID) FROM DEPT DP JOIN DOCTOR DR ON DP.DeptID = DR.DeptID WHERE AVG(DR.Salary) &gt; 25000 GROUP BY DP.DeptName HAVING COUNT(DR.DocID) &gt; 5;</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 33)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Đúng cú pháp và logic (cả hai điều kiện lọc nhóm đều nằm trong <code>HAVING</code>, <code>DeptName</code> có trong <code>GROUP BY</code>). Lưu ý <code>DeptName</code> là <code>UNIQUE</code> nên gom theo <code>DeptName</code> không làm gộp nhầm 2 khoa.</p>
+          <ul>
+          <li><strong>B sai:</strong> Lỗi cú pháp: đặt <code>COUNT(...)</code> trong <code>WHERE</code>.</li>
+          <li><strong>C sai:</strong> Lỗi cú pháp: <code>DP.DeptName</code> xuất hiện trong <code>SELECT</code> nhưng không có trong <code>GROUP BY</code> (chỉ có <code>DP.DeptID</code>).</li>
+          <li><strong>D sai:</strong> Lỗi cú pháp: đặt <code>AVG(...)</code> trong <code>WHERE</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-34">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 34 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Phép toán tập hợp | Thông hiểu</div>
+      <div class="qa-question">Câu 34. Giả sử bảng <code>T1(ID)</code> có <code>{1, 2, 2, 3}</code> và <code>T2(ID)</code> có <code>{2, 3, 4}</code>. Kết quả của <code>(SELECT ID FROM T1) UNION ALL (SELECT ID FROM T2)</code> có bao nhiêu dòng?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. 4 dòng</li>
+        <li>B. 5 dòng</li>
+        <li>C. 6 dòng</li>
+        <li>D. 7 dòng</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 34)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> <code>UNION ALL</code> giữ lại TẤT CẢ các dòng trùng lặp: <code>4 + 3 = 7</code> dòng (<code>{1, 2, 2, 3, 2, 3, 4}</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> 4 dòng là kết quả của <code>UNION</code> (loại bỏ trùng lặp: <code>{1, 2, 3, 4}</code>).</li>
+          <li><strong>B sai:</strong> 5 dòng không khớp ngữ nghĩa của cả <code>UNION</code> lẫn <code>UNION ALL</code>.</li>
+          <li><strong>C sai:</strong> 6 dòng chỉ xảy ra nếu thiếu một bản sao trùng.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-35">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 35 | Chương 4 | L.O.3.1 SQL (Chapter 4) | View | Thông hiểu</div>
+      <div class="qa-question">Câu 35. View <code>V_DeptSummary</code> được định nghĩa như sau. Lệnh nào sau đây thường KHÔNG thực hiện được trên <code>V_DeptSummary</code>?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>CREATE VIEW V_DeptSummary AS
+SELECT DP.DeptName, COUNT(*) AS NumDocs, AVG(DR.Salary) AS AvgSal
+FROM DEPT DP JOIN DOCTOR DR ON DP.DeptID = DR.DeptID
+GROUP BY DP.DeptName;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. <code>SELECT * FROM V_DeptSummary WHERE NumDocs &gt; 3;</code></li>
+        <li>B. <code>UPDATE V_DeptSummary SET AvgSal = 30000 WHERE DeptName = 'Cardiology';</code></li>
+        <li>C. <code>DROP VIEW V_DeptSummary;</code></li>
+        <li>D. <code>SELECT DeptName FROM V_DeptSummary ORDER BY AvgSal DESC;</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 35)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> View chứa <code>JOIN</code>, <code>GROUP BY</code> và hàm gộp (<code>AVG</code>) nên không thể ánh xạ ngược việc <code>UPDATE AvgSal</code> về từng dòng bác sĩ gốc.</p>
+          <ul>
+          <li><strong>A sai:</strong> View hỗ trợ đầy đủ mọi thao tác truy vấn <code>SELECT</code>.</li>
+          <li><strong>C sai:</strong> Xóa view bằng <code>DROP VIEW</code> hoàn toàn hợp lệ.</li>
+          <li><strong>D sai:</strong> Truy vấn có <code>ORDER BY</code> trên view hoàn toàn hợp lệ.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-36">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 36 | Chương 4 | L.O.3.1 SQL (Chapter 4) | DCL | Vận dụng</div>
+      <div class="qa-question">Câu 36. User <code>U_Owner</code> tạo bảng <code>PATIENT</code> và cấp <code>GRANT SELECT ON PATIENT TO U_Nurse WITH GRANT OPTION;</code>. Sau đó <code>U_Nurse</code> cấp <code>GRANT SELECT ON PATIENT TO U_Intern;</code>. Nếu <code>U_Owner</code> chạy <code>REVOKE SELECT ON PATIENT FROM U_Nurse;</code> thì:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Chỉ <code>U_Nurse</code> mất quyền, <code>U_Intern</code> vẫn <code>SELECT</code> được.</li>
+        <li>B. Cả <code>U_Nurse</code> và <code>U_Intern</code> đều bị thu hồi quyền <code>SELECT</code>.</li>
+        <li>C. Lệnh bị từ chối cho tới khi <code>U_Intern</code> tự trả quyền.</li>
+        <li>D. <code>U_Nurse</code> mất <code>GRANT OPTION</code> nhưng vẫn <code>SELECT</code> được.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 36)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Theo cơ chế thu hồi dây chuyền (cascade revoke) của <code>WITH GRANT OPTION</code>, khi quyền của <code>U_Nurse</code> bị thu hồi thì quyền <code>U_Intern</code> nhận từ <code>U_Nurse</code> cũng tự động bị thu hồi.</p>
+          <ul>
+          <li><strong>A sai:</strong> Sai nguyên tắc bảo mật dây chuyền trong SQL.</li>
+          <li><strong>C sai:</strong> Lệnh từ chủ sở hữu có thể thu hồi dây chuyền (trên SQL Server ghi rõ <code>CASCADE</code>).</li>
+          <li><strong>D sai:</strong> <code>REVOKE SELECT</code> thu hồi chính quyền <code>SELECT</code>, không chỉ riêng <code>GRANT OPTION</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-37">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 37 | Chương 4 | L.O.3.1 SQL (Chapter 4) | DML Update | Vận dụng</div>
+      <div class="qa-question">Câu 37. Muốn giảm 10% phí khám (<code>Fee</code>) cho tất cả ca khám <code>Pending</code> của bác sĩ thuộc khoa <code>'Pediatrics'</code>, câu lệnh nào ĐÚNG về cú pháp T-SQL?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>UPDATE APPOINTMENT SET Fee = Fee * 0.9 WHERE Status = 'Pending' AND DocID IN (SELECT DR.DocID FROM DOCTOR DR JOIN DEPT DP ON DR.DeptID = DP.DeptID WHERE DP.DeptName = 'Pediatrics');</code></li>
+        <li>B. <code>UPDATE APPOINTMENT SET Fee = Fee * 0.9 WHERE Status = 'Pending' AND DeptName = 'Pediatrics';</code></li>
+        <li>C. <code>UPDATE APPOINTMENT SET Fee = Fee * 0.9 GROUP BY AppID HAVING Status = 'Pending';</code></li>
+        <li>D. <code>DELETE FROM APPOINTMENT SET Fee = Fee * 0.9 WHERE Status = 'Pending';</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 37)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Sử dụng subquery với <code>IN</code> lọc đúng <code>DocID</code> thuộc khoa <code>'Pediatrics'</code> kết hợp <code>Status = 'Pending'</code> là cú pháp chuẩn xác trên mọi hệ SQL bao gồm T-SQL.</p>
+          <ul>
+          <li><strong>B sai:</strong> Bảng <code>APPOINTMENT</code> không có cột <code>DeptName</code>.</li>
+          <li><strong>C sai:</strong> Lệnh <code>UPDATE</code> không có mệnh đề <code>GROUP BY / HAVING</code> trực tiếp.</li>
+          <li><strong>D sai:</strong> Lệnh <code>DELETE</code> không có mệnh đề <code>SET</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-38">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 38 | Chương 4 | L.O.3.1 Advanced SQL (Chapter 4) | T-SQL Trigger | Vận dụng cao</div>
+      <div class="qa-question">Câu 38. Một <code>AFTER UPDATE</code> trigger trên bảng <code>DOCTOR</code> cần ghi nhật ký lương cũ và lương mới vào bảng <code>SALARY_AUDIT</code> khi cập nhật nhiều bác sĩ cùng lúc. Cách lấy dữ liệu đúng trong MSSQL Server là:</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>INSERT INTO SALARY_AUDIT (DocID, OldSalary, NewSalary)
+SELECT i.DocID, d.Salary, i.Salary
+FROM INSERTED i
+JOIN DELETED d ON i.DocID = d.DocID
+WHERE i.Salary &lt;&gt; d.Salary;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Đoạn code trên ĐÚNG: <code>INSERTED</code> chứa giá trị mới, <code>DELETED</code> chứa giá trị cũ cho mọi dòng bị cập nhật.</li>
+        <li>B. Sai: trong <code>UPDATE</code>, bảng <code>DELETED</code> chứa giá trị mới và <code>INSERTED</code> chứa giá trị cũ.</li>
+        <li>C. Sai: <code>AFTER UPDATE</code> trigger không được phép JOIN hai bảng ảo.</li>
+        <li>D. Sai: phải dùng <code>DECLARE @old INT; SELECT @old = Salary FROM DELETED;</code> mới xử lý đúng khi UPDATE 10 dòng cùng lúc.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 38)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Trong SQL Server, khi <code>UPDATE</code>, bảng <code>INSERTED</code> lưu bản ghi sau cập nhật (mới) và <code>DELETED</code> lưu bản ghi trước cập nhật (cũ). Việc <code>JOIN</code> theo PK <code>DocID</code> xử lý an toàn cả multi-row UPDATE.</p>
+          <ul>
+          <li><strong>B sai:</strong> Bị đảo ngược ngữ nghĩa của <code>INSERTED</code> và <code>DELETED</code>.</li>
+          <li><strong>C sai:</strong> SQL Server hoàn toàn cho phép JOIN <code>INSERTED</code> với <code>DELETED</code>.</li>
+          <li><strong>D sai:</strong> Biến vô hướng chỉ lấy được 1 dòng ngẫu nhiên, sẽ mất dữ liệu của 9 dòng còn lại.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-39">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 39 | Chương 5 | L.O.2.3 Functional Dependencies and Keys (Chapter 5) | Bao đóng | Vận dụng</div>
+      <div class="qa-question">Câu 39. Cho $R(A, B, C, D, E)$ và $F = \{A \to BC,\; CD \to E,\; B \to D,\; E \to A\}$. Bao đóng $A^+$ là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. $\{A, B, C\}$</li>
+        <li>B. $\{A, B, C, D\}$</li>
+        <li>C. $\{A, B, C, D, E\}$</li>
+        <li>D. $\{A, B, D, E\}$</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 39)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> $A^+ = \{A\} \xrightarrow{A\to BC} \{A,B,C\} \xrightarrow{B\to D} \{A,B,C,D\} \xrightarrow{CD\to E} \{A,B,C,D,E\}$. Vậy <code>A</code> là khóa ứng viên.</p>
+          <ul>
+          <li><strong>A sai:</strong> Chưa áp dụng $B \to D$ và $CD \to E$.</li>
+          <li><strong>B sai:</strong> Chưa áp dụng $CD \to E$.</li>
+          <li><strong>D sai:</strong> Bỏ sót <code>C</code> từ $A \to BC$.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-40">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 40 | Chương 5 | L.O.2.3 Functional Dependencies and Keys (Chapter 5) | Tìm khóa | Vận dụng cao</div>
+      <div class="qa-question">Câu 40. Cho $R(M, N, P, Q, S)$ và $F = \{M \to N,\; NP \to Q,\; Q \to M\}$. Tất cả khóa ứng viên của $R$ là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>{M, P, S}</code> và <code>{N, P, S}</code></li>
+        <li>B. <code>{M, P, S}</code>, <code>{N, P, S}</code> và <code>{Q, P, S}</code></li>
+        <li>C. <code>{M, P, S}</code> và <code>{Q, P, S}</code></li>
+        <li>D. <code>{P, S}</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 40)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Phân nhóm: $U_L = \{P, S\}$ (<code>S</code> cô lập!). $U_R = \emptyset$. $U_B = \{M, N, Q\}$. Kiểm tra: $\{P, S\}^+ = \{P, S\} \neq U$. Ghép từng phần tử $U_B$: $\{M, P, S\}^+ = \{M, P, S, N, Q\} = U$; $\{N, P, S\}^+ = \{N, P, S, Q, M\} = U$; $\{Q, P, S\}^+ = \{Q, P, S, M, N\} = U$. Cả 3 đều là khóa ứng viên tối tiểu.</p>
+          <ul>
+          <li><strong>A sai:</strong> Thiếu khóa <code>{Q, P, S}</code>.</li>
+          <li><strong>C sai:</strong> Thiếu khóa <code>{N, P, S}</code> (vì $NP \to Q$ và $Q \to M$ suy ra đủ mọi thuộc tính).</li>
+          <li><strong>D sai:</strong> <code>{P, S}</code> đứng một mình không suy ra được <code>M, N, Q</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-41">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 41 | Chương 5 | L.O.2.3 Functional Dependencies and Keys (Chapter 5) | Phủ tối thiểu | Vận dụng</div>
+      <div class="qa-question">Câu 41. Cho tập FD $F = \{X \to YZ,\; Y \to Z,\; X \to Z\}$. Phủ tối thiểu (minimal cover) của $F$ là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. $\{X \to Y,\; Y \to Z\}$</li>
+        <li>B. $\{X \to Y,\; X \to Z\}$</li>
+        <li>C. $\{X \to YZ,\; Y \to Z\}$</li>
+        <li>D. $\{Y \to Z\}$</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 41)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Bước 1 tách vế phải: <code>{X→Y, X→Z, Y→Z}</code>. Bước 3 bỏ <code>X→Z</code> vì suy ra được qua tính bắc cầu <code>X→Y→Z</code>. Kết quả <code>{X→Y, Y→Z}</code>.</p>
+          <ul>
+          <li><strong>B sai:</strong> Làm mất phụ thuộc hàm <code>Y→Z</code> (không tương đương).</li>
+          <li><strong>C sai:</strong> Chưa tách vế phải đơn và còn dư <code>X→Z</code>.</li>
+          <li><strong>D sai:</strong> Làm mất <code>X→Y</code> (không tương đương).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-42">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 42 | Chương 5 | L.O.2.3 Normalization (Chapter 5) | Chuẩn hóa | Vận dụng</div>
+      <div class="qa-question">Câu 42. Lược đồ <code>TREAT_LOG(AppID, MedCode, Dosage, MedName)</code> (mọi thuộc tính nguyên tử) có FD: <code>{AppID, MedCode} → Dosage</code> và <code>MedCode → MedName</code>. Dạng chuẩn cao nhất của lược đồ là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. 1NF</li>
+        <li>B. 2NF</li>
+        <li>C. 3NF</li>
+        <li>D. BCNF</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 42)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Khóa duy nhất là <code>{AppID, MedCode}</code>. Thuộc tính không khóa <code>MedName</code> phụ thuộc bộ phận vào <code>MedCode</code> (1 phần của khóa chính) nên vi phạm 2NF.</p>
+          <ul>
+          <li><strong>B sai:</strong> Không đạt 2NF do phụ thuộc bộ phận <code>MedCode → MedName</code>.</li>
+          <li><strong>C sai:</strong> Phải đạt 2NF mới xét 3NF.</li>
+          <li><strong>D sai:</strong> Phải đạt 3NF mới xét BCNF.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-43">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 43 | Chương 5 | L.O.2.3 Normalization (Chapter 5) | Chuẩn hóa | Vận dụng</div>
+      <div class="qa-question">Câu 43. Cho <code>ROOM_ALLOC(RoomID, Wing, Floor, ManagerName)</code> có khóa chính <code>RoomID</code> và FD: <code>RoomID → {Wing, Floor}</code>, <code>{Wing, Floor} → ManagerName</code>. Dạng chuẩn cao nhất là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. 1NF</li>
+        <li>B. 2NF</li>
+        <li>C. 3NF</li>
+        <li>D. BCNF</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 43)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Khóa chính đơn <code>RoomID</code> nên tự động đạt 2NF. Tuy nhiên tồn tại phụ thuộc bắc cầu <code>RoomID → {Wing, Floor} → ManagerName</code> (<code>{Wing, Floor}</code> không phải siêu khóa) nên vi phạm 3NF.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đã đạt cao hơn 1NF (đạt 2NF).</li>
+          <li><strong>C sai:</strong> Vi phạm 3NF vì phụ thuộc bắc cầu sang non-prime <code>ManagerName</code>.</li>
+          <li><strong>D sai:</strong> Chưa đạt 3NF nên không đạt BCNF.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-44">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 44 | Chương 5 | L.O.2.3 Normalization (Chapter 5) | Chuẩn hóa | Vận dụng cao</div>
+      <div class="qa-question">Câu 44. Cho <code>CLINIC(Patient, Dept, Doctor)</code> với FD: <code>{Patient, Dept} → Doctor</code> và <code>Doctor → Dept</code> (mỗi bác sĩ chỉ làm ở 1 khoa). Dạng chuẩn cao nhất là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. 1NF</li>
+        <li>B. 2NF</li>
+        <li>C. 3NF (nhưng KHÔNG đạt BCNF)</li>
+        <li>D. BCNF</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 44)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Các khóa ứng viên là <code>{Patient, Dept}</code> và <code>{Patient, Doctor}</code> nên <code>Dept</code> là prime attribute. FD <code>Doctor → Dept</code> thỏa 3NF (vế phải là prime) nhưng vi phạm BCNF (<code>Doctor</code> không là superkey).</p>
+          <ul>
+          <li><strong>A sai:</strong> Thực tế đạt tới 3NF.</li>
+          <li><strong>B sai:</strong> Thực tế đạt 3NF vì không có phụ thuộc bắc cầu tới thuộc tính không khóa.</li>
+          <li><strong>D sai:</strong> Vi phạm BCNF bởi <code>Doctor → Dept</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-45">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 45 | Chương 6 | L.O.1.2 Data Storage and Indexing Structures (Chapter 6) | Tính toán | Vận dụng</div>
+      <div class="qa-question">Câu 45. Một file bệnh nhân có $r = 20,000$ bản ghi độ dài cố định $R = 120$ bytes (unspanned), kích thước block $B = 512$ bytes. Số bản ghi mỗi block ($bfr$) và số block ($b$) lần lượt là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. $bfr = 4,\; b = 5,000$</li>
+        <li>B. $bfr = 5,\; b = 4,000$</li>
+        <li>C. $bfr = 4,\; b = 4,999$</li>
+        <li>D. $bfr = 4.26,\; b = 4,688$</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 45)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> $bfr = \lfloor 512/120 \rfloor = \lfloor 4.266 \rfloor = 4$. Số block $b = \lceil 20,000/4 \rceil = 5,000$ block.</p>
+          <ul>
+          <li><strong>B sai:</strong> Lấy trần cho $bfr$ ($5 \times 120 = 600 &gt; 512$, không chứa vừa).</li>
+          <li><strong>C sai:</strong> Tính sai phép chia $20,000 / 4$.</li>
+          <li><strong>D sai:</strong> Unspanned không lưu lẻ phần trăm bản ghi.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-46">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 46 | Chương 6 | L.O.1.2 Data Storage and Indexing Structures (Chapter 6) | Lý thuyết | Thông hiểu</div>
+      <div class="qa-question">Câu 46. Vì sao chỉ mục **B+-Tree** thường có ít tầng (height nhỏ hơn) so với **B-Tree** cùng bậc/kích thước block?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Vì B+-Tree không lưu giá trị khóa tìm kiếm.</li>
+        <li>B. Vì B+-Tree chỉ lưu con trỏ bản ghi dữ liệu ở nút lá, giúp các nút trong chứa được nhiều khóa hơn.</li>
+        <li>C. Vì B+-Tree không giới hạn số byte của mỗi nút đĩa.</li>
+        <li>D. Vì B+-Tree không cho phép xóa bản ghi.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 46)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Nút trong (internal node) của B+-Tree không tốn chỗ cho data record pointers nên có fan-out lớn hơn, làm chiều cao cây nhỏ hơn và truy vấn ít đọc đĩa hơn.</p>
+          <ul>
+          <li><strong>A sai:</strong> B+-Tree vẫn lưu khóa tìm kiếm để định hướng ở các nút trong.</li>
+          <li><strong>C sai:</strong> Mỗi nút B+-Tree vẫn bằng đúng 1 disk block cố định.</li>
+          <li><strong>D sai:</strong> B+-Tree là cấu trúc động hỗ trợ đầy đủ chèn và xóa (split/merge).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-47">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 47 | Chương 7 | L.O.3.3 Database Security (Chapter 7) | Bảo mật | Thông hiểu</div>
+      <div class="qa-question">Câu 47. Trong mô hình Bell-LaPadula ($TS \ge S \ge C \ge U$), một bác sĩ có mức **Secret ($S$)** cố gắng ghi tóm tắt hồ sơ bệnh án vào bảng có nhãn **Unclassified ($U$)**. Thao tác này bị chặn bởi quy tắc nào?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Simple Security Property (No Read-Up)</li>
+        <li>B. Star (<code>*</code>) Property (No Write-Down)</li>
+        <li>C. Polyinstantiation</li>
+        <li>D. Discretionary Access Control</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 47)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Star (<code>*</code>) Property cấm ghi xuống mức thấp hơn ($\text{class}(S) \le \text{class}(O)$) nhằm chống rò rỉ dữ liệu nhạy cảm.</p>
+          <ul>
+          <li><strong>A sai:</strong> Simple Security kiểm soát thao tác ĐỌC (read), không phải GHI (write).</li>
+          <li><strong>C sai:</strong> Polyinstantiation là kỹ thuật lưu nhiều phiên bản dòng trùng apparent key ở các mức khác nhau.</li>
+          <li><strong>D sai:</strong> Bell-LaPadula thuộc MAC, không phải DAC.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-48">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 48 | Chương 7 | L.O.3.3 Database Security (Chapter 7) | Bảo mật | Nhận biết</div>
+      <div class="qa-question">Câu 48. Nhật ký hệ thống ghi lại mọi lần truy cập/sửa đổi dữ liệu phục vụ chính cho mục đích kiểm tra an ninh và phát hiện xâm nhập gọi là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Audit trail</li>
+        <li>B. Schema diagram</li>
+        <li>C. Covert channel</li>
+        <li>D. Digital certificate</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 48)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Database log dùng chủ yếu cho mục đích bảo mật gọi là audit trail (slide 7-20).</p>
+          <ul>
+          <li><strong>B sai:</strong> Schema diagram là sơ đồ cấu trúc bảng.</li>
+          <li><strong>C sai:</strong> Covert channel là kênh rò rỉ thông tin ngầm trái chính sách.</li>
+          <li><strong>D sai:</strong> Digital certificate dùng để xác thực khóa công khai.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-49">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 49 | Chương 7 | L.O.3.3 Database Security (Chapter 7) | Bảo mật | Thông hiểu</div>
+      <div class="qa-question">Câu 49. Khi sử dụng mô hình **RBAC** cho bệnh viện, phát biểu nào sau đây mô tả ĐÚNG nguyên lý cốt lõi?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Quyền được gán trực tiếp vào từng cá nhân riêng lẻ mà không cần nhóm.</li>
+        <li>B. Quyền được gán cho các vai trò (roles), và người dùng được gán vào các vai trò phù hợp (có thể có role hierarchy và temporal constraints).</li>
+        <li>C. RBAC thay thế hoàn toàn nhu cầu xác thực (authentication).</li>
+        <li>D. RBAC chỉ áp dụng cho mã hóa đối xứng DES.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 49)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Đúng định nghĩa RBAC tại slide 7-63 đến 7-65.</p>
+          <ul>
+          <li><strong>A sai:</strong> Gán trực tiếp từng người là cách làm thủ công dễ rối của DAC.</li>
+          <li><strong>C sai:</strong> Hệ thống vẫn cần Authentication để biết người đăng nhập là ai trước khi gán role.</li>
+          <li><strong>D sai:</strong> RBAC là mô hình kiểm soát truy cập, không phải thuật toán mã hóa.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-50">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 50 | Chương 7 | L.O.3.3 Database Security (Chapter 7) | Bảo mật | Thông hiểu</div>
+      <div class="qa-question">Câu 50. Phát biểu nào sau đây đúng về **Digital Signature (Chữ ký số)**?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Dùng mã hóa đối xứng với 1 khóa chia sẻ công khai cho tất cả mọi người.</li>
+        <li>B. Dùng kỹ thuật khóa công khai để xác thực nguồn gốc không thể giả mạo, và thường gắn kèm timestamp để mỗi lần ký là khác nhau.</li>
+        <li>C. Giống hệt chứng chỉ số (Digital Certificate) về cả cấu trúc lẫn mục đích.</li>
+        <li>D. Không thể dùng trong giao dịch thương mại điện tử.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 50)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Theo slide 7-77, chữ ký số dùng public-key cryptography, là hàm của nội dung thông điệp kết hợp timestamp để đảm bảo mỗi lần ký là duy nhất.</p>
+          <ul>
+          <li><strong>A sai:</strong> Nếu khóa đối xứng công khai thì ai cũng giả mạo được chữ ký.</li>
+          <li><strong>C sai:</strong> Digital certificate bao bọc public key + thông tin định danh + chữ ký số của CA.</li>
+          <li><strong>D sai:</strong> Chữ ký số được thiết kế chuyên để xác thực trong thương mại điện tử.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <h2>Phần II. Bảng tra cứu nhanh đáp án — Mã đề 101</h2>
+    <div class="table-scroll">
+      <table class="compact">
+        <thead><tr><th>Câu</th><th>Đáp án</th><th>Chương</th><th>Mã L.O.</th></tr></thead>
+        <tbody>
+                    <tr><td><a href="#cau-1">Câu 1</a></td><td><strong>C</strong></td><td>Chương 1</td><td>lo_1_1_db_concepts</td></tr>
+          <tr><td><a href="#cau-2">Câu 2</a></td><td><strong>B</strong></td><td>Chương 1</td><td>lo_1_1_db_concepts</td></tr>
+          <tr><td><a href="#cau-3">Câu 3</a></td><td><strong>B</strong></td><td>Chương 1</td><td>lo_1_1_db_concepts</td></tr>
+          <tr><td><a href="#cau-4">Câu 4</a></td><td><strong>B</strong></td><td>Chương 1</td><td>lo_1_3_db_arch</td></tr>
+          <tr><td><a href="#cau-5">Câu 5</a></td><td><strong>A</strong></td><td>Chương 1</td><td>lo_1_3_db_arch</td></tr>
+          <tr><td><a href="#cau-6">Câu 6</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_1_2_er_concepts</td></tr>
+          <tr><td><a href="#cau-7">Câu 7</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-8">Câu 8</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-9">Câu 9</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-10">Câu 10</a></td><td><strong>A</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-11">Câu 11</a></td><td><strong>C</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-12">Câu 12</a></td><td><strong>C</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-13">Câu 13</a></td><td><strong>C</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-14">Câu 14</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-15">Câu 15</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-16">Câu 16</a></td><td><strong>B</strong></td><td>Chương 3</td><td>lo_1_2_rel_overview</td></tr>
+          <tr><td><a href="#cau-17">Câu 17</a></td><td><strong>C</strong></td><td>Chương 3</td><td>lo_2_2_rel_mapping</td></tr>
+          <tr><td><a href="#cau-18">Câu 18</a></td><td><strong>B</strong></td><td>Chương 3</td><td>lo_2_2_rel_mapping</td></tr>
+          <tr><td><a href="#cau-19">Câu 19</a></td><td><strong>B</strong></td><td>Chương 3</td><td>lo_2_2_rel_mapping</td></tr>
+          <tr><td><a href="#cau-20">Câu 20</a></td><td><strong>B</strong></td><td>Chương 3</td><td>lo_2_2_rel_mapping</td></tr>
+          <tr><td><a href="#cau-21">Câu 21</a></td><td><strong>A</strong></td><td>Chương 3</td><td>lo_2_2_rel_mapping</td></tr>
+          <tr><td><a href="#cau-22">Câu 22</a></td><td><strong>A</strong></td><td>Chương 3</td><td>lo_1_2_rel_algebra</td></tr>
+          <tr><td><a href="#cau-23">Câu 23</a></td><td><strong>B</strong></td><td>Chương 3</td><td>lo_1_2_rel_algebra</td></tr>
+          <tr><td><a href="#cau-24">Câu 24</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-25">Câu 25</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-26">Câu 26</a></td><td><strong>C</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-27">Câu 27</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-28">Câu 28</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-29">Câu 29</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-30">Câu 30</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-31">Câu 31</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-32">Câu 32</a></td><td><strong>C</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-33">Câu 33</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-34">Câu 34</a></td><td><strong>D</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-35">Câu 35</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-36">Câu 36</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-37">Câu 37</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-38">Câu 38</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_adv_sql</td></tr>
+          <tr><td><a href="#cau-39">Câu 39</a></td><td><strong>C</strong></td><td>Chương 5</td><td>lo_2_3_fd_keys</td></tr>
+          <tr><td><a href="#cau-40">Câu 40</a></td><td><strong>B</strong></td><td>Chương 5</td><td>lo_2_3_fd_keys</td></tr>
+          <tr><td><a href="#cau-41">Câu 41</a></td><td><strong>A</strong></td><td>Chương 5</td><td>lo_2_3_fd_keys</td></tr>
+          <tr><td><a href="#cau-42">Câu 42</a></td><td><strong>A</strong></td><td>Chương 5</td><td>lo_2_3_normalization</td></tr>
+          <tr><td><a href="#cau-43">Câu 43</a></td><td><strong>B</strong></td><td>Chương 5</td><td>lo_2_3_normalization</td></tr>
+          <tr><td><a href="#cau-44">Câu 44</a></td><td><strong>C</strong></td><td>Chương 5</td><td>lo_2_3_normalization</td></tr>
+          <tr><td><a href="#cau-45">Câu 45</a></td><td><strong>A</strong></td><td>Chương 6</td><td>lo_1_2_storage_indexing</td></tr>
+          <tr><td><a href="#cau-46">Câu 46</a></td><td><strong>B</strong></td><td>Chương 6</td><td>lo_1_2_storage_indexing</td></tr>
+          <tr><td><a href="#cau-47">Câu 47</a></td><td><strong>B</strong></td><td>Chương 7</td><td>lo_3_3_security</td></tr>
+          <tr><td><a href="#cau-48">Câu 48</a></td><td><strong>A</strong></td><td>Chương 7</td><td>lo_3_3_security</td></tr>
+          <tr><td><a href="#cau-49">Câu 49</a></td><td><strong>B</strong></td><td>Chương 7</td><td>lo_3_3_security</td></tr>
+          <tr><td><a href="#cau-50">Câu 50</a></td><td><strong>B</strong></td><td>Chương 7</td><td>lo_3_3_security</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Phần III. Bảng kiểm chứng tuân thủ Ma trận đề thi (CauTrucDeThi.pdf)</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>STT</th><th>Chương</th><th>Chủ đề / Chuẩn đầu ra (L.O.)</th><th>Yêu cầu</th><th>Thực tế</th><th>Điểm</th><th>Trạng thái</th></tr></thead>
+        <tbody>
+                    <tr><td>1</td><td>Chương 1</td><td>L.O.1.1 Database System Concepts (Chapter 1)</td><td>3</td><td>3</td><td>0.6</td><td>Đạt</td></tr>
+          <tr><td>2</td><td>Chương 1</td><td>L.O.1.3 Database System Architecture and Approaches (Chapter 1)</td><td>2</td><td>2</td><td>0.4</td><td>Đạt</td></tr>
+          <tr><td>3</td><td>Chương 2</td><td>L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2)</td><td>1</td><td>1</td><td>0.2</td><td>Đạt</td></tr>
+          <tr><td>4</td><td>Chương 2</td><td>L.O.2.1 Entity-Relationship Diagram (Chapter 2)</td><td>6</td><td>6</td><td>1.2</td><td>Đạt</td></tr>
+          <tr><td>5</td><td>Chương 2</td><td>L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)</td><td>3</td><td>3</td><td>0.6</td><td>Đạt</td></tr>
+          <tr><td>6</td><td>Chương 3</td><td>L.O.1.2 Relational Data Model Overview (Chapter 3)</td><td>1</td><td>1</td><td>0.2</td><td>Đạt</td></tr>
+          <tr><td>7</td><td>Chương 3</td><td>L.O.2.2 Relational Mapping (Chapter 3)</td><td>5</td><td>5</td><td>1.0</td><td>Đạt</td></tr>
+          <tr><td>8</td><td>Chương 3</td><td>L.O.1.2 Relational Algebra (Chapter 3)</td><td>2</td><td>2</td><td>0.4</td><td>Đạt</td></tr>
+          <tr><td>9</td><td>Chương 4</td><td>L.O.3.1 SQL (Chapter 4)</td><td>14</td><td>14</td><td>2.8</td><td>Đạt</td></tr>
+          <tr><td>10</td><td>Chương 4</td><td>L.O.3.1 Advanced SQL (Chapter 4)</td><td>1</td><td>1</td><td>0.2</td><td>Đạt</td></tr>
+          <tr><td>11</td><td>Chương 5</td><td>L.O.2.3 Functional Dependencies and Keys (Chapter 5)</td><td>3</td><td>3</td><td>0.6</td><td>Đạt</td></tr>
+          <tr><td>12</td><td>Chương 5</td><td>L.O.2.3 Normalization (Chapter 5)</td><td>3</td><td>3</td><td>0.6</td><td>Đạt</td></tr>
+          <tr><td>13</td><td>Chương 6</td><td>L.O.1.2 Data Storage and Indexing Structures (Chapter 6)</td><td>2</td><td>2</td><td>0.4</td><td>Đạt</td></tr>
+          <tr><td>14</td><td>Chương 7</td><td>L.O.3.3 Database Security (Chapter 7)</td><td>4</td><td>4</td><td>0.8</td><td>Đạt</td></tr>
+          <tr>
+            <td><strong>Tổng</strong></td><td><strong>7 chương</strong></td><td><strong>14 mục L.O.</strong></td>
+            <td><strong>50</strong></td>
+            <td><strong>50</strong></td>
+            <td><strong>10.0</strong></td>
+            <td><strong>Đạt 100%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="doc-pager">
+      <a class="doc-btn" href="index.html">&larr; Về Mục lục chính</a>
+      <a class="doc-btn" href="tong_hop_cheat_sheet.html">Xem Cheat Sheet &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="doc-footer">CSDL HK261 — Mã đề 101 — Đề thi mẫu cuối kỳ Hệ Cơ Sở Dữ Liệu (Bệnh viện) | Tài liệu đen trắng nền tối (DOCX HTML)</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>
