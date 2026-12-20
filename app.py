@@ -13,9 +13,9 @@ import exam_generator
 import progress_store
 import study_docs
 
-if not hasattr(exam_generator, "PRESET_EXAMS"):
+if "er_visual" not in getattr(exam_generator, "PRESET_EXAM_BY_CODE", {}):
     importlib.reload(exam_generator)
-if not hasattr(study_docs, "load_standalone_html_file"):
+if not hasattr(study_docs, "_inline_images_base64"):
     importlib.reload(study_docs)
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -30,29 +30,81 @@ st.set_page_config(
 )
 
 
+def _file_sig(path: Path) -> tuple[int, int]:
+    try:
+        st_info = path.stat()
+        return (st_info.st_mtime_ns, st_info.st_size)
+    except OSError:
+        return (0, 0)
+
+
+def _study_bundle_sig(filename: str) -> tuple[tuple[int, int], tuple[int, int], tuple[int, int]]:
+    return (
+        _file_sig(study_docs.STUDY_DOCS_DIR / filename),
+        _file_sig(study_docs.ASSETS_DIR / "style.css"),
+        _file_sig(study_docs.ASSETS_DIR / "app.js"),
+    )
+
+
 @st.cache_data
-def load_questions() -> list[dict[str, Any]]:
+def _load_questions_cached(file_sig: tuple[int, int]) -> list[dict[str, Any]]:
+    _ = file_sig
     return json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
 
 
+def load_questions() -> list[dict[str, Any]]:
+    return _load_questions_cached(_file_sig(QUESTIONS_PATH))
+
+
 @st.cache_data
-def load_blueprint() -> dict[str, Any]:
+def _load_blueprint_cached(file_sig: tuple[int, int]) -> dict[str, Any]:
+    _ = file_sig
     return exam_generator.load_blueprint()
 
 
+def load_blueprint() -> dict[str, Any]:
+    return _load_blueprint_cached(_file_sig(exam_generator.BLUEPRINT_PATH))
+
+
 @st.cache_data
-def load_embedded_study_html(doc_id: str) -> str:
+def _load_embedded_study_html_cached(
+    doc_id: str,
+    bundle_sig: tuple[tuple[int, int], tuple[int, int], tuple[int, int]],
+) -> str:
+    _ = bundle_sig
     return study_docs.load_study_html(doc_id, embedded=True)
 
 
+def load_embedded_study_html(doc_id: str) -> str:
+    filename = study_docs.get_doc_meta(doc_id)["filename"]
+    return _load_embedded_study_html_cached(doc_id, _study_bundle_sig(filename))
+
+
 @st.cache_data
-def load_standalone_study_html(doc_id: str) -> str:
+def _load_standalone_study_html_cached(
+    doc_id: str,
+    bundle_sig: tuple[tuple[int, int], tuple[int, int], tuple[int, int]],
+) -> str:
+    _ = bundle_sig
     return study_docs.load_study_html(doc_id, embedded=False)
 
 
+def load_standalone_study_html(doc_id: str) -> str:
+    filename = study_docs.get_doc_meta(doc_id)["filename"]
+    return _load_standalone_study_html_cached(doc_id, _study_bundle_sig(filename))
+
+
 @st.cache_data
-def load_standalone_exam_html(filename: str) -> str:
+def _load_standalone_exam_html_cached(
+    filename: str,
+    bundle_sig: tuple[tuple[int, int], tuple[int, int], tuple[int, int]],
+) -> str:
+    _ = bundle_sig
     return study_docs.load_standalone_html_file(filename)
+
+
+def load_standalone_exam_html(filename: str) -> str:
+    return _load_standalone_exam_html_cached(filename, _study_bundle_sig(filename))
 
 
 @st.cache_data
