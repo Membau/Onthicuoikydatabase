@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mã đề ER_VISUAL — Đọc hiểu sơ đồ ERD &amp; EERD qua hình ảnh (30 câu) — CSDL HK261</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page-id="de_er_visual">
+  <nav class="doc-nav" aria-label="Điều hướng bộ đề">
+    <div class="doc-nav-group"><a href="index.html">Mục lục chính</a></div>
+    <div class="doc-nav-group">
+      <a href="de_101.html">Đề 101</a>
+      <a href="de_102.html">Đề 102</a>
+      <a href="de_103.html">Đề 103</a>
+      <a href="de_104.html">Đề 104</a>
+      <a href="de_105.html">Đề 105</a>
+      <a href="de_106.html">Đề 106</a>
+      <a href="de_107.html">Đề 107</a>
+      <a href="de_er_visual.html">ERD/EERD Hình</a>
+      <a href="de_on_tap.html">Đề ôn tập</a>
+      <a href="de_sql_hard.html">SQL Hóc Búa</a>
+    </div>
+  </nav>
+
+  <main class="doc-sheet">
+    <header class="doc-header">
+      <div class="doc-kicker">Đề thi mẫu HK261 — Hệ Cơ Sở Dữ Liệu | Mã đề er_visual</div>
+      <h1>Mã đề ER_VISUAL — Đọc hiểu sơ đồ ERD &amp; EERD qua hình ảnh (30 câu)</h1>
+      <p class="doc-meta">Số câu: 30 câu | Thời gian: Không giới hạn thời gian | Ngữ cảnh lược đồ: MULTI_DOMAIN_VISUAL (10 sơ đồ Chen ERD &amp; EERD)</p>
+    </header>
+
+    <div class="note-box">
+      <div class="note-box-title">Hướng dẫn làm bài</div>
+      <p>Mỗi câu hỏi kèm trực tiếp hình vẽ sơ đồ Chen ERD hoặc EERD. Chọn 1 đáp án ĐÚNG NHẤT dựa trên đúng ký hiệu (nét đơn/đôi, 1:1 / 1:N / M:N, hình thoi/chữ nhật nét đôi, oval nét đôi/đứt, d/o/U). Các câu SQL tuân theo cú pháp <strong>Microsoft SQL Server (T-SQL)</strong>. Bấm vào mục <em>"Xem đáp án &amp; giải thích"</em> ngay dưới mỗi câu để kiểm tra đáp án đúng và lý do các đáp án còn lại sai.</p>
+    </div>
+
+    
+
+    <h2>Phần I. Câu hỏi trắc nghiệm (30 câu)</h2>
+    <div class="qa-toolbar">
+      <span>Chọn 1 đáp án ĐÚNG NHẤT cho mỗi câu hỏi.</span>
+      <button class="doc-btn" type="button" data-toggle-all-answers>Mở tất cả đáp án</button>
+    </div>
+
+    <div class="qa-block" id="cau-1">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 1 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 1. Quan sát mối kết hợp <code>WORKS_FOR</code> giữa <code>EMPLOYEE</code> và <code>DEPARTMENT</code> trong hình. Tỷ số lực lượng (cardinality ratio) và ràng buộc tham gia (participation) nào ĐÚNG?</div>
+      <figure class="er-figure"><img src="assets/images/erd_company.png" alt="Sơ đồ ERD/EERD minh họa Câu 1"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. 1:1 và chỉ <code>DEPARTMENT</code> tham gia toàn bộ.</li>
+        <li>B. 1:N và cả <code>EMPLOYEE</code> lẫn <code>DEPARTMENT</code> đều tham gia toàn bộ (total participation — nét đôi hai phía).</li>
+        <li>C. M:N và cả hai phía đều tham gia toàn bộ.</li>
+        <li>D. 1:N, chỉ <code>EMPLOYEE</code> tham gia toàn bộ còn <code>DEPARTMENT</code> tham gia từng phần (partial).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 1)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Trong hình <code>COMPANY</code>, chữ <code>N</code> đặt phía <code>EMPLOYEE</code>, <code>1</code> đặt phía <code>DEPARTMENT</code> (tỷ số <code>1:N</code> — 1 phòng có nhiều NV, 1 NV làm cho đúng 1 phòng) và đường nối ở **cả hai phía** đều là nét đôi (total participation).</p>
+          <ul>
+          <li><strong>A sai:</strong> Phía <code>EMPLOYEE</code> ghi <code>N</code>, nên đây là quan hệ <code>1:N</code> chứ không phải <code>1:1</code>.</li>
+          <li><strong>C sai:</strong> Phía <code>DEPARTMENT</code> ghi số <code>1</code>, không phải <code>M</code> hay <code>N</code>.</li>
+          <li><strong>D sai:</strong> Đường nối từ <code>WORKS_FOR</code> sang <code>DEPARTMENT</code> trong hình là nét đôi, không phải nét đơn.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-2">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 2 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 2. Dựa vào mối kết hợp <code>MANAGES</code> trong hình, phát biểu nào sau đây ĐÚNG về việc quản lý phòng ban?</div>
+      <figure class="er-figure"><img src="assets/images/erd_company.png" alt="Sơ đồ ERD/EERD minh họa Câu 2"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Mọi nhân viên đều bắt buộc phải quản lý một phòng ban.</li>
+        <li>B. Thuộc tính <code>Start_date</code> bắt buộc phải chuyển sang bảng <code>EMPLOYEE</code> và cấm đặt ở <code>DEPARTMENT</code>.</li>
+        <li>C. Một phòng ban bắt buộc có đúng 1 nhân viên quản lý (<code>1</code>, nét đôi phía <code>DEPARTMENT</code>), còn một nhân viên quản lý tối đa 1 phòng ban (<code>1</code>, nét đơn phía <code>EMPLOYEE</code>).</li>
+        <li>D. Một nhân viên có thể quản lý nhiều phòng ban cùng lúc.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 2)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> <code>MANAGES</code> có tỷ số <code>1:1</code>; nét đơn phía <code>EMPLOYEE</code> là partial (có NV không quản lý phòng nào) và nét đôi phía <code>DEPARTMENT</code> là total (mọi phòng phải có người quản lý).</p>
+          <ul>
+          <li><strong>A sai:</strong> Phía <code>EMPLOYEE</code> của <code>MANAGES</code> là nét đơn (partial participation).</li>
+          <li><strong>B sai:</strong> Với quan hệ <code>1:1</code>, thuộc tính <code>Start_date</code> có thể chuyển sang bất kỳ phía nào (thường ưu tiên phía total là <code>DEPARTMENT</code> để tránh NULL).</li>
+          <li><strong>D sai:</strong> Nhãn phía <code>DEPARTMENT</code> là <code>1</code>, không phải <code>N</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-3">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 3 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Vận dụng</div>
+      <div class="qa-question">Câu 3. Xét mối kết hợp <code>WORKS_ON</code> và thuộc tính <code>Hours</code> trong hình. Nếu chuyển sang ký pháp <code>(min, max)</code> và xác định nơi đặt cột <code>Hours</code>, kết luận nào ĐÚNG?</div>
+      <figure class="er-figure"><img src="assets/images/erd_company.png" alt="Sơ đồ ERD/EERD minh họa Câu 3"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Mỗi <code>EMPLOYEE</code> tham gia <code>(1, N)</code> và mỗi <code>PROJECT</code> tham gia <code>(1, M)</code>; cột <code>Hours</code> có thể chuyển sang <code>EMPLOYEE</code>.</li>
+        <li>B. Mỗi <code>PROJECT</code> chỉ có thể có tối đa 1 nhân viên làm việc.</li>
+        <li>C. Quan hệ <code>1:N</code> nên cột <code>Hours</code> chuyển thẳng vào bảng <code>PROJECT</code>.</li>
+        <li>D. Quan hệ <code>M:N</code> với cả hai phía total; khi ánh xạ sang quan hệ, <code>Hours</code> bắt buộc nằm trong bảng quan hệ riêng <code>WORKS_ON(Essn, Pno, Hours)</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 3)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> <code>WORKS_ON</code> có tỷ số <code>M:N</code> và hai phía đều nét đôi (mọi NV tham gia &gt;= 1 dự án, mọi dự án có &gt;= 1 NV). Theo quy tắc, thuộc tính của mối kết hợp <code>M:N</code> bắt buộc giữ trên chính quan hệ <code>WORKS_ON</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Không thể chuyển <code>Hours</code> của quan hệ <code>M:N</code> sang <code>EMPLOYEE</code> vì 1 NV làm nhiều dự án với số giờ khác nhau.</li>
+          <li><strong>B sai:</strong> Hai nhãn là <code>M</code> và <code>N</code> (nhiều–nhiều), không phải <code>1</code>.</li>
+          <li><strong>C sai:</strong> Đây là quan hệ <code>M:N</code>, không phải <code>1:N</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-4">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 4 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 4. Quan sát mối kết hợp <code>CONTROLS</code> giữa <code>DEPARTMENT</code> và <code>PROJECT</code> trong hình. Diễn giải ngữ nghĩa nào khớp CHÍNH XÁC nhất?</div>
+      <figure class="er-figure"><img src="assets/images/erd_company.png" alt="Sơ đồ ERD/EERD minh họa Câu 4"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Một phòng ban chỉ được kiểm soát tối đa 1 dự án.</li>
+        <li>B. Một phòng ban bắt buộc kiểm soát ít nhất 1 dự án; một dự án có thể không thuộc phòng ban nào.</li>
+        <li>C. Một dự án có thể do nhiều phòng ban đồng kiểm soát.</li>
+        <li>D. Một phòng ban có thể kiểm soát 0, 1 hoặc nhiều dự án (nét đơn phía <code>DEPARTMENT</code>); mọi dự án bắt buộc do đúng 1 phòng ban kiểm soát (<code>1</code>, nét đôi phía <code>PROJECT</code>).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 4)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Nét đơn phía <code>DEPARTMENT</code> (nhãn <code>1</code>) cho phép phòng ban kiểm soát <code>0..N</code> dự án; nét đôi phía <code>PROJECT</code> (nhãn <code>N</code>) bắt buộc mọi dự án phải thuộc đúng 1 phòng ban.</p>
+          <ul>
+          <li><strong>A sai:</strong> Nhãn phía <code>PROJECT</code> là <code>N</code>, nên 1 phòng kiểm soát được nhiều dự án.</li>
+          <li><strong>B sai:</strong> Đọc ngược nét đơn và nét đôi của hai phía <code>DEPARTMENT</code> và <code>PROJECT</code>.</li>
+          <li><strong>C sai:</strong> Nhãn phía <code>DEPARTMENT</code> là <code>1</code>, không phải <code>M</code> hay <code>N</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-5">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 5 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 5. Mối kết hợp <code>SUPERVISION</code> gắn với <code>EMPLOYEE</code> trong hình thể hiện điều gì?</div>
+      <figure class="er-figure"><img src="assets/images/erd_company.png" alt="Sơ đồ ERD/EERD minh họa Câu 5"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Mối kết hợp đệ quy <code>1:N</code> (recursive relationship), trong đó 1 <code>Supervisor</code> giám sát <code>0..N</code> <code>Supervisee</code> và mỗi <code>Supervisee</code> có <code>0..1</code> <code>Supervisor</code> (cả hai nhánh đều nét đơn).</li>
+        <li>B. Mối kết hợp định danh cho thực thể yếu <code>EMPLOYEE</code>.</li>
+        <li>C. Mối kết hợp <code>M:N</code> vì có hai vai trò khác nhau.</li>
+        <li>D. Mối kết hợp bậc 3 giữa <code>EMPLOYEE</code>, <code>Supervisor</code> và <code>Supervisee</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 5)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> <code>SUPERVISION</code> là quan hệ đệ quy (degree = 2, cùng loại thực thể <code>EMPLOYEE</code> tham gia với 2 vai trò <code>Supervisor</code> nhãn <code>1</code> và <code>Supervisee</code> nhãn <code>N</code>). Cả hai đường nét đơn thể hiện sự tham gia tùy chọn (CEO không có sếp, NV thường không giám sát ai).</p>
+          <ul>
+          <li><strong>B sai:</strong> <code>EMPLOYEE</code> là thực thể mạnh (chữ nhật nét đơn, có khóa <code>Ssn</code>).</li>
+          <li><strong>C sai:</strong> Nhãn hai nhánh là <code>1</code> và <code>N</code>, không phải <code>M</code> và <code>N</code>.</li>
+          <li><strong>D sai:</strong> Đây là quan hệ nhị phân đệ quy (bậc 2), không phải bậc 3.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-6">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 6 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Vận dụng</div>
+      <div class="qa-question">Câu 6. Quan sát <code>DEPENDENTS_OF</code> và thực thể <code>DEPENDENT</code> ở phía dưới hình. Khóa chính khi ánh xạ <code>DEPENDENT</code> sang mô hình quan hệ là gì?</div>
+      <figure class="er-figure"><img src="assets/images/erd_company.png" alt="Sơ đồ ERD/EERD minh họa Câu 6"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>(Essn, Dependent_name)</code> — kết hợp khóa ngoại trỏ về khóa chính <code>Ssn</code> của thực thể chủ <code>EMPLOYEE</code> với khóa bộ phận (partial key — gạch chân nét đứt) <code>Name</code> của thực thể yếu <code>DEPENDENT</code>.</li>
+        <li>B. <code>(Name)</code> đơn lẻ vì <code>Name</code> đã được gạch chân dưới <code>DEPENDENT</code>.</li>
+        <li>C. Không thể tạo khóa chính cho <code>DEPENDENT</code> trong mô hình quan hệ.</li>
+        <li>D. <code>(Ssn, Relationship)</code> vì <code>Relationship</code> xác định duy nhất thân nhân.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 6)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> <code>DEPENDENT</code> vẽ bằng chữ nhật nét đôi, <code>DEPENDENTS_OF</code> hình thoi nét đôi và <code>Name</code> gạch chân nét đứt (partial key). Do đó khóa chính là tổ hợp <code>(PK của EMPLOYEE, partial key của DEPENDENT)</code>.</p>
+          <ul>
+          <li><strong>B sai:</strong> Gạch chân nét đứt là partial key, chỉ duy nhất trong phạm vi cùng 1 nhân viên chủ.</li>
+          <li><strong>C sai:</strong> Mọi thực thể yếu đều ánh xạ được sang quan hệ với khóa chính tổ hợp.</li>
+          <li><strong>D sai:</strong> <code>Relationship</code> không phải partial key (một NV có thể có 2 người con cùng <code>Relationship = 'Child'</code>).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-7">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 7 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Nhận biết</div>
+      <div class="qa-question">Câu 7. Trên thực thể <code>DEPARTMENT</code> trong hình, hai thuộc tính <code>Locations</code> (oval nét đôi) và <code>Number_of_employees</code> (oval nét đứt) lần lượt là loại thuộc tính gì?</div>
+      <figure class="er-figure"><img src="assets/images/erd_company.png" alt="Sơ đồ ERD/EERD minh họa Câu 7"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Hai khóa ứng viên (candidate keys) của <code>DEPARTMENT</code>.</li>
+        <li>B. Thuộc tính phức hợp (composite) và thuộc tính khóa (key).</li>
+        <li>C. Thuộc tính đa trị (multi-valued) và thuộc tính dẫn xuất (derived).</li>
+        <li>D. Thuộc tính dẫn xuất (derived) và thuộc tính đa trị (multi-valued).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 7)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Trong ký pháp Chen: oval nét đôi là multi-valued (<code>Locations</code> — một phòng có thể đặt tại nhiều địa điểm), oval nét đứt là derived (<code>Number_of_employees</code> — tính bằng cách đếm số NV làm việc cho phòng đó).</p>
+          <ul>
+          <li><strong>A sai:</strong> Hai khóa ứng viên của <code>DEPARTMENT</code> là <code>Name</code> và <code>Number</code> (oval nét liền, gạch chân liền).</li>
+          <li><strong>B sai:</strong> Thuộc tính phức hợp có các oval con nối vào như <code>Name(Fname, Minit, Lname)</code>.</li>
+          <li><strong>D sai:</strong> Bị đảo ngược giữa ký hiệu nét đôi và nét đứt.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-8">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 8 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Nhận biết</div>
+      <div class="qa-question">Câu 8. Dựa vào hình <code>COMPANY</code>, cặp thực thể – thuộc tính nào sau đây có **hai khóa ứng viên riêng biệt** được gạch chân trên cùng một thực thể?</div>
+      <figure class="er-figure"><img src="assets/images/erd_company.png" alt="Sơ đồ ERD/EERD minh họa Câu 8"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>EMPLOYEE</code> với <code>Ssn</code> và <code>Salary</code>.</li>
+        <li>B. <code>DEPARTMENT</code> với <code>Name</code> và <code>Number</code> (cũng tương tự ở <code>PROJECT</code> với <code>Name</code> và <code>Number</code>).</li>
+        <li>C. <code>DEPENDENT</code> với <code>Name</code> và <code>BirthDate</code>.</li>
+        <li>D. <code>EMPLOYEE</code> với <code>Fname</code> và <code>Lname</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 8)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Quan sát hình: trên cả <code>DEPARTMENT</code> lẫn <code>PROJECT</code>, hai oval <code>Name</code> và <code>Number</code> đều được gạch chân nét liền, thể hiện mỗi thực thể có 2 khóa độc lập (candidate keys).</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>Salary</code> không được gạch chân.</li>
+          <li><strong>C sai:</strong> <code>Name</code> của <code>DEPENDENT</code> gạch chân nét đứt (partial key), còn <code>BirthDate</code> không gạch chân.</li>
+          <li><strong>D sai:</strong> <code>Fname</code> và <code>Lname</code> là thành phần của thuộc tính phức hợp <code>Name</code>, không phải khóa.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-9">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 9 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 9. Xem mối kết hợp <code>MENTORS</code> và <code>WORKS_IN</code> trong sơ đồ <code>HOSPITAL</code>. Phát biểu nào sau đây **SAI**?</div>
+      <figure class="er-figure"><img src="assets/images/erd_hospital.png" alt="Sơ đồ ERD/EERD minh họa Câu 9"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Trong <code>MENTORS</code>, một bác sĩ nội trú bắt buộc phải có đúng 1 bác sĩ hướng dẫn (total participation).</li>
+        <li>B. Một khoa (<code>DEPT</code>) có thể tạm thời chưa có bác sĩ nào (nét đơn phía <code>DEPT</code>).</li>
+        <li>C. Trong <code>MENTORS</code>, một bác sĩ (<code>Mentor</code>) có thể hướng dẫn nhiều bác sĩ nội trú (<code>Resident</code>).</li>
+        <li>D. Mọi bác sĩ (<code>DOCTOR</code>) đều bắt buộc làm việc cho đúng 1 khoa (<code>DEPT</code>).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 9)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Cả hai đường nối từ <code>DOCTOR</code> đến <code>MENTORS</code> đều là **nét đơn** (partial participation), nghĩa là có bác sĩ nội trú chưa được gán mentor hoặc bác sĩ kỳ cựu không có mentor.</p>
+          <ul>
+          <li><strong>B sai:</strong> Đúng với hình: phía <code>DEPT</code> của <code>WORKS_IN</code> là nét đơn.</li>
+          <li><strong>C sai:</strong> Đúng với hình: vai trò <code>Mentor</code> có nhãn <code>1</code> và <code>Resident</code> có nhãn <code>N</code>.</li>
+          <li><strong>D sai:</strong> Đúng với hình: phía <code>DOCTOR</code> của <code>WORKS_IN</code> là nét đôi và nhãn phía <code>DEPT</code> là <code>1</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-10">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 10 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 10. Quan sát <code>HAS_SHIFT</code> và <code>SHIFT</code> ở góc trái dưới của hình <code>HOSPITAL</code>. Khóa chính tối thiểu của bảng ánh xạ <code>SHIFT</code> là:</div>
+      <figure class="er-figure"><img src="assets/images/erd_hospital.png" alt="Sơ đồ ERD/EERD minh họa Câu 10"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>(DeptID, ShiftNo)</code></li>
+        <li>B. <code>(DocID, ShiftNo)</code></li>
+        <li>C. <code>(ShiftNo)</code></li>
+        <li>D. <code>(ShiftNo, ShiftDate)</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 10)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> <code>SHIFT</code> là thực thể yếu (chữ nhật nét đôi) gắn với thực thể chủ <code>DEPT</code> qua mối kết hợp định danh <code>HAS_SHIFT</code> (hình thoi nét đôi), có partial key <code>ShiftNo</code> (gạch chân nét đứt).</p>
+          <ul>
+          <li><strong>B sai:</strong> <code>SHIFT</code> nối với <code>DEPT</code>, không phải <code>DOCTOR</code>.</li>
+          <li><strong>C sai:</strong> <code>ShiftNo</code> chỉ là partial key, có thể trùng giữa các khoa khác nhau.</li>
+          <li><strong>D sai:</strong> <code>ShiftDate</code> là thuộc tính mô tả, không có gạch chân.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-11">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 11 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Vận dụng</div>
+      <div class="qa-question">Câu 11. Trong hình <code>HOSPITAL</code>, thuộc tính <code>Dosage</code> đang gắn trên <code>INCLUDES</code> giữa <code>APPOINTMENT</code> và <code>MEDICINE</code>. Khi chuyển thành lược đồ quan hệ, <code>Dosage</code> nằm ở đâu?</div>
+      <figure class="er-figure"><img src="assets/images/erd_hospital.png" alt="Sơ đồ ERD/EERD minh họa Câu 11"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Nằm trong bảng <code>APPOINTMENT</code>.</li>
+        <li>B. Nằm trong bảng liên kết <code>INCLUDES(AppID, MedCode, Dosage)</code>.</li>
+        <li>C. Bắt buộc tách thành một thực thể yếu riêng với khóa <code>Dosage</code>.</li>
+        <li>D. Nằm trong bảng <code>MEDICINE</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 11)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> <code>INCLUDES</code> là mối kết hợp <code>M:N</code> giữa <code>APPOINTMENT</code> và <code>MEDICINE</code>, do đó phải ánh xạ thành một bảng riêng với khóa chính <code>(AppID, MedCode)</code> và mang theo thuộc tính <code>Dosage</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Một lần khám kê nhiều loại thuốc với liều dùng khác nhau nên không lưu đơn trị ở <code>APPOINTMENT</code> được.</li>
+          <li><strong>C sai:</strong> Không cần thiết và <code>Dosage</code> không phải khóa.</li>
+          <li><strong>D sai:</strong> Một loại thuốc có liều dùng khác nhau tùy bệnh nhân/lần khám.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-12">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 12 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 12. Quan sát mối kết hợp <code>PLACES</code> (<code>1:N</code>) giữa <code>CUSTOMER</code> và <code>ORDERS</code> trong hình <code>ECOMMERCE</code>. Thuộc tính <code>PlacedChannel</code> (kênh đặt hàng) có thể chuyển sang bảng nào mà không mất thông tin?</div>
+      <figure class="er-figure"><img src="assets/images/erd_ecommerce.png" alt="Sơ đồ ERD/EERD minh họa Câu 12"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Chỉ có thể chuyển sang <code>CUSTOMER</code> (phía <code>1</code>).</li>
+        <li>B. Phải tạo thêm một bảng mới riêng chỉ để chứa <code>PlacedChannel</code>.</li>
+        <li>C. Có thể chuyển sang bất kỳ bảng nào giữa <code>CUSTOMER</code> và <code>ORDERS</code>.</li>
+        <li>D. Chỉ có thể chuyển sang <code>ORDERS</code> (phía <code>N</code>).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 12)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Với quan hệ <code>1:N</code>, mỗi đơn hàng <code>ORDERS</code> do đúng 1 khách đặt trên đúng 1 kênh đặt hàng nên <code>PlacedChannel</code> đặt ở phía <code>N</code> (<code>ORDERS</code>) là chuẩn xác nhất.</p>
+          <ul>
+          <li><strong>A sai:</strong> Một khách hàng có thể đặt nhiều đơn qua nhiều kênh khác nhau (App, Web).</li>
+          <li><strong>B sai:</strong> Chỉ bắt buộc tách bảng riêng đối với quan hệ <code>M:N</code>, không phải <code>1:N</code>.</li>
+          <li><strong>C sai:</strong> Chỉ quan hệ <code>1:1</code> mới chuyển tự do sang cả hai phía.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-13">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 13 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 13. Trong hình <code>ECOMMERCE</code>, cặp ký hiệu nào dưới đây được mô tả **ĐÚNG**?</div>
+      <figure class="er-figure"><img src="assets/images/erd_ecommerce.png" alt="Sơ đồ ERD/EERD minh họa Câu 13"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>CouponCodes</code> là thuộc tính đa trị (cần tách bảng riêng khi ánh xạ); <code>TotalAmount</code> là thuộc tính dẫn xuất; <code>REVIEW_IMAGE</code> là thực thể yếu có khóa <code>(RevID, ImgSeq)</code>.</li>
+        <li>B. <code>CUSTOMER</code> và <code>PRODUCT</code> chỉ có duy nhất một mối kết hợp gián tiếp qua <code>ORDERS</code>.</li>
+        <li>C. <code>WISHLIST</code> là mối kết hợp <code>1:N</code> từ <code>CUSTOMER</code> sang <code>PRODUCT</code>.</li>
+        <li>D. <code>CouponCodes</code> là thuộc tính dẫn xuất; <code>TotalAmount</code> là thuộc tính đa trị.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 13)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> <code>CouponCodes</code> vẽ oval nét đôi (đa trị), <code>TotalAmount</code> vẽ oval nét đứt (dẫn xuất), và <code>REVIEW_IMAGE</code> (nét đôi) có partial key <code>ImgSeq</code> nối qua <code>HAS_IMG</code> (nét đôi) tới <code>REVIEW(RevID)</code>.</p>
+          <ul>
+          <li><strong>B sai:</strong> Phía trên hình còn có mối kết hợp trực tiếp <code>WISHLIST</code> (<code>M:N</code>) giữa <code>CUSTOMER</code> và <code>PRODUCT</code>.</li>
+          <li><strong>C sai:</strong> <code>WISHLIST</code> có hai nhãn <code>M</code> và <code>N</code> (nhiều–nhiều).</li>
+          <li><strong>D sai:</strong> Bị tráo đổi giữa oval nét đôi và oval nét đứt.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-14">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 14 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Vận dụng</div>
+      <div class="qa-question">Câu 14. Quan sát mối kết hợp bậc 3 <code>ASSIGNMENT</code> nối <code>FLIGHT_LEG</code>, <code>PILOT</code> và <code>AIRCRAFT</code> trong hình <code>AIRLINE</code>. Dựa vào nhãn <code>M</code>, <code>N</code>, <code>1</code> trên hình, quy tắc nghiệp vụ nào ĐÚNG?</div>
+      <figure class="er-figure"><img src="assets/images/erd_airline.png" alt="Sơ đồ ERD/EERD minh họa Câu 14"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Một máy bay <code>AIRCRAFT</code> chỉ được phân công cho đúng 1 phi công và 1 chặng bay.</li>
+        <li>B. Một phi công <code>PILOT</code> chỉ lái được duy nhất 1 chặng bay.</li>
+        <li>C. Bậc (degree) của mối kết hợp <code>ASSIGNMENT</code> là 2.</li>
+        <li>D. Với một cặp xác định <code>(FLIGHT_LEG, PILOT)</code>, chỉ được gán tối đa **1** máy bay <code>AIRCRAFT</code> (khóa chính của bảng quan hệ là <code>(FlightNo, LegNo, PilotID)</code>).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 14)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Nhãn <code>1</code> đặt phía <code>AIRCRAFT</code>, còn <code>M</code> phía <code>FLIGHT_LEG</code> và <code>N</code> phía <code>PILOT</code>. Nghĩa là biết cặp <code>(FLIGHT_LEG, PILOT)</code> sẽ xác định duy nhất <code>AIRCRAFT</code> -&gt; khóa chính là <code>(FlightNo, LegNo, PilotID)</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Vì hai phía kia là <code>M</code> và <code>N</code>, 1 máy bay vẫn phục vụ được nhiều chặng bay và nhiều phi công.</li>
+          <li><strong>B sai:</strong> Phía <code>FLIGHT_LEG</code> là <code>M</code> nên 1 phi công lái nhiều chặng.</li>
+          <li><strong>C sai:</strong> <code>ASSIGNMENT</code> liên kết 3 loại thực thể nên bậc (degree) = 3 (ternary).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-15">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 15 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Vận dụng</div>
+      <div class="qa-question">Câu 15. Dựa vào hình <code>AIRLINE</code>, thực thể yếu <code>FLIGHT_LEG</code> phải dùng khóa chính nào khi ánh xạ sang mô hình quan hệ?</div>
+      <figure class="er-figure"><img src="assets/images/erd_airline.png" alt="Sơ đồ ERD/EERD minh họa Câu 15"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>(AirportCode, LegNo)</code></li>
+        <li>B. <code>(AirlineCode, FlightNo, LegNo)</code></li>
+        <li>C. <code>(FlightNo, LegNo)</code></li>
+        <li>D. <code>(LegNo)</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 15)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Mối kết hợp **định danh** (hình thoi nét đôi) của <code>FLIGHT_LEG</code> là <code>HAS_LEG</code> nối tới <code>FLIGHT</code> (không phải <code>DEPARTS</code> nối tới <code>AIRPORT</code> — đó là hình thoi nét đơn!). Do đó khóa chính là <code>(FlightNo, LegNo)</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>DEPARTS</code> là mối kết hợp thường (nét đơn), không phải identifying relationship.</li>
+          <li><strong>B sai:</strong> <code>FLIGHT</code> là thực thể mạnh có khóa riêng <code>FlightNo</code>, không cần kéo thêm <code>AirlineCode</code> vào khóa chính.</li>
+          <li><strong>D sai:</strong> <code>LegNo</code> chỉ là partial key (gạch chân nét đứt).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-16">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 16 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 16. Quan sát **Sơ đồ A** (<code>STAFF (N)—(1) DIVISION (1)—(N) BRANCH</code>) và **Sơ đồ B** (<code>BRANCH (1)—(0..N) STAFF (0..1)—(0..N) PROPERTY</code>) trong hình. Tên hai bẫy kết nối lần lượt là:</div>
+      <figure class="er-figure"><img src="assets/images/erd_traps.png" alt="Sơ đồ ERD/EERD minh họa Câu 16"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Cả hai đều là Fan Trap.</li>
+        <li>B. Sơ đồ A: Fan Trap; Sơ đồ B: Chasm Trap.</li>
+        <li>C. Sơ đồ A: Chasm Trap; Sơ đồ B: Fan Trap.</li>
+        <li>D. Cả hai đều là Chasm Trap.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 16)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Sơ đồ A có 2 mối <code>1:N</code> tỏa ra từ cùng thực thể <code>DIVISION</code> gây mơ hồ đường đi (<code>SG37</code> ở <code>B003</code> hay <code>B007</code>?) -&gt; **Fan Trap**. Sơ đồ B chứa đoạn đường có tham gia tùy chọn (<code>min = 0</code>) làm đứt đường đi với nhà <code>PA14</code> -&gt; **Chasm Trap**.</p>
+          <ul>
+          <li><strong>A sai:</strong> Sơ đồ B bị đứt kết nối vì <code>min = 0</code>, không phải hai nhánh <code>1:N</code> tỏa ra.</li>
+          <li><strong>C sai:</strong> Bị tráo ngược tên hai loại bẫy.</li>
+          <li><strong>D sai:</strong> Sơ đồ A không bị đứt đường đi mà bị mơ hồ ánh xạ.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-17">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 17 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Vận dụng</div>
+      <div class="qa-question">Câu 17. Để **khắc phục triệt để** lần lượt Sơ đồ A và Sơ đồ B trong hình, giải pháp chuẩn là gì?</div>
+      <figure class="er-figure"><img src="assets/images/erd_traps.png" alt="Sơ đồ ERD/EERD minh họa Câu 17"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Sơ đồ A: thêm mối <code>DIVISION — BRANCH</code> thứ hai. Sơ đồ B: bỏ thực thể <code>PROPERTY</code>.</li>
+        <li>B. Cả hai đều sửa bằng cách thêm thuộc tính dẫn xuất <code>BranchCount</code>.</li>
+        <li>C. Sơ đồ A: tái cấu trúc thành <code>DIVISION (1)—(N) BRANCH (1)—(N) STAFF</code>. Sơ đồ B: thêm trực tiếp mối kết hợp <code>BRANCH (1)—(N) PROPERTY</code>.</li>
+        <li>D. Sơ đồ A: đổi <code>STAFF — DIVISION</code> thành <code>M:N</code>. Sơ đồ B: xóa thực thể <code>STAFF</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 17)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Fan Trap (Sơ đồ A) được sửa bằng cách sắp lại hướng liên kết đúng thực tế (<code>DIVISION -&gt; BRANCH -&gt; STAFF</code>); Chasm Trap (Sơ đồ B) được sửa bằng cách bổ sung trực tiếp mối kết hợp bị thiếu giữa <code>BRANCH</code> và <code>PROPERTY</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Hai đề xuất này không đúng ngữ nghĩa lẫn phương pháp xử lý connection traps.</li>
+          <li><strong>B sai:</strong> Thêm thuộc tính đếm không khôi phục được liên kết giữa các thể hiện cụ thể.</li>
+          <li><strong>D sai:</strong> Đổi sang <code>M:N</code> không giải quyết được việc xác định chi nhánh; xóa <code>STAFF</code> làm mất thông tin quản lý nhân viên.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-18">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 18 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Vận dụng</div>
+      <div class="qa-question">Câu 18. Quan sát mối kết hợp <code>EMPLOYS</code> trong sơ đồ <code>(min, max)</code> của hình <code>UNIVERSITY</code>. Nếu chuyển sang **ký pháp Chen truyền thống**, nhãn tỷ số lực lượng <code>1</code> và <code>N</code> sẽ đặt ở đâu?</div>
+      <figure class="er-figure"><img src="assets/images/erd_minmax_uml.png" alt="Sơ đồ ERD/EERD minh họa Câu 18"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Cả hai phía đều đặt nhãn <code>1</code> (quan hệ <code>1:1</code>).</li>
+        <li>B. Nhãn <code>1</code> đặt phía <code>DEPARTMENT</code>, nhãn <code>N</code> đặt phía <code>LECTURER</code> (đảo ngược vị trí so với <code>(min, max)</code>), và cả hai phía đều nét đôi.</li>
+        <li>C. Phía <code>DEPARTMENT</code> nét đơn và phía <code>LECTURER</code> nét đơn.</li>
+        <li>D. Nhãn <code>N</code> đặt phía <code>DEPARTMENT</code>, nhãn <code>1</code> đặt phía <code>LECTURER</code> (giống hệt vị trí <code>(min, max)</code>).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 18)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Trong hình, <code>(1, N)</code> nằm sát <code>DEPARTMENT</code> (một khoa có <code>1..N</code> giảng viên) và <code>(1, 1)</code> nằm sát <code>LECTURER</code> (một giảng viên thuộc đúng <code>1</code> khoa). Đổi sang Chen: đặt **<code>1</code> bên <code>DEPARTMENT</code>** và **<code>N</code> bên <code>LECTURER</code>**, cả hai đều <code>min = 1</code> nên nét đôi!</p>
+          <ul>
+          <li><strong>A sai:</strong> Một khoa có nhiều giảng viên (<code>max = N</code>), không phải <code>1:1</code>.</li>
+          <li><strong>C sai:</strong> Cả hai cặp đều có <code>min = 1</code> (total participation — nét đôi).</li>
+          <li><strong>D sai:</strong> Nhầm vị trí của <code>(min, max)</code> với vị trí của tỷ số Chen.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-19">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 19 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 19. Dựa vào <code>ADVISES</code> giữa <code>LECTURER</code> và <code>STUDENT</code> trong hình <code>(min, max)</code>, phát biểu nào sau đây **ĐÚNG**?</div>
+      <figure class="er-figure"><img src="assets/images/erd_minmax_uml.png" alt="Sơ đồ ERD/EERD minh họa Câu 19"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Mọi giảng viên bắt buộc phải cố vấn ít nhất 1 sinh viên.</li>
+        <li>B. Một sinh viên có thể có nhiều giảng viên cố vấn cùng lúc.</li>
+        <li>C. Mọi sinh viên đều bắt buộc có đúng 1 giảng viên cố vấn.</li>
+        <li>D. Một giảng viên có thể không cố vấn sinh viên nào hoặc cố vấn nhiều sinh viên <code>(0, N)</code>; một sinh viên có thể chưa có cố vấn hoặc có tối đa 1 cố vấn <code>(0, 1)</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 19)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Đọc trực tiếp cặp <code>(min, max)</code> sát cạnh từng thực thể: <code>(0, N)</code> cạnh <code>LECTURER</code> và <code>(0, 1)</code> cạnh <code>STUDENT</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>min = 0</code> cạnh <code>LECTURER</code>, nên giảng viên có thể cố vấn 0 sinh viên.</li>
+          <li><strong>B sai:</strong> <code>max = 1</code> cạnh <code>STUDENT</code>, nên tối đa chỉ 1 cố vấn.</li>
+          <li><strong>C sai:</strong> <code>min = 0</code> cạnh <code>STUDENT</code>, nên sinh viên có thể chưa có cố vấn.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-20">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 20 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Vận dụng</div>
+      <div class="qa-question">Câu 20. Xem <code>ENROLLS(Grade)</code> giữa <code>STUDENT</code> và <code>COURSE</code> trong hình <code>(min, max)</code>. Khi viết bằng ký pháp **UML Class Diagram** (ghi bội số <code>min..max</code> ở đầu đối diện), biểu diễn nào tương đương?</div>
+      <figure class="er-figure"><img src="assets/images/erd_minmax_uml.png" alt="Sơ đồ ERD/EERD minh họa Câu 20"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>STUDENT (0..*) — ENROLLS — (1..*) COURSE</code></li>
+        <li>B. <code>STUDENT (1..1) — ENROLLS — (0..*) COURSE</code></li>
+        <li>C. <code>STUDENT (1..*) — ENROLLS — (0..*) COURSE</code></li>
+        <li>D. <code>STUDENT (0..1) — ENROLLS — (1..*) COURSE</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 20)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Trong hình <code>(min, max)</code>: <code>STUDENT</code> tham gia <code>(0, M)</code> môn (tức đối diện cạnh <code>COURSE</code> trong UML ghi <code>0..*</code>); <code>COURSE</code> có <code>(1, N)</code> sinh viên (tức đối diện cạnh <code>STUDENT</code> trong UML ghi <code>1..*</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> Bị đặt ngược hai đầu so với quy ước ghi ở đầu đối diện của UML.</li>
+          <li><strong>B sai:</strong> Mối kết hợp là <code>M:N</code>, không phải <code>1:N</code>.</li>
+          <li><strong>D sai:</strong> Mỗi môn học có thể nhiều sinh viên (<code>1..*</code>) và sinh viên học nhiều môn (<code>0..*</code>), không phải <code>0..1</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-21">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 21 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ EER | Thông hiểu</div>
+      <div class="qa-question">Câu 21. Quan sát nhánh bên **trái** (<code>STAFF -&gt; (o) -&gt; DOCTOR, NURSE, ADMIN</code>) trong hình <code>HOSPITAL EER</code>. Ràng buộc nào đang được thể hiện?</div>
+      <figure class="er-figure"><img src="assets/images/eer_hospital_staff.png" alt="Sơ đồ ERD/EERD minh họa Câu 21"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Overlapping, Total (mọi nhân viên phải thuộc ít nhất 1 vai trò và có thể kiêm nhiệm nhiều vai trò cùng lúc).</li>
+        <li>B. Disjoint, Partial.</li>
+        <li>C. Overlapping, Partial.</li>
+        <li>D. Disjoint, Total (mỗi nhân viên thuộc đúng 1 vai trò).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 21)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Vòng tròn chữ <code>o</code> nghĩa là *Overlapping* (có thể thuộc nhiều lớp con), và **nét đôi** từ <code>STAFF</code> xuống <code>(o)</code> nghĩa là *Total* (bắt buộc thuộc ít nhất 1 lớp con).</p>
+          <ul>
+          <li><strong>B sai:</strong> Đó là chữ <code>d</code> + nét đơn (giống nhánh <code>PATIENT</code> bên phải).</li>
+          <li><strong>C sai:</strong> Đường nối từ <code>STAFF</code> xuống <code>(o)</code> là nét đôi, không phải nét đơn.</li>
+          <li><strong>D sai:</strong> Chữ trong vòng tròn là <code>o</code> (overlapping), không phải <code>d</code> (disjoint).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-22">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 22 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ EER | Thông hiểu</div>
+      <div class="qa-question">Câu 22. Quan sát nhánh bên **phải** (<code>PATIENT -&gt; PatientType -&gt; (d) -&gt; INPATIENT, OUTPATIENT</code>). Một bệnh nhân cụ thể có thể rơi vào trường hợp nào?</div>
+      <figure class="er-figure"><img src="assets/images/eer_hospital_staff.png" alt="Sơ đồ ERD/EERD minh họa Câu 22"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Bắt buộc phải thuộc đúng 1 trong hai lớp con.</li>
+        <li>B. Phải là lớp con của <code>STAFF</code>.</li>
+        <li>C. Vừa là <code>INPATIENT</code> vừa là <code>OUTPATIENT</code> cùng lúc.</li>
+        <li>D. Thuộc **tối đa 1** trong hai lớp con, và có thể **không thuộc** lớp con nào (nét đơn + <code>d</code>), được phân loại dựa trên thuộc tính <code>PatientType</code> (attribute-defined specialization).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 22)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Chữ <code>d</code> = *Disjoint* (tối đa 1 lớp con); nét đơn = *Partial* (có thể 0 lớp con); tên thuộc tính <code>PatientType</code> ghi cạnh đường nối biểu thị *attribute-defined specialization*.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đường nối từ <code>PATIENT</code> xuống <code>(d)</code> là nét đơn (partial), không phải nét đôi (total).</li>
+          <li><strong>B sai:</strong> Hai nhánh bên trái và bên phải là hai chuyên biệt hóa độc lập.</li>
+          <li><strong>C sai:</strong> Ràng buộc là <code>d</code> (disjoint), không phải <code>o</code> (overlapping).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-23">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 23 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ EER | Vận dụng</div>
+      <div class="qa-question">Câu 23. Khi ánh xạ nhánh <code>PATIENT</code> (bên phải hình, **Partial, Disjoint, attribute-defined**) sang mô hình quan hệ theo phương án **Single relation với 1 bảng chung (Option 8C/8D)**, điều gì hợp lý nhất?</div>
+      <figure class="er-figure"><img src="assets/images/eer_hospital_staff.png" alt="Sơ đồ ERD/EERD minh họa Câu 23"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Gộp mọi thuộc tính của <code>PATIENT</code>, <code>INPATIENT</code>, <code>OUTPATIENT</code> vào 1 bảng <code>PATIENT</code> có cột phân loại <code>PatientType</code> (nhận <code>NULL</code> hoặc giá trị khác nếu bệnh nhân không thuộc 2 lớp con).</li>
+        <li>B. Bắt buộc bỏ bảng <code>PATIENT</code> và chỉ giữ 2 bảng <code>INPATIENT</code> và <code>OUTPATIENT</code> (Option 8B).</li>
+        <li>C. Không thể ánh xạ chuyên biệt hóa có ràng buộc <code>d</code> sang mô hình quan hệ.</li>
+        <li>D. Bắt buộc thêm cột boolean riêng cho <code>DOCTOR</code> vào bảng <code>PATIENT</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 23)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Vì là *Disjoint* và có sẵn thuộc tính phân loại <code>PatientType</code>, Option 8C (1 bảng kèm cột <code>type</code> = <code>PatientType</code>) rất tự nhiên và tránh tạo thêm bảng thừa (nhưng chấp nhận giá trị NULL cho thuộc tính riêng của lớp con không áp dụng).</p>
+          <ul>
+          <li><strong>B sai:</strong> Option 8B (chỉ giữ lớp con) chỉ áp dụng cho **Total** specialization; ở đây <code>PATIENT</code> là **Partial** nên sẽ làm mất bệnh nhân không thuộc 2 lớp con!</li>
+          <li><strong>C sai:</strong> Mọi chuyên biệt hóa EER đều ánh xạ được qua các Option 8A–8D.</li>
+          <li><strong>D sai:</strong> <code>DOCTOR</code> thuộc nhánh <code>STAFF</code>, không liên quan tới <code>PATIENT</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-24">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 24 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ EER | Thông hiểu</div>
+      <div class="qa-question">Câu 24. Sơ đồ <code>UNIVERSITY</code> trong hình là một **Specialization Lattice** (dàn). Lý do chính là gì?</div>
+      <figure class="er-figure"><img src="assets/images/eer_university_lattice.png" alt="Sơ đồ ERD/EERD minh họa Câu 24"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Vì có khóa <code>SSN</code> ở lớp <code>PERSON</code>.</li>
+        <li>B. Vì <code>PERSON</code> có 3 lớp con <code>EMPLOYEE</code>, <code>STUDENT</code>, <code>ALUMNUS</code>.</li>
+        <li>C. Vì vòng tròn có chữ <code>o</code> thay vì chữ <code>d</code>.</li>
+        <li>D. Vì <code>STUDENT_ASSISTANT</code> là **Shared Subclass** có **2 lớp cha trực tiếp** (<code>EMPLOYEE</code> và <code>STUDENT</code> — multiple inheritance).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 24)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Cây (hierarchy) giới hạn mỗi lớp con chỉ có 1 lớp cha; dàn (lattice) xuất hiện ngay khi có ít nhất 1 lớp con (<code>STUDENT_ASSISTANT</code>) có &gt;= 2 lớp cha trực tiếp.</p>
+          <ul>
+          <li><strong>A sai:</strong> Khóa chính trên lớp cha có mặt ở cả hierarchy lẫn lattice.</li>
+          <li><strong>B sai:</strong> Một lớp cha có 3 lớp con vẫn chỉ là hierarchy bình thường.</li>
+          <li><strong>C sai:</strong> Ràng buộc <code>o</code>/<code>d</code> không phải tiêu chí phân biệt hierarchy vs lattice.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-25">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 25 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ EER | Vận dụng</div>
+      <div class="qa-question">Câu 25. Dựa vào hình <code>UNIVERSITY Lattice</code>, tập thuộc tính ĐẦY ĐỦ mà một đối tượng <code>STUDENT_ASSISTANT</code> sở hữu là:</div>
+      <figure class="er-figure"><img src="assets/images/eer_university_lattice.png" alt="Sơ đồ ERD/EERD minh họa Câu 25"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>(SSN, Name, PercentTime)</code> (không được kế thừa từ <code>EMPLOYEE</code> và <code>STUDENT</code>).</li>
+        <li>B. <code>(SSN, Name, Salary, Major, PercentTime)</code> — kế thừa <code>SSN, Name</code> từ tổ tiên chung <code>PERSON</code> **đúng 1 lần**, kèm <code>Salary</code>, <code>Major</code> và thuộc tính riêng <code>PercentTime</code>.</li>
+        <li>C. Chỉ có <code>PercentTime</code>.</li>
+        <li>D. <code>(SSN, Name, SSN, Name, Salary, Major, PercentTime)</code> (kế thừa lặp lại 2 lần từ <code>PERSON</code>).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 25)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Trong specialization lattice có tổ tiên chung <code>PERSON</code>, các thuộc tính chung (<code>SSN</code>, <code>Name</code>) chỉ được kế thừa **một lần duy nhất**; đồng thời <code>STUDENT_ASSISTANT</code> kế thừa cả <code>Salary</code> (từ <code>EMPLOYEE</code>) và <code>Major</code> (từ <code>STUDENT</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> Shared subclass kế thừa thuộc tính và mối kết hợp từ TẤT CẢ các lớp cha trực tiếp.</li>
+          <li><strong>C sai:</strong> Bỏ qua hoàn toàn tính kế thừa (type inheritance).</li>
+          <li><strong>D sai:</strong> Quy tắc multiple inheritance trong EER không nhân đôi thuộc tính của tổ tiên chung.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-26">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 26 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ EER | Vận dụng</div>
+      <div class="qa-question">Câu 26. Biểu thức tập hợp nào mô tả **ĐÚNG** mối quan hệ của <code>STUDENT_ASSISTANT</code> đối với <code>EMPLOYEE</code> và <code>STUDENT</code> trong hình?</div>
+      <figure class="er-figure"><img src="assets/images/eer_university_lattice.png" alt="Sơ đồ ERD/EERD minh họa Câu 26"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>STUDENT_ASSISTANT ⊆ EMPLOYEE ∪ STUDENT</code></li>
+        <li>B. <code>EMPLOYEE ∩ STUDENT = ∅</code></li>
+        <li>C. <code>STUDENT_ASSISTANT ⊆ EMPLOYEE ∩ STUDENT</code></li>
+        <li>D. <code>STUDENT_ASSISTANT = EMPLOYEE ∪ STUDENT</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 26)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Shared subclass đại diện cho các cá thể đồng thời là **cả** <code>EMPLOYEE</code> **và** <code>STUDENT</code> (phép **giao** <code>∩</code>). Cũng nhờ vậy mà vòng tròn chuyên biệt hóa trên <code>PERSON</code> bắt buộc phải là <code>o</code> (overlapping), không thể là <code>d</code>!</p>
+          <ul>
+          <li><strong>A sai:</strong> Phép hợp <code>∪</code> là định nghĩa của Category / Union Type (vòng tròn <code>U</code>), không phải Shared Subclass.</li>
+          <li><strong>B sai:</strong> Nếu <code>EMPLOYEE ∩ STUDENT = ∅</code> thì <code>STUDENT_ASSISTANT</code> luôn rỗng, trái với vòng tròn <code>o</code> trong hình.</li>
+          <li><strong>D sai:</strong> Không phải mọi nhân viên hay sinh viên đều là trợ giảng sinh viên.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-27">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 27 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ EER | Thông hiểu</div>
+      <div class="qa-question">Câu 27. Quan sát hai vòng tròn chữ **<code>U</code>** trong hình <code>VEHICLE REGISTRATION</code>. Khác biệt giữa <code>OWNER</code> (bên trái, nét đơn) và <code>REGISTERED_VEHICLE</code> (bên phải, nét đôi) là:</div>
+      <figure class="er-figure"><img src="assets/images/eer_vehicle_category.png" alt="Sơ đồ ERD/EERD minh họa Câu 27"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>OWNER</code> là Total Category; <code>REGISTERED_VEHICLE</code> là Partial Category.</li>
+        <li>B. <code>OWNER</code> là **Partial Category** (không phải mọi <code>PERSON</code>, <code>BANK</code>, <code>COMPANY</code> đều sở hữu xe); <code>REGISTERED_VEHICLE</code> là **Total Category** (mọi <code>CAR</code> và <code>TRUCK</code> đều nằm trong <code>REGISTERED_VEHICLE</code>).</li>
+        <li>C. <code>CAR</code> và <code>TRUCK</code> phải có cùng một khóa chính <code>SSN</code>.</li>
+        <li>D. Một <code>OWNER</code> bắt buộc phải đồng thời là <code>PERSON</code>, <code>BANK</code> và <code>COMPANY</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 27)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Theo ký pháp EER: nét đơn tới category = *Partial* (<code>T ⊆ C1 ∪ C2 ∪ ...</code>), nét đôi tới category = *Total* (<code>T = C1 ∪ C2 ∪ ...</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> Bị đọc ngược nét đơn và nét đôi của hai phía.</li>
+          <li><strong>C sai:</strong> Chính vì các lớp cha có khóa khác nhau (<code>CarID</code>, <code>TruckID</code>, <code>SSN</code>, <code>BName</code>, <code>CName</code>) nên mới dùng Category và cần khóa đại diện (surrogate key) khi ánh xạ.</li>
+          <li><strong>D sai:</strong> Category (Union Type) là phép **hợp** (<code>∪</code>) — chỉ cần thuộc ít nhất 1 lớp cha.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-28">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 28 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ EER | Vận dụng</div>
+      <div class="qa-question">Câu 28. Khi ánh xạ Category **<code>OWNER</code>** (hợp của <code>PERSON(SSN)</code>, <code>BANK(BName)</code>, <code>COMPANY(CName)</code>) sang mô hình quan hệ (Bước 9 ánh xạ EER), giải pháp khóa chính nào ĐÚNG?</div>
+      <figure class="er-figure"><img src="assets/images/eer_vehicle_category.png" alt="Sơ đồ ERD/EERD minh họa Câu 28"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Không thể ánh xạ Category sang mô hình quan hệ vì 3 lớp cha khác kiểu khóa.</li>
+        <li>B. Tạo một **surrogate key** (khóa đại diện, vd: <code>Owner_id</code>) làm PK cho <code>OWNER</code>, đồng thời gắn <code>Owner_id</code> làm FK (cho phép <code>NULL</code>) vào cả 3 bảng cha <code>PERSON</code>, <code>BANK</code>, <code>COMPANY</code>.</li>
+        <li>C. Đặt <code>(SSN, BName, CName)</code> làm khóa chính của <code>OWNER</code>.</li>
+        <li>D. Dùng trực tiếp <code>SSN</code> làm khóa chính duy nhất của bảng <code>OWNER</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 28)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Vì 3 lớp cha <code>PERSON</code>, <code>BANK</code>, <code>COMPANY</code> có các khóa khác kiểu/tên nhau (<code>SSN</code>, <code>BName</code>, <code>CName</code>), quy tắc ánh xạ Bước 9 bắt buộc sinh một **surrogate key** (<code>Owner_id</code>) cho bảng <code>OWNER</code> và đặt nó làm khóa ngoại (nullable) ở từng bảng lớp cha.</p>
+          <ul>
+          <li><strong>A sai:</strong> Bước 9 trong giáo trình giải quyết trọn vẹn bằng surrogate key.</li>
+          <li><strong>C sai:</strong> Tương tự, mỗi dòng <code>OWNER</code> sẽ bị <code>NULL</code> ở 2 trong 3 cột khóa.</li>
+          <li><strong>D sai:</strong> Một <code>BANK</code> hoặc <code>COMPANY</code> không có <code>SSN</code> nên vi phạm Entity Integrity (<code>PK NOT NULL</code>).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-29">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 29 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ EER | Thông hiểu</div>
+      <div class="qa-question">Câu 29. Quan sát sơ đồ <code>BANKING EER</code>. Nhờ tính kế thừa (type inheritance), phát biểu nào ĐÚNG về <code>SAVINGS_ACC</code> và <code>CHECKING_ACC</code>?</div>
+      <figure class="er-figure"><img src="assets/images/eer_banking_accounts.png" alt="Sơ đồ ERD/EERD minh họa Câu 29"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Cả <code>SAVINGS_ACC</code> và <code>CHECKING_ACC</code> đều **kế thừa** khóa <code>AccNo</code>, thuộc tính <code>Balance</code> và mối kết hợp <code>HOLDS</code> (<code>M:N</code>) từ lớp cha <code>ACCOUNT</code>; mỗi <code>ACCOUNT</code> phải thuộc **đúng 1** trong 2 loại (Total + Disjoint).</li>
+        <li>B. Một tài khoản <code>ACCOUNT</code> có thể vừa là <code>SAVINGS_ACC</code> vừa là <code>CHECKING_ACC</code>.</li>
+        <li>C. Một <code>ACCOUNT</code> có thể tồn tại mà không thuộc cả <code>SAVINGS_ACC</code> lẫn <code>CHECKING_ACC</code>.</li>
+        <li>D. Chỉ <code>SAVINGS_ACC</code> tham gia mối kết hợp <code>HOLDS</code> với <code>CUSTOMER</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 29)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Nét đôi từ <code>ACCOUNT</code> xuống <code>(d)</code> thể hiện Total + Disjoint (đúng 1 lớp con). Cả 2 lớp con đều kế thừa mọi thuộc tính và mọi mối kết hợp của lớp cha <code>ACCOUNT</code>.</p>
+          <ul>
+          <li><strong>B sai:</strong> Vòng tròn ghi <code>d</code> (disjoint), không phải <code>o</code> (overlapping).</li>
+          <li><strong>C sai:</strong> Đường nối là nét đôi (total), nên mọi tài khoản bắt buộc thuộc một lớp con.</li>
+          <li><strong>D sai:</strong> Cả hai lớp con đều kế thừa mối kết hợp <code>HOLDS</code> từ <code>ACCOUNT</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-30">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 30 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ EER | Vận dụng</div>
+      <div class="qa-question">Câu 30. Nếu ánh xạ chuyên biệt hóa <code>ACCOUNT -&gt; (d, Total) -&gt; {SAVINGS_ACC, CHECKING_ACC}</code> theo **Option 8B** (chỉ tạo bảng cho các lớp con, bỏ bảng <code>ACCOUNT</code>), hạn chế lớn nào sẽ xuất hiện khi xử lý mối kết hợp <code>HOLDS</code> (<code>M:N</code>) với <code>CUSTOMER</code>?</div>
+      <figure class="er-figure"><img src="assets/images/eer_banking_accounts.png" alt="Sơ đồ ERD/EERD minh họa Câu 30"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Bị mất thuộc tính <code>OverdraftLimit</code> của <code>CHECKING_ACC</code>.</li>
+        <li>B. Không gặp hạn chế gì; chỉ cần 1 khóa ngoại duy nhất từ <code>HOLDS</code> trỏ vào cả 2 bảng <code>SAVINGS_ACC</code> và <code>CHECKING_ACC</code>.</li>
+        <li>C. Khó duy trì 1 bảng <code>HOLDS</code> duy nhất vì một khóa ngoại không thể cùng lúc trỏ đến 2 bảng cha khác nhau (<code>SAVINGS_ACC</code> và <code>CHECKING_ACC</code>), và cũng khó kiểm tra tính duy nhất <code>AccNo</code> xuyên suốt 2 bảng.</li>
+        <li>D. Bị mất thuộc tính <code>InterestRate</code> của <code>SAVINGS_ACC</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 30)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Trong SQL chuẩn/T-SQL, một FK chỉ tham chiếu tới **một** bảng cha duy nhất. Nếu bỏ bảng <code>ACCOUNT</code> (Option 8B), ta phải tách <code>HOLDS</code> thành 2 bảng liên kết riêng hoặc giữ lại bảng cha <code>ACCOUNT</code> (Option 8A — lựa chọn sạch nhất khi lớp cha có mối kết hợp!).</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>OverdraftLimit</code> vẫn nằm nguyên trong bảng <code>CHECKING_ACC</code>.</li>
+          <li><strong>B sai:</strong> SQL không hỗ trợ một cột FK trỏ đa hình (polymorphic FK) tới 2 bảng khác nhau.</li>
+          <li><strong>D sai:</strong> <code>InterestRate</code> vẫn nằm nguyên trong bảng <code>SAVINGS_ACC</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <h2>Phần II. Bảng tra cứu nhanh đáp án — Mã đề er_visual</h2>
+    <div class="table-scroll">
+      <table class="compact">
+        <thead><tr><th>Câu</th><th>Đáp án</th><th>Chương</th><th>Mã L.O.</th></tr></thead>
+        <tbody>
+                    <tr><td><a href="#cau-1">Câu 1</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-2">Câu 2</a></td><td><strong>C</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-3">Câu 3</a></td><td><strong>D</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-4">Câu 4</a></td><td><strong>D</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-5">Câu 5</a></td><td><strong>A</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-6">Câu 6</a></td><td><strong>A</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-7">Câu 7</a></td><td><strong>C</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-8">Câu 8</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-9">Câu 9</a></td><td><strong>A</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-10">Câu 10</a></td><td><strong>A</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-11">Câu 11</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-12">Câu 12</a></td><td><strong>D</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-13">Câu 13</a></td><td><strong>A</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-14">Câu 14</a></td><td><strong>D</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-15">Câu 15</a></td><td><strong>C</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-16">Câu 16</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-17">Câu 17</a></td><td><strong>C</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-18">Câu 18</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-19">Câu 19</a></td><td><strong>D</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-20">Câu 20</a></td><td><strong>C</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-21">Câu 21</a></td><td><strong>A</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-22">Câu 22</a></td><td><strong>D</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-23">Câu 23</a></td><td><strong>A</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-24">Câu 24</a></td><td><strong>D</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-25">Câu 25</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-26">Câu 26</a></td><td><strong>C</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-27">Câu 27</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-28">Câu 28</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-29">Câu 29</a></td><td><strong>A</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-30">Câu 30</a></td><td><strong>C</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Phần III. Bảng kiểm chứng tuân thủ Ma trận đề thi (CauTrucDeThi.pdf)</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>STT</th><th>Chương</th><th>Chủ đề / Chuẩn đầu ra (L.O.)</th><th>Yêu cầu</th><th>Thực tế</th><th>Điểm</th><th>Trạng thái</th></tr></thead>
+        <tbody>
+                    <tr><td>1</td><td>Chương 1</td><td>L.O.1.1 Database System Concepts (Chapter 1)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>2</td><td>Chương 1</td><td>L.O.1.3 Database System Architecture and Approaches (Chapter 1)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>3</td><td>Chương 2</td><td>L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>4</td><td>Chương 2</td><td>L.O.2.1 Entity-Relationship Diagram (Chapter 2)</td><td>Tự do</td><td>20</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>5</td><td>Chương 2</td><td>L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)</td><td>Tự do</td><td>10</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>6</td><td>Chương 3</td><td>L.O.1.2 Relational Data Model Overview (Chapter 3)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>7</td><td>Chương 3</td><td>L.O.2.2 Relational Mapping (Chapter 3)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>8</td><td>Chương 3</td><td>L.O.1.2 Relational Algebra (Chapter 3)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>9</td><td>Chương 4</td><td>L.O.3.1 SQL (Chapter 4)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>10</td><td>Chương 4</td><td>L.O.3.1 Advanced SQL (Chapter 4)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>11</td><td>Chương 5</td><td>L.O.2.3 Functional Dependencies and Keys (Chapter 5)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>12</td><td>Chương 5</td><td>L.O.2.3 Normalization (Chapter 5)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>13</td><td>Chương 6</td><td>L.O.1.2 Data Storage and Indexing Structures (Chapter 6)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>14</td><td>Chương 7</td><td>L.O.3.3 Database Security (Chapter 7)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr>
+            <td><strong>Tổng</strong></td><td><strong>7 chương</strong></td><td><strong>14 mục L.O.</strong></td>
+            <td><strong>Tự do</strong></td>
+            <td><strong>30</strong></td>
+            <td><strong>Ôn tập</strong></td>
+            <td><strong>Đạt 100%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="doc-pager">
+      <a class="doc-btn" href="index.html">&larr; Về Mục lục chính</a>
+      <a class="doc-btn" href="tong_hop_cheat_sheet.html">Xem Cheat Sheet &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="doc-footer">CSDL HK261 — Mã đề ER_VISUAL — Đọc hiểu sơ đồ ERD &amp; EERD qua hình ảnh (30 câu) | Tài liệu đen trắng nền tối (DOCX HTML)</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>

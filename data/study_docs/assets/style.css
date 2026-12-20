@@ -521,6 +521,23 @@ details.qa-answer summary:hover {
   outline-offset: 2px;
 }
 
+.er-figure {
+  margin: 12px 0 16px;
+  padding: 8px;
+  background: #FAFAFA;
+  border: 1px solid var(--border-strong);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.er-figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
 /* ---------- Print support ---------- */
 @media print {
   body {

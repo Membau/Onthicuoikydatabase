@@ -20,6 +20,7 @@ if not hasattr(study_docs, "load_standalone_html_file"):
 
 BASE_DIR = Path(__file__).resolve().parent
 QUESTIONS_PATH = BASE_DIR / "data" / "questions.json"
+IMAGES_DIR = BASE_DIR / "data" / "images"
 PAGE_SIZE = 10
 
 st.set_page_config(
@@ -180,6 +181,20 @@ def _start_preset_exam(
 def _format_duration(seconds: int) -> str:
     mins, secs = divmod(max(0, int(seconds)), 60)
     return f"{mins:02d}:{secs:02d}"
+
+
+def _render_question_image(q: dict[str, Any]) -> None:
+    img_name = q.get("image")
+    if not img_name:
+        return
+    img_path = (IMAGES_DIR / str(img_name)).resolve()
+    if img_path.parent != IMAGES_DIR.resolve() or not img_path.is_file():
+        return
+    st.image(
+        str(img_path),
+        width="stretch",
+        alt=f"Sơ đồ ERD/EERD minh họa câu hỏi #{q['id']}",
+    )
 
 
 def _source_badge_text(q: dict[str, Any]) -> str:
@@ -439,6 +454,7 @@ def _render_exam_runner(
             st.rerun()
 
         st.subheader(cur_q["question"])
+        _render_question_image(cur_q)
 
         opt_keys = ["a", "b", "c", "d"]
         prev_choice = exam_answers.get(cur_qid)
@@ -529,6 +545,7 @@ def _render_exam_runner(
                 with st.container(border=True):
                     st.markdown(f"**Câu {idx} (#{q_item['id']})** — *{q_item['lo_title']}*")
                     st.write(q_item["question"])
+                    _render_question_image(q_item)
                     _render_result_and_explanation(q_item, chosen)
 
 
@@ -598,11 +615,12 @@ def render_preset_exams_mode(
     progress: dict[str, Any],
     blueprint: dict[str, Any],
 ) -> None:
-    st.header("Bộ đề mẫu HK261 (7 mã đề + Đề ôn tập + SQL Hóc Búa)")
+    st.header("Bộ đề mẫu HK261 (7 mã đề + Ôn tập + SQL Hóc Búa + ERD/EERD Hình)")
     st.caption(
         "7 mã đề chuẩn ma trận 14 mục L.O. (**101–107**, 50 câu / 90 phút), "
-        "**1 đề ôn tập tổng hợp** (79 câu không giới hạn thời gian) và "
-        "**Mã đề SQL_HARD** (40 câu SQL & T-SQL hóc búa nhất / 60 phút). Có giải thích chi tiết từng đáp án sai."
+        "**1 đề ôn tập tổng hợp** (79 câu), **Mã đề SQL_HARD** (40 câu SQL & T-SQL hóc búa nhất / 60 phút) "
+        "và **Mã đề ER_VISUAL** (30 câu đọc hiểu sơ đồ ERD & EERD trực tiếp trên hình ảnh / 45 phút). "
+        "Có giải thích chi tiết từng đáp án sai."
     )
 
     qmap = progress.get("questions", {})
@@ -688,7 +706,7 @@ def render_preset_exams_mode(
         time_limit_minutes=time_limit,
         history_mode_label=f"Bộ đề mẫu HK261 — {cur_meta['label']}",
         result_title=f"Kết quả: {cur_meta['label']}",
-        show_blueprint_expander=(selected_code not in ("on_tap", "sql_hard")),
+        show_blueprint_expander=(selected_code not in ("on_tap", "sql_hard", "er_visual")),
     )
 
 
@@ -820,6 +838,7 @@ def render_review_mode(
                 st.rerun()
 
             st.markdown(f"**{q['question']}**")
+            _render_question_image(q)
 
             opt_keys = ["a", "b", "c", "d"]
             chosen = st.radio(
@@ -976,6 +995,7 @@ def render_progress_mode(
                 f"Câu #{q['id']} ({q.get('lo_title', q['topic'])}) — Sai {entry.get('wrong', 0)}/{entry.get('attempts', 0)} lần"
             ):
                 st.write(q["question"])
+                _render_question_image(q)
                 st.success(
                     f"**[{ans.upper()}] {q['options'][ans]}**",
                     title="Đáp án đúng",

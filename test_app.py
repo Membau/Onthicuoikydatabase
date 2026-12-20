@@ -119,7 +119,7 @@ def test_preset_exams() -> None:
     q_by_id = {q["id"]: q for q in questions}
     expected_counts = {sec["lo_code"]: sec["count"] for sec in blueprint["sections"]}
 
-    assert len(exam_generator.PRESET_EXAMS) == 9
+    assert len(exam_generator.PRESET_EXAMS) == 10
     banned = "poly" + "fill.io"
     for meta in exam_generator.PRESET_EXAMS:
         code = meta["code"]
@@ -131,6 +131,10 @@ def test_preset_exams() -> None:
             assert set(lo_counts.keys()) == set(expected_counts.keys()), f"on_tap missing L.O.s: {lo_counts}"
         elif code == "sql_hard":
             assert set(lo_counts.keys()) == {"lo_3_1_sql", "lo_3_1_adv_sql"}, f"sql_hard L.O. mismatch: {lo_counts}"
+        elif code == "er_visual":
+            assert set(lo_counts.keys()) == {"lo_2_1_erd", "lo_2_1_eerd"}, f"er_visual L.O. mismatch: {lo_counts}"
+            for qid in ids:
+                assert q_by_id[qid].get("image"), f"er_visual Q{qid} missing image"
         else:
             assert dict(lo_counts) == expected_counts, f"{code} LO mismatch: {lo_counts}"
 
@@ -145,6 +149,9 @@ def test_preset_exams() -> None:
         assert 'class="doc-nav"' not in html_out
         assert 'class="doc-pager"' not in html_out
         assert banned not in html_out.lower(), f"Banned lib in {meta['html_filename']}"
+        if code == "er_visual":
+            assert "data:image/png;base64," in html_out, "er_visual standalone HTML must inline base64 PNGs"
+            assert 'src="assets/images/' not in html_out, "er_visual HTML left relative image src"
 
     print("test_preset_exams PASSED")
 
@@ -225,6 +232,11 @@ def test_streamlit_app() -> None:
             assert not at.exception, f"Preset switch to sql_hard exception: {at.exception}"
             assert at.session_state["preset_loaded_code"] == "sql_hard"
             assert len(at.session_state["preset_exam_ids"]) == 40
+
+            at.selectbox(key="preset_exam_code").set_value("er_visual").run()
+            assert not at.exception, f"Preset switch to er_visual exception: {at.exception}"
+            assert at.session_state["preset_loaded_code"] == "er_visual"
+            assert len(at.session_state["preset_exam_ids"]) == 30
 
             at.button(key="btn_submit_preset").click().run()
             assert not at.exception, f"Preset submit exception: {at.exception}"

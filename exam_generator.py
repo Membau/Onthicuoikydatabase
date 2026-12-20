@@ -90,6 +90,14 @@ PRESET_EXAMS: list[dict[str, Any]] = [
         "time_limit_minutes": 60,
         "html_filename": "de_sql_hard.html",
     },
+    {
+        "code": "er_visual",
+        "label": "Mã đề ER_VISUAL — Đọc hiểu sơ đồ ERD & EERD (Hình ảnh)",
+        "domain": "MULTI_DOMAIN_VISUAL",
+        "count": 30,
+        "time_limit_minutes": 45,
+        "html_filename": "de_er_visual.html",
+    },
 ]
 
 PRESET_EXAM_BY_CODE: dict[str, dict[str, Any]] = {e["code"]: e for e in PRESET_EXAMS}

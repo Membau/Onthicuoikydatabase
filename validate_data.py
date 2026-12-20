@@ -65,11 +65,21 @@ def validate() -> None:
         )
 
     assert pdf_q_count >= 250, f"Expected >= 250 cleaned PDF questions, got {pdf_q_count}"
-    assert hk261_q_count == 469, f"Expected 469 integrated HK261 questions, got {hk261_q_count}"
+    assert hk261_q_count == 499, f"Expected 499 integrated HK261 questions, got {hk261_q_count}"
+
+    images_dir = Path(__file__).resolve().parent / "data" / "images"
+    img_q_count = 0
+    for q in data:
+        img_name = q.get("image")
+        if img_name:
+            img_path = images_dir / str(img_name)
+            assert img_path.is_file(), f"Q{q['id']} missing image file: {img_path}"
+            img_q_count += 1
+    assert img_q_count >= 30, f"Expected >= 30 questions with diagrams, got {img_q_count}"
 
     print(
         f"Validation PASSED: {len(data)} questions total "
-        f"(pdf={pdf_q_count}, supplemental={supp_q_count}, hk261_exams={hk261_q_count})"
+        f"(pdf={pdf_q_count}, supplemental={supp_q_count}, hk261_exams={hk261_q_count}, with_images={img_q_count})"
     )
     print("Blueprint 14-section pool check:")
     for s in sections:

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import html
 import re
 from pathlib import Path
@@ -7,6 +8,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 STUDY_DOCS_DIR = BASE_DIR / "data" / "study_docs"
 ASSETS_DIR = STUDY_DOCS_DIR / "assets"
+IMAGES_DIR = BASE_DIR / "data" / "images"
 
 STUDY_DOCS: list[dict[str, str]] = [
     {
@@ -149,6 +151,22 @@ def get_doc_meta(doc_id: str) -> dict[str, str]:
     return STUDY_DOC_BY_ID[doc_id]
 
 
+_IMG_SRC_RE = re.compile(r'src="assets/images/([^"]+)"', re.IGNORECASE)
+
+
+def _inline_images_base64(markup: str) -> str:
+    def _replace(match: re.Match[str]) -> str:
+        name = match.group(1)
+        img_path = (IMAGES_DIR / name).resolve()
+        if img_path.parent != IMAGES_DIR.resolve() or not img_path.is_file():
+            return match.group(0)
+        b64 = base64.b64encode(img_path.read_bytes()).decode("ascii")
+        mime = "image/png" if img_path.suffix.lower() == ".png" else "image/jpeg"
+        return f'src="data:{mime};base64,{b64}"'
+
+    return _IMG_SRC_RE.sub(_replace, markup)
+
+
 def _inline_html_file(filename: str, embedded: bool = True) -> str:
     raw_html = (STUDY_DOCS_DIR / filename).read_text(encoding="utf-8")
     css_text = (ASSETS_DIR / "style.css").read_text(encoding="utf-8")
@@ -167,9 +185,10 @@ def _inline_html_file(filename: str, embedded: bool = True) -> str:
     out = _NAV_RE.sub(lambda _: "", raw_html)
     out = _PAGER_RE.sub(lambda _: "", out)
 
-    # Inline CSS and JS using lambda to avoid regex backslash escapes.
+    # Inline CSS, JS, and diagram PNGs as base64 data URIs using lambda to avoid regex escapes.
     out = _CSS_LINK_RE.sub(lambda _: style_tag, out)
     out = _JS_SCRIPT_RE.sub(lambda _: script_tag, out)
+    out = _inline_images_base64(out)
     return out
 
 
