@@ -119,7 +119,7 @@ def test_preset_exams() -> None:
     q_by_id = {q["id"]: q for q in questions}
     expected_counts = {sec["lo_code"]: sec["count"] for sec in blueprint["sections"]}
 
-    assert len(exam_generator.PRESET_EXAMS) == 8
+    assert len(exam_generator.PRESET_EXAMS) == 9
     banned = "poly" + "fill.io"
     for meta in exam_generator.PRESET_EXAMS:
         code = meta["code"]
@@ -129,6 +129,8 @@ def test_preset_exams() -> None:
         lo_counts = Counter(q_by_id[qid]["lo_code"] for qid in ids)
         if code == "on_tap":
             assert set(lo_counts.keys()) == set(expected_counts.keys()), f"on_tap missing L.O.s: {lo_counts}"
+        elif code == "sql_hard":
+            assert set(lo_counts.keys()) == {"lo_3_1_sql", "lo_3_1_adv_sql"}, f"sql_hard L.O. mismatch: {lo_counts}"
         else:
             assert dict(lo_counts) == expected_counts, f"{code} LO mismatch: {lo_counts}"
 
@@ -218,6 +220,11 @@ def test_streamlit_app() -> None:
             assert not at.exception, f"Preset switch to on_tap exception: {at.exception}"
             assert at.session_state["preset_loaded_code"] == "on_tap"
             assert len(at.session_state["preset_exam_ids"]) == 79
+
+            at.selectbox(key="preset_exam_code").set_value("sql_hard").run()
+            assert not at.exception, f"Preset switch to sql_hard exception: {at.exception}"
+            assert at.session_state["preset_loaded_code"] == "sql_hard"
+            assert len(at.session_state["preset_exam_ids"]) == 40
 
             at.button(key="btn_submit_preset").click().run()
             assert not at.exception, f"Preset submit exception: {at.exception}"

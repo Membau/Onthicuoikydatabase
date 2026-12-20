@@ -82,6 +82,14 @@ PRESET_EXAMS: list[dict[str, Any]] = [
         "time_limit_minutes": 0,
         "html_filename": "de_on_tap.html",
     },
+    {
+        "code": "sql_hard",
+        "label": "Mã đề SQL_HARD — Chuyên đề SQL & T-SQL Hóc Búa",
+        "domain": "LOGISTICS_ERP",
+        "count": 40,
+        "time_limit_minutes": 60,
+        "html_filename": "de_sql_hard.html",
+    },
 ]
 
 PRESET_EXAM_BY_CODE: dict[str, dict[str, Any]] = {e["code"]: e for e in PRESET_EXAMS}

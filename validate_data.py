@@ -65,7 +65,7 @@ def validate() -> None:
         )
 
     assert pdf_q_count >= 250, f"Expected >= 250 cleaned PDF questions, got {pdf_q_count}"
-    assert hk261_q_count == 429, f"Expected 429 integrated HK261 questions, got {hk261_q_count}"
+    assert hk261_q_count == 469, f"Expected 469 integrated HK261 questions, got {hk261_q_count}"
 
     print(
         f"Validation PASSED: {len(data)} questions total "

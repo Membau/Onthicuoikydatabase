@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mã đề SQL_HARD — Chuyên đề SQL &amp; T-SQL Hóc Búa (40 câu) — CSDL HK261</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page-id="de_sql_hard">
+  <nav class="doc-nav" aria-label="Điều hướng bộ đề">
+    <div class="doc-nav-group"><a href="index.html">Mục lục chính</a></div>
+    <div class="doc-nav-group">
+      <a href="de_101.html">Đề 101</a>
+      <a href="de_102.html">Đề 102</a>
+      <a href="de_103.html">Đề 103</a>
+      <a href="de_104.html">Đề 104</a>
+      <a href="de_105.html">Đề 105</a>
+      <a href="de_106.html">Đề 106</a>
+      <a href="de_107.html">Đề 107</a>
+      <a href="de_on_tap.html">Đề ôn tập</a>
+      <a href="de_sql_hard.html">SQL Hóc Búa</a>
+    </div>
+  </nav>
+
+  <main class="doc-sheet">
+    <header class="doc-header">
+      <div class="doc-kicker">Đề thi mẫu HK261 — Hệ Cơ Sở Dữ Liệu | Mã đề sql_hard</div>
+      <h1>Mã đề SQL_HARD — Chuyên đề SQL &amp; T-SQL Hóc Búa (40 câu)</h1>
+      <p class="doc-meta">Số câu: 40 câu | Thời gian: Không giới hạn thời gian | Ngữ cảnh lược đồ: LOGISTICS_ERP (Quản lý Kho vận &amp; Giao hàng)</p>
+    </header>
+
+    <div class="note-box">
+      <div class="note-box-title">Hướng dẫn làm bài</div>
+      <p>Đề chuyên sâu gồm 30 câu SQL chuẩn/T-SQL (3VL, NULL, Fan-out, Relational Division, Scoping, DDL/DML, Set Ops) và 10 câu Advanced T-SQL (Trigger, UDF, TRY...CATCH, Cursor, Recursive CTE, Window Frame, sp_executesql). Chọn 1 đáp án ĐÚNG NHẤT. Các câu SQL tuân theo cú pháp <strong>Microsoft SQL Server (T-SQL)</strong>. Bấm vào mục <em>"Xem đáp án &amp; giải thích"</em> ngay dưới mỗi câu để kiểm tra đáp án đúng và lý do các đáp án còn lại sai.</p>
+    </div>
+
+    <h2>Lược đồ CSDL tham chiếu cho các câu SQL trong đề</h2><p>Hệ quản trị: <strong>Microsoft SQL Server (T-SQL)</strong>. Các câu SQL của mã đề này sử dụng lược đồ sau (trừ khi câu hỏi nêu lược đồ và dữ liệu riêng):</p><div class="code-block"><div class="code-header"><span>T-SQL — Schema LOGISTICS_ERP (Quản lý Kho vận &amp; Giao hàng)</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>CREATE TABLE WAREHOUSE (
+    WH_ID     CHAR(4) PRIMARY KEY,
+    WH_Name   VARCHAR(40) NOT NULL,
+    Region    VARCHAR(20) NOT NULL,
+    ManagerID INT NULL
+);
+CREATE TABLE PRODUCT (
+    Prod_ID   CHAR(5) PRIMARY KEY,
+    Prod_Name VARCHAR(50) NOT NULL,
+    Category  VARCHAR(25) NOT NULL,
+    UnitPrice DECIMAL(10,2) NULL CHECK (UnitPrice &gt; 0)
+);
+CREATE TABLE STOCK (
+    WH_ID     CHAR(4) REFERENCES WAREHOUSE(WH_ID),
+    Prod_ID   CHAR(5) REFERENCES PRODUCT(Prod_ID),
+    Qty       INT NOT NULL CHECK (Qty &gt;= 0),
+    PRIMARY KEY (WH_ID, Prod_ID)
+);
+CREATE TABLE SHIPMENT (
+    Ship_ID   INT IDENTITY(1,1) PRIMARY KEY,
+    WH_ID     CHAR(4) NOT NULL REFERENCES WAREHOUSE(WH_ID),
+    ShipDate  DATETIME NOT NULL,
+    Carrier   VARCHAR(30) NULL,
+    Status    VARCHAR(15) NOT NULL DEFAULT 'PENDING'
+);
+CREATE TABLE SHIP_ITEM (
+    Ship_ID   INT REFERENCES SHIPMENT(Ship_ID) ON DELETE CASCADE,
+    Prod_ID   CHAR(5) REFERENCES PRODUCT(Prod_ID),
+    Qty       INT NOT NULL CHECK (Qty &gt; 0),
+    Discount  DECIMAL(10,2) NULL,
+    PRIMARY KEY (Ship_ID, Prod_ID)
+);</code></pre></div>
+
+    <h2>Phần I. Câu hỏi trắc nghiệm (40 câu)</h2>
+    <div class="qa-toolbar">
+      <span>Chọn 1 đáp án ĐÚNG NHẤT cho mỗi câu hỏi.</span>
+      <button class="doc-btn" type="button" data-toggle-all-answers>Mở tất cả đáp án</button>
+    </div>
+
+    <div class="qa-block" id="cau-1">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 1 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Dự đoán kết quả | Vận dụng cao</div>
+      <div class="qa-question">Câu 1. Giả sử bảng <code>PRODUCT</code> có 5 mã <code>('P1','P2','P3','P4','P5')</code>. Bảng <code>SHIP_ITEM</code> có <code>Prod_ID</code> là <code>('P1','P2')</code> và bảng <code>STOCK_HOLD(Prod_ID)</code> chứa <code>('P2', NULL)</code>. Câu truy vấn sau trả về bao nhiêu dòng?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT Prod_ID
+FROM PRODUCT
+WHERE Prod_ID NOT IN (SELECT Prod_ID FROM STOCK_HOLD);</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Báo lỗi runtime vì subquery chứa NULL</li>
+        <li>B. 0 dòng (tập rỗng)</li>
+        <li>C. 4 dòng ('P1', 'P3', 'P4', 'P5')</li>
+        <li>D. 3 dòng ('P1', 'P3', 'P4')</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 1)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Trong logic 3 giá trị (3VL), <code>x NOT IN ('P2', NULL)</code> tương đương <code>x &lt;&gt; 'P2' AND x &lt;&gt; NULL</code>. Biểu thức <code>x &lt;&gt; NULL</code> luôn cho <code>UNKNOWN</code>, mà <code>TRUE AND UNKNOWN = UNKNOWN</code> và <code>FALSE AND UNKNOWN = FALSE</code>, nên không dòng nào đạt <code>TRUE</code> trong <code>WHERE</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> SQL Server không báo lỗi runtime khi subquery của <code>NOT IN</code> chứa <code>NULL</code>, mà âm thầm trả về tập rỗng.</li>
+          <li><strong>C sai:</strong> Bỏ qua <code>NULL</code> trong subquery — chỉ đúng nếu viết <code>WHERE Prod_ID IS NOT NULL</code> bên trong subquery hoặc dùng <code>NOT EXISTS</code>.</li>
+          <li><strong>D sai:</strong> Không có cơ sở loại <code>'P5'</code>; toàn bộ 5 dòng đều bị lọc sạch vì <code>UNKNOWN</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-2">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 2 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Nhận biết lỗi sai | Vận dụng cao</div>
+      <div class="qa-question">Câu 2. Để liệt kê TẤT CẢ các kho hàng và số đơn giao hàng có <code>Status = 'DONE'</code> trong tháng 12 (kho chưa có đơn giao hoàn tất nào vẫn phải hiện với số đếm = 0), lập trình viên viết truy vấn bên dưới. Hậu quả của câu này là gì và phải sửa thế nào?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT W.WH_ID, COUNT(S.Ship_ID) AS DoneCnt
+FROM WAREHOUSE W
+LEFT JOIN SHIPMENT S ON W.WH_ID = S.WH_ID
+WHERE S.Status = 'DONE'
+GROUP BY W.WH_ID;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Lỗi logic: <code>WHERE S.Status = 'DONE'</code> loại mất các dòng có <code>S.Status IS NULL</code>, biến <code>LEFT JOIN</code> thành <code>INNER JOIN</code>. Phải chuyển <code>AND S.Status = 'DONE'</code> vào mệnh đề <code>ON</code>.</li>
+        <li>B. Chạy đúng hoàn toàn vì <code>COUNT(S.Ship_ID)</code> bỏ qua NULL và giữ nguyên các dòng do <code>LEFT JOIN</code> sinh ra.</li>
+        <li>C. Lỗi logic: Phải đổi <code>COUNT(S.Ship_ID)</code> thành <code>COUNT(*)</code> trong khi vẫn giữ nguyên <code>WHERE S.Status = 'DONE'</code>.</li>
+        <li>D. Lỗi cú pháp: Không được dùng <code>WHERE</code> ngay sau <code>LEFT JOIN</code> khi có <code>GROUP BY</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 2)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Với các kho không có đơn hàng khớp, <code>LEFT JOIN</code> điền <code>NULL</code> cho các cột của <code>S</code> (bao gồm <code>S.Status</code>). Sau đó <code>WHERE S.Status = 'DONE'</code> đánh giá <code>NULL = 'DONE'</code> thành <code>UNKNOWN</code> và loại bỏ toàn bộ các dòng đó. Đưa điều kiện <code>AND S.Status = 'DONE'</code> vào <code>ON</code> giúp giữ lại mọi kho với <code>DoneCnt = 0</code>.</p>
+          <ul>
+          <li><strong>B sai:</strong> Mệnh đề <code>WHERE</code> thực thi sau <code>LEFT JOIN</code>, nên nó lọc bỏ các dòng đệm <code>NULL</code> trước khi <code>GROUP BY</code>/<code>COUNT</code> kịp chạy.</li>
+          <li><strong>C sai:</strong> Đổi sang <code>COUNT(*)</code> không cứu được các kho đã bị mệnh đề <code>WHERE</code> loại bỏ trước đó.</li>
+          <li><strong>D sai:</strong> Thứ tự <code>FROM ... LEFT JOIN ... WHERE ... GROUP BY</code> hoàn toàn hợp lệ về cú pháp.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-3">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 3 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Dự đoán kết quả | Vận dụng cao</div>
+      <div class="qa-question">Câu 3. Xét bảng <code>TEMP_PAY(Amt INT NULL)</code> có đúng 4 dòng dữ liệu: <code>(10)</code>, <code>(NULL)</code>, <code>(20)</code>, <code>(NULL)</code>. Cho biết kết quả của câu truy vấn sau:</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT COUNT(*) AS C1,
+       COUNT(Amt) AS C2,
+       SUM(Amt) AS S1,
+       AVG(Amt) AS A1,
+       AVG(ISNULL(Amt, 0)) AS A2
+FROM TEMP_PAY;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. C1=4, C2=2, S1=30, A1=15, A2=7.5</li>
+        <li>B. C1=4, C2=2, S1=30, A1=7, A2=7</li>
+        <li>C. C1=4, C2=2, S1=30, A1=15, A2=7</li>
+        <li>D. C1=2, C2=2, S1=NULL, A1=NULL, A2=7.5</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 3)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Trong T-SQL: <code>COUNT(*)</code> đếm mọi dòng (= 4). <code>COUNT(Amt)</code>, <code>SUM(Amt)</code>, <code>AVG(Amt)</code> bỏ qua <code>NULL</code>: <code>C2 = 2</code>, <code>S1 = 10 + 20 = 30</code>, <code>A1 = 30 / 2 = 15</code>. Với <code>AVG(ISNULL(Amt, 0))</code>, các cột <code>Amt</code> kiểu <code>INT</code> nên <code>SUM = 30</code> chia nguyên cho <code>4</code> dòng cho kết quả **<code>7</code>** (không phải <code>7.5</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> Vì <code>Amt</code> và <code>0</code> đều kiểu <code>INT</code>, T-SQL thực hiện phép chia nguyên <code>30 / 4 = 7</code>, cắt phần thập phân <code>.5</code>.</li>
+          <li><strong>B sai:</strong> <code>AVG(Amt)</code> bỏ qua <code>NULL</code> nên chia cho 2 (= 15), không chia cho 4.</li>
+          <li><strong>D sai:</strong> <code>COUNT(*)</code> không bỏ qua <code>NULL</code>, và <code>SUM</code>/<code>AVG</code> chỉ trả <code>NULL</code> nếu toàn bộ tập đều là <code>NULL</code> hoặc bảng rỗng.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-4">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 4 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Lý thuyết | Vận dụng cao</div>
+      <div class="qa-question">Câu 4. Trong SQL Server (T-SQL), khẳng định nào sau đây ĐÚNG về cách xử lý <code>NULL</code> giữa các mệnh đề khác nhau?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Vì <code>NULL = NULL</code> là <code>UNKNOWN</code>, nên <code>GROUP BY Carrier</code> tách mỗi dòng có <code>Carrier IS NULL</code> thành một nhóm riêng biệt.</li>
+        <li>B. Toán tử <code>UNION</code> giữ lại tất cả các dòng có giá trị <code>NULL</code>, còn <code>INTERSECT</code> luôn loại bỏ mọi dòng <code>NULL</code>.</li>
+        <li>C. Cả <code>GROUP BY</code>, <code>SELECT DISTINCT</code>, <code>UNIQUE</code> constraint và toán tử <code>EXCEPT</code> đều coi hai giá trị <code>NULL</code> là bằng nhau (gộp chung / trùng nhau).</li>
+        <li>D. Trong <code>WHERE</code>, biểu thức <code>A &lt;&gt; B</code> trả về <code>TRUE</code> khi <code>A = 5</code> và <code>B IS NULL</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 4)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Khác với phép so sánh trong <code>WHERE</code>/<code>ON</code> (dùng 3VL nên <code>NULL = NULL</code> là <code>UNKNOWN</code>), trong T-SQL các cơ chế <code>GROUP BY</code>, <code>DISTINCT</code>, <code>UNIQUE</code> constraint (tối đa 1 <code>NULL</code>), <code>UNION</code>, <code>INTERSECT</code>, <code>EXCEPT</code> đều xem các giá trị <code>NULL</code> là tương đương nhau (gộp chung thành 1 nhóm / loại trùng).</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>GROUP BY</code> gom toàn bộ các dòng có <code>Carrier IS NULL</code> vào DUY NHẤT một nhóm <code>NULL</code>.</li>
+          <li><strong>B sai:</strong> Cả <code>UNION</code> lẫn <code>INTERSECT</code> đều coi <code>NULL</code> giống <code>NULL</code> để gộp trùng hoặc giữ giao.</li>
+          <li><strong>D sai:</strong> <code>5 &lt;&gt; NULL</code> vẫn trả về <code>UNKNOWN</code>, nên bị <code>WHERE</code> loại bỏ.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-5">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 5 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Dự đoán kết quả | Vận dụng cao</div>
+      <div class="qa-question">Câu 5. Cho <code>X = 50</code>. Xét tập <code>S1 = {}</code> (subquery trả về 0 dòng) và tập <code>S2 = {10, 20, NULL}</code>. Trong T-SQL, cặp giá trị logic của <code>(X &gt; ALL (S1), X &gt; ALL (S2), X &gt; ANY (S2))</code> lần lượt là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. (FALSE, FALSE, UNKNOWN)</li>
+        <li>B. (UNKNOWN, UNKNOWN, UNKNOWN)</li>
+        <li>C. (TRUE, UNKNOWN, TRUE)</li>
+        <li>D. (TRUE, TRUE, TRUE)</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 5)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> <code>X &gt; ALL (S1)</code> trên tập rỗng đúng hiển nhiên (vacuous truth) -&gt; **<code>TRUE</code>**. <code>50 &gt; ALL {10, 20, NULL}</code> là <code>TRUE AND TRUE AND UNKNOWN</code> = **<code>UNKNOWN</code>**. <code>50 &gt; ANY {10, 20, NULL}</code> là <code>TRUE OR TRUE OR UNKNOWN</code> = **<code>TRUE</code>** (vì có ít nhất một giá trị là 10 thỏa mãn <code>50 &gt; 10</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> Trên tập rỗng, <code>ALL</code> luôn đúng (<code>TRUE</code>); <code>ANY</code> trên <code>{10, 20, NULL}</code> vẫn đúng nhờ <code>50 &gt; 10</code>.</li>
+          <li><strong>B sai:</strong> <code>ALL</code> rỗng là <code>TRUE</code> và <code>TRUE OR UNKNOWN</code> là <code>TRUE</code> theo bảng chân trị 3VL.</li>
+          <li><strong>D sai:</strong> <code>50 &gt; ALL {10, 20, NULL}</code> không thể là <code>TRUE</code> vì còn phép so sánh <code>50 &gt; NULL</code> cho <code>UNKNOWN</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-6">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 6 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Dự đoán kết quả | Vận dụng cao</div>
+      <div class="qa-question">Câu 6. Trong SQL Server, đoạn mã T-SQL sau trả về kết quả chính xác là gì?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>DECLARE @a VARCHAR(2) = NULL;
+SELECT ISNULL(@a, 'ABCD') AS R1,
+       COALESCE(@a, 'ABCD') AS R2,
+       CASE WHEN @a IS NULL THEN 'ABCD' ELSE @a END AS R3;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. R1='AB', R2='AB', R3='AB'</li>
+        <li>B. Báo lỗi String or binary data would be truncated ở <code>ISNULL</code></li>
+        <li>C. R1='ABCD', R2='ABCD', R3='ABCD'</li>
+        <li>D. R1='AB', R2='ABCD', R3='ABCD'</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 6)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Đây là bẫy kinh điển của T-SQL: <code>ISNULL(expr, replacement)</code> luôn lấy **kiểu và độ dài của tham số đầu tiên** (<code>VARCHAR(2)</code>), nên <code>'ABCD'</code> bị cắt còn **<code>'AB'</code>**. Ngược lại, <code>COALESCE</code> và <code>CASE</code> chọn kiểu có độ ưu tiên/độ dài cao nhất trong các nhánh nên giữ đủ **<code>'ABCD'</code>**.</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>COALESCE</code> và <code>CASE</code> chuẩn SQL không bị cắt theo biến <code>@a</code> (<code>VARCHAR(2)</code>).</li>
+          <li><strong>B sai:</strong> T-SQL âm thầm cắt chuỗi (silent truncation) ở <code>ISNULL</code> chứ không báo lỗi.</li>
+          <li><strong>C sai:</strong> <code>ISNULL</code> không tự nới rộng kiểu dữ liệu theo tham số thứ hai.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-7">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 7 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Nhận biết lỗi sai | Vận dụng</div>
+      <div class="qa-question">Câu 7. Xét câu truy vấn T-SQL bên dưới. Tại sao SQL Server báo lỗi <code>Invalid column name 'NetQty'</code> ở mệnh đề <code>WHERE</code> và <code>HAVING</code>, nhưng lại chấp nhận <code>NetQty</code> ở <code>ORDER BY</code>?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT Category, SUM(Qty) AS NetQty
+FROM PRODUCT P JOIN STOCK S ON P.Prod_ID = S.Prod_ID
+WHERE NetQty &gt; 10
+GROUP BY Category
+HAVING NetQty &gt; 50
+ORDER BY NetQty DESC;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Chỉ <code>WHERE</code> bị lỗi; <code>HAVING NetQty &gt; 50</code> hoàn toàn hợp lệ trong SQL Server.</li>
+        <li>B. Vì <code>NetQty</code> là bí danh của hàm gộp nên SQL Server cấm dùng nó ở mọi nơi trừ <code>HAVING</code>.</li>
+        <li>C. Vì thứ tự thực thi logic là <code>FROM -&gt; WHERE -&gt; GROUP BY -&gt; HAVING -&gt; SELECT -&gt; ORDER BY</code>, nên bí danh <code>NetQty</code> chỉ tồn tại từ sau bước <code>SELECT</code> (tức chỉ dùng được ở <code>ORDER BY</code>).</li>
+        <li>D. Vì <code>WHERE</code> chỉ chạy sau <code>GROUP BY</code> nên không thấy bí danh từ <code>FROM</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 7)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Bí danh cột khai báo ở <code>SELECT</code> chỉ được gán sau khi <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code> đã thực thi xong. Do đó <code>ORDER BY</code> (chạy sau <code>SELECT</code>) thấy được <code>NetQty</code>, còn <code>WHERE</code> và <code>HAVING</code> đều báo lỗi không tìm thấy cột.</p>
+          <ul>
+          <li><strong>A sai:</strong> SQL Server báo lỗi <code>Invalid column name 'NetQty'</code> ở CẢ <code>WHERE</code> lẫn <code>HAVING</code>.</li>
+          <li><strong>B sai:</strong> Bí danh cột không được dùng trong <code>HAVING</code> trong SQL Server (dù một số DBMS khác như MySQL cho phép).</li>
+          <li><strong>D sai:</strong> <code>WHERE</code> chạy trước <code>GROUP BY</code>, không phải sau <code>GROUP BY</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-8">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 8 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Dự đoán kết quả | Vận dụng cao</div>
+      <div class="qa-question">Câu 8. Bảng <code>SHIPMENT</code> hiện tại hoàn toàn **RỖNG (0 dòng)**. Cho biết số dòng trả về của hai truy vấn <code>Q1</code> và <code>Q2</code>:</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>-- Q1
+SELECT COUNT(*) AS N FROM SHIPMENT;
+
+-- Q2
+SELECT WH_ID, COUNT(*) AS N FROM SHIPMENT GROUP BY WH_ID;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Q1 trả về 0 dòng; Q2 trả về 0 dòng.</li>
+        <li>B. Q1 trả về 1 dòng (N = 0); Q2 trả về 1 dòng (WH_ID = NULL, N = 0).</li>
+        <li>C. Q1 trả về 1 dòng (N = NULL); Q2 trả về 0 dòng.</li>
+        <li>D. Q1 trả về 1 dòng (N = 0); Q2 trả về 0 dòng (tập rỗng).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 8)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Hàm gộp không đi kèm <code>GROUP BY</code> (<code>Q1</code>) luôn tạo ra đúng 1 nhóm toàn bảng nên trả về 1 dòng với <code>COUNT(*) = 0</code> (<code>SUM</code>/<code>AVG</code> mới trả <code>NULL</code>). Khi có <code>GROUP BY WH_ID</code> (<code>Q2</code>), do không có dòng nào để tạo nhóm nên kết quả là **0 dòng**.</p>
+          <ul>
+          <li><strong>A sai:</strong> Truy vấn có hàm gộp và không có <code>GROUP BY</code> luôn trả về đúng 1 dòng.</li>
+          <li><strong>B sai:</strong> <code>Q2</code> không tự bịa ra một nhóm <code>WH_ID = NULL</code> khi bảng đầu vào rỗng.</li>
+          <li><strong>C sai:</strong> <code>COUNT(*)</code> trên bảng rỗng trả về <code>0</code>, không phải <code>NULL</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-9">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 9 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Nhận biết lỗi sai | Vận dụng</div>
+      <div class="qa-question">Câu 9. Câu truy vấn sau nhằm tìm tổng tồn kho LỚN NHẤT trong tất cả các kho hàng, nhưng bị SQL Server từ chối biên dịch. Cách sửa nào đúng chuẩn T-SQL?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT MAX(SUM(Qty)) AS MaxWhQty
+FROM STOCK
+GROUP BY WH_ID;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Lỗi không được lồng trực tiếp hàm gộp trong hàm gộp (<code>Cannot perform an aggregate function on an expression containing an aggregate</code>). Phải dùng bảng dẫn xuất/CTE tính <code>SUM(Qty)</code> theo <code>WH_ID</code> trước rồi lấy <code>MAX</code> ở truy vấn ngoài (hoặc <code>SELECT TOP 1 SUM(Qty) ... ORDER BY SUM(Qty) DESC</code>).</li>
+        <li>B. Không lỗi; chỉ cần đổi <code>MAX(SUM(Qty))</code> thành <code>MAX(ALL SUM(Qty))</code>.</li>
+        <li>C. Thêm <code>HAVING SUM(Qty) = MAX(SUM(Qty))</code> là chạy được ngay.</li>
+        <li>D. Bỏ mệnh đề <code>GROUP BY WH_ID</code> là hàm <code>MAX(SUM(Qty))</code> sẽ hợp lệ.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 9)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> SQL Server (khác Oracle) cấm lồng hàm gộp trực tiếp <code>MAX(SUM(...))</code> trong cùng một khối truy vấn. Phải tính <code>SUM(Qty)</code> theo <code>WH_ID</code> ở CTE/subquery (hoặc <code>SELECT TOP 1 WITH TIES</code>), sau đó mới áp dụng <code>MAX()</code> bên ngoài.</p>
+          <ul>
+          <li><strong>B sai:</strong> Thêm từ khóa <code>ALL</code> không thay đổi lỗi lồng hàm gộp.</li>
+          <li><strong>C sai:</strong> <code>HAVING</code> vẫn chứa <code>MAX(SUM(Qty))</code> nên vẫn gặp đúng lỗi biên dịch đó.</li>
+          <li><strong>D sai:</strong> Bỏ <code>GROUP BY</code> vẫn không cho phép lồng <code>MAX(SUM(...))</code> trong SQL Server.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-10">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 10 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Dự đoán kết quả | Vận dụng cao</div>
+      <div class="qa-question">Câu 10. Bẫy **fan-out join**: Kho <code>'W1'</code> có 2 dòng <code>STOCK</code> với <code>Qty = (10, 20)</code> và có 3 dòng <code>SHIPMENT</code>. Giả sử câu truy vấn bên dưới chạy:</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT W.WH_ID, SUM(ST.Qty) AS TotalStock, COUNT(SH.Ship_ID) AS TotalShips
+FROM WAREHOUSE W
+JOIN STOCK ST ON W.WH_ID = ST.WH_ID
+JOIN SHIPMENT SH ON W.WH_ID = SH.WH_ID
+WHERE W.WH_ID = 'W1'
+GROUP BY W.WH_ID;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. TotalStock = 90, TotalShips = 3</li>
+        <li>B. TotalStock = 30, TotalShips = 3</li>
+        <li>C. TotalStock = 90, TotalShips = 6</li>
+        <li>D. TotalStock = 60, TotalShips = 6</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 10)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Khi nối hai bảng <code>1:N</code> độc lập (<code>STOCK</code> có 2 dòng và <code>SHIPMENT</code> có 3 dòng) cùng qua <code>WH_ID</code>, phép join tạo tích Descartes nội bộ $2 \times 3 = 6$ dòng cho <code>'W1'</code>. Mỗi dòng <code>STOCK</code> bị lặp **3 lần** nên <code>TotalStock = (10 + 20) * 3 = 90</code>, và <code>COUNT(SH.Ship_ID)</code> đếm cả 6 dòng nên <code>TotalShips = 6</code>. Cách sửa: gom nhóm từng bảng trong CTE/subquery trước khi JOIN.</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>COUNT(SH.Ship_ID)</code> không có <code>DISTINCT</code>, nên nó đếm 6 chứ không phải 3.</li>
+          <li><strong>B sai:</strong> Đó là kết quả ĐÚNG mà người viết mong muốn, nhưng không phải kết quả thực tế do bẫy nhân bản dòng.</li>
+          <li><strong>D sai:</strong> Mỗi dòng <code>STOCK</code> bị lặp 3 lần (bằng số dòng <code>SHIPMENT</code>), nên <code>(10+20)*3 = 90</code>, không phải <code>60</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-11">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 11 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Nhận biết lỗi sai | Vận dụng</div>
+      <div class="qa-question">Câu 11. Xét câu truy vấn bên dưới trong SQL Server. Chuyện gì xảy ra khi thực thi?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT DISTINCT Category
+FROM PRODUCT
+ORDER BY UnitPrice DESC;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Chạy thành công nhưng SQL Server tự bỏ qua <code>ORDER BY UnitPrice DESC</code>.</li>
+        <li>B. Báo lỗi biên dịch: khi dùng <code>SELECT DISTINCT</code>, mọi biểu thức trong <code>ORDER BY</code> bắt buộc phải xuất hiện trong danh sách <code>SELECT</code>.</li>
+        <li>C. Chỉ báo lỗi nếu cột <code>UnitPrice</code> có chứa <code>NULL</code>.</li>
+        <li>D. Chạy thành công và sắp xếp <code>Category</code> theo giá sản phẩm cao nhất trong từng nhóm.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 11)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Trong SQL Server, sau khi <code>DISTINCT</code> gộp các dòng có cùng <code>Category</code> lại thành 1 dòng duy nhất, không còn xác định được <code>UnitPrice</code> nào đại diện cho dòng đó để sắp xếp. Do đó <code>ORDER BY</code> item bắt buộc phải nằm trong <code>SELECT</code> list.</p>
+          <ul>
+          <li><strong>A sai:</strong> SQL Server không âm thầm bỏ qua <code>ORDER BY</code>, mà báo lỗi biên dịch (Msg 145).</li>
+          <li><strong>C sai:</strong> Lỗi này xảy ra ở bước kiểm tra ngữ nghĩa câu lệnh, bất kể dữ liệu có <code>NULL</code> hay không.</li>
+          <li><strong>D sai:</strong> Muốn xếp theo giá cao nhất phải dùng <code>GROUP BY Category ORDER BY MAX(UnitPrice) DESC</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-12">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 12 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Lý thuyết | Vận dụng cao</div>
+      <div class="qa-question">Câu 12. Trong báo cáo <code>GROUP BY ROLLUP(Region, Category)</code>, bảng <code>WAREHOUSE</code> có dòng thực sự mang <code>Region = NULL</code> (chưa phân vùng). Làm sao phân biệt dòng dữ liệu thật có <code>Region IS NULL</code> với dòng tổng cộng toàn bộ (grand total) vốn cũng hiển thị <code>NULL</code> ở cột <code>Region</code>?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Dùng <code>ISNULL(Region, 'TOTAL')</code> vì <code>ISNULL</code> chỉ thay thế <code>NULL</code> của dòng tổng cộng.</li>
+        <li>B. Dùng <code>WHERE Region IS NOT NULL</code> ở truy vấn ngoài.</li>
+        <li>C. Dùng hàm <code>GROUPING(Region)</code>: trả về <code>1</code> nếu là giá trị <code>NULL</code> do <code>ROLLUP</code>/<code>CUBE</code> sinh tổng hợp, và <code>0</code> nếu là dữ liệu gốc.</li>
+        <li>D. Không thể phân biệt được vì <code>ROLLUP</code> sinh dòng tổng có cấu trúc giống hệt dòng dữ liệu <code>NULL</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 12)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Hàm <code>GROUPING(col)</code> (hoặc <code>GROUPING_ID(c1, c2)</code>) được sinh ra đúng cho bài toán này: trả về <code>1</code> khi cột bị tổng hợp (super-aggregate <code>NULL</code>) và <code>0</code> khi là giá trị từ bảng gốc (kể cả gốc là <code>NULL</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>ISNULL</code> không phân biệt nguồn gốc <code>NULL</code>, sẽ biến cả dòng gốc chưa phân vùng thành <code>'TOTAL'</code>.</li>
+          <li><strong>B sai:</strong> Lọc <code>WHERE Region IS NOT NULL</code> sẽ loại mất CẢ dòng dữ liệu gốc chưa phân vùng lẫn dòng tổng cộng.</li>
+          <li><strong>D sai:</strong> Chuẩn SQL và T-SQL cung cấp sẵn <code>GROUPING()</code> / <code>GROUPING_ID()</code> để phân biệt chính xác.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-13">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 13 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Dự đoán kết quả | Vận dụng cao</div>
+      <div class="qa-question">Câu 13. Phép chia quan hệ (Relational Division): Truy vấn bên dưới tìm các kho <code>W</code> đang trữ **TẤT CẢ** sản phẩm thuộc nhóm <code>'COLD'</code>. Nếu hiện tại bảng <code>PRODUCT</code> **KHÔNG CÓ** sản phẩm nào thuộc nhóm <code>'COLD'</code> (nhưng <code>WAREHOUSE</code> có 3 kho), câu truy vấn trả về bao nhiêu dòng?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT W.WH_ID
+FROM WAREHOUSE W
+WHERE NOT EXISTS (
+    SELECT * FROM PRODUCT P
+    WHERE P.Category = 'COLD'
+      AND NOT EXISTS (
+          SELECT * FROM STOCK S
+          WHERE S.WH_ID = W.WH_ID AND S.Prod_ID = P.Prod_ID
+      )
+);</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Tất cả 3 kho trong <code>WAREHOUSE</code> (chân lý rỗng — vacuous truth).</li>
+        <li>B. 0 dòng vì không có sản phẩm <code>'COLD'</code> nào.</li>
+        <li>C. Báo lỗi vì subquery lồng 2 cấp không hợp lệ.</li>
+        <li>D. 1 dòng chứa <code>NULL</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 13)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Subquery giữa tìm 'sản phẩm <code>COLD</code> nào kho <code>W</code> chưa trữ'. Khi không có sản phẩm <code>'COLD'</code> nào, subquery giữa luôn rỗng (0 dòng) với mọi kho -&gt; <code>NOT EXISTS (rỗng)</code> là **<code>TRUE</code>** cho cả 3 kho. Nếu đề muốn loại trừ trường hợp tập chia rỗng, phải thêm điều kiện <code>AND EXISTS (SELECT 1 FROM PRODUCT WHERE Category = 'COLD')</code>.</p>
+          <ul>
+          <li><strong>B sai:</strong> Nhiều thí sinh nhầm về mặt trực giác, nhưng ngữ nghĩa logic bậc nhất của <code>∀x∈∅: P(x)</code> luôn là <code>TRUE</code>.</li>
+          <li><strong>C sai:</strong> SQL Server hỗ trợ tốt correlated subquery lồng nhiều cấp.</li>
+          <li><strong>D sai:</strong> Không có hàm gộp nào trong <code>SELECT</code>, nên không thể sinh ra 1 dòng <code>NULL</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-14">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 14 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Tìm câu truy vấn tương đương | Vận dụng cao</div>
+      <div class="qa-question">Câu 14. Để tìm các kho trữ **TẤT CẢ** sản phẩm nhóm <code>'COLD'</code> bằng <code>GROUP BY ... HAVING</code>, lập trình viên viết câu dưới đây. Trong tình huống nào câu này trả về kết quả **SAI**?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT S.WH_ID
+FROM STOCK S
+JOIN PRODUCT P ON S.Prod_ID = P.Prod_ID
+GROUP BY S.WH_ID
+HAVING COUNT(S.Prod_ID) = (
+    SELECT COUNT(*) FROM PRODUCT WHERE Category = 'COLD'
+);</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Khi <code>COUNT(S.Prod_ID)</code> trả về <code>NULL</code>.</li>
+        <li>B. Không bao giờ sai nếu <code>PK(STOCK) = (WH_ID, Prod_ID)</code>.</li>
+        <li>C. Khi bảng <code>STOCK</code> có số dòng bằng đúng 0.</li>
+        <li>D. Vì thiếu <code>WHERE P.Category = 'COLD'</code> trước <code>GROUP BY</code>, nên <code>COUNT(S.Prod_ID)</code> đếm TẤT CẢ sản phẩm mọi nhóm; một kho trữ đủ số lượng nhưng sai nhóm vẫn lọt vào kết quả!</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 14)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Dù có <code>JOIN PRODUCT P</code>, truy vấn lại quên <code>WHERE P.Category = 'COLD'</code>. Ví dụ có 2 SP <code>'COLD'</code>, kho <code>'W1'</code> chỉ trữ 2 SP <code>'DRY'</code> (0 SP <code>'COLD'</code>) thì <code>COUNT(S.Prod_ID) = 2 = 2</code> -&gt; <code>'W1'</code> vẫn bị chọn sai. (Ngoài ra nếu bảng cho phép trùng <code>(WH_ID, Prod_ID)</code> còn phải dùng <code>COUNT(DISTINCT S.Prod_ID)</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>COUNT(...)</code> không bao giờ trả về <code>NULL</code> (chỉ trả số nguyên <code>&gt;= 0</code>).</li>
+          <li><strong>B sai:</strong> Khóa chính chỉ ngăn trùng cặp <code>(WH_ID, Prod_ID)</code>, không ngăn kho trữ sản phẩm thuộc nhóm khác <code>'COLD'</code>.</li>
+          <li><strong>C sai:</strong> Khi <code>STOCK</code> rỗng và có SP <code>'COLD'</code>, truy vấn trả 0 dòng là đúng.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-15">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 15 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Nhận biết lỗi sai | Vận dụng cao</div>
+      <div class="qa-question">Câu 15. Bẫy **che khuất tên cột (name shadowing)**: Bảng <code>PRODUCT</code> có cột <code>Prod_ID</code>, còn bảng <code>SHIPMENT</code> **KHÔNG** có cột <code>Prod_ID</code> (chỉ có <code>Ship_ID, WH_ID, ShipDate, Carrier, Status</code>). Điều gì xảy ra khi chạy câu truy vấn sau?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT P.Prod_ID, P.Prod_Name
+FROM PRODUCT P
+WHERE P.Prod_ID IN (SELECT Prod_ID FROM SHIPMENT);</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. SQL Server báo lỗi <code>Invalid column name 'Prod_ID'</code> ngay tại subquery.</li>
+        <li>B. Chạy thành công KHÔNG báo lỗi! <code>Prod_ID</code> bên trong subquery tự động liên kết (resolve) ra cột <code>P.Prod_ID</code> ở bảng ngoài, trả về TẤT CẢ sản phẩm nếu <code>SHIPMENT</code> có ít nhất 1 dòng (và 0 dòng nếu <code>SHIPMENT</code> rỗng).</li>
+        <li>C. Báo lỗi <code>Ambiguous column name 'Prod_ID'</code>.</li>
+        <li>D. Trả về đúng các sản phẩm đã từng được giao hàng.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 15)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Đây là một trong những lỗi SQL tai quái nhất trong thực tế và thi cử: theo quy tắc phạm vi (scoping), khi subquery không có cột <code>Prod_ID</code> trong <code>SHIPMENT</code>, trình biên dịch **lùi ra ngoài** và gắn nó với <code>P.Prod_ID</code>. Khi đó câu lệnh biến thành <code>WHERE P.Prod_ID IN (SELECT P.Prod_ID FROM SHIPMENT)</code> — đúng cho mọi dòng nếu <code>SHIPMENT</code> khác rỗng! Quy tắc phòng tránh: **luôn viết tiền tố bảng** (<code>S.Prod_ID</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> SQL chỉ báo lỗi nếu KHÔNG có bảng nào trong phạm vi hiện tại hoặc phạm vi cha có cột tên đó.</li>
+          <li><strong>C sai:</strong> Không bị nhập nhằng vì chỉ duy nhất bảng <code>P</code> có cột <code>Prod_ID</code>.</li>
+          <li><strong>D sai:</strong> Bảng <code>SHIPMENT</code> không hề lưu mã sản phẩm; mã sản phẩm nằm ở <code>SHIP_ITEM</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-16">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 16 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Dự đoán kết quả | Vận dụng cao</div>
+      <div class="qa-question">Câu 16. Trong mỗi kho hàng, nhóm <code>STOCK</code> có các giá trị <code>Qty</code> xếp giảm dần là: <code>(100, 100, 80, 60)</code>. Khi lấy các dòng có <code>rnk &lt;= 3</code>, ba hàm <code>ROW_NUMBER()</code>, <code>RANK()</code>, <code>DENSE_RANK()</code> trả về số dòng lần lượt là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. 3 dòng, 3 dòng, 4 dòng</li>
+        <li>B. 3 dòng, 2 dòng, 4 dòng</li>
+        <li>C. 3 dòng, 3 dòng, 3 dòng</li>
+        <li>D. 4 dòng, 3 dòng, 3 dòng</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 16)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Các giá trị xếp hạng cho <code>(100, 100, 80, 60)</code>:<br>- <code>ROW_NUMBER()</code>: <code>(1, 2, 3, 4)</code> -&gt; <code>&lt;= 3</code> có **3 dòng**.<br>- <code>RANK()</code>: <code>(1, 1, 3, 4)</code> (nhảy hạng 2) -&gt; <code>&lt;= 3</code> có **3 dòng**.<br>- <code>DENSE_RANK()</code>: <code>(1, 1, 2, 3)</code> (không nhảy hạng) -&gt; <code>&lt;= 3</code> có **4 dòng**.</p>
+          <ul>
+          <li><strong>B sai:</strong> <code>RANK()</code> gán <code>(1, 1, 3, 4)</code> nên có 3 dòng <code>&lt;= 3</code>, không phải 2.</li>
+          <li><strong>C sai:</strong> <code>DENSE_RANK()</code> không nhảy số sau hạng đồng hạng 1 nên giá trị <code>60</code> nhận hạng 3 và được giữ lại.</li>
+          <li><strong>D sai:</strong> <code>ROW_NUMBER()</code> luôn gán số duy nhất <code>1, 2, 3, 4</code> nên chỉ có đúng 3 dòng <code>&lt;= 3</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-17">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 17 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Tìm câu truy vấn tương đương | Vận dụng cao</div>
+      <div class="qa-question">Câu 17. Cặp truy vấn nào sau đây **KHÔNG** tương đương nhau trong trường hợp tổng quát (khi một kho có thể có nhiều dòng <code>STOCK</code> và không dùng <code>DISTINCT</code>)?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>SELECT W.WH_ID FROM WAREHOUSE W WHERE EXISTS (SELECT 1 FROM STOCK S WHERE S.WH_ID = W.WH_ID)</code> và <code>SELECT W.WH_ID FROM WAREHOUSE W WHERE W.WH_ID IN (SELECT WH_ID FROM STOCK)</code></li>
+        <li>B. <code>SELECT W.WH_ID FROM WAREHOUSE W JOIN STOCK S ON W.WH_ID = S.WH_ID GROUP BY W.WH_ID</code> và <code>SELECT DISTINCT W.WH_ID FROM WAREHOUSE W JOIN STOCK S ON W.WH_ID = S.WH_ID</code></li>
+        <li>C. <code>SELECT W.WH_ID FROM WAREHOUSE W WHERE EXISTS (SELECT 1 FROM STOCK S WHERE S.WH_ID = W.WH_ID)</code> và <code>SELECT W.WH_ID FROM WAREHOUSE W JOIN STOCK S ON W.WH_ID = S.WH_ID</code></li>
+        <li>D. <code>SELECT Prod_ID FROM PRODUCT</code> và <code>SELECT Prod_ID FROM PRODUCT UNION ALL SELECT Prod_ID FROM PRODUCT WHERE 1 = 0</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 17)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> <code>EXISTS</code> và <code>IN</code> là phép bán kết (semi-join): mỗi dòng <code>WAREHOUSE</code> xuất hiện **tối đa 1 lần**. Ngược lại, <code>INNER JOIN</code> không có <code>DISTINCT</code>/<code>GROUP BY</code> sẽ **nhân bản** <code>WH_ID</code> theo đúng số dòng khớp trong <code>STOCK</code> (nếu kho có 50 sản phẩm sẽ hiện 50 lần).</p>
+          <ul>
+          <li><strong>A sai:</strong> Với <code>EXISTS</code> và <code>IN</code> (dương tính, không phải <code>NOT IN</code>), cả hai luôn trả về đúng cùng tập <code>WH_ID</code> (bỏ qua <code>NULL</code> ở <code>STOCK.WH_ID</code>).</li>
+          <li><strong>B sai:</strong> Khi không có hàm gộp, <code>GROUP BY W.WH_ID</code> và <code>SELECT DISTINCT W.WH_ID</code> trả cùng tập dòng duy nhất.</li>
+          <li><strong>D sai:</strong> Nhánh sau <code>WHERE 1 = 0</code> luôn rỗng nên <code>UNION ALL</code> giữ nguyên toàn bộ kết quả nhánh đầu.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-18">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 18 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Tìm câu truy vấn tương đương | Vận dụng cao</div>
+      <div class="qa-question">Câu 18. Xét bảng <code>A(x)</code> = <code>{1, 1, 2, NULL}</code> và bảng <code>B(x)</code> = <code>{1, NULL}</code>. So sánh kết quả của <code>EXCEPT</code> (Q1), <code>NOT EXISTS</code> (Q2) và <code>LEFT JOIN ... IS NULL</code> (Q3):</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>-- Q1
+SELECT x FROM A EXCEPT SELECT x FROM B;
+-- Q2
+SELECT x FROM A WHERE NOT EXISTS (SELECT 1 FROM B WHERE B.x = A.x);
+-- Q3
+SELECT A.x FROM A LEFT JOIN B ON A.x = B.x WHERE B.x IS NULL;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Q1 và Q2 trả về <code>{2}</code>; chỉ Q3 trả về <code>{2, NULL}</code>.</li>
+        <li>B. Cả Q1, Q2, Q3 đều trả về đúng <code>{2}</code>.</li>
+        <li>C. Q1 trả về <code>{1, 2}</code>; Q2 và Q3 trả về <code>{2}</code>.</li>
+        <li>D. Q1 trả về <code>{2}</code>; còn Q2 và Q3 đều trả về <code>{2, NULL}</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 18)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> <code>EXCEPT</code> coi <code>NULL</code> bằng <code>NULL</code> (và loại trùng), nên loại cả <code>1</code> và <code>NULL</code>, chỉ còn **<code>{2}</code>**. Ngược lại, trong Q2 (<code>WHERE B.x = A.x</code>) và Q3 (<code>ON A.x = B.x</code>), khi <code>A.x</code> là <code>NULL</code>, phép so sánh <code>NULL = NULL</code> trả <code>UNKNOWN</code> nên dòng <code>NULL</code> của <code>A</code> **không khớp** dòng <code>NULL</code> của <code>B</code>, dẫn đến cả Q2 và Q3 đều giữ lại **<code>{2, NULL}</code>**!</p>
+          <ul>
+          <li><strong>A sai:</strong> Q2 cũng dùng phép <code>B.x = A.x</code> nên hành xử giống hệt Q3 đối với <code>NULL</code>.</li>
+          <li><strong>B sai:</strong> Bỏ sót khác biệt xử lý <code>NULL = NULL</code> giữa <code>EXCEPT</code> và phép <code>=</code> trong <code>WHERE</code>/<code>ON</code>.</li>
+          <li><strong>C sai:</strong> <code>EXCEPT</code> mặc định loại bỏ giá trị <code>1</code> dù bên <code>A</code> có 2 lần còn <code>B</code> có 1 lần (<code>EXCEPT ALL</code> mới trừ theo số lượng).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-19">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 19 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Chọn câu truy vấn đúng | Vận dụng cao</div>
+      <div class="qa-question">Câu 19. Cần tìm mức giá <code>UnitPrice</code> **cao thứ hai (phân biệt)** trong bảng <code>PRODUCT</code>; nếu bảng chỉ có 1 mức giá duy nhất (hoặc rỗng) thì phải trả về 1 dòng có giá trị <code>NULL</code>. Câu nào sau đây ĐÁNG TIN CẬY nhất?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>SELECT MAX(UnitPrice) AS SecondMax FROM PRODUCT WHERE UnitPrice &lt; (SELECT MAX(UnitPrice) FROM PRODUCT);</code></li>
+        <li>B. <code>SELECT TOP 1 UnitPrice FROM (SELECT TOP 2 UnitPrice FROM PRODUCT ORDER BY UnitPrice DESC) T ORDER BY UnitPrice ASC;</code></li>
+        <li>C. <code>SELECT MAX(UnitPrice) FROM PRODUCT WHERE UnitPrice &lt;&gt; (SELECT MIN(UnitPrice) FROM PRODUCT);</code></li>
+        <li>D. <code>SELECT UnitPrice FROM PRODUCT ORDER BY UnitPrice DESC OFFSET 1 ROW FETCH NEXT 1 ROW ONLY;</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 19)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Subquery tìm <code>MAX</code> toàn bảng, <code>WHERE UnitPrice &lt; MAX</code> loại toàn bộ các dòng đồng hạng cao nhất; hàm gộp <code>MAX()</code> bên ngoài trả về mức giá cao thứ hai nếu có, và tự động trả **1 dòng <code>NULL</code>** nếu bảng chỉ có 1 mức giá duy nhất hoặc bảng rỗng.</p>
+          <ul>
+          <li><strong>B sai:</strong> Nếu có 2 sản phẩm cùng <code>500</code>, trả về <code>500</code>; nếu bảng chỉ có 1 sản phẩm giá <code>500</code>, trả về <code>500</code> (rất sai!).</li>
+          <li><strong>C sai:</strong> Trả về giá CAO NHẤT thay vì cao thứ hai khi bảng có &gt;= 2 mức giá.</li>
+          <li><strong>D sai:</strong> Nếu có 2 sản phẩm đồng giá cao nhất (vd: <code>500, 500, 300</code>), câu này trả về <code>500</code> (sai), và trả 0 dòng thay vì <code>NULL</code> khi chỉ có 1 dòng.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-20">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 20 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Ràng buộc &amp; toàn vẹn dữ liệu | Vận dụng</div>
+      <div class="qa-question">Câu 20. Xét định nghĩa cột <code>UnitPrice DECIMAL(10,2) NULL CHECK (UnitPrice &gt; 0)</code> trong bảng <code>PRODUCT</code>. Khi chạy <code>INSERT INTO PRODUCT VALUES ('P99', 'Cable', 'ACC', NULL);</code> thì điều gì xảy ra?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Thất bại vì <code>NULL &gt; 0</code> không phải là <code>TRUE</code> nên vi phạm ràng buộc <code>CHECK</code>.</li>
+        <li>B. Thất bại vì SQL Server tự thêm <code>NOT NULL</code> cho mọi cột có <code>CHECK</code>.</li>
+        <li>C. Thành công nhưng SQL Server tự đổi <code>NULL</code> thành <code>0.01</code>.</li>
+        <li>D. Thành công! Vì ràng buộc <code>CHECK</code> chỉ từ chối khi biểu thức đánh giá thành <code>FALSE</code>; còn <code>UNKNOWN</code> (do <code>NULL</code>) vẫn được chấp nhận.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 20)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Nguyên tắc cực dễ sập bẫy của SQL chuẩn &amp; T-SQL: <code>WHERE</code>/<code>ON</code> chỉ giữ dòng đạt **<code>TRUE</code>**, nhưng <code>CHECK</code> chỉ chặn dòng cho **<code>FALSE</code>**! Vì <code>NULL &gt; 0</code> là <code>UNKNOWN</code>, câu <code>INSERT</code> này **thành công** trừ khi cột có thêm <code>NOT NULL</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đó là quy tắc của <code>WHERE</code>, không phải quy tắc của <code>CHECK</code>.</li>
+          <li><strong>B sai:</strong> Ràng buộc <code>CHECK</code> không tự động hàm ý <code>NOT NULL</code>.</li>
+          <li><strong>C sai:</strong> SQL Server không bao giờ tự gán <code>0.01</code> cho giá trị <code>NULL</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-21">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 21 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Ràng buộc &amp; toàn vẹn dữ liệu | Vận dụng cao</div>
+      <div class="qa-question">Câu 21. Cho <code>SHIPMENT(Ship_ID PK)</code> có dòng <code>Ship_ID = 10</code>. <code>SHIP_ITEM</code> tham chiếu <code>SHIPMENT(Ship_ID)</code> với <code>ON DELETE CASCADE</code>. Bảng <code>DELIVERY_LOG(Log_ID PK, Ship_ID)</code> tham chiếu <code>SHIPMENT(Ship_ID)</code> với <code>ON DELETE SET NULL</code>. Bảng <code>INVOICE(Inv_ID PK, Ship_ID)</code> tham chiếu <code>SHIPMENT(Ship_ID)</code> với <code>ON DELETE NO ACTION</code> (đang có hóa đơn cho <code>Ship_ID = 10</code>). Khi chạy <code>DELETE FROM SHIPMENT WHERE Ship_ID = 10;</code>, kết quả là:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Báo lỗi không thể vừa <code>CASCADE</code> vừa <code>SET NULL</code> trên 2 bảng con khác nhau.</li>
+        <li>B. Toàn bộ câu <code>DELETE</code> bị **rollback / thất bại** do vi phạm khóa ngoại của <code>INVOICE</code>; không có dòng nào bị xóa hoặc đổi thành <code>NULL</code> ở cả 3 bảng kia.</li>
+        <li>C. Xóa dòng ở <code>SHIPMENT</code> và <code>SHIP_ITEM</code>, đặt <code>NULL</code> ở <code>DELIVERY_LOG</code>, giữ nguyên <code>INVOICE</code>.</li>
+        <li>D. Chỉ bảng <code>SHIP_ITEM</code> bị xóa (do khai báo trước), rồi mới dừng ở <code>INVOICE</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 21)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Lệnh <code>DELETE</code> là nguyên tử (atomic): khi vi phạm ràng buộc <code>NO ACTION</code> ở bảng <code>INVOICE</code>, toàn bộ thay đổi trên <code>SHIPMENT</code>, <code>SHIP_ITEM</code>, và <code>DELIVERY_LOG</code> đều bị hủy bỏ hoàn toàn (lỗi 547).</p>
+          <ul>
+          <li><strong>A sai:</strong> Các bảng con độc lập có thể dùng các hành động <code>ON DELETE</code> khác nhau đối với cùng bảng cha (miễn không tạo multiple cascade paths đến cùng một bảng cháu).</li>
+          <li><strong>C sai:</strong> Không bao giờ cho phép xóa cha khi khóa ngoại <code>NO ACTION</code> vẫn đang tham chiếu.</li>
+          <li><strong>D sai:</strong> Không tồn tại trạng thái xóa dở dang nửa chừng trong một câu <code>DELETE</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-22">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 22 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Ràng buộc &amp; toàn vẹn dữ liệu | Vận dụng</div>
+      <div class="qa-question">Câu 22. Trong **Microsoft SQL Server (T-SQL)**, tại sao lệnh tạo bảng bị báo lỗi <code>Introducing FOREIGN KEY constraint ... may cause cycles or multiple cascade paths</code>?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Do bảng <code>C</code> có thể bị tác động <code>ON DELETE CASCADE</code> (hoặc <code>SET NULL</code>) từ bảng <code>A</code> theo **hai đường dẫn khác nhau** (ví dụ trực tiếp <code>A -&gt; C</code> và gián tiếp <code>A -&gt; B -&gt; C</code>, hoặc một bảng tự tham chiếu <code>ON DELETE CASCADE</code>).</li>
+        <li>B. Do không được phép có 2 bảng cùng khai báo <code>ON DELETE CASCADE</code> trong một database.</li>
+        <li>C. Do cột khóa chính có kiểu <code>CHAR</code> thay vì <code>INT</code>.</li>
+        <li>D. Do bảng <code>A</code> có nhiều hơn một khóa ngoại trỏ ra ngoài.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 22)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> SQL Server rất khắt khe: nó chặn ngay ở bước DDL nếu phát hiện đồ thị <code>CASCADE</code>/<code>SET NULL</code> tạo chu trình (kể cả tự tham chiếu <code>EMPLOYEE.MentorID</code>) hoặc tồn tại &gt;= 2 đường dẫn cascade từ 1 bảng cha xuống cùng 1 bảng con (gây thứ tự xóa không xác định). Cách xử lý thường dùng: đổi một nhánh sang <code>NO ACTION</code> và xử lý bằng <code>INSTEAD OF DELETE</code> trigger hoặc Stored Procedure.</p>
+          <ul>
+          <li><strong>B sai:</strong> Nhiều bảng trong cùng DB vẫn dùng <code>ON DELETE CASCADE</code> bình thường miễn không hội tụ về cùng một bảng đích hoặc tạo chu trình.</li>
+          <li><strong>C sai:</strong> Kiểu dữ liệu khóa chính không gây lỗi multiple cascade paths.</li>
+          <li><strong>D sai:</strong> Một bảng có thể có nhiều khóa ngoại trỏ tới các bảng cha độc lập hoàn toàn bình thường.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-23">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 23 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Ràng buộc &amp; toàn vẹn dữ liệu | Vận dụng</div>
+      <div class="qa-question">Câu 23. Xét View sau trong T-SQL. Câu lệnh <code>UPDATE</code> nào sau đây sẽ bị **TỪ CHỐI**?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>CREATE VIEW V_HIGH_STOCK AS
+SELECT WH_ID, Prod_ID, Qty
+FROM STOCK
+WHERE Qty &gt;= 100
+WITH CHECK OPTION;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. <code>INSERT INTO V_HIGH_STOCK VALUES ('W1', 'P9', 200);</code></li>
+        <li>B. <code>DELETE FROM V_HIGH_STOCK WHERE WH_ID = 'W1' AND Prod_ID = 'P1';</code></li>
+        <li>C. <code>UPDATE V_HIGH_STOCK SET Qty = 150 WHERE WH_ID = 'W1' AND Prod_ID = 'P1';</code></li>
+        <li>D. <code>UPDATE V_HIGH_STOCK SET Qty = 50 WHERE WH_ID = 'W1' AND Prod_ID = 'P1';</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 23)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> <code>WITH CHECK OPTION</code> bắt buộc mọi thao tác <code>INSERT</code>/<code>UPDATE</code> qua View phải cho ra dòng **vẫn thỏa mãn điều kiện <code>WHERE Qty &gt;= 100</code> của View**. Đặt <code>Qty = 50</code> làm dòng đó biến mất khỏi View nên SQL Server chặn lại (lỗi 550).</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>Qty = 200 &gt;= 100</code> thỏa điều kiện của View (miễn <code>W1</code>, <code>P9</code> tồn tại và chưa trùng khóa).</li>
+          <li><strong>B sai:</strong> <code>WITH CHECK OPTION</code> không chặn <code>DELETE</code> đối với các dòng đang hiển thị trong View.</li>
+          <li><strong>C sai:</strong> <code>Qty = 150 &gt;= 100</code> vẫn thỏa điều kiện của View.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-24">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 24 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Dự đoán kết quả | Vận dụng cao</div>
+      <div class="qa-question">Câu 24. Bảng <code>PAIR(ID INT, A INT, B INT)</code> có 1 dòng: <code>(1, 10, 20)</code>. Khi chạy lệnh <code>UPDATE</code> duy nhất sau đây, giá trị cuối cùng của <code>(A, B)</code> là bao nhiêu?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>UPDATE PAIR SET A = B, B = A WHERE ID = 1;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. <code>(20, 20)</code> vì <code>A = B</code> chạy trước nên <code>B = A</code> đọc giá trị mới của <code>A</code>.</li>
+        <li>B. <code>(20, 10)</code> vì theo chuẩn SQL &amp; T-SQL, mọi biểu thức vế phải trong cùng một <code>UPDATE</code> đều đọc trạng thái dòng TRƯỚC khi cập nhật.</li>
+        <li>C. <code>(10, 10)</code> vì SQL Server tối ưu từ phải sang trái.</li>
+        <li>D. Báo lỗi không được tham chiếu chéo hai cột đang được cập nhật.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 24)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Khác với phép gán tuần tự trong C/Python hoặc <code>SELECT @a = @b, @b = @a</code>, theo cơ chế All-at-Once của SQL chuẩn &amp; T-SQL, toàn bộ vế phải của <code>SET</code> cùng tham chiếu **ảnh chụp trước khi update** (<code>A=10, B=20</code>), nên <code>A</code> nhận <code>20</code> và <code>B</code> nhận <code>10</code> (hoán đổi thành công mà không cần biến tạm!).</p>
+          <ul>
+          <li><strong>A sai:</strong> Đây là hành vi sai chuẩn từng gặp ở một số phiên bản cũ của MySQL, KHÔNG phải SQL chuẩn hay SQL Server.</li>
+          <li><strong>C sai:</strong> Không có kiểu đánh giá tuần tự từ phải sang trái.</li>
+          <li><strong>D sai:</strong> Tham chiếu chéo cột trong mệnh đề <code>SET</code> hoàn toàn hợp lệ.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-25">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 25 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Lý thuyết | Vận dụng cao</div>
+      <div class="qa-question">Câu 25. Trong **SQL Server (T-SQL)**, phát biểu nào sau đây **ĐÚNG** khi so sánh <code>DELETE FROM T</code> và <code>TRUNCATE TABLE T</code>?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>TRUNCATE TABLE</code> đặt lại bộ đếm <code>IDENTITY</code> về seed ban đầu, KHÔNG kích hoạt <code>DELETE</code> trigger, bị chặn nếu có khóa ngoại (FK) khác đang tham chiếu tới <code>T</code>, nhưng VẪN <code>ROLLBACK</code> được trong transaction ở SQL Server.</li>
+        <li>B. <code>TRUNCATE TABLE</code> không thể hoàn tác bằng <code>ROLLBACK</code> ngay cả khi nằm trong <code>BEGIN TRANSACTION</code>.</li>
+        <li>C. <code>TRUNCATE TABLE</code> vẫn kích hoạt trigger <code>AFTER DELETE</code> nhưng chạy nhanh hơn <code>DELETE</code>.</li>
+        <li>D. <code>DELETE FROM T</code> tự động reset <code>IDENTITY</code> về giá trị seed nếu xóa hết toàn bộ dòng.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 25)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Một trong những hiểu lầm phổ biến nhất: trong **SQL Server**, <code>TRUNCATE TABLE</code> **CÓ ghi log tối thiểu việc giải phóng trang dữ liệu (page deallocation)** nên hoàn toàn <code>ROLLBACK</code> được trong transaction! Đồng thời nó reset <code>IDENTITY</code>, không bắn <code>DELETE</code> trigger, và bị chặn nếu có bảng khác có FK trỏ vào (kể cả khi bảng con đó đang rỗng!).</p>
+          <ul>
+          <li><strong>B sai:</strong> Sai với SQL Server (chỉ đúng với một số DBMS như Oracle/MySQL vốn tự implicit commit DDL).</li>
+          <li><strong>C sai:</strong> <code>TRUNCATE TABLE</code> KHÔNG kích hoạt <code>DELETE</code> trigger.</li>
+          <li><strong>D sai:</strong> <code>DELETE</code> không bao giờ reset bộ đếm <code>IDENTITY</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-26">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 26 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Dự đoán kết quả | Vận dụng cao</div>
+      <div class="qa-question">Câu 26. Trong T-SQL, biến <code>@p</code> đang giữ giá trị <code>999</code>. Truy vấn <code>SELECT UnitPrice FROM PRODUCT WHERE Prod_ID = 'NONE'</code> trả về **0 dòng**. Sau khi chạy đoạn mã sau, cặp giá trị <code>(@x, @y)</code> là gì?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>DECLARE @x INT = 999, @y INT = 999;
+SET @x = (SELECT UnitPrice FROM PRODUCT WHERE Prod_ID = 'NONE');
+SELECT @y = UnitPrice FROM PRODUCT WHERE Prod_ID = 'NONE';
+SELECT @x AS X, @y AS Y;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. <code>X = NULL, Y = 999</code></li>
+        <li>B. <code>X = NULL, Y = NULL</code></li>
+        <li>C. <code>X = 999, Y = NULL</code></li>
+        <li>D. <code>X = 999, Y = 999</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 26)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Quy tắc chuẩn T-SQL: khi subquery trả về **0 dòng**, lệnh <code>SET @x = (subquery)</code> gán **<code>NULL</code>** cho <code>@x</code>. Ngược lại, lệnh <code>SELECT @y = col ...</code> không gán gì cả và **giữ nguyên giá trị cũ <code>999</code>** của <code>@y</code>! (Còn nếu subquery trả &gt; 1 dòng, <code>SET</code> báo lỗi runtime, trong khi <code>SELECT</code> âm thầm lấy dòng cuối cùng).</p>
+          <ul>
+          <li><strong>B sai:</strong> <code>SELECT @y = ...</code> không ghi đè <code>NULL</code> khi không tìm thấy dòng nào.</li>
+          <li><strong>C sai:</strong> Bị đảo ngược hoàn toàn giữa <code>SET</code> và <code>SELECT</code>.</li>
+          <li><strong>D sai:</strong> <code>SET @x = (subquery rỗng)</code> luôn ghi đè thành <code>NULL</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-27">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 27 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Dự đoán kết quả | Vận dụng</div>
+      <div class="qa-question">Câu 27. Trong T-SQL, đoạn mã sau trả về bộ giá trị nào?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT 5 / 2 AS D1,
+       5 / 2.0 AS D2,
+       CASE WHEN '100%' LIKE '100\%' ESCAPE '\' THEN 1 ELSE 0 END AS M1,
+       CASE WHEN '100A' LIKE '100\%' ESCAPE '\' THEN 1 ELSE 0 END AS M2;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. <code>D1 = 2.5, D2 = 2.5, M1 = 1, M2 = 1</code></li>
+        <li>B. <code>D1 = 2, D2 = 2.5, M1 = 1, M2 = 0</code></li>
+        <li>C. <code>D1 = 2, D2 = 2, M1 = 1, M2 = 0</code></li>
+        <li>D. <code>D1 = 2, D2 = 2.5, M1 = 0, M2 = 1</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 27)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> <code>5 / 2</code> là phép chia hai <code>INT</code> nên kết quả là <code>2</code>; <code>5 / 2.0</code> nâng kiểu lên <code>NUMERIC</code> nên ra <code>2.5</code>. Khi khai báo <code>ESCAPE '\'</code>, ký tự <code>\%</code> khớp đúng dấu <code>%</code> theo nghĩa đen (literal), nên <code>'100%'</code> khớp (<code>M1 = 1</code>) và <code>'100A'</code> không khớp (<code>M2 = 0</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> T-SQL chia nguyên <code>5 / 2 = 2</code>, và ký tự thoát <code>\%</code> không còn là wildcard.</li>
+          <li><strong>C sai:</strong> <code>5 / 2.0</code> không bị cắt về số nguyên.</li>
+          <li><strong>D sai:</strong> Bị đảo kết quả khớp mẫu <code>LIKE ... ESCAPE</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-28">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 28 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Nhận biết lỗi sai | Vận dụng</div>
+      <div class="qa-question">Câu 28. Cột <code>ShipDate</code> có kiểu <code>DATETIME</code>. Một đơn hàng được tạo lúc <code>'2026-12-31 14:30:00'</code>. Tại sao câu truy vấn <code>WHERE ShipDate BETWEEN '2026-12-01' AND '2026-12-31'</code> **BỎ SÓT** đơn hàng đó, và cách sửa an toàn nhất cho mọi độ chính xác thời gian là gì?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Vì <code>'2026-12-31'</code> được ngầm chuyển thành <code>'2026-12-31 00:00:00.000'</code>. Cách sửa chuẩn (tận dụng index — SARGable): <code>WHERE ShipDate &gt;= '2026-12-01' AND ShipDate &lt; '2027-01-01'</code>.</li>
+        <li>B. Vì <code>BETWEEN</code> không bao gồm hai giá trị biên.</li>
+        <li>C. Do <code>BETWEEN</code> chỉ hỗ trợ kiểu <code>INT</code>, không hỗ trợ <code>DATETIME</code>.</li>
+        <li>D. Cách sửa chuẩn nhất là dùng <code>WHERE CAST(ShipDate AS DATE) BETWEEN '2026-12-01' AND '2026-12-31'</code> và thêm <code>AND ShipDate &lt;= '2026-12-31 23:59:59'</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 28)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Với cột <code>DATETIME</code>/<code>DATETIME2</code>, chuỗi ngày <code>'2026-12-31'</code> luôn ngầm hiểu là nửa đêm <code>00:00:00.000</code>, nên mọi đơn sau 0h ngày 31/12 đều bị loại. Dùng khoảng nửa mở <code>[2026-12-01, 2027-01-01)</code> vừa chính xác đến từng nano-giây vừa SARGable (tận dụng được chỉ mục B+-Tree).</p>
+          <ul>
+          <li><strong>B sai:</strong> <code>BETWEEN</code> LÀ toán tử bao gồm cả hai biên (<code>&gt;=</code> và <code>&lt;=</code>).</li>
+          <li><strong>C sai:</strong> <code>BETWEEN</code> hỗ trợ đầy đủ kiểu ngày giờ.</li>
+          <li><strong>D sai:</strong> Bọc <code>CAST(ShipDate AS DATE)</code> quanh cột có thể hạn chế tối ưu hóa index (và nếu dùng <code>23:59:59</code> với <code>DATETIME2</code> vẫn lọt mất <code>.500</code>).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-29">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 29 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Dự đoán kết quả | Vận dụng cao</div>
+      <div class="qa-question">Câu 29. Cho dữ liệu mẫu 3 bảng bên dưới. Kết quả chính xác (số dòng và giá trị) của câu truy vấn là gì?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT W.WH_ID,
+       SUM(CASE WHEN S.Status = 'DONE' THEN SI.Qty * (1 - ISNULL(SI.Discount, 0)) ELSE 0 END) AS NetDone
+FROM WAREHOUSE W
+LEFT JOIN SHIPMENT S ON W.WH_ID = S.WH_ID
+LEFT JOIN SHIP_ITEM SI ON S.Ship_ID = SI.Ship_ID
+GROUP BY W.WH_ID
+HAVING COUNT(DISTINCT S.Ship_ID) &lt;= 1
+ORDER BY W.WH_ID;</code></pre></div>
+      <div class="ascii-diagram">WAREHOUSE: (W1, North), (W2, South), (W3, Central).
+SHIPMENT: (1, W1, 'DONE'), (2, W1, 'CANCEL'), (3, W2, 'DONE'). (W3 không có đơn).
+SHIP_ITEM: (1, P1, Qty=10, Discount=0.2), (1, P2, Qty=5, Discount=NULL), (2, P1, Qty=20, Discount=0), (3, P1, Qty=8, Discount=0.5).</div>
+      <ul class="qa-options">
+        <li>A. 2 dòng: <code>(W2, 4.0)</code> và <code>(W3, NULL)</code></li>
+        <li>B. 3 dòng: <code>(W1, 13.0)</code>, <code>(W2, 4.0)</code>, <code>(W3, 0.0)</code></li>
+        <li>C. 1 dòng: <code>(W2, 4.0)</code></li>
+        <li>D. 2 dòng: <code>(W2, 4.0)</code> và <code>(W3, 0.0)</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 29)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Phân tích từng kho:<br>- <code>W1</code>: có 2 <code>Ship_ID</code> phân biệt (<code>1, 2</code>) -&gt; bị <code>HAVING COUNT(DISTINCT S.Ship_ID) &lt;= 1</code> loại bỏ.<br>- <code>W2</code>: có 1 <code>Ship_ID</code> (<code>3</code>, <code>'DONE'</code>), <code>8 * (1 - 0.5) = 4.0</code> -&gt; giữ <code>(W2, 4.0)</code>.<br>- <code>W3</code>: do <code>LEFT JOIN</code>, có 1 dòng đệm <code>S.Status = NULL</code> -&gt; <code>COUNT(DISTINCT S.Ship_ID) = 0 &lt;= 1</code> (thỏa mãn!); nhánh <code>CASE WHEN</code> rơi vào <code>ELSE 0</code> -&gt; <code>SUM(0) = 0.0</code> (KHÔNG phải <code>NULL</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> Nhánh <code>ELSE 0</code> trong <code>CASE WHEN</code> biến mọi dòng đệm <code>NULL</code> thành <code>0</code>, nên <code>SUM</code> trả <code>0.0</code> chứ không trả <code>NULL</code>.</li>
+          <li><strong>B sai:</strong> <code>W1</code> có <code>COUNT(DISTINCT S.Ship_ID) = 2 &gt; 1</code> nên bị <code>HAVING</code> loại.</li>
+          <li><strong>C sai:</strong> <code>W3</code> có <code>COUNT(DISTINCT NULL) = 0 &lt;= 1</code> nên vẫn vượt qua mệnh đề <code>HAVING</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-30">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 30 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Dự đoán kết quả | Vận dụng cao</div>
+      <div class="qa-question">Câu 30. Xét 3 tập số nguyên: <code>T1 = {1, 2, 3}</code>, <code>T2 = {2, 3, 4}</code>, <code>T3 = {3, 5}</code>. Theo **thứ tự ưu tiên toán tử tập hợp** trong chuẩn SQL &amp; T-SQL, kết quả của truy vấn dưới đây là:</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT v FROM T1
+UNION
+SELECT v FROM T2
+INTERSECT
+SELECT v FROM T3
+ORDER BY v;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Báo lỗi cú pháp vì không có dấu ngoặc đơn quanh <code>INTERSECT</code>.</li>
+        <li>B. <code>{1, 2, 3}</code> (<code>INTERSECT</code> ưu tiên cao hơn <code>UNION</code>: <code>T1 UNION (T2 INTERSECT T3)</code>)</li>
+        <li>C. <code>{1, 2, 3, 4, 5}</code></li>
+        <li>D. <code>{3}</code> (đánh giá từ trái sang phải: <code>(T1 UNION T2) INTERSECT T3</code>)</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 30)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Trong chuẩn SQL &amp; SQL Server, **<code>INTERSECT</code> có độ ưu tiên cao hơn <code>UNION</code> và <code>EXCEPT</code>** (giống phép nhân ưu tiên hơn phép cộng). Do đó <code>T2 INTERSECT T3 = {3}</code>, sau đó <code>T1 UNION {3} = {1, 2, 3}</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Hoàn toàn hợp lệ về cú pháp; không bắt buộc ngoặc đơn.</li>
+          <li><strong>C sai:</strong> Đó là <code>T1 UNION T2 UNION T3</code>.</li>
+          <li><strong>D sai:</strong> Đó là kết quả nếu có ngoặc đơn <code>(T1 UNION T2) INTERSECT T3</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-31">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 31 | Chương 4 | L.O.3.1 Advanced SQL (Chapter 4) | Nhận biết lỗi sai | Vận dụng cao</div>
+      <div class="qa-question">Câu 31. Lập trình viên viết trigger dưới đây để tự động cập nhật tồn kho mỗi khi thêm chi tiết giao hàng. Hôm sau họ chạy 1 lệnh <code>INSERT INTO SHIP_ITEM VALUES (10,'P1',5,0), (10,'P2',8,0);</code> (thêm 2 dòng cùng lúc). Điều gì xảy ra?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>CREATE TRIGGER TRG_DeductStock ON SHIP_ITEM AFTER INSERT AS
+BEGIN
+    DECLARE @p CHAR(5), @w CHAR(4), @q INT;
+    SELECT @p = i.Prod_ID, @q = i.Qty, @w = s.WH_ID
+    FROM inserted i JOIN SHIPMENT s ON i.Ship_ID = s.Ship_ID;
+    UPDATE STOCK SET Qty = Qty - @q WHERE WH_ID = @w AND Prod_ID = @p;
+END;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Bảng <code>inserted</code> chỉ chứa 1 dòng đầu tiên nên dòng thứ 2 không bao giờ vào trigger.</li>
+        <li>B. Trigger tự động chạy 2 lần (mỗi dòng 1 lần) nên cả <code>P1</code> và <code>P2</code> đều được trừ đúng.</li>
+        <li>C. Lỗi logic nghiêm trọng: trong T-SQL, trigger chạy **1 lần cho cả câu lệnh (statement-level)**! Gán biến <code>SELECT @p = i.Prod_ID ...</code> chỉ lấy giá trị của **1 dòng bất kỳ** trong <code>inserted</code>, làm sót dòng kia không bị trừ kho. Phải dùng phép <code>UPDATE</code> dựa trên tập hợp (<code>JOIN inserted</code>).</li>
+        <li>D. Báo lỗi runtime <code>Subquery returned more than 1 value</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 31)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Đây là lỗi trigger số 1 trong SQL Server: trigger **không** chạy từng dòng (no row-level trigger). Bảng <code>inserted</code> chứa đồng thời cả 2 dòng <code>(P1, 5)</code> và <code>(P2, 8)</code>. Câu <code>SELECT @p = ...</code> không báo lỗi mà âm thầm giữ lại 1 dòng duy nhất, gây sai lệch tồn kho. Cách sửa đúng là viết set-based: <code>UPDATE ST SET Qty = ST.Qty - A.TotalQty FROM STOCK ST JOIN (...) A ON ...</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>inserted</code> luôn chứa TOÀN BỘ các dòng được chèn bởi câu lệnh.</li>
+          <li><strong>B sai:</strong> SQL Server chỉ hỗ trợ statement-level trigger, không có <code>FOR EACH ROW</code>.</li>
+          <li><strong>D sai:</strong> Chỉ <code>SET @p = (SELECT ...)</code> mới báo lỗi khi &gt; 1 dòng; <code>SELECT @p = col FROM ...</code> âm thầm chạy qua.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-32">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 32 | Chương 4 | L.O.3.1 Advanced SQL (Chapter 4) | Lý thuyết | Vận dụng cao</div>
+      <div class="qa-question">Câu 32. Trong SQL Server, khi câu lệnh <code>UPDATE SHIPMENT SET Carrier = 'GHN' WHERE Ship_ID = -999;</code> (không khớp dòng nào — **0 dòng bị ảnh hưởng**) thực thi, khẳng định nào sau đây ĐÚNG về trigger <code>AFTER UPDATE</code> trên <code>SHIPMENT</code>?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Trigger bị bỏ qua nhưng <code>deleted</code> chứa toàn bộ bảng cũ.</li>
+        <li>B. Trigger <code>AFTER UPDATE</code> **VẪN** được kích hoạt, với cả hai bảng ảo <code>inserted</code> và <code>deleted</code> đều **rỗng (0 dòng)**.</li>
+        <li>C. Trigger <code>AFTER UPDATE</code> **KHÔNG** được kích hoạt vì không có dòng nào thay đổi.</li>
+        <li>D. Báo lỗi runtime trong trigger nếu không dùng <code>TRY...CATCH</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 32)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Một chi tiết cực hóc búa của T-SQL: vì là statement-level trigger, <code>AFTER UPDATE</code> **vẫn bắn** ngay cả khi 0 dòng được cập nhật (chỉ với <code>inserted</code> và <code>deleted</code> rỗng). Do đó trong thực tế người ta hay đặt <code>IF NOT EXISTS (SELECT 1 FROM inserted) RETURN;</code> ngay đầu trigger (hoặc <code>IF @@ROWCOUNT = 0 RETURN;</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>deleted</code> chỉ chứa các dòng thực sự bị ảnh hưởng bởi lệnh <code>UPDATE</code>, nên nó có 0 dòng.</li>
+          <li><strong>C sai:</strong> Nhiều lập trình viên nghĩ nhầm trigger không chạy khi 0 dòng bị sửa, nhưng thực tế T-SQL vẫn gọi trigger.</li>
+          <li><strong>D sai:</strong> SQL Server không báo lỗi; trigger chạy bình thường trên 2 bảng rỗng.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-33">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 33 | Chương 4 | L.O.3.1 Advanced SQL (Chapter 4) | Lý thuyết | Vận dụng cao</div>
+      <div class="qa-question">Câu 33. So sánh thứ tự thực thi của **<code>INSTEAD OF</code> trigger** và **<code>AFTER</code> trigger** đối với các ràng buộc toàn vẹn (<code>PK</code>, <code>FK</code>, <code>CHECK</code>, <code>NOT NULL</code>) trong SQL Server:</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Cả hai đều chạy SAU khi kiểm tra toàn bộ <code>CHECK</code>, <code>PK</code>, <code>FK</code>.</li>
+        <li>B. <code>INSTEAD OF</code> chạy SAU khi kiểm tra <code>PK</code>/<code>FK</code>/<code>CHECK</code>; <code>AFTER</code> chạy TRƯỚC khi kiểm tra <code>FK</code>.</li>
+        <li>C. <code>AFTER</code> trigger dùng được trên cả View lẫn Table, còn <code>INSTEAD OF</code> chỉ dùng được trên Table.</li>
+        <li>D. <code>INSTEAD OF</code> chạy **TRƯỚC** khi kiểm tra ràng buộc <code>CHECK</code>/<code>PK</code>/<code>FK</code> (nhờ vậy có thể dùng trên cả View không cập nhật trực tiếp hoặc chặn/sửa dữ liệu vi phạm trước); còn <code>AFTER</code> chỉ chạy **SAU** khi các ràng buộc đã hợp lệ.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 33)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> <code>INSTEAD OF</code> thay thế hoàn toàn câu DML gốc trước giai đoạn kiểm tra ràng buộc trên bảng cơ sở (và là loại trigger duy nhất gắn được lên **View**). Ngược lại, <code>AFTER</code> trigger chỉ chạy sau khi câu DML và mọi ràng buộc <code>PK</code>/<code>FK</code>/<code>CHECK</code>/<code>UNIQUE</code> đều đã vượt qua (và không gắn được lên View).</p>
+          <ul>
+          <li><strong>A sai:</strong> Nếu <code>CHECK</code>/<code>FK</code> chạy trước <code>INSTEAD OF</code>, ta sẽ không thể dùng <code>INSTEAD OF</code> để tự chuẩn hóa dữ liệu hay xử lý multiple cascade paths.</li>
+          <li><strong>B sai:</strong> Ngược hoàn toàn thứ tự thực thi.</li>
+          <li><strong>C sai:</strong> Ngược lại: <code>INSTEAD OF</code> dùng được trên cả View và Table; <code>AFTER</code> chỉ dùng được trên Table.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-34">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 34 | Chương 4 | L.O.3.1 Advanced SQL (Chapter 4) | Lý thuyết | Vận dụng</div>
+      <div class="qa-question">Câu 34. Trong **T-SQL**, thao tác nào sau đây **BỊ CẤM** bên trong một **User-Defined Function (UDF)** nhưng **ĐƯỢC PHÉP** trong Stored Procedure (SP)?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Nhận tham số đầu vào có giá trị mặc định và dùng khối <code>IF...ELSE</code>.</li>
+        <li>B. Thực hiện <code>INSERT</code>/<code>UPDATE</code>/<code>DELETE</code> lên bảng vật lý, gọi một Stored Procedure khác, dùng khối <code>TRY...CATCH</code>, hoặc gọi hàm không tất định có tác dụng phụ (như <code>NEWID()</code>).</li>
+        <li>C. Dùng biến bảng nội bộ (<code>DECLARE @t TABLE (...)</code>).</li>
+        <li>D. Trả về một bảng dữ liệu bằng <code>RETURNS TABLE</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 34)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> UDF trong SQL Server bị hạn chế nghiêm ngặt để đảm bảo không gây tác dụng phụ (side-effect-free): không DML lên bảng vật lý, không <code>EXEC</code> SP, không <code>TRY...CATCH</code>, không <code>RAISERROR</code>/<code>THROW</code>, không tạo bảng tạm <code>#temp</code>, không gọi <code>NEWID()</code>/<code>RAND()</code>. Trong UDF chỉ được thao tác biến bảng <code>@t</code> (riêng với multi-statement TVF).</p>
+          <ul>
+          <li><strong>A sai:</strong> UDF vẫn hỗ trợ tham số đầu vào và luồng điều khiển <code>IF...ELSE</code>.</li>
+          <li><strong>C sai:</strong> Biến bảng nội bộ (<code>@t</code>) hoàn toàn được phép dùng trong multi-statement TVF.</li>
+          <li><strong>D sai:</strong> Inline/Multi-statement TVF đều dùng <code>RETURNS TABLE</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-35">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 35 | Chương 4 | L.O.3.1 Advanced SQL (Chapter 4) | Lý thuyết | Vận dụng</div>
+      <div class="qa-question">Câu 35. Giữa **Inline Table-Valued Function (iTVF)**, **Multi-statement Table-Valued Function (mTVF)** và **Scalar UDF** trong T-SQL, phát biểu nào đúng về hiệu năng và cấu trúc?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. iTVF chỉ chứa một câu <code>RETURN (SELECT ...)</code> (không có <code>BEGIN...END</code>), được optimizer **mở rộng trực tiếp (inline)** như một View có tham số nên thường nhanh nhất.</li>
+        <li>B. Scalar UDF không có tham số đầu vào nào được phép gọi trong <code>WHERE</code>.</li>
+        <li>C. iTVF bắt buộc phải khai báo đầy đủ danh sách cột và kiểu dữ liệu trong mệnh đề <code>RETURNS @tbl TABLE (...)</code>.</li>
+        <li>D. mTVF luôn nhanh hơn iTVF vì nó lưu kết quả vào bảng tạm vật lý có thống kê phân bố chính xác.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 35)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Inline TVF (<code>RETURNS TABLE AS RETURN (SELECT ...)</code>) không có <code>BEGIN...END</code>; trình tối ưu hóa (query optimizer) gộp thẳng định nghĩa của nó vào kế hoạch thực thi của câu gọi, giữ nguyên thống kê và index seek. mTVF khai báo <code>RETURNS @t TABLE (...)</code> thì phải vật chất hóa kết quả (khó ước lượng cardinality ở bản cũ).</p>
+          <ul>
+          <li><strong>B sai:</strong> Scalar UDF vẫn gọi được trong <code>WHERE</code>, nhưng nếu không được inlining có thể gây chạy row-by-row (RBAR) rất chậm.</li>
+          <li><strong>C sai:</strong> Khai báo <code>RETURNS @tbl TABLE (...)</code> là cú pháp của **mTVF**, không phải iTVF.</li>
+          <li><strong>D sai:</strong> Thực tế mTVF thường chậm hơn iTVF do overhead tạo table variable và ước lượng số dòng kém chính xác (trừ khi có Interleaved Execution cho các trường hợp nhất định).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-36">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 36 | Chương 4 | L.O.3.1 Advanced SQL (Chapter 4) | Dự đoán kết quả | Vận dụng cao</div>
+      <div class="qa-question">Câu 36. Trong Stored Procedure sau (<code>SET XACT_ABORT OFF;</code> mặc định), lệnh <code>INSERT</code> thứ hai bị lỗi chia cho 0 (<code>1/0</code>). Ở đầu khối <code>CATCH</code>, giá trị của <code>XACT_STATE()</code> là bao nhiêu?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SET XACT_ABORT OFF;
+BEGIN TRY
+    BEGIN TRANSACTION;
+    INSERT INTO WAREHOUSE VALUES ('W99', 'Temp', 'North', NULL);
+    SELECT 1 / 0; -- Lỗi chia cho 0 (mức độ 16)
+    COMMIT TRANSACTION;
+END TRY
+BEGIN CATCH
+    SELECT XACT_STATE() AS XState;
+    IF XACT_STATE() &lt;&gt; 0 ROLLBACK TRANSACTION;
+END CATCH;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Báo lỗi vì không được gọi <code>XACT_STATE()</code> bên trong <code>CATCH</code>.</li>
+        <li>B. <code>XState = -1</code> (uncommittable), bắt buộc chỉ được <code>ROLLBACK</code>.</li>
+        <li>C. <code>XState = 1</code> (giao dịch vẫn còn committable vì <code>XACT_ABORT OFF</code> và lỗi 1/0 chỉ hủy câu lệnh đó — nếu không <code>ROLLBACK</code> thì dòng <code>'W99'</code> vẫn còn trong transaction đang mở!).</li>
+        <li>D. <code>XState = 0</code> (SQL Server tự động rollback ngay khi nhảy vào <code>CATCH</code>).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 36)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Khi <code>XACT_ABORT OFF</code>, lỗi mức độ 16 như chia cho 0 chỉ gây *statement-level abort* (hủy đúng câu <code>SELECT 1/0</code>), **không** làm giao dịch bị doom! Do đó <code>XACT_STATE() = 1</code> (committable). Nếu lập trình viên quên <code>ROLLBACK</code> (hoặc đặt <code>SET XACT_ABORT ON</code> để ép <code>XACT_STATE() = -1</code>), giao dịch sẽ bị treo hoặc commit dở dang!</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>XACT_STATE()</code> được thiết kế chính để gọi bên trong khối <code>CATCH</code>.</li>
+          <li><strong>B sai:</strong> <code>XACT_STATE() = -1</code> chỉ xảy ra với lỗi batch-aborting hoặc khi bật **<code>SET XACT_ABORT ON</code>**.</li>
+          <li><strong>D sai:</strong> T-SQL không tự rollback transaction khi nhảy vào <code>CATCH</code> nếu giao dịch chưa bị doomed.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-37">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 37 | Chương 4 | L.O.3.1 Advanced SQL (Chapter 4) | Nhận biết lỗi sai | Vận dụng</div>
+      <div class="qa-question">Câu 37. Xét vòng lặp <code>CURSOR</code> bên dưới. Hai lỗi sai điển hình trong đoạn mã này là gì?</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>OPEN cur_wh;
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    FETCH NEXT FROM cur_wh INTO @wh;
+    PRINT @wh;
+END;
+CLOSE cur_wh;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Phải dùng <code>WHILE @@FETCH_STATUS &lt;&gt; 0</code> mới đúng điều kiện dừng.</li>
+        <li>B. Sau khi <code>CLOSE cur_wh</code>, bộ nhớ con trỏ đã được giải phóng hoàn toàn nên không bao giờ cần <code>DEALLOCATE</code>.</li>
+        <li>C. Thiếu <code>FETCH NEXT</code> **trước** vòng <code>WHILE</code> (nên nếu lệnh fetch trước đó trả <code>-1</code> thì không vào lặp; còn nếu <code>@@FETCH_STATUS = 0</code> thì bị **<code>PRINT @wh</code> lặp dòng cuối 2 lần**!), và thiếu <code>DEALLOCATE cur_wh;</code> để giải phóng tài nguyên con trỏ.</li>
+        <li>D. Lệnh <code>PRINT @wh</code> không được phép nằm bên trong vòng lặp <code>CURSOR</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 37)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Mẫu chuẩn của T-SQL Cursor luôn phải **priming fetch** trước vòng <code>WHILE</code>, xử lý ở đầu thân vòng, rồi <code>FETCH NEXT</code> ở **cuối** thân vòng. Đặt <code>FETCH NEXT</code> đầu vòng khiến lần cuối fetch thất bại vẫn chạy nốt <code>PRINT @wh</code> với giá trị cũ! Đồng thời <code>CLOSE</code> chỉ đóng result set (vẫn <code>OPEN</code> lại được), phải gọi <code>DEALLOCATE</code> mới giải phóng hoàn toàn.</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>@@FETCH_STATUS = 0</code> nghĩa là fetch THÀNH CÔNG; lặp với <code>&lt;&gt; 0</code> là ngược điều kiện.</li>
+          <li><strong>B sai:</strong> <code>CLOSE</code> không giải phóng cấu trúc con trỏ khỏi bộ nhớ.</li>
+          <li><strong>D sai:</strong> <code>PRINT</code> dùng hoàn toàn bình thường trong vòng lặp cursor.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-38">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 38 | Chương 4 | L.O.3.1 Advanced SQL (Chapter 4) | Nhận biết lỗi sai | Vận dụng cao</div>
+      <div class="qa-question">Câu 38. Khi viết **Recursive CTE** trong SQL Server để duyệt cây quản lý nhân viên, quy tắc nào sau đây là **BẮT BUỘC**?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. Phải nối phần Anchor (gốc) và phần Recursive (đệ quy) bằng **<code>UNION</code>** (cấm <code>UNION ALL</code>).</li>
+        <li>B. Được phép dùng <code>GROUP BY</code>, <code>HAVING</code>, <code>TOP</code> và <code>LEFT JOIN</code> với CTE ở phía bên phải bên trong thành viên đệ quy.</li>
+        <li>C. Giới hạn <code>MAXRECURSION</code> mặc định là <code>1000</code> và tự dừng êm ái không báo lỗi.</li>
+        <li>D. Phải nối phần Anchor và phần Recursive bằng **<code>UNION ALL</code>**, và giới hạn mặc định là **<code>MAXRECURSION = 100</code>** (vượt quá 100 cấp sẽ báo lỗi trừ khi đặt <code>OPTION (MAXRECURSION N)</code> với <code>0</code> là không giới hạn).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 38)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Trong SQL Server, thành viên đệ quy bắt buộc nối với anchor bằng **<code>UNION ALL</code>** (một số phiên bản chuẩn SQL cho <code>UNION</code>, nhưng T-SQL cấm <code>UNION</code>, <code>INTERSECT</code>, <code>EXCEPT</code>, <code>DISTINCT</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>TOP</code> trong thành viên đệ quy!). Nếu dữ liệu có chu trình hoặc sâu hơn **100 cấp**, T-SQL ngắt và báo lỗi Msg 530 trừ khi chỉnh <code>OPTION (MAXRECURSION ...)</code>. </p>
+          <ul>
+          <li><strong>A sai:</strong> Ngược lại: T-SQL cấm <code>UNION</code> trong recursive CTE và bắt buộc <code>UNION ALL</code>.</li>
+          <li><strong>B sai:</strong> T-SQL cấm <code>GROUP BY</code>, <code>HAVING</code>, <code>TOP</code> và tham chiếu CTE ở phía nullable của outer join trong phần đệ quy.</li>
+          <li><strong>C sai:</strong> Giới hạn mặc định là **100** (không phải 1000) và khi vượt quá sẽ báo lỗi runtime.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-39">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 39 | Chương 4 | L.O.3.1 Advanced SQL (Chapter 4) | Dự đoán kết quả | Vận dụng cao</div>
+      <div class="qa-question">Câu 39. Xét bảng <code>DAILY(D INT, Amt INT)</code> có 3 dòng: <code>(1, 10)</code>, <code>(2, 20)</code>, <code>(2, 30)</code>. Chú ý **khung cửa sổ mặc định (default window frame)** trong T-SQL khi có <code>ORDER BY</code>!</div>
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>SELECT D, Amt,
+       SUM(Amt) OVER (ORDER BY D) AS S_Range,
+       SUM(Amt) OVER (ORDER BY D ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS S_Rows
+FROM DAILY
+ORDER BY D, Amt;</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Dòng <code>(2, 20)</code> có <code>S_Range = 30</code> và <code>S_Rows = 30</code>.</li>
+        <li>B. Dòng <code>(2, 20)</code> có <code>S_Range = 60</code> và <code>S_Rows = 30</code>.</li>
+        <li>C. Dòng <code>(2, 20)</code> có <code>S_Range = 30</code> và <code>S_Rows = 60</code>.</li>
+        <li>D. Cả 3 dòng đều có <code>S_Range = 60</code> và <code>S_Rows = 60</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 39)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Đây là cái bẫy cửa sổ kinh điển nhất SQL: khi có <code>ORDER BY D</code> mà KHÔNG ghi rõ frame, mặc định SQL Server dùng **<code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>** (gộp TẤT CẢ các dòng **đồng hạng <code>D = 2</code>** lại!). Do đó ở dòng <code>(2, 20)</code>, <code>S_Range = 10 + 20 + 30 = 60</code>! Còn <code>ROWS BETWEEN ...</code> đếm theo vị trí vật lý dòng nên <code>S_Rows = 10 + 20 = 30</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Nhầm tưởng mặc định của <code>OVER (ORDER BY D)</code> là <code>ROWS</code> thay vì <code>RANGE</code>.</li>
+          <li><strong>C sai:</strong> Bị hoán đổi ý nghĩa giữa <code>RANGE</code> (theo giá trị đồng hạng) và <code>ROWS</code> (theo vị trí dòng).</li>
+          <li><strong>D sai:</strong> Dòng đầu <code>(1, 10)</code> vẫn chỉ có <code>S_Range = 10</code> và <code>S_Rows = 10</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-40">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 40 | Chương 4 | L.O.3.1 Advanced SQL (Chapter 4) | Tối ưu / so sánh hiệu năng | Vận dụng</div>
+      <div class="qa-question">Câu 40. Khi viết Dynamic SQL trong T-SQL, phát biểu nào sau đây **ĐÚNG** về sự khác biệt giữa <code>EXEC(@sql)</code> và <code>sp_executesql</code>?</div>
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>sp_executesql</code> chỉ nhận chuỗi kiểu <code>VARCHAR</code>, không nhận <code>NVARCHAR</code>.</li>
+        <li>B. <code>EXEC(@sql)</code> tự động tham số hóa mọi chuỗi nối <code>+</code> nên an toàn hoàn toàn trước SQL Injection.</li>
+        <li>C. <code>sp_executesql</code> có thể truyền tên bảng qua tham số <code>@tbl</code> trong câu <code>SELECT * FROM @tbl</code>.</li>
+        <li>D. <code>sp_executesql</code> cho phép truyền tham số đầu vào/đầu ra **có kiểu dữ liệu (parameterized)** giúp chống SQL Injection cho giá trị dữ liệu và tái sử dụng execution plan; tuy nhiên KHÔNG thể dùng tham số để thay thế **tên bảng hoặc tên cột**.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 40)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> <code>sp_executesql</code> là chuẩn mực Dynamic SQL an toàn &amp; hiệu năng cao trong SQL Server: truyền được tham số giá trị (cả <code>OUTPUT</code>) để tránh SQL Injection và reuse plan. Riêng tên bảng/cột (identifiers) không thể tham số hóa — phải kiểm tra whitelist và bọc bằng <code>QUOTENAME(...)</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Ngược lại: <code>sp_executesql</code> **bắt buộc** tham số câu lệnh phải là chuỗi Unicode (<code>NVARCHAR</code>, ví dụ <code>N'SELECT ...'</code>).</li>
+          <li><strong>B sai:</strong> Nối chuỗi bằng <code>+</code> rồi gọi <code>EXEC(@sql)</code> chính là nguyên nhân hàng đầu gây lỗi SQL Injection.</li>
+          <li><strong>C sai:</strong> Trong <code>SELECT * FROM @tbl</code>, <code>@tbl</code> sẽ bị hiểu là biến bảng (table variable) chưa khai báo chứ không thay thế tên bảng thật.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <h2>Phần II. Bảng tra cứu nhanh đáp án — Mã đề sql_hard</h2>
+    <div class="table-scroll">
+      <table class="compact">
+        <thead><tr><th>Câu</th><th>Đáp án</th><th>Chương</th><th>Mã L.O.</th></tr></thead>
+        <tbody>
+                    <tr><td><a href="#cau-1">Câu 1</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-2">Câu 2</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-3">Câu 3</a></td><td><strong>C</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-4">Câu 4</a></td><td><strong>C</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-5">Câu 5</a></td><td><strong>C</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-6">Câu 6</a></td><td><strong>D</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-7">Câu 7</a></td><td><strong>C</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-8">Câu 8</a></td><td><strong>D</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-9">Câu 9</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-10">Câu 10</a></td><td><strong>C</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-11">Câu 11</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-12">Câu 12</a></td><td><strong>C</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-13">Câu 13</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-14">Câu 14</a></td><td><strong>D</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-15">Câu 15</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-16">Câu 16</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-17">Câu 17</a></td><td><strong>C</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-18">Câu 18</a></td><td><strong>D</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-19">Câu 19</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-20">Câu 20</a></td><td><strong>D</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-21">Câu 21</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-22">Câu 22</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-23">Câu 23</a></td><td><strong>D</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-24">Câu 24</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-25">Câu 25</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-26">Câu 26</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-27">Câu 27</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-28">Câu 28</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-29">Câu 29</a></td><td><strong>D</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-30">Câu 30</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-31">Câu 31</a></td><td><strong>C</strong></td><td>Chương 4</td><td>lo_3_1_adv_sql</td></tr>
+          <tr><td><a href="#cau-32">Câu 32</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_adv_sql</td></tr>
+          <tr><td><a href="#cau-33">Câu 33</a></td><td><strong>D</strong></td><td>Chương 4</td><td>lo_3_1_adv_sql</td></tr>
+          <tr><td><a href="#cau-34">Câu 34</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_adv_sql</td></tr>
+          <tr><td><a href="#cau-35">Câu 35</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_adv_sql</td></tr>
+          <tr><td><a href="#cau-36">Câu 36</a></td><td><strong>C</strong></td><td>Chương 4</td><td>lo_3_1_adv_sql</td></tr>
+          <tr><td><a href="#cau-37">Câu 37</a></td><td><strong>C</strong></td><td>Chương 4</td><td>lo_3_1_adv_sql</td></tr>
+          <tr><td><a href="#cau-38">Câu 38</a></td><td><strong>D</strong></td><td>Chương 4</td><td>lo_3_1_adv_sql</td></tr>
+          <tr><td><a href="#cau-39">Câu 39</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_adv_sql</td></tr>
+          <tr><td><a href="#cau-40">Câu 40</a></td><td><strong>D</strong></td><td>Chương 4</td><td>lo_3_1_adv_sql</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Phần III. Bảng kiểm chứng tuân thủ Ma trận đề thi (CauTrucDeThi.pdf)</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>STT</th><th>Chương</th><th>Chủ đề / Chuẩn đầu ra (L.O.)</th><th>Yêu cầu</th><th>Thực tế</th><th>Điểm</th><th>Trạng thái</th></tr></thead>
+        <tbody>
+                    <tr><td>1</td><td>Chương 1</td><td>L.O.1.1 Database System Concepts (Chapter 1)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>2</td><td>Chương 1</td><td>L.O.1.3 Database System Architecture and Approaches (Chapter 1)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>3</td><td>Chương 2</td><td>L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>4</td><td>Chương 2</td><td>L.O.2.1 Entity-Relationship Diagram (Chapter 2)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>5</td><td>Chương 2</td><td>L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>6</td><td>Chương 3</td><td>L.O.1.2 Relational Data Model Overview (Chapter 3)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>7</td><td>Chương 3</td><td>L.O.2.2 Relational Mapping (Chapter 3)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>8</td><td>Chương 3</td><td>L.O.1.2 Relational Algebra (Chapter 3)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>9</td><td>Chương 4</td><td>L.O.3.1 SQL (Chapter 4)</td><td>Tự do</td><td>30</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>10</td><td>Chương 4</td><td>L.O.3.1 Advanced SQL (Chapter 4)</td><td>Tự do</td><td>10</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>11</td><td>Chương 5</td><td>L.O.2.3 Functional Dependencies and Keys (Chapter 5)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>12</td><td>Chương 5</td><td>L.O.2.3 Normalization (Chapter 5)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>13</td><td>Chương 6</td><td>L.O.1.2 Data Storage and Indexing Structures (Chapter 6)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>14</td><td>Chương 7</td><td>L.O.3.3 Database Security (Chapter 7)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr>
+            <td><strong>Tổng</strong></td><td><strong>7 chương</strong></td><td><strong>14 mục L.O.</strong></td>
+            <td><strong>Tự do</strong></td>
+            <td><strong>40</strong></td>
+            <td><strong>Ôn tập</strong></td>
+            <td><strong>Đạt 100%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="doc-pager">
+      <a class="doc-btn" href="index.html">&larr; Về Mục lục chính</a>
+      <a class="doc-btn" href="tong_hop_cheat_sheet.html">Xem Cheat Sheet &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="doc-footer">CSDL HK261 — Mã đề SQL_HARD — Chuyên đề SQL &amp; T-SQL Hóc Búa (40 câu) | Tài liệu đen trắng nền tối (DOCX HTML)</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>

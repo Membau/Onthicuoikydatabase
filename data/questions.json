@@ -14539,5 +14539,765 @@
     "lo_code": "lo_2_3_normalization",
     "lo_title": "L.O.2.3 Normalization (Chapter 5)",
     "explanation": "Đáp án đúng: A. Chỉ cần phần giao $(R_1 \\cap R_2)$ là siêu khóa của **ít nhất một** trong hai bảng con ($R_2(B, D)$ có khóa `B`).\n\nVì sao các đáp án khác sai:\n- B sai: Không cần là khóa của cả hai bảng.\n- C sai: Không liên quan.\n- D sai: Định lý nhị phân luôn xác định rõ ràng."
+  },
+  {
+    "id": 785,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Giả sử bảng `PRODUCT` có 5 mã `('P1','P2','P3','P4','P5')`. Bảng `SHIP_ITEM` có `Prod_ID` là `('P1','P2')` và bảng `STOCK_HOLD(Prod_ID)` chứa `('P2', NULL)`. Câu truy vấn sau trả về bao nhiêu dòng?\n\n```sql\nSELECT Prod_ID\nFROM PRODUCT\nWHERE Prod_ID NOT IN (SELECT Prod_ID FROM STOCK_HOLD);\n```",
+    "options": {
+      "a": "Báo lỗi runtime vì subquery chứa NULL",
+      "b": "0 dòng (tập rỗng)",
+      "c": "4 dòng ('P1', 'P3', 'P4', 'P5')",
+      "d": "3 dòng ('P1', 'P3', 'P4')"
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: B. Trong logic 3 giá trị (3VL), `x NOT IN ('P2', NULL)` tương đương `x <> 'P2' AND x <> NULL`. Biểu thức `x <> NULL` luôn cho `UNKNOWN`, mà `TRUE AND UNKNOWN = UNKNOWN` và `FALSE AND UNKNOWN = FALSE`, nên không dòng nào đạt `TRUE` trong `WHERE`.\n\nVì sao các đáp án khác sai:\n- A sai: SQL Server không báo lỗi runtime khi subquery của `NOT IN` chứa `NULL`, mà âm thầm trả về tập rỗng.\n- C sai: Bỏ qua `NULL` trong subquery — chỉ đúng nếu viết `WHERE Prod_ID IS NOT NULL` bên trong subquery hoặc dùng `NOT EXISTS`.\n- D sai: Không có cơ sở loại `'P5'`; toàn bộ 5 dòng đều bị lọc sạch vì `UNKNOWN`."
+  },
+  {
+    "id": 786,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Để liệt kê TẤT CẢ các kho hàng và số đơn giao hàng có `Status = 'DONE'` trong tháng 12 (kho chưa có đơn giao hoàn tất nào vẫn phải hiện với số đếm = 0), lập trình viên viết truy vấn bên dưới. Hậu quả của câu này là gì và phải sửa thế nào?\n\n```sql\nSELECT W.WH_ID, COUNT(S.Ship_ID) AS DoneCnt\nFROM WAREHOUSE W\nLEFT JOIN SHIPMENT S ON W.WH_ID = S.WH_ID\nWHERE S.Status = 'DONE'\nGROUP BY W.WH_ID;\n```",
+    "options": {
+      "a": "Lỗi logic: `WHERE S.Status = 'DONE'` loại mất các dòng có `S.Status IS NULL`, biến `LEFT JOIN` thành `INNER JOIN`. Phải chuyển `AND S.Status = 'DONE'` vào mệnh đề `ON`.",
+      "b": "Chạy đúng hoàn toàn vì `COUNT(S.Ship_ID)` bỏ qua NULL và giữ nguyên các dòng do `LEFT JOIN` sinh ra.",
+      "c": "Lỗi logic: Phải đổi `COUNT(S.Ship_ID)` thành `COUNT(*)` trong khi vẫn giữ nguyên `WHERE S.Status = 'DONE'`.",
+      "d": "Lỗi cú pháp: Không được dùng `WHERE` ngay sau `LEFT JOIN` khi có `GROUP BY`."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: A. Với các kho không có đơn hàng khớp, `LEFT JOIN` điền `NULL` cho các cột của `S` (bao gồm `S.Status`). Sau đó `WHERE S.Status = 'DONE'` đánh giá `NULL = 'DONE'` thành `UNKNOWN` và loại bỏ toàn bộ các dòng đó. Đưa điều kiện `AND S.Status = 'DONE'` vào `ON` giúp giữ lại mọi kho với `DoneCnt = 0`.\n\nVì sao các đáp án khác sai:\n- B sai: Mệnh đề `WHERE` thực thi sau `LEFT JOIN`, nên nó lọc bỏ các dòng đệm `NULL` trước khi `GROUP BY`/`COUNT` kịp chạy.\n- C sai: Đổi sang `COUNT(*)` không cứu được các kho đã bị mệnh đề `WHERE` loại bỏ trước đó.\n- D sai: Thứ tự `FROM ... LEFT JOIN ... WHERE ... GROUP BY` hoàn toàn hợp lệ về cú pháp."
+  },
+  {
+    "id": 787,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Xét bảng `TEMP_PAY(Amt INT NULL)` có đúng 4 dòng dữ liệu: `(10)`, `(NULL)`, `(20)`, `(NULL)`. Cho biết kết quả của câu truy vấn sau:\n\n```sql\nSELECT COUNT(*) AS C1,\n       COUNT(Amt) AS C2,\n       SUM(Amt) AS S1,\n       AVG(Amt) AS A1,\n       AVG(ISNULL(Amt, 0)) AS A2\nFROM TEMP_PAY;\n```",
+    "options": {
+      "a": "C1=4, C2=2, S1=30, A1=15, A2=7.5",
+      "b": "C1=4, C2=2, S1=30, A1=7, A2=7",
+      "c": "C1=4, C2=2, S1=30, A1=15, A2=7",
+      "d": "C1=2, C2=2, S1=NULL, A1=NULL, A2=7.5"
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: C. Trong T-SQL: `COUNT(*)` đếm mọi dòng (= 4). `COUNT(Amt)`, `SUM(Amt)`, `AVG(Amt)` bỏ qua `NULL`: `C2 = 2`, `S1 = 10 + 20 = 30`, `A1 = 30 / 2 = 15`. Với `AVG(ISNULL(Amt, 0))`, các cột `Amt` kiểu `INT` nên `SUM = 30` chia nguyên cho `4` dòng cho kết quả **`7`** (không phải `7.5`).\n\nVì sao các đáp án khác sai:\n- A sai: Vì `Amt` và `0` đều kiểu `INT`, T-SQL thực hiện phép chia nguyên `30 / 4 = 7`, cắt phần thập phân `.5`.\n- B sai: `AVG(Amt)` bỏ qua `NULL` nên chia cho 2 (= 15), không chia cho 4.\n- D sai: `COUNT(*)` không bỏ qua `NULL`, và `SUM`/`AVG` chỉ trả `NULL` nếu toàn bộ tập đều là `NULL` hoặc bảng rỗng."
+  },
+  {
+    "id": 788,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Trong SQL Server (T-SQL), khẳng định nào sau đây ĐÚNG về cách xử lý `NULL` giữa các mệnh đề khác nhau?",
+    "options": {
+      "a": "Vì `NULL = NULL` là `UNKNOWN`, nên `GROUP BY Carrier` tách mỗi dòng có `Carrier IS NULL` thành một nhóm riêng biệt.",
+      "b": "Toán tử `UNION` giữ lại tất cả các dòng có giá trị `NULL`, còn `INTERSECT` luôn loại bỏ mọi dòng `NULL`.",
+      "c": "Cả `GROUP BY`, `SELECT DISTINCT`, `UNIQUE` constraint và toán tử `EXCEPT` đều coi hai giá trị `NULL` là bằng nhau (gộp chung / trùng nhau).",
+      "d": "Trong `WHERE`, biểu thức `A <> B` trả về `TRUE` khi `A = 5` và `B IS NULL`."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: C. Khác với phép so sánh trong `WHERE`/`ON` (dùng 3VL nên `NULL = NULL` là `UNKNOWN`), trong T-SQL các cơ chế `GROUP BY`, `DISTINCT`, `UNIQUE` constraint (tối đa 1 `NULL`), `UNION`, `INTERSECT`, `EXCEPT` đều xem các giá trị `NULL` là tương đương nhau (gộp chung thành 1 nhóm / loại trùng).\n\nVì sao các đáp án khác sai:\n- A sai: `GROUP BY` gom toàn bộ các dòng có `Carrier IS NULL` vào DUY NHẤT một nhóm `NULL`.\n- B sai: Cả `UNION` lẫn `INTERSECT` đều coi `NULL` giống `NULL` để gộp trùng hoặc giữ giao.\n- D sai: `5 <> NULL` vẫn trả về `UNKNOWN`, nên bị `WHERE` loại bỏ."
+  },
+  {
+    "id": 789,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Cho `X = 50`. Xét tập `S1 = {}` (subquery trả về 0 dòng) và tập `S2 = {10, 20, NULL}`. Trong T-SQL, cặp giá trị logic của `(X > ALL (S1), X > ALL (S2), X > ANY (S2))` lần lượt là:",
+    "options": {
+      "a": "(FALSE, FALSE, UNKNOWN)",
+      "b": "(UNKNOWN, UNKNOWN, UNKNOWN)",
+      "c": "(TRUE, UNKNOWN, TRUE)",
+      "d": "(TRUE, TRUE, TRUE)"
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: C. `X > ALL (S1)` trên tập rỗng đúng hiển nhiên (vacuous truth) -> **`TRUE`**. `50 > ALL {10, 20, NULL}` là `TRUE AND TRUE AND UNKNOWN` = **`UNKNOWN`**. `50 > ANY {10, 20, NULL}` là `TRUE OR TRUE OR UNKNOWN` = **`TRUE`** (vì có ít nhất một giá trị là 10 thỏa mãn `50 > 10`).\n\nVì sao các đáp án khác sai:\n- A sai: Trên tập rỗng, `ALL` luôn đúng (`TRUE`); `ANY` trên `{10, 20, NULL}` vẫn đúng nhờ `50 > 10`.\n- B sai: `ALL` rỗng là `TRUE` và `TRUE OR UNKNOWN` là `TRUE` theo bảng chân trị 3VL.\n- D sai: `50 > ALL {10, 20, NULL}` không thể là `TRUE` vì còn phép so sánh `50 > NULL` cho `UNKNOWN`."
+  },
+  {
+    "id": 790,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Trong SQL Server, đoạn mã T-SQL sau trả về kết quả chính xác là gì?\n\n```sql\nDECLARE @a VARCHAR(2) = NULL;\nSELECT ISNULL(@a, 'ABCD') AS R1,\n       COALESCE(@a, 'ABCD') AS R2,\n       CASE WHEN @a IS NULL THEN 'ABCD' ELSE @a END AS R3;\n```",
+    "options": {
+      "a": "R1='AB', R2='AB', R3='AB'",
+      "b": "Báo lỗi String or binary data would be truncated ở `ISNULL`",
+      "c": "R1='ABCD', R2='ABCD', R3='ABCD'",
+      "d": "R1='AB', R2='ABCD', R3='ABCD'"
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: D. Đây là bẫy kinh điển của T-SQL: `ISNULL(expr, replacement)` luôn lấy **kiểu và độ dài của tham số đầu tiên** (`VARCHAR(2)`), nên `'ABCD'` bị cắt còn **`'AB'`**. Ngược lại, `COALESCE` và `CASE` chọn kiểu có độ ưu tiên/độ dài cao nhất trong các nhánh nên giữ đủ **`'ABCD'`**.\n\nVì sao các đáp án khác sai:\n- A sai: `COALESCE` và `CASE` chuẩn SQL không bị cắt theo biến `@a` (`VARCHAR(2)`).\n- B sai: T-SQL âm thầm cắt chuỗi (silent truncation) ở `ISNULL` chứ không báo lỗi.\n- C sai: `ISNULL` không tự nới rộng kiểu dữ liệu theo tham số thứ hai."
+  },
+  {
+    "id": 791,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Xét câu truy vấn T-SQL bên dưới. Tại sao SQL Server báo lỗi `Invalid column name 'NetQty'` ở mệnh đề `WHERE` và `HAVING`, nhưng lại chấp nhận `NetQty` ở `ORDER BY`?\n\n```sql\nSELECT Category, SUM(Qty) AS NetQty\nFROM PRODUCT P JOIN STOCK S ON P.Prod_ID = S.Prod_ID\nWHERE NetQty > 10\nGROUP BY Category\nHAVING NetQty > 50\nORDER BY NetQty DESC;\n```",
+    "options": {
+      "a": "Chỉ `WHERE` bị lỗi; `HAVING NetQty > 50` hoàn toàn hợp lệ trong SQL Server.",
+      "b": "Vì `NetQty` là bí danh của hàm gộp nên SQL Server cấm dùng nó ở mọi nơi trừ `HAVING`.",
+      "c": "Vì thứ tự thực thi logic là `FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY`, nên bí danh `NetQty` chỉ tồn tại từ sau bước `SELECT` (tức chỉ dùng được ở `ORDER BY`).",
+      "d": "Vì `WHERE` chỉ chạy sau `GROUP BY` nên không thấy bí danh từ `FROM`."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: C. Bí danh cột khai báo ở `SELECT` chỉ được gán sau khi `FROM`, `WHERE`, `GROUP BY`, `HAVING` đã thực thi xong. Do đó `ORDER BY` (chạy sau `SELECT`) thấy được `NetQty`, còn `WHERE` và `HAVING` đều báo lỗi không tìm thấy cột.\n\nVì sao các đáp án khác sai:\n- A sai: SQL Server báo lỗi `Invalid column name 'NetQty'` ở CẢ `WHERE` lẫn `HAVING`.\n- B sai: Bí danh cột không được dùng trong `HAVING` trong SQL Server (dù một số DBMS khác như MySQL cho phép).\n- D sai: `WHERE` chạy trước `GROUP BY`, không phải sau `GROUP BY`."
+  },
+  {
+    "id": 792,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Bảng `SHIPMENT` hiện tại hoàn toàn **RỖNG (0 dòng)**. Cho biết số dòng trả về của hai truy vấn `Q1` và `Q2`:\n\n```sql\n-- Q1\nSELECT COUNT(*) AS N FROM SHIPMENT;\n\n-- Q2\nSELECT WH_ID, COUNT(*) AS N FROM SHIPMENT GROUP BY WH_ID;\n```",
+    "options": {
+      "a": "Q1 trả về 0 dòng; Q2 trả về 0 dòng.",
+      "b": "Q1 trả về 1 dòng (N = 0); Q2 trả về 1 dòng (WH_ID = NULL, N = 0).",
+      "c": "Q1 trả về 1 dòng (N = NULL); Q2 trả về 0 dòng.",
+      "d": "Q1 trả về 1 dòng (N = 0); Q2 trả về 0 dòng (tập rỗng)."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: D. Hàm gộp không đi kèm `GROUP BY` (`Q1`) luôn tạo ra đúng 1 nhóm toàn bảng nên trả về 1 dòng với `COUNT(*) = 0` (`SUM`/`AVG` mới trả `NULL`). Khi có `GROUP BY WH_ID` (`Q2`), do không có dòng nào để tạo nhóm nên kết quả là **0 dòng**.\n\nVì sao các đáp án khác sai:\n- A sai: Truy vấn có hàm gộp và không có `GROUP BY` luôn trả về đúng 1 dòng.\n- B sai: `Q2` không tự bịa ra một nhóm `WH_ID = NULL` khi bảng đầu vào rỗng.\n- C sai: `COUNT(*)` trên bảng rỗng trả về `0`, không phải `NULL`."
+  },
+  {
+    "id": 793,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Câu truy vấn sau nhằm tìm tổng tồn kho LỚN NHẤT trong tất cả các kho hàng, nhưng bị SQL Server từ chối biên dịch. Cách sửa nào đúng chuẩn T-SQL?\n\n```sql\nSELECT MAX(SUM(Qty)) AS MaxWhQty\nFROM STOCK\nGROUP BY WH_ID;\n```",
+    "options": {
+      "a": "Lỗi không được lồng trực tiếp hàm gộp trong hàm gộp (`Cannot perform an aggregate function on an expression containing an aggregate`). Phải dùng bảng dẫn xuất/CTE tính `SUM(Qty)` theo `WH_ID` trước rồi lấy `MAX` ở truy vấn ngoài (hoặc `SELECT TOP 1 SUM(Qty) ... ORDER BY SUM(Qty) DESC`).",
+      "b": "Không lỗi; chỉ cần đổi `MAX(SUM(Qty))` thành `MAX(ALL SUM(Qty))`.",
+      "c": "Thêm `HAVING SUM(Qty) = MAX(SUM(Qty))` là chạy được ngay.",
+      "d": "Bỏ mệnh đề `GROUP BY WH_ID` là hàm `MAX(SUM(Qty))` sẽ hợp lệ."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: A. SQL Server (khác Oracle) cấm lồng hàm gộp trực tiếp `MAX(SUM(...))` trong cùng một khối truy vấn. Phải tính `SUM(Qty)` theo `WH_ID` ở CTE/subquery (hoặc `SELECT TOP 1 WITH TIES`), sau đó mới áp dụng `MAX()` bên ngoài.\n\nVì sao các đáp án khác sai:\n- B sai: Thêm từ khóa `ALL` không thay đổi lỗi lồng hàm gộp.\n- C sai: `HAVING` vẫn chứa `MAX(SUM(Qty))` nên vẫn gặp đúng lỗi biên dịch đó.\n- D sai: Bỏ `GROUP BY` vẫn không cho phép lồng `MAX(SUM(...))` trong SQL Server."
+  },
+  {
+    "id": 794,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Bẫy **fan-out join**: Kho `'W1'` có 2 dòng `STOCK` với `Qty = (10, 20)` và có 3 dòng `SHIPMENT`. Giả sử câu truy vấn bên dưới chạy:\n\n```sql\nSELECT W.WH_ID, SUM(ST.Qty) AS TotalStock, COUNT(SH.Ship_ID) AS TotalShips\nFROM WAREHOUSE W\nJOIN STOCK ST ON W.WH_ID = ST.WH_ID\nJOIN SHIPMENT SH ON W.WH_ID = SH.WH_ID\nWHERE W.WH_ID = 'W1'\nGROUP BY W.WH_ID;\n```",
+    "options": {
+      "a": "TotalStock = 90, TotalShips = 3",
+      "b": "TotalStock = 30, TotalShips = 3",
+      "c": "TotalStock = 90, TotalShips = 6",
+      "d": "TotalStock = 60, TotalShips = 6"
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: C. Khi nối hai bảng `1:N` độc lập (`STOCK` có 2 dòng và `SHIPMENT` có 3 dòng) cùng qua `WH_ID`, phép join tạo tích Descartes nội bộ $2 \\times 3 = 6$ dòng cho `'W1'`. Mỗi dòng `STOCK` bị lặp **3 lần** nên `TotalStock = (10 + 20) * 3 = 90`, và `COUNT(SH.Ship_ID)` đếm cả 6 dòng nên `TotalShips = 6`. Cách sửa: gom nhóm từng bảng trong CTE/subquery trước khi JOIN.\n\nVì sao các đáp án khác sai:\n- A sai: `COUNT(SH.Ship_ID)` không có `DISTINCT`, nên nó đếm 6 chứ không phải 3.\n- B sai: Đó là kết quả ĐÚNG mà người viết mong muốn, nhưng không phải kết quả thực tế do bẫy nhân bản dòng.\n- D sai: Mỗi dòng `STOCK` bị lặp 3 lần (bằng số dòng `SHIPMENT`), nên `(10+20)*3 = 90`, không phải `60`."
+  },
+  {
+    "id": 795,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Xét câu truy vấn bên dưới trong SQL Server. Chuyện gì xảy ra khi thực thi?\n\n```sql\nSELECT DISTINCT Category\nFROM PRODUCT\nORDER BY UnitPrice DESC;\n```",
+    "options": {
+      "a": "Chạy thành công nhưng SQL Server tự bỏ qua `ORDER BY UnitPrice DESC`.",
+      "b": "Báo lỗi biên dịch: khi dùng `SELECT DISTINCT`, mọi biểu thức trong `ORDER BY` bắt buộc phải xuất hiện trong danh sách `SELECT`.",
+      "c": "Chỉ báo lỗi nếu cột `UnitPrice` có chứa `NULL`.",
+      "d": "Chạy thành công và sắp xếp `Category` theo giá sản phẩm cao nhất trong từng nhóm."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: B. Trong SQL Server, sau khi `DISTINCT` gộp các dòng có cùng `Category` lại thành 1 dòng duy nhất, không còn xác định được `UnitPrice` nào đại diện cho dòng đó để sắp xếp. Do đó `ORDER BY` item bắt buộc phải nằm trong `SELECT` list.\n\nVì sao các đáp án khác sai:\n- A sai: SQL Server không âm thầm bỏ qua `ORDER BY`, mà báo lỗi biên dịch (Msg 145).\n- C sai: Lỗi này xảy ra ở bước kiểm tra ngữ nghĩa câu lệnh, bất kể dữ liệu có `NULL` hay không.\n- D sai: Muốn xếp theo giá cao nhất phải dùng `GROUP BY Category ORDER BY MAX(UnitPrice) DESC`."
+  },
+  {
+    "id": 796,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Trong báo cáo `GROUP BY ROLLUP(Region, Category)`, bảng `WAREHOUSE` có dòng thực sự mang `Region = NULL` (chưa phân vùng). Làm sao phân biệt dòng dữ liệu thật có `Region IS NULL` với dòng tổng cộng toàn bộ (grand total) vốn cũng hiển thị `NULL` ở cột `Region`?",
+    "options": {
+      "a": "Dùng `ISNULL(Region, 'TOTAL')` vì `ISNULL` chỉ thay thế `NULL` của dòng tổng cộng.",
+      "b": "Dùng `WHERE Region IS NOT NULL` ở truy vấn ngoài.",
+      "c": "Dùng hàm `GROUPING(Region)`: trả về `1` nếu là giá trị `NULL` do `ROLLUP`/`CUBE` sinh tổng hợp, và `0` nếu là dữ liệu gốc.",
+      "d": "Không thể phân biệt được vì `ROLLUP` sinh dòng tổng có cấu trúc giống hệt dòng dữ liệu `NULL`."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: C. Hàm `GROUPING(col)` (hoặc `GROUPING_ID(c1, c2)`) được sinh ra đúng cho bài toán này: trả về `1` khi cột bị tổng hợp (super-aggregate `NULL`) và `0` khi là giá trị từ bảng gốc (kể cả gốc là `NULL`).\n\nVì sao các đáp án khác sai:\n- A sai: `ISNULL` không phân biệt nguồn gốc `NULL`, sẽ biến cả dòng gốc chưa phân vùng thành `'TOTAL'`.\n- B sai: Lọc `WHERE Region IS NOT NULL` sẽ loại mất CẢ dòng dữ liệu gốc chưa phân vùng lẫn dòng tổng cộng.\n- D sai: Chuẩn SQL và T-SQL cung cấp sẵn `GROUPING()` / `GROUPING_ID()` để phân biệt chính xác."
+  },
+  {
+    "id": 797,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Phép chia quan hệ (Relational Division): Truy vấn bên dưới tìm các kho `W` đang trữ **TẤT CẢ** sản phẩm thuộc nhóm `'COLD'`. Nếu hiện tại bảng `PRODUCT` **KHÔNG CÓ** sản phẩm nào thuộc nhóm `'COLD'` (nhưng `WAREHOUSE` có 3 kho), câu truy vấn trả về bao nhiêu dòng?\n\n```sql\nSELECT W.WH_ID\nFROM WAREHOUSE W\nWHERE NOT EXISTS (\n    SELECT * FROM PRODUCT P\n    WHERE P.Category = 'COLD'\n      AND NOT EXISTS (\n          SELECT * FROM STOCK S\n          WHERE S.WH_ID = W.WH_ID AND S.Prod_ID = P.Prod_ID\n      )\n);\n```",
+    "options": {
+      "a": "Tất cả 3 kho trong `WAREHOUSE` (chân lý rỗng — vacuous truth).",
+      "b": "0 dòng vì không có sản phẩm `'COLD'` nào.",
+      "c": "Báo lỗi vì subquery lồng 2 cấp không hợp lệ.",
+      "d": "1 dòng chứa `NULL`."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: A. Subquery giữa tìm 'sản phẩm `COLD` nào kho `W` chưa trữ'. Khi không có sản phẩm `'COLD'` nào, subquery giữa luôn rỗng (0 dòng) với mọi kho -> `NOT EXISTS (rỗng)` là **`TRUE`** cho cả 3 kho. Nếu đề muốn loại trừ trường hợp tập chia rỗng, phải thêm điều kiện `AND EXISTS (SELECT 1 FROM PRODUCT WHERE Category = 'COLD')`.\n\nVì sao các đáp án khác sai:\n- B sai: Nhiều thí sinh nhầm về mặt trực giác, nhưng ngữ nghĩa logic bậc nhất của `∀x∈∅: P(x)` luôn là `TRUE`.\n- C sai: SQL Server hỗ trợ tốt correlated subquery lồng nhiều cấp.\n- D sai: Không có hàm gộp nào trong `SELECT`, nên không thể sinh ra 1 dòng `NULL`."
+  },
+  {
+    "id": 798,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Để tìm các kho trữ **TẤT CẢ** sản phẩm nhóm `'COLD'` bằng `GROUP BY ... HAVING`, lập trình viên viết câu dưới đây. Trong tình huống nào câu này trả về kết quả **SAI**?\n\n```sql\nSELECT S.WH_ID\nFROM STOCK S\nJOIN PRODUCT P ON S.Prod_ID = P.Prod_ID\nGROUP BY S.WH_ID\nHAVING COUNT(S.Prod_ID) = (\n    SELECT COUNT(*) FROM PRODUCT WHERE Category = 'COLD'\n);\n```",
+    "options": {
+      "a": "Khi `COUNT(S.Prod_ID)` trả về `NULL`.",
+      "b": "Không bao giờ sai nếu `PK(STOCK) = (WH_ID, Prod_ID)`.",
+      "c": "Khi bảng `STOCK` có số dòng bằng đúng 0.",
+      "d": "Vì thiếu `WHERE P.Category = 'COLD'` trước `GROUP BY`, nên `COUNT(S.Prod_ID)` đếm TẤT CẢ sản phẩm mọi nhóm; một kho trữ đủ số lượng nhưng sai nhóm vẫn lọt vào kết quả!"
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: D. Dù có `JOIN PRODUCT P`, truy vấn lại quên `WHERE P.Category = 'COLD'`. Ví dụ có 2 SP `'COLD'`, kho `'W1'` chỉ trữ 2 SP `'DRY'` (0 SP `'COLD'`) thì `COUNT(S.Prod_ID) = 2 = 2` -> `'W1'` vẫn bị chọn sai. (Ngoài ra nếu bảng cho phép trùng `(WH_ID, Prod_ID)` còn phải dùng `COUNT(DISTINCT S.Prod_ID)`).\n\nVì sao các đáp án khác sai:\n- A sai: `COUNT(...)` không bao giờ trả về `NULL` (chỉ trả số nguyên `>= 0`).\n- B sai: Khóa chính chỉ ngăn trùng cặp `(WH_ID, Prod_ID)`, không ngăn kho trữ sản phẩm thuộc nhóm khác `'COLD'`.\n- C sai: Khi `STOCK` rỗng và có SP `'COLD'`, truy vấn trả 0 dòng là đúng."
+  },
+  {
+    "id": 799,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Bẫy **che khuất tên cột (name shadowing)**: Bảng `PRODUCT` có cột `Prod_ID`, còn bảng `SHIPMENT` **KHÔNG** có cột `Prod_ID` (chỉ có `Ship_ID, WH_ID, ShipDate, Carrier, Status`). Điều gì xảy ra khi chạy câu truy vấn sau?\n\n```sql\nSELECT P.Prod_ID, P.Prod_Name\nFROM PRODUCT P\nWHERE P.Prod_ID IN (SELECT Prod_ID FROM SHIPMENT);\n```",
+    "options": {
+      "a": "SQL Server báo lỗi `Invalid column name 'Prod_ID'` ngay tại subquery.",
+      "b": "Chạy thành công KHÔNG báo lỗi! `Prod_ID` bên trong subquery tự động liên kết (resolve) ra cột `P.Prod_ID` ở bảng ngoài, trả về TẤT CẢ sản phẩm nếu `SHIPMENT` có ít nhất 1 dòng (và 0 dòng nếu `SHIPMENT` rỗng).",
+      "c": "Báo lỗi `Ambiguous column name 'Prod_ID'`.",
+      "d": "Trả về đúng các sản phẩm đã từng được giao hàng."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: B. Đây là một trong những lỗi SQL tai quái nhất trong thực tế và thi cử: theo quy tắc phạm vi (scoping), khi subquery không có cột `Prod_ID` trong `SHIPMENT`, trình biên dịch **lùi ra ngoài** và gắn nó với `P.Prod_ID`. Khi đó câu lệnh biến thành `WHERE P.Prod_ID IN (SELECT P.Prod_ID FROM SHIPMENT)` — đúng cho mọi dòng nếu `SHIPMENT` khác rỗng! Quy tắc phòng tránh: **luôn viết tiền tố bảng** (`S.Prod_ID`).\n\nVì sao các đáp án khác sai:\n- A sai: SQL chỉ báo lỗi nếu KHÔNG có bảng nào trong phạm vi hiện tại hoặc phạm vi cha có cột tên đó.\n- C sai: Không bị nhập nhằng vì chỉ duy nhất bảng `P` có cột `Prod_ID`.\n- D sai: Bảng `SHIPMENT` không hề lưu mã sản phẩm; mã sản phẩm nằm ở `SHIP_ITEM`."
+  },
+  {
+    "id": 800,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Trong mỗi kho hàng, nhóm `STOCK` có các giá trị `Qty` xếp giảm dần là: `(100, 100, 80, 60)`. Khi lấy các dòng có `rnk <= 3`, ba hàm `ROW_NUMBER()`, `RANK()`, `DENSE_RANK()` trả về số dòng lần lượt là:",
+    "options": {
+      "a": "3 dòng, 3 dòng, 4 dòng",
+      "b": "3 dòng, 2 dòng, 4 dòng",
+      "c": "3 dòng, 3 dòng, 3 dòng",
+      "d": "4 dòng, 3 dòng, 3 dòng"
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: A. Các giá trị xếp hạng cho `(100, 100, 80, 60)`:\n- `ROW_NUMBER()`: `(1, 2, 3, 4)` -> `<= 3` có **3 dòng**.\n- `RANK()`: `(1, 1, 3, 4)` (nhảy hạng 2) -> `<= 3` có **3 dòng**.\n- `DENSE_RANK()`: `(1, 1, 2, 3)` (không nhảy hạng) -> `<= 3` có **4 dòng**.\n\nVì sao các đáp án khác sai:\n- B sai: `RANK()` gán `(1, 1, 3, 4)` nên có 3 dòng `<= 3`, không phải 2.\n- C sai: `DENSE_RANK()` không nhảy số sau hạng đồng hạng 1 nên giá trị `60` nhận hạng 3 và được giữ lại.\n- D sai: `ROW_NUMBER()` luôn gán số duy nhất `1, 2, 3, 4` nên chỉ có đúng 3 dòng `<= 3`."
+  },
+  {
+    "id": 801,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Cặp truy vấn nào sau đây **KHÔNG** tương đương nhau trong trường hợp tổng quát (khi một kho có thể có nhiều dòng `STOCK` và không dùng `DISTINCT`)?",
+    "options": {
+      "a": "`SELECT W.WH_ID FROM WAREHOUSE W WHERE EXISTS (SELECT 1 FROM STOCK S WHERE S.WH_ID = W.WH_ID)` và `SELECT W.WH_ID FROM WAREHOUSE W WHERE W.WH_ID IN (SELECT WH_ID FROM STOCK)`",
+      "b": "`SELECT W.WH_ID FROM WAREHOUSE W JOIN STOCK S ON W.WH_ID = S.WH_ID GROUP BY W.WH_ID` và `SELECT DISTINCT W.WH_ID FROM WAREHOUSE W JOIN STOCK S ON W.WH_ID = S.WH_ID`",
+      "c": "`SELECT W.WH_ID FROM WAREHOUSE W WHERE EXISTS (SELECT 1 FROM STOCK S WHERE S.WH_ID = W.WH_ID)` và `SELECT W.WH_ID FROM WAREHOUSE W JOIN STOCK S ON W.WH_ID = S.WH_ID`",
+      "d": "`SELECT Prod_ID FROM PRODUCT` và `SELECT Prod_ID FROM PRODUCT UNION ALL SELECT Prod_ID FROM PRODUCT WHERE 1 = 0`"
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: C. `EXISTS` và `IN` là phép bán kết (semi-join): mỗi dòng `WAREHOUSE` xuất hiện **tối đa 1 lần**. Ngược lại, `INNER JOIN` không có `DISTINCT`/`GROUP BY` sẽ **nhân bản** `WH_ID` theo đúng số dòng khớp trong `STOCK` (nếu kho có 50 sản phẩm sẽ hiện 50 lần).\n\nVì sao các đáp án khác sai:\n- A sai: Với `EXISTS` và `IN` (dương tính, không phải `NOT IN`), cả hai luôn trả về đúng cùng tập `WH_ID` (bỏ qua `NULL` ở `STOCK.WH_ID`).\n- B sai: Khi không có hàm gộp, `GROUP BY W.WH_ID` và `SELECT DISTINCT W.WH_ID` trả cùng tập dòng duy nhất.\n- D sai: Nhánh sau `WHERE 1 = 0` luôn rỗng nên `UNION ALL` giữ nguyên toàn bộ kết quả nhánh đầu."
+  },
+  {
+    "id": 802,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Xét bảng `A(x)` = `{1, 1, 2, NULL}` và bảng `B(x)` = `{1, NULL}`. So sánh kết quả của `EXCEPT` (Q1), `NOT EXISTS` (Q2) và `LEFT JOIN ... IS NULL` (Q3):\n\n```sql\n-- Q1\nSELECT x FROM A EXCEPT SELECT x FROM B;\n-- Q2\nSELECT x FROM A WHERE NOT EXISTS (SELECT 1 FROM B WHERE B.x = A.x);\n-- Q3\nSELECT A.x FROM A LEFT JOIN B ON A.x = B.x WHERE B.x IS NULL;\n```",
+    "options": {
+      "a": "Q1 và Q2 trả về `{2}`; chỉ Q3 trả về `{2, NULL}`.",
+      "b": "Cả Q1, Q2, Q3 đều trả về đúng `{2}`.",
+      "c": "Q1 trả về `{1, 2}`; Q2 và Q3 trả về `{2}`.",
+      "d": "Q1 trả về `{2}`; còn Q2 và Q3 đều trả về `{2, NULL}`."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: D. `EXCEPT` coi `NULL` bằng `NULL` (và loại trùng), nên loại cả `1` và `NULL`, chỉ còn **`{2}`**. Ngược lại, trong Q2 (`WHERE B.x = A.x`) và Q3 (`ON A.x = B.x`), khi `A.x` là `NULL`, phép so sánh `NULL = NULL` trả `UNKNOWN` nên dòng `NULL` của `A` **không khớp** dòng `NULL` của `B`, dẫn đến cả Q2 và Q3 đều giữ lại **`{2, NULL}`**!\n\nVì sao các đáp án khác sai:\n- A sai: Q2 cũng dùng phép `B.x = A.x` nên hành xử giống hệt Q3 đối với `NULL`.\n- B sai: Bỏ sót khác biệt xử lý `NULL = NULL` giữa `EXCEPT` và phép `=` trong `WHERE`/`ON`.\n- C sai: `EXCEPT` mặc định loại bỏ giá trị `1` dù bên `A` có 2 lần còn `B` có 1 lần (`EXCEPT ALL` mới trừ theo số lượng)."
+  },
+  {
+    "id": 803,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Cần tìm mức giá `UnitPrice` **cao thứ hai (phân biệt)** trong bảng `PRODUCT`; nếu bảng chỉ có 1 mức giá duy nhất (hoặc rỗng) thì phải trả về 1 dòng có giá trị `NULL`. Câu nào sau đây ĐÁNG TIN CẬY nhất?",
+    "options": {
+      "a": "`SELECT MAX(UnitPrice) AS SecondMax FROM PRODUCT WHERE UnitPrice < (SELECT MAX(UnitPrice) FROM PRODUCT);`",
+      "b": "`SELECT TOP 1 UnitPrice FROM (SELECT TOP 2 UnitPrice FROM PRODUCT ORDER BY UnitPrice DESC) T ORDER BY UnitPrice ASC;`",
+      "c": "`SELECT MAX(UnitPrice) FROM PRODUCT WHERE UnitPrice <> (SELECT MIN(UnitPrice) FROM PRODUCT);`",
+      "d": "`SELECT UnitPrice FROM PRODUCT ORDER BY UnitPrice DESC OFFSET 1 ROW FETCH NEXT 1 ROW ONLY;`"
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: A. Subquery tìm `MAX` toàn bảng, `WHERE UnitPrice < MAX` loại toàn bộ các dòng đồng hạng cao nhất; hàm gộp `MAX()` bên ngoài trả về mức giá cao thứ hai nếu có, và tự động trả **1 dòng `NULL`** nếu bảng chỉ có 1 mức giá duy nhất hoặc bảng rỗng.\n\nVì sao các đáp án khác sai:\n- B sai: Nếu có 2 sản phẩm cùng `500`, trả về `500`; nếu bảng chỉ có 1 sản phẩm giá `500`, trả về `500` (rất sai!).\n- C sai: Trả về giá CAO NHẤT thay vì cao thứ hai khi bảng có >= 2 mức giá.\n- D sai: Nếu có 2 sản phẩm đồng giá cao nhất (vd: `500, 500, 300`), câu này trả về `500` (sai), và trả 0 dòng thay vì `NULL` khi chỉ có 1 dòng."
+  },
+  {
+    "id": 804,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Xét định nghĩa cột `UnitPrice DECIMAL(10,2) NULL CHECK (UnitPrice > 0)` trong bảng `PRODUCT`. Khi chạy `INSERT INTO PRODUCT VALUES ('P99', 'Cable', 'ACC', NULL);` thì điều gì xảy ra?",
+    "options": {
+      "a": "Thất bại vì `NULL > 0` không phải là `TRUE` nên vi phạm ràng buộc `CHECK`.",
+      "b": "Thất bại vì SQL Server tự thêm `NOT NULL` cho mọi cột có `CHECK`.",
+      "c": "Thành công nhưng SQL Server tự đổi `NULL` thành `0.01`.",
+      "d": "Thành công! Vì ràng buộc `CHECK` chỉ từ chối khi biểu thức đánh giá thành `FALSE`; còn `UNKNOWN` (do `NULL`) vẫn được chấp nhận."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: D. Nguyên tắc cực dễ sập bẫy của SQL chuẩn & T-SQL: `WHERE`/`ON` chỉ giữ dòng đạt **`TRUE`**, nhưng `CHECK` chỉ chặn dòng cho **`FALSE`**! Vì `NULL > 0` là `UNKNOWN`, câu `INSERT` này **thành công** trừ khi cột có thêm `NOT NULL`.\n\nVì sao các đáp án khác sai:\n- A sai: Đó là quy tắc của `WHERE`, không phải quy tắc của `CHECK`.\n- B sai: Ràng buộc `CHECK` không tự động hàm ý `NOT NULL`.\n- C sai: SQL Server không bao giờ tự gán `0.01` cho giá trị `NULL`."
+  },
+  {
+    "id": 805,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Cho `SHIPMENT(Ship_ID PK)` có dòng `Ship_ID = 10`. `SHIP_ITEM` tham chiếu `SHIPMENT(Ship_ID)` với `ON DELETE CASCADE`. Bảng `DELIVERY_LOG(Log_ID PK, Ship_ID)` tham chiếu `SHIPMENT(Ship_ID)` với `ON DELETE SET NULL`. Bảng `INVOICE(Inv_ID PK, Ship_ID)` tham chiếu `SHIPMENT(Ship_ID)` với `ON DELETE NO ACTION` (đang có hóa đơn cho `Ship_ID = 10`). Khi chạy `DELETE FROM SHIPMENT WHERE Ship_ID = 10;`, kết quả là:",
+    "options": {
+      "a": "Báo lỗi không thể vừa `CASCADE` vừa `SET NULL` trên 2 bảng con khác nhau.",
+      "b": "Toàn bộ câu `DELETE` bị **rollback / thất bại** do vi phạm khóa ngoại của `INVOICE`; không có dòng nào bị xóa hoặc đổi thành `NULL` ở cả 3 bảng kia.",
+      "c": "Xóa dòng ở `SHIPMENT` và `SHIP_ITEM`, đặt `NULL` ở `DELIVERY_LOG`, giữ nguyên `INVOICE`.",
+      "d": "Chỉ bảng `SHIP_ITEM` bị xóa (do khai báo trước), rồi mới dừng ở `INVOICE`."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: B. Lệnh `DELETE` là nguyên tử (atomic): khi vi phạm ràng buộc `NO ACTION` ở bảng `INVOICE`, toàn bộ thay đổi trên `SHIPMENT`, `SHIP_ITEM`, và `DELIVERY_LOG` đều bị hủy bỏ hoàn toàn (lỗi 547).\n\nVì sao các đáp án khác sai:\n- A sai: Các bảng con độc lập có thể dùng các hành động `ON DELETE` khác nhau đối với cùng bảng cha (miễn không tạo multiple cascade paths đến cùng một bảng cháu).\n- C sai: Không bao giờ cho phép xóa cha khi khóa ngoại `NO ACTION` vẫn đang tham chiếu.\n- D sai: Không tồn tại trạng thái xóa dở dang nửa chừng trong một câu `DELETE`."
+  },
+  {
+    "id": 806,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Trong **Microsoft SQL Server (T-SQL)**, tại sao lệnh tạo bảng bị báo lỗi `Introducing FOREIGN KEY constraint ... may cause cycles or multiple cascade paths`?",
+    "options": {
+      "a": "Do bảng `C` có thể bị tác động `ON DELETE CASCADE` (hoặc `SET NULL`) từ bảng `A` theo **hai đường dẫn khác nhau** (ví dụ trực tiếp `A -> C` và gián tiếp `A -> B -> C`, hoặc một bảng tự tham chiếu `ON DELETE CASCADE`).",
+      "b": "Do không được phép có 2 bảng cùng khai báo `ON DELETE CASCADE` trong một database.",
+      "c": "Do cột khóa chính có kiểu `CHAR` thay vì `INT`.",
+      "d": "Do bảng `A` có nhiều hơn một khóa ngoại trỏ ra ngoài."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: A. SQL Server rất khắt khe: nó chặn ngay ở bước DDL nếu phát hiện đồ thị `CASCADE`/`SET NULL` tạo chu trình (kể cả tự tham chiếu `EMPLOYEE.MentorID`) hoặc tồn tại >= 2 đường dẫn cascade từ 1 bảng cha xuống cùng 1 bảng con (gây thứ tự xóa không xác định). Cách xử lý thường dùng: đổi một nhánh sang `NO ACTION` và xử lý bằng `INSTEAD OF DELETE` trigger hoặc Stored Procedure.\n\nVì sao các đáp án khác sai:\n- B sai: Nhiều bảng trong cùng DB vẫn dùng `ON DELETE CASCADE` bình thường miễn không hội tụ về cùng một bảng đích hoặc tạo chu trình.\n- C sai: Kiểu dữ liệu khóa chính không gây lỗi multiple cascade paths.\n- D sai: Một bảng có thể có nhiều khóa ngoại trỏ tới các bảng cha độc lập hoàn toàn bình thường."
+  },
+  {
+    "id": 807,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Xét View sau trong T-SQL. Câu lệnh `UPDATE` nào sau đây sẽ bị **TỪ CHỐI**?\n\n```sql\nCREATE VIEW V_HIGH_STOCK AS\nSELECT WH_ID, Prod_ID, Qty\nFROM STOCK\nWHERE Qty >= 100\nWITH CHECK OPTION;\n```",
+    "options": {
+      "a": "`INSERT INTO V_HIGH_STOCK VALUES ('W1', 'P9', 200);`",
+      "b": "`DELETE FROM V_HIGH_STOCK WHERE WH_ID = 'W1' AND Prod_ID = 'P1';`",
+      "c": "`UPDATE V_HIGH_STOCK SET Qty = 150 WHERE WH_ID = 'W1' AND Prod_ID = 'P1';`",
+      "d": "`UPDATE V_HIGH_STOCK SET Qty = 50 WHERE WH_ID = 'W1' AND Prod_ID = 'P1';`"
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: D. `WITH CHECK OPTION` bắt buộc mọi thao tác `INSERT`/`UPDATE` qua View phải cho ra dòng **vẫn thỏa mãn điều kiện `WHERE Qty >= 100` của View**. Đặt `Qty = 50` làm dòng đó biến mất khỏi View nên SQL Server chặn lại (lỗi 550).\n\nVì sao các đáp án khác sai:\n- A sai: `Qty = 200 >= 100` thỏa điều kiện của View (miễn `W1`, `P9` tồn tại và chưa trùng khóa).\n- B sai: `WITH CHECK OPTION` không chặn `DELETE` đối với các dòng đang hiển thị trong View.\n- C sai: `Qty = 150 >= 100` vẫn thỏa điều kiện của View."
+  },
+  {
+    "id": 808,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Bảng `PAIR(ID INT, A INT, B INT)` có 1 dòng: `(1, 10, 20)`. Khi chạy lệnh `UPDATE` duy nhất sau đây, giá trị cuối cùng của `(A, B)` là bao nhiêu?\n\n```sql\nUPDATE PAIR SET A = B, B = A WHERE ID = 1;\n```",
+    "options": {
+      "a": "`(20, 20)` vì `A = B` chạy trước nên `B = A` đọc giá trị mới của `A`.",
+      "b": "`(20, 10)` vì theo chuẩn SQL & T-SQL, mọi biểu thức vế phải trong cùng một `UPDATE` đều đọc trạng thái dòng TRƯỚC khi cập nhật.",
+      "c": "`(10, 10)` vì SQL Server tối ưu từ phải sang trái.",
+      "d": "Báo lỗi không được tham chiếu chéo hai cột đang được cập nhật."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: B. Khác với phép gán tuần tự trong C/Python hoặc `SELECT @a = @b, @b = @a`, theo cơ chế All-at-Once của SQL chuẩn & T-SQL, toàn bộ vế phải của `SET` cùng tham chiếu **ảnh chụp trước khi update** (`A=10, B=20`), nên `A` nhận `20` và `B` nhận `10` (hoán đổi thành công mà không cần biến tạm!).\n\nVì sao các đáp án khác sai:\n- A sai: Đây là hành vi sai chuẩn từng gặp ở một số phiên bản cũ của MySQL, KHÔNG phải SQL chuẩn hay SQL Server.\n- C sai: Không có kiểu đánh giá tuần tự từ phải sang trái.\n- D sai: Tham chiếu chéo cột trong mệnh đề `SET` hoàn toàn hợp lệ."
+  },
+  {
+    "id": 809,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Trong **SQL Server (T-SQL)**, phát biểu nào sau đây **ĐÚNG** khi so sánh `DELETE FROM T` và `TRUNCATE TABLE T`?",
+    "options": {
+      "a": "`TRUNCATE TABLE` đặt lại bộ đếm `IDENTITY` về seed ban đầu, KHÔNG kích hoạt `DELETE` trigger, bị chặn nếu có khóa ngoại (FK) khác đang tham chiếu tới `T`, nhưng VẪN `ROLLBACK` được trong transaction ở SQL Server.",
+      "b": "`TRUNCATE TABLE` không thể hoàn tác bằng `ROLLBACK` ngay cả khi nằm trong `BEGIN TRANSACTION`.",
+      "c": "`TRUNCATE TABLE` vẫn kích hoạt trigger `AFTER DELETE` nhưng chạy nhanh hơn `DELETE`.",
+      "d": "`DELETE FROM T` tự động reset `IDENTITY` về giá trị seed nếu xóa hết toàn bộ dòng."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: A. Một trong những hiểu lầm phổ biến nhất: trong **SQL Server**, `TRUNCATE TABLE` **CÓ ghi log tối thiểu việc giải phóng trang dữ liệu (page deallocation)** nên hoàn toàn `ROLLBACK` được trong transaction! Đồng thời nó reset `IDENTITY`, không bắn `DELETE` trigger, và bị chặn nếu có bảng khác có FK trỏ vào (kể cả khi bảng con đó đang rỗng!).\n\nVì sao các đáp án khác sai:\n- B sai: Sai với SQL Server (chỉ đúng với một số DBMS như Oracle/MySQL vốn tự implicit commit DDL).\n- C sai: `TRUNCATE TABLE` KHÔNG kích hoạt `DELETE` trigger.\n- D sai: `DELETE` không bao giờ reset bộ đếm `IDENTITY`."
+  },
+  {
+    "id": 810,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Trong T-SQL, biến `@p` đang giữ giá trị `999`. Truy vấn `SELECT UnitPrice FROM PRODUCT WHERE Prod_ID = 'NONE'` trả về **0 dòng**. Sau khi chạy đoạn mã sau, cặp giá trị `(@x, @y)` là gì?\n\n```sql\nDECLARE @x INT = 999, @y INT = 999;\nSET @x = (SELECT UnitPrice FROM PRODUCT WHERE Prod_ID = 'NONE');\nSELECT @y = UnitPrice FROM PRODUCT WHERE Prod_ID = 'NONE';\nSELECT @x AS X, @y AS Y;\n```",
+    "options": {
+      "a": "`X = NULL, Y = 999`",
+      "b": "`X = NULL, Y = NULL`",
+      "c": "`X = 999, Y = NULL`",
+      "d": "`X = 999, Y = 999`"
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: A. Quy tắc chuẩn T-SQL: khi subquery trả về **0 dòng**, lệnh `SET @x = (subquery)` gán **`NULL`** cho `@x`. Ngược lại, lệnh `SELECT @y = col ...` không gán gì cả và **giữ nguyên giá trị cũ `999`** của `@y`! (Còn nếu subquery trả > 1 dòng, `SET` báo lỗi runtime, trong khi `SELECT` âm thầm lấy dòng cuối cùng).\n\nVì sao các đáp án khác sai:\n- B sai: `SELECT @y = ...` không ghi đè `NULL` khi không tìm thấy dòng nào.\n- C sai: Bị đảo ngược hoàn toàn giữa `SET` và `SELECT`.\n- D sai: `SET @x = (subquery rỗng)` luôn ghi đè thành `NULL`."
+  },
+  {
+    "id": 811,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Trong T-SQL, đoạn mã sau trả về bộ giá trị nào?\n\n```sql\nSELECT 5 / 2 AS D1,\n       5 / 2.0 AS D2,\n       CASE WHEN '100%' LIKE '100\\%' ESCAPE '\\' THEN 1 ELSE 0 END AS M1,\n       CASE WHEN '100A' LIKE '100\\%' ESCAPE '\\' THEN 1 ELSE 0 END AS M2;\n```",
+    "options": {
+      "a": "`D1 = 2.5, D2 = 2.5, M1 = 1, M2 = 1`",
+      "b": "`D1 = 2, D2 = 2.5, M1 = 1, M2 = 0`",
+      "c": "`D1 = 2, D2 = 2, M1 = 1, M2 = 0`",
+      "d": "`D1 = 2, D2 = 2.5, M1 = 0, M2 = 1`"
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: B. `5 / 2` là phép chia hai `INT` nên kết quả là `2`; `5 / 2.0` nâng kiểu lên `NUMERIC` nên ra `2.5`. Khi khai báo `ESCAPE '\\'`, ký tự `\\%` khớp đúng dấu `%` theo nghĩa đen (literal), nên `'100%'` khớp (`M1 = 1`) và `'100A'` không khớp (`M2 = 0`).\n\nVì sao các đáp án khác sai:\n- A sai: T-SQL chia nguyên `5 / 2 = 2`, và ký tự thoát `\\%` không còn là wildcard.\n- C sai: `5 / 2.0` không bị cắt về số nguyên.\n- D sai: Bị đảo kết quả khớp mẫu `LIKE ... ESCAPE`."
+  },
+  {
+    "id": 812,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Cột `ShipDate` có kiểu `DATETIME`. Một đơn hàng được tạo lúc `'2026-12-31 14:30:00'`. Tại sao câu truy vấn `WHERE ShipDate BETWEEN '2026-12-01' AND '2026-12-31'` **BỎ SÓT** đơn hàng đó, và cách sửa an toàn nhất cho mọi độ chính xác thời gian là gì?",
+    "options": {
+      "a": "Vì `'2026-12-31'` được ngầm chuyển thành `'2026-12-31 00:00:00.000'`. Cách sửa chuẩn (tận dụng index — SARGable): `WHERE ShipDate >= '2026-12-01' AND ShipDate < '2027-01-01'`.",
+      "b": "Vì `BETWEEN` không bao gồm hai giá trị biên.",
+      "c": "Do `BETWEEN` chỉ hỗ trợ kiểu `INT`, không hỗ trợ `DATETIME`.",
+      "d": "Cách sửa chuẩn nhất là dùng `WHERE CAST(ShipDate AS DATE) BETWEEN '2026-12-01' AND '2026-12-31'` và thêm `AND ShipDate <= '2026-12-31 23:59:59'`."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: A. Với cột `DATETIME`/`DATETIME2`, chuỗi ngày `'2026-12-31'` luôn ngầm hiểu là nửa đêm `00:00:00.000`, nên mọi đơn sau 0h ngày 31/12 đều bị loại. Dùng khoảng nửa mở `[2026-12-01, 2027-01-01)` vừa chính xác đến từng nano-giây vừa SARGable (tận dụng được chỉ mục B+-Tree).\n\nVì sao các đáp án khác sai:\n- B sai: `BETWEEN` LÀ toán tử bao gồm cả hai biên (`>=` và `<=`).\n- C sai: `BETWEEN` hỗ trợ đầy đủ kiểu ngày giờ.\n- D sai: Bọc `CAST(ShipDate AS DATE)` quanh cột có thể hạn chế tối ưu hóa index (và nếu dùng `23:59:59` với `DATETIME2` vẫn lọt mất `.500`)."
+  },
+  {
+    "id": 813,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Cho dữ liệu mẫu 3 bảng bên dưới. Kết quả chính xác (số dòng và giá trị) của câu truy vấn là gì?\n\n```sql\nSELECT W.WH_ID,\n       SUM(CASE WHEN S.Status = 'DONE' THEN SI.Qty * (1 - ISNULL(SI.Discount, 0)) ELSE 0 END) AS NetDone\nFROM WAREHOUSE W\nLEFT JOIN SHIPMENT S ON W.WH_ID = S.WH_ID\nLEFT JOIN SHIP_ITEM SI ON S.Ship_ID = SI.Ship_ID\nGROUP BY W.WH_ID\nHAVING COUNT(DISTINCT S.Ship_ID) <= 1\nORDER BY W.WH_ID;\n```\n\nWAREHOUSE: (W1, North), (W2, South), (W3, Central).\nSHIPMENT: (1, W1, 'DONE'), (2, W1, 'CANCEL'), (3, W2, 'DONE'). (W3 không có đơn).\nSHIP_ITEM: (1, P1, Qty=10, Discount=0.2), (1, P2, Qty=5, Discount=NULL), (2, P1, Qty=20, Discount=0), (3, P1, Qty=8, Discount=0.5).",
+    "options": {
+      "a": "2 dòng: `(W2, 4.0)` và `(W3, NULL)`",
+      "b": "3 dòng: `(W1, 13.0)`, `(W2, 4.0)`, `(W3, 0.0)`",
+      "c": "1 dòng: `(W2, 4.0)`",
+      "d": "2 dòng: `(W2, 4.0)` và `(W3, 0.0)`"
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: D. Phân tích từng kho:\n- `W1`: có 2 `Ship_ID` phân biệt (`1, 2`) -> bị `HAVING COUNT(DISTINCT S.Ship_ID) <= 1` loại bỏ.\n- `W2`: có 1 `Ship_ID` (`3`, `'DONE'`), `8 * (1 - 0.5) = 4.0` -> giữ `(W2, 4.0)`.\n- `W3`: do `LEFT JOIN`, có 1 dòng đệm `S.Status = NULL` -> `COUNT(DISTINCT S.Ship_ID) = 0 <= 1` (thỏa mãn!); nhánh `CASE WHEN` rơi vào `ELSE 0` -> `SUM(0) = 0.0` (KHÔNG phải `NULL`).\n\nVì sao các đáp án khác sai:\n- A sai: Nhánh `ELSE 0` trong `CASE WHEN` biến mọi dòng đệm `NULL` thành `0`, nên `SUM` trả `0.0` chứ không trả `NULL`.\n- B sai: `W1` có `COUNT(DISTINCT S.Ship_ID) = 2 > 1` nên bị `HAVING` loại.\n- C sai: `W3` có `COUNT(DISTINCT NULL) = 0 <= 1` nên vẫn vượt qua mệnh đề `HAVING`."
+  },
+  {
+    "id": 814,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Xét 3 tập số nguyên: `T1 = {1, 2, 3}`, `T2 = {2, 3, 4}`, `T3 = {3, 5}`. Theo **thứ tự ưu tiên toán tử tập hợp** trong chuẩn SQL & T-SQL, kết quả của truy vấn dưới đây là:\n\n```sql\nSELECT v FROM T1\nUNION\nSELECT v FROM T2\nINTERSECT\nSELECT v FROM T3\nORDER BY v;\n```",
+    "options": {
+      "a": "Báo lỗi cú pháp vì không có dấu ngoặc đơn quanh `INTERSECT`.",
+      "b": "`{1, 2, 3}` (`INTERSECT` ưu tiên cao hơn `UNION`: `T1 UNION (T2 INTERSECT T3)`)",
+      "c": "`{1, 2, 3, 4, 5}`",
+      "d": "`{3}` (đánh giá từ trái sang phải: `(T1 UNION T2) INTERSECT T3`)"
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: B. Trong chuẩn SQL & SQL Server, **`INTERSECT` có độ ưu tiên cao hơn `UNION` và `EXCEPT`** (giống phép nhân ưu tiên hơn phép cộng). Do đó `T2 INTERSECT T3 = {3}`, sau đó `T1 UNION {3} = {1, 2, 3}`.\n\nVì sao các đáp án khác sai:\n- A sai: Hoàn toàn hợp lệ về cú pháp; không bắt buộc ngoặc đơn.\n- C sai: Đó là `T1 UNION T2 UNION T3`.\n- D sai: Đó là kết quả nếu có ngoặc đơn `(T1 UNION T2) INTERSECT T3`."
+  },
+  {
+    "id": 815,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Lập trình viên viết trigger dưới đây để tự động cập nhật tồn kho mỗi khi thêm chi tiết giao hàng. Hôm sau họ chạy 1 lệnh `INSERT INTO SHIP_ITEM VALUES (10,'P1',5,0), (10,'P2',8,0);` (thêm 2 dòng cùng lúc). Điều gì xảy ra?\n\n```sql\nCREATE TRIGGER TRG_DeductStock ON SHIP_ITEM AFTER INSERT AS\nBEGIN\n    DECLARE @p CHAR(5), @w CHAR(4), @q INT;\n    SELECT @p = i.Prod_ID, @q = i.Qty, @w = s.WH_ID\n    FROM inserted i JOIN SHIPMENT s ON i.Ship_ID = s.Ship_ID;\n    UPDATE STOCK SET Qty = Qty - @q WHERE WH_ID = @w AND Prod_ID = @p;\nEND;\n```",
+    "options": {
+      "a": "Bảng `inserted` chỉ chứa 1 dòng đầu tiên nên dòng thứ 2 không bao giờ vào trigger.",
+      "b": "Trigger tự động chạy 2 lần (mỗi dòng 1 lần) nên cả `P1` và `P2` đều được trừ đúng.",
+      "c": "Lỗi logic nghiêm trọng: trong T-SQL, trigger chạy **1 lần cho cả câu lệnh (statement-level)**! Gán biến `SELECT @p = i.Prod_ID ...` chỉ lấy giá trị của **1 dòng bất kỳ** trong `inserted`, làm sót dòng kia không bị trừ kho. Phải dùng phép `UPDATE` dựa trên tập hợp (`JOIN inserted`).",
+      "d": "Báo lỗi runtime `Subquery returned more than 1 value`."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: C. Đây là lỗi trigger số 1 trong SQL Server: trigger **không** chạy từng dòng (no row-level trigger). Bảng `inserted` chứa đồng thời cả 2 dòng `(P1, 5)` và `(P2, 8)`. Câu `SELECT @p = ...` không báo lỗi mà âm thầm giữ lại 1 dòng duy nhất, gây sai lệch tồn kho. Cách sửa đúng là viết set-based: `UPDATE ST SET Qty = ST.Qty - A.TotalQty FROM STOCK ST JOIN (...) A ON ...`.\n\nVì sao các đáp án khác sai:\n- A sai: `inserted` luôn chứa TOÀN BỘ các dòng được chèn bởi câu lệnh.\n- B sai: SQL Server chỉ hỗ trợ statement-level trigger, không có `FOR EACH ROW`.\n- D sai: Chỉ `SET @p = (SELECT ...)` mới báo lỗi khi > 1 dòng; `SELECT @p = col FROM ...` âm thầm chạy qua."
+  },
+  {
+    "id": 816,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Trong SQL Server, khi câu lệnh `UPDATE SHIPMENT SET Carrier = 'GHN' WHERE Ship_ID = -999;` (không khớp dòng nào — **0 dòng bị ảnh hưởng**) thực thi, khẳng định nào sau đây ĐÚNG về trigger `AFTER UPDATE` trên `SHIPMENT`?",
+    "options": {
+      "a": "Trigger bị bỏ qua nhưng `deleted` chứa toàn bộ bảng cũ.",
+      "b": "Trigger `AFTER UPDATE` **VẪN** được kích hoạt, với cả hai bảng ảo `inserted` và `deleted` đều **rỗng (0 dòng)**.",
+      "c": "Trigger `AFTER UPDATE` **KHÔNG** được kích hoạt vì không có dòng nào thay đổi.",
+      "d": "Báo lỗi runtime trong trigger nếu không dùng `TRY...CATCH`."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: B. Một chi tiết cực hóc búa của T-SQL: vì là statement-level trigger, `AFTER UPDATE` **vẫn bắn** ngay cả khi 0 dòng được cập nhật (chỉ với `inserted` và `deleted` rỗng). Do đó trong thực tế người ta hay đặt `IF NOT EXISTS (SELECT 1 FROM inserted) RETURN;` ngay đầu trigger (hoặc `IF @@ROWCOUNT = 0 RETURN;`).\n\nVì sao các đáp án khác sai:\n- A sai: `deleted` chỉ chứa các dòng thực sự bị ảnh hưởng bởi lệnh `UPDATE`, nên nó có 0 dòng.\n- C sai: Nhiều lập trình viên nghĩ nhầm trigger không chạy khi 0 dòng bị sửa, nhưng thực tế T-SQL vẫn gọi trigger.\n- D sai: SQL Server không báo lỗi; trigger chạy bình thường trên 2 bảng rỗng."
+  },
+  {
+    "id": 817,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "So sánh thứ tự thực thi của **`INSTEAD OF` trigger** và **`AFTER` trigger** đối với các ràng buộc toàn vẹn (`PK`, `FK`, `CHECK`, `NOT NULL`) trong SQL Server:",
+    "options": {
+      "a": "Cả hai đều chạy SAU khi kiểm tra toàn bộ `CHECK`, `PK`, `FK`.",
+      "b": "`INSTEAD OF` chạy SAU khi kiểm tra `PK`/`FK`/`CHECK`; `AFTER` chạy TRƯỚC khi kiểm tra `FK`.",
+      "c": "`AFTER` trigger dùng được trên cả View lẫn Table, còn `INSTEAD OF` chỉ dùng được trên Table.",
+      "d": "`INSTEAD OF` chạy **TRƯỚC** khi kiểm tra ràng buộc `CHECK`/`PK`/`FK` (nhờ vậy có thể dùng trên cả View không cập nhật trực tiếp hoặc chặn/sửa dữ liệu vi phạm trước); còn `AFTER` chỉ chạy **SAU** khi các ràng buộc đã hợp lệ."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: D. `INSTEAD OF` thay thế hoàn toàn câu DML gốc trước giai đoạn kiểm tra ràng buộc trên bảng cơ sở (và là loại trigger duy nhất gắn được lên **View**). Ngược lại, `AFTER` trigger chỉ chạy sau khi câu DML và mọi ràng buộc `PK`/`FK`/`CHECK`/`UNIQUE` đều đã vượt qua (và không gắn được lên View).\n\nVì sao các đáp án khác sai:\n- A sai: Nếu `CHECK`/`FK` chạy trước `INSTEAD OF`, ta sẽ không thể dùng `INSTEAD OF` để tự chuẩn hóa dữ liệu hay xử lý multiple cascade paths.\n- B sai: Ngược hoàn toàn thứ tự thực thi.\n- C sai: Ngược lại: `INSTEAD OF` dùng được trên cả View và Table; `AFTER` chỉ dùng được trên Table."
+  },
+  {
+    "id": 818,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Trong **T-SQL**, thao tác nào sau đây **BỊ CẤM** bên trong một **User-Defined Function (UDF)** nhưng **ĐƯỢC PHÉP** trong Stored Procedure (SP)?",
+    "options": {
+      "a": "Nhận tham số đầu vào có giá trị mặc định và dùng khối `IF...ELSE`.",
+      "b": "Thực hiện `INSERT`/`UPDATE`/`DELETE` lên bảng vật lý, gọi một Stored Procedure khác, dùng khối `TRY...CATCH`, hoặc gọi hàm không tất định có tác dụng phụ (như `NEWID()`).",
+      "c": "Dùng biến bảng nội bộ (`DECLARE @t TABLE (...)`).",
+      "d": "Trả về một bảng dữ liệu bằng `RETURNS TABLE`."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: B. UDF trong SQL Server bị hạn chế nghiêm ngặt để đảm bảo không gây tác dụng phụ (side-effect-free): không DML lên bảng vật lý, không `EXEC` SP, không `TRY...CATCH`, không `RAISERROR`/`THROW`, không tạo bảng tạm `#temp`, không gọi `NEWID()`/`RAND()`. Trong UDF chỉ được thao tác biến bảng `@t` (riêng với multi-statement TVF).\n\nVì sao các đáp án khác sai:\n- A sai: UDF vẫn hỗ trợ tham số đầu vào và luồng điều khiển `IF...ELSE`.\n- C sai: Biến bảng nội bộ (`@t`) hoàn toàn được phép dùng trong multi-statement TVF.\n- D sai: Inline/Multi-statement TVF đều dùng `RETURNS TABLE`."
+  },
+  {
+    "id": 819,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Giữa **Inline Table-Valued Function (iTVF)**, **Multi-statement Table-Valued Function (mTVF)** và **Scalar UDF** trong T-SQL, phát biểu nào đúng về hiệu năng và cấu trúc?",
+    "options": {
+      "a": "iTVF chỉ chứa một câu `RETURN (SELECT ...)` (không có `BEGIN...END`), được optimizer **mở rộng trực tiếp (inline)** như một View có tham số nên thường nhanh nhất.",
+      "b": "Scalar UDF không có tham số đầu vào nào được phép gọi trong `WHERE`.",
+      "c": "iTVF bắt buộc phải khai báo đầy đủ danh sách cột và kiểu dữ liệu trong mệnh đề `RETURNS @tbl TABLE (...)`.",
+      "d": "mTVF luôn nhanh hơn iTVF vì nó lưu kết quả vào bảng tạm vật lý có thống kê phân bố chính xác."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: A. Inline TVF (`RETURNS TABLE AS RETURN (SELECT ...)`) không có `BEGIN...END`; trình tối ưu hóa (query optimizer) gộp thẳng định nghĩa của nó vào kế hoạch thực thi của câu gọi, giữ nguyên thống kê và index seek. mTVF khai báo `RETURNS @t TABLE (...)` thì phải vật chất hóa kết quả (khó ước lượng cardinality ở bản cũ).\n\nVì sao các đáp án khác sai:\n- B sai: Scalar UDF vẫn gọi được trong `WHERE`, nhưng nếu không được inlining có thể gây chạy row-by-row (RBAR) rất chậm.\n- C sai: Khai báo `RETURNS @tbl TABLE (...)` là cú pháp của **mTVF**, không phải iTVF.\n- D sai: Thực tế mTVF thường chậm hơn iTVF do overhead tạo table variable và ước lượng số dòng kém chính xác (trừ khi có Interleaved Execution cho các trường hợp nhất định)."
+  },
+  {
+    "id": 820,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Trong Stored Procedure sau (`SET XACT_ABORT OFF;` mặc định), lệnh `INSERT` thứ hai bị lỗi chia cho 0 (`1/0`). Ở đầu khối `CATCH`, giá trị của `XACT_STATE()` là bao nhiêu?\n\n```sql\nSET XACT_ABORT OFF;\nBEGIN TRY\n    BEGIN TRANSACTION;\n    INSERT INTO WAREHOUSE VALUES ('W99', 'Temp', 'North', NULL);\n    SELECT 1 / 0; -- Lỗi chia cho 0 (mức độ 16)\n    COMMIT TRANSACTION;\nEND TRY\nBEGIN CATCH\n    SELECT XACT_STATE() AS XState;\n    IF XACT_STATE() <> 0 ROLLBACK TRANSACTION;\nEND CATCH;\n```",
+    "options": {
+      "a": "Báo lỗi vì không được gọi `XACT_STATE()` bên trong `CATCH`.",
+      "b": "`XState = -1` (uncommittable), bắt buộc chỉ được `ROLLBACK`.",
+      "c": "`XState = 1` (giao dịch vẫn còn committable vì `XACT_ABORT OFF` và lỗi 1/0 chỉ hủy câu lệnh đó — nếu không `ROLLBACK` thì dòng `'W99'` vẫn còn trong transaction đang mở!).",
+      "d": "`XState = 0` (SQL Server tự động rollback ngay khi nhảy vào `CATCH`)."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: C. Khi `XACT_ABORT OFF`, lỗi mức độ 16 như chia cho 0 chỉ gây *statement-level abort* (hủy đúng câu `SELECT 1/0`), **không** làm giao dịch bị doom! Do đó `XACT_STATE() = 1` (committable). Nếu lập trình viên quên `ROLLBACK` (hoặc đặt `SET XACT_ABORT ON` để ép `XACT_STATE() = -1`), giao dịch sẽ bị treo hoặc commit dở dang!\n\nVì sao các đáp án khác sai:\n- A sai: `XACT_STATE()` được thiết kế chính để gọi bên trong khối `CATCH`.\n- B sai: `XACT_STATE() = -1` chỉ xảy ra với lỗi batch-aborting hoặc khi bật **`SET XACT_ABORT ON`**.\n- D sai: T-SQL không tự rollback transaction khi nhảy vào `CATCH` nếu giao dịch chưa bị doomed."
+  },
+  {
+    "id": 821,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Xét vòng lặp `CURSOR` bên dưới. Hai lỗi sai điển hình trong đoạn mã này là gì?\n\n```sql\nOPEN cur_wh;\nWHILE @@FETCH_STATUS = 0\nBEGIN\n    FETCH NEXT FROM cur_wh INTO @wh;\n    PRINT @wh;\nEND;\nCLOSE cur_wh;\n```",
+    "options": {
+      "a": "Phải dùng `WHILE @@FETCH_STATUS <> 0` mới đúng điều kiện dừng.",
+      "b": "Sau khi `CLOSE cur_wh`, bộ nhớ con trỏ đã được giải phóng hoàn toàn nên không bao giờ cần `DEALLOCATE`.",
+      "c": "Thiếu `FETCH NEXT` **trước** vòng `WHILE` (nên nếu lệnh fetch trước đó trả `-1` thì không vào lặp; còn nếu `@@FETCH_STATUS = 0` thì bị **`PRINT @wh` lặp dòng cuối 2 lần**!), và thiếu `DEALLOCATE cur_wh;` để giải phóng tài nguyên con trỏ.",
+      "d": "Lệnh `PRINT @wh` không được phép nằm bên trong vòng lặp `CURSOR`."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: C. Mẫu chuẩn của T-SQL Cursor luôn phải **priming fetch** trước vòng `WHILE`, xử lý ở đầu thân vòng, rồi `FETCH NEXT` ở **cuối** thân vòng. Đặt `FETCH NEXT` đầu vòng khiến lần cuối fetch thất bại vẫn chạy nốt `PRINT @wh` với giá trị cũ! Đồng thời `CLOSE` chỉ đóng result set (vẫn `OPEN` lại được), phải gọi `DEALLOCATE` mới giải phóng hoàn toàn.\n\nVì sao các đáp án khác sai:\n- A sai: `@@FETCH_STATUS = 0` nghĩa là fetch THÀNH CÔNG; lặp với `<> 0` là ngược điều kiện.\n- B sai: `CLOSE` không giải phóng cấu trúc con trỏ khỏi bộ nhớ.\n- D sai: `PRINT` dùng hoàn toàn bình thường trong vòng lặp cursor."
+  },
+  {
+    "id": 822,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Khi viết **Recursive CTE** trong SQL Server để duyệt cây quản lý nhân viên, quy tắc nào sau đây là **BẮT BUỘC**?",
+    "options": {
+      "a": "Phải nối phần Anchor (gốc) và phần Recursive (đệ quy) bằng **`UNION`** (cấm `UNION ALL`).",
+      "b": "Được phép dùng `GROUP BY`, `HAVING`, `TOP` và `LEFT JOIN` với CTE ở phía bên phải bên trong thành viên đệ quy.",
+      "c": "Giới hạn `MAXRECURSION` mặc định là `1000` và tự dừng êm ái không báo lỗi.",
+      "d": "Phải nối phần Anchor và phần Recursive bằng **`UNION ALL`**, và giới hạn mặc định là **`MAXRECURSION = 100`** (vượt quá 100 cấp sẽ báo lỗi trừ khi đặt `OPTION (MAXRECURSION N)` với `0` là không giới hạn)."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: D. Trong SQL Server, thành viên đệ quy bắt buộc nối với anchor bằng **`UNION ALL`** (một số phiên bản chuẩn SQL cho `UNION`, nhưng T-SQL cấm `UNION`, `INTERSECT`, `EXCEPT`, `DISTINCT`, `GROUP BY`, `HAVING`, `TOP` trong thành viên đệ quy!). Nếu dữ liệu có chu trình hoặc sâu hơn **100 cấp**, T-SQL ngắt và báo lỗi Msg 530 trừ khi chỉnh `OPTION (MAXRECURSION ...)`. \n\nVì sao các đáp án khác sai:\n- A sai: Ngược lại: T-SQL cấm `UNION` trong recursive CTE và bắt buộc `UNION ALL`.\n- B sai: T-SQL cấm `GROUP BY`, `HAVING`, `TOP` và tham chiếu CTE ở phía nullable của outer join trong phần đệ quy.\n- C sai: Giới hạn mặc định là **100** (không phải 1000) và khi vượt quá sẽ báo lỗi runtime."
+  },
+  {
+    "id": 823,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Xét bảng `DAILY(D INT, Amt INT)` có 3 dòng: `(1, 10)`, `(2, 20)`, `(2, 30)`. Chú ý **khung cửa sổ mặc định (default window frame)** trong T-SQL khi có `ORDER BY`!\n\n```sql\nSELECT D, Amt,\n       SUM(Amt) OVER (ORDER BY D) AS S_Range,\n       SUM(Amt) OVER (ORDER BY D ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS S_Rows\nFROM DAILY\nORDER BY D, Amt;\n```",
+    "options": {
+      "a": "Dòng `(2, 20)` có `S_Range = 30` và `S_Rows = 30`.",
+      "b": "Dòng `(2, 20)` có `S_Range = 60` và `S_Rows = 30`.",
+      "c": "Dòng `(2, 20)` có `S_Range = 30` và `S_Rows = 60`.",
+      "d": "Cả 3 dòng đều có `S_Range = 60` và `S_Rows = 60`."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: B. Đây là cái bẫy cửa sổ kinh điển nhất SQL: khi có `ORDER BY D` mà KHÔNG ghi rõ frame, mặc định SQL Server dùng **`RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`** (gộp TẤT CẢ các dòng **đồng hạng `D = 2`** lại!). Do đó ở dòng `(2, 20)`, `S_Range = 10 + 20 + 30 = 60`! Còn `ROWS BETWEEN ...` đếm theo vị trí vật lý dòng nên `S_Rows = 10 + 20 = 30`.\n\nVì sao các đáp án khác sai:\n- A sai: Nhầm tưởng mặc định của `OVER (ORDER BY D)` là `ROWS` thay vì `RANGE`.\n- C sai: Bị hoán đổi ý nghĩa giữa `RANGE` (theo giá trị đồng hạng) và `ROWS` (theo vị trí dòng).\n- D sai: Dòng đầu `(1, 10)` vẫn chỉ có `S_Range = 10` và `S_Rows = 10`."
+  },
+  {
+    "id": 824,
+    "page": null,
+    "exam_code": "sql_hard",
+    "question": "Khi viết Dynamic SQL trong T-SQL, phát biểu nào sau đây **ĐÚNG** về sự khác biệt giữa `EXEC(@sql)` và `sp_executesql`?",
+    "options": {
+      "a": "`sp_executesql` chỉ nhận chuỗi kiểu `VARCHAR`, không nhận `NVARCHAR`.",
+      "b": "`EXEC(@sql)` tự động tham số hóa mọi chuỗi nối `+` nên an toàn hoàn toàn trước SQL Injection.",
+      "c": "`sp_executesql` có thể truyền tên bảng qua tham số `@tbl` trong câu `SELECT * FROM @tbl`.",
+      "d": "`sp_executesql` cho phép truyền tham số đầu vào/đầu ra **có kiểu dữ liệu (parameterized)** giúp chống SQL Injection cho giá trị dữ liệu và tái sử dụng execution plan; tuy nhiên KHÔNG thể dùng tham số để thay thế **tên bảng hoặc tên cột**."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: D. `sp_executesql` là chuẩn mực Dynamic SQL an toàn & hiệu năng cao trong SQL Server: truyền được tham số giá trị (cả `OUTPUT`) để tránh SQL Injection và reuse plan. Riêng tên bảng/cột (identifiers) không thể tham số hóa — phải kiểm tra whitelist và bọc bằng `QUOTENAME(...)`.\n\nVì sao các đáp án khác sai:\n- A sai: Ngược lại: `sp_executesql` **bắt buộc** tham số câu lệnh phải là chuỗi Unicode (`NVARCHAR`, ví dụ `N'SELECT ...'`).\n- B sai: Nối chuỗi bằng `+` rồi gọi `EXEC(@sql)` chính là nguyên nhân hàng đầu gây lỗi SQL Injection.\n- C sai: Trong `SELECT * FROM @tbl`, `@tbl` sẽ bị hiểu là biến bảng (table variable) chưa khai báo chứ không thay thế tên bảng thật."
   }
 ]

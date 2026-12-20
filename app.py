@@ -598,10 +598,11 @@ def render_preset_exams_mode(
     progress: dict[str, Any],
     blueprint: dict[str, Any],
 ) -> None:
-    st.header("Bộ đề mẫu HK261 (7 mã đề + Đề ôn tập tổng hợp)")
+    st.header("Bộ đề mẫu HK261 (7 mã đề + Đề ôn tập + SQL Hóc Búa)")
     st.caption(
-        "7 mã đề chuẩn ma trận 14 mục L.O. (**101–107**, 50 câu / 90 phút, mỗi mã là một miền dữ liệu riêng) "
-        "và **1 đề ôn tập tổng hợp** (79 câu không giới hạn thời gian). Có giải thích chi tiết từng đáp án sai."
+        "7 mã đề chuẩn ma trận 14 mục L.O. (**101–107**, 50 câu / 90 phút), "
+        "**1 đề ôn tập tổng hợp** (79 câu không giới hạn thời gian) và "
+        "**Mã đề SQL_HARD** (40 câu SQL & T-SQL hóc búa nhất / 60 phút). Có giải thích chi tiết từng đáp án sai."
     )
 
     qmap = progress.get("questions", {})
@@ -687,7 +688,7 @@ def render_preset_exams_mode(
         time_limit_minutes=time_limit,
         history_mode_label=f"Bộ đề mẫu HK261 — {cur_meta['label']}",
         result_title=f"Kết quả: {cur_meta['label']}",
-        show_blueprint_expander=(selected_code != "on_tap"),
+        show_blueprint_expander=(selected_code not in ("on_tap", "sql_hard")),
     )
 
 
