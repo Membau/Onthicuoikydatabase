@@ -190,6 +190,7 @@ def test_streamlit_app() -> None:
 
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp_prog = Path(tmpdir) / "progress.json"
+        tmp_session = Path(tmpdir) / "active_session.json"
         orig_defaults = {
             fn: fn.__defaults__
             for fn in (
@@ -199,6 +200,9 @@ def test_streamlit_app() -> None:
                 progress_store.toggle_bookmark,
                 progress_store.record_exam,
                 progress_store.reset_progress,
+                progress_store.load_active_session,
+                progress_store.save_active_session,
+                progress_store.clear_active_session,
             )
         }
         try:
@@ -208,6 +212,9 @@ def test_streamlit_app() -> None:
             progress_store.toggle_bookmark.__defaults__ = (tmp_prog,)
             progress_store.record_exam.__defaults__ = (tmp_prog,)
             progress_store.reset_progress.__defaults__ = (tmp_prog,)
+            progress_store.load_active_session.__defaults__ = (tmp_session,)
+            progress_store.save_active_session.__defaults__ = (tmp_session,)
+            progress_store.clear_active_session.__defaults__ = (tmp_session,)
 
             at = AppTest.from_file(str(APP_PATH), default_timeout=15).run()
             assert not at.exception, f"Initial load exception: {at.exception}"
@@ -323,6 +330,30 @@ def test_streamlit_app() -> None:
             at.sidebar.radio(key="nav_mode").set_value("Tiến trình & Lịch sử").run()
             assert not at.exception
             assert len(at.dataframe) >= 3
+
+            # Simulate accidental mobile reload mid-exam on CONCEPTS
+            at.sidebar.radio(key="nav_mode").set_value("Bộ đề mẫu HK261").run()
+            at.selectbox(key="preset_exam_code").set_value("concepts").run()
+            assert not at.exception
+            c_ids = at.session_state["preset_exam_ids"]
+            q0, q1 = c_ids[0], c_ids[1]
+            at.radio(key=f"preset_radio_{q0}").set_value("b").run()
+            at.button(key="btn_preset_next").click().run()
+            at.radio(key=f"preset_radio_{q1}").set_value("d").run()
+            at.button(key="btn_preset_next").click().run()
+            assert at.session_state["preset_exam_idx"] == 2
+
+            # Fresh AppTest instance = wiped session_state after browser pull-to-refresh
+            at_reloaded = AppTest.from_file(str(APP_PATH), default_timeout=15).run()
+            assert not at_reloaded.exception, f"Reload exception: {at_reloaded.exception}"
+            assert at_reloaded.session_state["nav_mode"] == "Bộ đề mẫu HK261"
+            assert at_reloaded.session_state["preset_exam_code"] == "concepts"
+            assert at_reloaded.session_state["preset_loaded_code"] == "concepts"
+            assert at_reloaded.session_state["preset_exam_idx"] == 2
+            restored_ans = at_reloaded.session_state["preset_exam_answers"]
+            assert restored_ans.get(q0) == "b"
+            assert restored_ans.get(q1) == "d"
+            assert at_reloaded.session_state["preset_exam_submitted"] is False
         finally:
             for fn, dflt in orig_defaults.items():
                 fn.__defaults__ = dflt

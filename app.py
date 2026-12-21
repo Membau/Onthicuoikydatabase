@@ -17,6 +17,25 @@ if "concepts" not in getattr(exam_generator, "PRESET_EXAM_BY_CODE", {}):
     importlib.reload(exam_generator)
 if not hasattr(study_docs, "_inline_images_base64"):
     importlib.reload(study_docs)
+if not hasattr(progress_store, "load_active_session"):
+    importlib.reload(progress_store)
+
+_VALID_NAV_MODES = (
+    "Random 50 câu",
+    "Bộ đề mẫu HK261",
+    "Ôn tập & Tìm kiếm",
+    "Tài liệu ôn tập",
+    "Tiến trình & Lịch sử",
+)
+
+_DISABLE_PULL_TO_REFRESH_CSS = """
+<style>
+html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+  overscroll-behavior-y: none !important;
+  overscroll-behavior: none !important;
+}
+</style>
+"""
 
 BASE_DIR = Path(__file__).resolve().parent
 QUESTIONS_PATH = BASE_DIR / "data" / "questions.json"
@@ -112,7 +131,163 @@ def run_study_search(keyword: str) -> list[dict[str, str]]:
     return study_docs.search_study_docs(keyword)
 
 
-def _init_session_state() -> None:
+def _restore_int_answer_map(raw: Any, q_by_id: dict[int, dict[str, Any]]) -> dict[int, str]:
+    if not isinstance(raw, dict):
+        return {}
+    out: dict[int, str] = {}
+    for k, v in raw.items():
+        if str(k).isdigit() and v in ("a", "b", "c", "d"):
+            qid = int(k)
+            if qid in q_by_id:
+                out[qid] = str(v)
+    return out
+
+
+def _build_active_session_payload() -> dict[str, Any]:
+    return {
+        "nav_mode": st.session_state.get("nav_mode", _VALID_NAV_MODES[0]),
+        "study_doc_id": st.session_state.get("study_doc_id", study_docs.STUDY_DOCS[0]["id"]),
+        "exam": {
+            "ids": [int(q) for q in st.session_state.get("exam_ids", [])],
+            "answers": {str(k): v for k, v in st.session_state.get("exam_answers", {}).items()},
+            "recorded": {str(k): v for k, v in st.session_state.get("exam_recorded", {}).items()},
+            "idx": int(st.session_state.get("exam_idx", 0)),
+            "submitted": bool(st.session_state.get("exam_submitted", False)),
+            "start_ts": float(st.session_state.get("exam_start_ts", time.time())),
+            "duration_sec": int(st.session_state.get("exam_duration_sec", 0)),
+            "source_mode": str(st.session_state.get("exam_source_mode", exam_generator.MODE_BLUEPRINT)),
+            "order_mode": str(st.session_state.get("exam_order_mode", "Theo thứ tự Chương 1 → 7")),
+            "feedback_mode": str(
+                st.session_state.get("exam_feedback_mode", "Hiện giải thích ngay sau khi chọn")
+            ),
+        },
+        "preset": {
+            "active_code": str(
+                st.session_state.get("preset_active_code", exam_generator.PRESET_EXAMS[0]["code"])
+            ),
+            "loaded_code": st.session_state.get("preset_loaded_code"),
+            "ids": [int(q) for q in st.session_state.get("preset_exam_ids", [])],
+            "answers": {
+                str(k): v for k, v in st.session_state.get("preset_exam_answers", {}).items()
+            },
+            "recorded": {
+                str(k): v for k, v in st.session_state.get("preset_exam_recorded", {}).items()
+            },
+            "idx": int(st.session_state.get("preset_exam_idx", 0)),
+            "submitted": bool(st.session_state.get("preset_exam_submitted", False)),
+            "start_ts": float(st.session_state.get("preset_exam_start_ts", time.time())),
+            "duration_sec": int(st.session_state.get("preset_exam_duration_sec", 0)),
+            "order_mode": str(
+                st.session_state.get("preset_exam_order_mode", "Giữ nguyên thứ tự đề gốc")
+            ),
+            "feedback_mode": str(
+                st.session_state.get("preset_exam_feedback_mode", "Hiện giải thích ngay sau khi chọn")
+            ),
+        },
+    }
+
+
+def _persist_active_session() -> None:
+    payload = _build_active_session_payload()
+    if payload != st.session_state.get("_last_saved_session"):
+        progress_store.save_active_session(payload)
+        st.session_state["_last_saved_session"] = payload
+
+
+def _init_session_state(q_by_id: dict[int, dict[str, Any]] | None = None) -> None:
+    q_lookup = q_by_id or {}
+    if "_session_initialized" not in st.session_state:
+        saved = progress_store.load_active_session()
+        restored_in_progress = False
+        if saved:
+            nav_mode = saved.get("nav_mode")
+            if nav_mode in _VALID_NAV_MODES:
+                st.session_state.nav_mode = nav_mode
+
+            doc_id = saved.get("study_doc_id")
+            if doc_id in study_docs.STUDY_DOC_BY_ID:
+                st.session_state.study_doc_id = doc_id
+
+            exam_saved = saved.get("exam")
+            if isinstance(exam_saved, dict):
+                e_ids = [
+                    int(q)
+                    for q in exam_saved.get("ids", [])
+                    if isinstance(q, int) and q in q_lookup
+                ]
+                if e_ids:
+                    e_idx = min(max(0, int(exam_saved.get("idx", 0))), len(e_ids) - 1)
+                    e_ans = _restore_int_answer_map(exam_saved.get("answers"), q_lookup)
+                    e_rec = _restore_int_answer_map(exam_saved.get("recorded"), q_lookup)
+                    st.session_state.exam_ids = e_ids
+                    st.session_state.exam_answers = e_ans
+                    st.session_state.exam_recorded = e_rec
+                    st.session_state.exam_idx = e_idx
+                    st.session_state.exam_jump_select = e_idx
+                    st.session_state.exam_submitted = bool(exam_saved.get("submitted", False))
+                    st.session_state.exam_start_ts = float(exam_saved.get("start_ts", time.time()))
+                    st.session_state.exam_duration_sec = int(exam_saved.get("duration_sec", 0))
+                    if exam_saved.get("source_mode") in exam_generator.EXAM_SOURCE_MODES:
+                        st.session_state.exam_source_mode = exam_saved["source_mode"]
+                    if isinstance(exam_saved.get("order_mode"), str):
+                        st.session_state.exam_order_mode = exam_saved["order_mode"]
+                    if exam_saved.get("feedback_mode") in (
+                        "Hiện giải thích ngay sau khi chọn",
+                        "Nộp bài mới chấm & hiện giải thích",
+                    ):
+                        st.session_state.exam_feedback_mode = exam_saved["feedback_mode"]
+                    if e_ans and not st.session_state.exam_submitted:
+                        restored_in_progress = True
+
+            preset_saved = saved.get("preset")
+            if isinstance(preset_saved, dict):
+                active_code = preset_saved.get("active_code")
+                loaded_code = preset_saved.get("loaded_code")
+                valid_codes = set(exam_generator.PRESET_EXAM_BY_CODE.keys())
+                if active_code in valid_codes:
+                    st.session_state.preset_active_code = active_code
+                    st.session_state.preset_exam_code = active_code
+                p_ids = [
+                    int(q)
+                    for q in preset_saved.get("ids", [])
+                    if isinstance(q, int) and q in q_lookup
+                ]
+                if p_ids and loaded_code in valid_codes:
+                    p_idx = min(max(0, int(preset_saved.get("idx", 0))), len(p_ids) - 1)
+                    p_ans = _restore_int_answer_map(preset_saved.get("answers"), q_lookup)
+                    p_rec = _restore_int_answer_map(preset_saved.get("recorded"), q_lookup)
+                    st.session_state.preset_loaded_code = loaded_code
+                    st.session_state.preset_exam_ids = p_ids
+                    st.session_state.preset_exam_answers = p_ans
+                    st.session_state.preset_exam_recorded = p_rec
+                    st.session_state.preset_exam_idx = p_idx
+                    st.session_state.preset_exam_jump_select = p_idx
+                    st.session_state.preset_exam_submitted = bool(
+                        preset_saved.get("submitted", False)
+                    )
+                    st.session_state.preset_exam_start_ts = float(
+                        preset_saved.get("start_ts", time.time())
+                    )
+                    st.session_state.preset_exam_duration_sec = int(
+                        preset_saved.get("duration_sec", 0)
+                    )
+                    if isinstance(preset_saved.get("order_mode"), str):
+                        st.session_state.preset_exam_order_mode = preset_saved["order_mode"]
+                    if preset_saved.get("feedback_mode") in (
+                        "Hiện giải thích ngay sau khi chọn",
+                        "Nộp bài mới chấm & hiện giải thích",
+                    ):
+                        st.session_state.preset_exam_feedback_mode = preset_saved["feedback_mode"]
+                    if p_ans and not st.session_state.preset_exam_submitted:
+                        restored_in_progress = True
+
+        st.session_state._session_initialized = True
+        if restored_in_progress:
+            st.toast(
+                "Đã tự động khôi phục tiến trình làm bài gần nhất!",
+                icon=":material/restore:",
+            )
+
     if "exam_ids" not in st.session_state:
         st.session_state.exam_ids = []
     if "exam_answers" not in st.session_state:
@@ -1087,6 +1262,8 @@ def render_progress_mode(
             key="btn_reset_progress",
         ):
             progress_store.reset_progress()
+            progress_store.clear_active_session()
+            st.session_state._last_saved_session = None
             st.session_state.exam_recorded = {}
             st.session_state.exam_answers = {}
             st.session_state.preset_exam_recorded = {}
@@ -1219,10 +1396,11 @@ def render_study_guide_mode() -> None:
 
 
 def main() -> None:
+    st.html(_DISABLE_PULL_TO_REFRESH_CSS)
     questions = load_questions()
     blueprint = load_blueprint()
     q_by_id = {q["id"]: q for q in questions}
-    _init_session_state()
+    _init_session_state(q_by_id)
     progress = progress_store.load_progress()
 
     mode = render_sidebar(questions, progress)
@@ -1236,6 +1414,8 @@ def main() -> None:
         render_study_guide_mode()
     else:
         render_progress_mode(questions, progress, blueprint)
+
+    _persist_active_session()
 
 
 main()

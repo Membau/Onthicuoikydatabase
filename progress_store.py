@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 PROGRESS_PATH = Path(__file__).resolve().parent / "data" / "progress.json"
+ACTIVE_SESSION_PATH = Path(__file__).resolve().parent / "data" / "active_session.json"
 _FILE_LOCK = threading.RLock()
 
 
@@ -145,6 +146,62 @@ def reset_progress(path: Path = PROGRESS_PATH) -> dict[str, Any]:
         empty = _empty_progress()
         save_progress(empty, path)
         return empty
+
+
+def _write_json_atomic(data: dict[str, Any], path: Path) -> None:
+    """Write a JSON object atomically using a unique temporary file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_name: str | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=path.parent,
+            prefix=f".{path.stem}_",
+            suffix=".tmp",
+            delete=False,
+        ) as tmp_file:
+            tmp_name = tmp_file.name
+            json.dump(data, tmp_file, ensure_ascii=False, indent=2)
+            tmp_file.flush()
+        os.replace(tmp_name, path)
+        tmp_name = None
+    finally:
+        if tmp_name is not None:
+            try:
+                os.unlink(tmp_name)
+            except OSError:
+                pass
+
+
+def load_active_session(path: Path = ACTIVE_SESSION_PATH) -> dict[str, Any]:
+    """Load the in-progress exam/study session from JSON, or {} if missing/corrupt."""
+    with _FILE_LOCK:
+        if not path.exists():
+            return {}
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            return data if isinstance(data, dict) else {}
+        except (OSError, json.JSONDecodeError):
+            return {}
+
+
+def save_active_session(
+    session_data: dict[str, Any],
+    path: Path = ACTIVE_SESSION_PATH,
+) -> None:
+    """Persist the in-progress exam/study session atomically and thread-safely."""
+    with _FILE_LOCK:
+        _write_json_atomic(session_data, path)
+
+
+def clear_active_session(path: Path = ACTIVE_SESSION_PATH) -> None:
+    """Remove the persisted active session file if it exists."""
+    with _FILE_LOCK:
+        try:
+            path.unlink(missing_ok=True)
+        except OSError:
+            pass
 
 
 def _accumulate_bucket(
