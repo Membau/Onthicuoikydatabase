@@ -13,7 +13,7 @@ import exam_generator
 import progress_store
 import study_docs
 
-if "er_visual" not in getattr(exam_generator, "PRESET_EXAM_BY_CODE", {}):
+if "dev_202" not in getattr(exam_generator, "PRESET_EXAM_BY_CODE", {}):
     importlib.reload(exam_generator)
 if not hasattr(study_docs, "_inline_images_base64"):
     importlib.reload(study_docs)
@@ -669,12 +669,12 @@ def render_preset_exams_mode(
     progress: dict[str, Any],
     blueprint: dict[str, Any],
 ) -> None:
-    st.header("Bộ đề mẫu HK261 (7 mã đề + Ôn tập + SQL Hóc Búa + ERD/EERD Hình)")
+    st.header("Bộ đề mẫu HK261, Đề thật HCMUT & Đề phát triển (14 bộ đề)")
     st.caption(
-        "7 mã đề chuẩn ma trận 14 mục L.O. (**101–107**, 50 câu / 90 phút), "
-        "**1 đề ôn tập tổng hợp** (79 câu), **Mã đề SQL_HARD** (40 câu SQL & T-SQL hóc búa nhất / 60 phút) "
-        "và **Mã đề ER_VISUAL** (80 câu đọc hiểu sơ đồ ERD & EERD trực tiếp trên hình ảnh / 90 phút). "
-        "Có giải thích chi tiết từng đáp án sai."
+        "7 mã đề chuẩn ma trận (**101–107**, 50 câu / 90 phút), **Đề ôn tập** (79 câu), "
+        "**SQL_HARD** (40 câu), **ER_VISUAL** (80 câu hình ảnh), "
+        "**2 đề thật HCMUT** (**HK142**, **HK202** — 40 câu mỗi đề) và "
+        "**2 đề phát triển nâng cao** (**DEV_142**, **DEV_202** — 40 câu mỗi đề)."
     )
 
     qmap = progress.get("questions", {})
@@ -763,7 +763,7 @@ def render_preset_exams_mode(
         time_limit_minutes=time_limit,
         history_mode_label=f"Bộ đề mẫu HK261 — {cur_meta['label']}",
         result_title=f"Kết quả: {cur_meta['label']}",
-        show_blueprint_expander=(selected_code not in ("on_tap", "sql_hard", "er_visual")),
+        show_blueprint_expander=(selected_code in {"101", "102", "103", "104", "105", "106", "107"}),
     )
 
 

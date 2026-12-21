@@ -119,7 +119,7 @@ def test_preset_exams() -> None:
     q_by_id = {q["id"]: q for q in questions}
     expected_counts = {sec["lo_code"]: sec["count"] for sec in blueprint["sections"]}
 
-    assert len(exam_generator.PRESET_EXAMS) == 10
+    assert len(exam_generator.PRESET_EXAMS) == 14
     banned = "poly" + "fill.io"
     for meta in exam_generator.PRESET_EXAMS:
         code = meta["code"]
@@ -138,6 +138,8 @@ def test_preset_exams() -> None:
                 if qid >= 855:
                     lens = [len(q_by_id[qid]["options"][k]) for k in ("a", "b", "c", "d")]
                     assert max(lens) / min(lens) <= 1.20, f"Q{qid} unequal option lengths: {lens}"
+        elif code in {"hk142", "hk202", "dev_142", "dev_202"}:
+            assert set(lo_counts.keys()).issubset(set(expected_counts.keys())), f"{code} invalid L.O.: {lo_counts}"
         else:
             assert dict(lo_counts) == expected_counts, f"{code} LO mismatch: {lo_counts}"
 
@@ -256,6 +258,12 @@ def test_streamlit_app() -> None:
                     at.button(key="btn_preset_next").click().run()
                     assert not at.exception
                     assert at.session_state["preset_exam_code"] == "er_visual"
+
+            for extra_code in ("hk142", "hk202", "dev_142", "dev_202"):
+                at.selectbox(key="preset_exam_code").set_value(extra_code).run()
+                assert not at.exception, f"Preset switch to {extra_code} exception: {at.exception}"
+                assert at.session_state["preset_loaded_code"] == extra_code
+                assert len(at.session_state["preset_exam_ids"]) == 40
 
             at.button(key="btn_submit_preset").click().run()
             assert not at.exception, f"Preset submit exception: {at.exception}"
