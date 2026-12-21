@@ -119,7 +119,7 @@ def test_preset_exams() -> None:
     q_by_id = {q["id"]: q for q in questions}
     expected_counts = {sec["lo_code"]: sec["count"] for sec in blueprint["sections"]}
 
-    assert len(exam_generator.PRESET_EXAMS) == 14
+    assert len(exam_generator.PRESET_EXAMS) == 16
     banned = "poly" + "fill.io"
     for meta in exam_generator.PRESET_EXAMS:
         code = meta["code"]
@@ -138,8 +138,13 @@ def test_preset_exams() -> None:
                 if qid >= 855:
                     lens = [len(q_by_id[qid]["options"][k]) for k in ("a", "b", "c", "d")]
                     assert max(lens) / min(lens) <= 1.20, f"Q{qid} unequal option lengths: {lens}"
-        elif code in {"hk142", "hk202", "dev_142", "dev_202"}:
+        elif code in {"hk142", "hk202", "dev_142", "dev_202", "hk211", "concepts"}:
             assert set(lo_counts.keys()).issubset(set(expected_counts.keys())), f"{code} invalid L.O.: {lo_counts}"
+            if code == "concepts":
+                assert set(lo_counts.keys()) == set(expected_counts.keys()), f"concepts missing L.O.s: {lo_counts}"
+                for qid in ids:
+                    lens = [len(q_by_id[qid]["options"][k]) for k in ("a", "b", "c", "d")]
+                    assert max(lens) / min(lens) <= 1.25, f"concepts Q{qid} unequal option lengths: {lens}"
         else:
             assert dict(lo_counts) == expected_counts, f"{code} LO mismatch: {lo_counts}"
 
@@ -154,9 +159,9 @@ def test_preset_exams() -> None:
         assert 'class="doc-nav"' not in html_out
         assert 'class="doc-pager"' not in html_out
         assert banned not in html_out.lower(), f"Banned lib in {meta['html_filename']}"
-        if code == "er_visual":
-            assert "data:image/png;base64," in html_out, "er_visual standalone HTML must inline base64 PNGs"
-            assert 'src="assets/images/' not in html_out, "er_visual HTML left relative image src"
+        if code in {"er_visual", "hk211"}:
+            assert "data:image/png;base64," in html_out, f"{code} standalone HTML must inline base64 PNGs"
+            assert 'src="assets/images/' not in html_out, f"{code} HTML left relative image src"
 
     print("test_preset_exams PASSED")
 
@@ -259,11 +264,18 @@ def test_streamlit_app() -> None:
                     assert not at.exception
                     assert at.session_state["preset_exam_code"] == "er_visual"
 
-            for extra_code in ("hk142", "hk202", "dev_142", "dev_202"):
+            for extra_code, expected_len in (
+                ("hk142", 40),
+                ("hk202", 40),
+                ("dev_142", 40),
+                ("dev_202", 40),
+                ("hk211", 60),
+                ("concepts", 50),
+            ):
                 at.selectbox(key="preset_exam_code").set_value(extra_code).run()
                 assert not at.exception, f"Preset switch to {extra_code} exception: {at.exception}"
                 assert at.session_state["preset_loaded_code"] == extra_code
-                assert len(at.session_state["preset_exam_ids"]) == 40
+                assert len(at.session_state["preset_exam_ids"]) == expected_len
 
             at.button(key="btn_submit_preset").click().run()
             assert not at.exception, f"Preset submit exception: {at.exception}"

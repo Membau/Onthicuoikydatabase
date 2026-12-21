@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mã đề CONCEPTS — Ôn tập Khái niệm CSDL (Bẫy Từ Ngữ Sát Nhau) — CSDL HK261</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page-id="de_concepts">
+  <nav class="doc-nav" aria-label="Điều hướng bộ đề">
+    <div class="doc-nav-group"><a href="index.html">Mục lục chính</a></div>
+    <div class="doc-nav-group">
+      <a href="de_101.html">Đề 101</a>
+      <a href="de_102.html">Đề 102</a>
+      <a href="de_103.html">Đề 103</a>
+      <a href="de_104.html">Đề 104</a>
+      <a href="de_105.html">Đề 105</a>
+      <a href="de_106.html">Đề 106</a>
+      <a href="de_107.html">Đề 107</a>
+      <a href="de_concepts.html">Ôn Khái niệm</a>
+      <a href="de_dev_142.html">PT HK142</a>
+      <a href="de_dev_202.html">PT HK202</a>
+      <a href="de_er_visual.html">ERD/EERD Hình</a>
+      <a href="de_hk142.html">Đề HK142</a>
+      <a href="de_hk202.html">Đề HK202</a>
+      <a href="de_hk211.html">Đề HK211</a>
+      <a href="de_on_tap.html">Đề ôn tập</a>
+      <a href="de_sql_hard.html">SQL Hóc Búa</a>
+    </div>
+  </nav>
+
+  <main class="doc-sheet">
+    <header class="doc-header">
+      <div class="doc-kicker">Đề thi mẫu HK261 — Hệ Cơ Sở Dữ Liệu | Mã đề concepts</div>
+      <h1>Mã đề CONCEPTS — Ôn tập Khái niệm CSDL (Bẫy Từ Ngữ Sát Nhau)</h1>
+      <p class="doc-meta">Số câu: 50 câu | Thời gian: Không giới hạn thời gian | Ngữ cảnh lược đồ: </p>
+    </header>
+
+    <div class="note-box">
+      <div class="note-box-title">Hướng dẫn làm bài</div>
+      <p>Sinh viên được tham khảo 02 tờ A4. Sinh viên chọn 1 (MỘT) đáp án ĐÚNG NHẤT cho mỗi câu hỏi. Các câu SQL tuân theo cú pháp <strong>Microsoft SQL Server (T-SQL)</strong>. Bấm vào mục <em>"Xem đáp án &amp; giải thích"</em> ngay dưới mỗi câu để kiểm tra đáp án đúng và lý do các đáp án còn lại sai.</p>
+    </div>
+
+    
+
+    <h2>Phần I. Câu hỏi trắc nghiệm (50 câu)</h2>
+    <div class="qa-toolbar">
+      <span>Chọn 1 đáp án ĐÚNG NHẤT cho mỗi câu hỏi.</span>
+      <button class="doc-btn" type="button" data-toggle-all-answers>Mở tất cả đáp án</button>
+    </div>
+
+    <div class="qa-block" id="cau-1">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 1 | Chương 1 | L.O.1.1 Database System Concepts (Chapter 1)</div>
+      <div class="qa-question">Câu 1. [CONCEPT-01] Chọn phát biểu ĐÚNG nhất phân biệt giữa lược đồ CSDL (database schema) và trạng thái CSDL (database state):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Lược đồ CSDL là tập dữ liệu lưu trữ vật lý trên khối đĩa, còn trạng thái CSDL là tập ràng buộc toàn vẹn áp đặt lên các quan hệ.</li>
+        <li>B. Lược đồ CSDL là phần dữ liệu thực tế thay đổi thường xuyên theo giao tác, còn trạng thái CSDL là mô tả cấu trúc ít thay đổi theo thời gian.</li>
+        <li>C. Lược đồ CSDL là phần mô tả cấu trúc ít thay đổi theo thời gian, còn trạng thái CSDL là dữ liệu thực tế thay đổi thường xuyên theo giao tác.</li>
+        <li>D. Lược đồ CSDL là phần mô tả cấu trúc thay đổi thường xuyên theo giao tác, còn trạng thái CSDL là dữ liệu thực tế ít thay đổi theo thời gian.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 1)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Lược đồ (schema / intension) mô tả cấu trúc CSDL và hiếm khi thay đổi; trạng thái/thể hiện (state / instance / extension) là dữ liệu thực tế tại một thời điểm và thay đổi liên tục sau mỗi lệnh <code>INSERT/UPDATE/DELETE</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Sai bản chất: ràng buộc toàn vẹn nằm trong schema (lược đồ), không phải state.</li>
+          <li><strong>B sai:</strong> Bị đảo ngược hoàn toàn vai trò của schema và state.</li>
+          <li><strong>D sai:</strong> Đảo ngược tần suất thay đổi: cấu trúc hiếm đổi, dữ liệu thực tế đổi thường xuyên.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-2">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 2 | Chương 1 | L.O.1.3 Database System Architecture and Approaches (Chapter 1)</div>
+      <div class="qa-question">Câu 2. [CONCEPT-02] Trong kiến trúc lược đồ 3 lớp (three-schema architecture), chọn phát biểu ĐÚNG về tính độc lập dữ liệu luận lý (logical data independence):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Là khả năng thay đổi lược đồ ngoài mà không làm phải viết lại các lược đồ ý niệm hay các lược đồ trong.</li>
+        <li>B. Là khả năng thay đổi lược đồ ý niệm mà không làm phải thay đổi cấu trúc tệp vật lý hay chỉ mục lưu trữ.</li>
+        <li>C. Là khả năng thay đổi lược đồ trong mà không làm phải viết lại các lược đồ ý niệm hay các lược đồ ngoài.</li>
+        <li>D. Là khả năng thay đổi lược đồ ý niệm mà không làm phải viết lại các lược đồ ngoài hay chương trình ứng dụng.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 2)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Độc lập dữ liệu **luận lý (logical)** cho phép sửa lược đồ **ý niệm (conceptual)** (ví dụ thêm cột, thêm bảng) mà không buộc sửa lược đồ **ngoài (external/view)** hay chương trình ứng dụng.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đổi lược đồ ngoài không đòi hỏi sửa lược đồ ý niệm nhưng đây không phải định nghĩa chuẩn của độc lập luận lý.</li>
+          <li><strong>B sai:</strong> Ngược lại: khi thay đổi lược đồ ý niệm, ánh xạ conceptual/internal thường phải điều chỉnh.</li>
+          <li><strong>C sai:</strong> Đây là định nghĩa của độc lập dữ liệu **vật lý (physical)**, không phải luận lý.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-3">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 3 | Chương 1 | L.O.1.3 Database System Architecture and Approaches (Chapter 1)</div>
+      <div class="qa-question">Câu 3. [CONCEPT-03] Trong kiến trúc lược đồ 3 lớp, chọn phát biểu ĐÚNG về tính độc lập dữ liệu vật lý (physical data independence):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Là khả năng thay đổi lược đồ trong mà không phải thay đổi lược đồ ý niệm hay các lược đồ ngoài phía trên.</li>
+        <li>B. Là khả năng thay đổi cấu trúc ứng dụng mà không phải thay đổi lược đồ trong hay định nghĩa ánh xạ phía dưới.</li>
+        <li>C. Là khả năng thay đổi lược đồ ý niệm mà không phải thay đổi cấu trúc tệp vật lý hay các chỉ mục bên dưới.</li>
+        <li>D. Là khả năng thay đổi lược đồ ngoài mà không phải thay đổi cấu trúc tệp vật lý hay các chỉ mục bên dưới.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 3)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Độc lập dữ liệu **vật lý (physical)** cho phép sửa lược đồ **trong (internal)** (đổi cấu trúc lưu trữ, thêm/xóa index, chuyển đổi băm sang B+-Tree) mà không phải sửa lược đồ **ý niệm** hay **lược đồ ngoài**.</p>
+          <ul>
+          <li><strong>B sai:</strong> Nói ngược chiều từ ứng dụng xuống internal schema.</li>
+          <li><strong>C sai:</strong> Nhầm chiều từ conceptual xuống internal; physical data independence là thay đổi internal không ảnh hưởng conceptual.</li>
+          <li><strong>D sai:</strong> Nhầm tầng: không liên quan đến thay đổi external schema.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-4">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 4 | Chương 1 | L.O.1.1 Database System Concepts (Chapter 1)</div>
+      <div class="qa-question">Câu 4. [CONCEPT-04] Trong cách tiếp cận CSDL (database approach), đặc tính tự mô tả (self-describing nature) được hiểu ĐÚNG là:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Hệ thống lưu trữ dữ liệu cùng với bản mô tả cấu trúc và ràng buộc (metadata) bên trong danh mục hệ thống (catalog).</li>
+        <li>B. Hệ thống lưu trữ các câu truy vấn mẫu bên trong chương trình ứng dụng nhằm tăng tốc độ thực thi cho người dùng.</li>
+        <li>C. Hệ thống lưu trữ tách biệt dữ liệu thực tế với mã nguồn ứng dụng nhằm hỗ trợ nhiều giao dịch đồng thời an toàn.</li>
+        <li>D. Hệ thống lưu trữ bản sao dự phòng của dữ liệu ở nhiều máy chủ nhằm bảo đảm khả năng khôi phục khi gặp sự cố.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 4)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Đặc tính tự mô tả (self-describing) nghĩa là CSDL không chỉ chứa dữ liệu thô mà còn chứa mô tả cấu trúc, kiểu dữ liệu, ràng buộc (metadata) trong **DBMS catalog / data dictionary**.</p>
+          <ul>
+          <li><strong>B sai:</strong> Sai hoàn toàn: lưu truy vấn trong ứng dụng không liên quan đến metadata của catalog.</li>
+          <li><strong>C sai:</strong> Mô tả program-data independence và concurrency control, không phải self-describing.</li>
+          <li><strong>D sai:</strong> Mô tả replication/backup &amp; recovery, không phải self-describing.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-5">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 5 | Chương 1 | L.O.1.1 Database System Concepts (Chapter 1)</div>
+      <div class="qa-question">Câu 5. [CONCEPT-05] Chọn phát biểu ĐÚNG phân biệt giữa ngôn ngữ thao tác dữ liệu mức cao (high-level / non-procedural DML) và mức thấp (low-level / procedural DML):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. DML mức cao luôn đòi hỏi vòng lặp duyệt con trỏ, trong khi DML mức thấp tự động tối ưu hóa mọi biểu thức tập hợp.</li>
+        <li>B. DML mức cao chỉ nêu kết quả mong muốn theo tập hợp, trong khi DML mức thấp chỉ rõ cách thức lấy từng bản ghi một.</li>
+        <li>C. DML mức cao chỉ rõ cách thức lấy từng bản ghi một, trong khi DML mức thấp chỉ nêu kết quả mong muốn theo tập hợp.</li>
+        <li>D. DML mức cao được nhúng trực tiếp vào ngôn ngữ chủ, trong khi DML mức thấp luôn được thực thi độc lập qua dòng lệnh.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 5)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Non-procedural / declarative DML (như SQL) là **mức cao**, xử lý theo **tập hợp (set-at-a-time)**, chỉ nói *cần dữ liệu gì* (<code>WHAT</code>). Procedural DML là **mức thấp**, xử lý **từng bản ghi (record-at-a-time)**, phải chỉ rõ *lấy bằng cách nào* (<code>HOW</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> Bị đảo ngược: vòng lặp duyệt con trỏ là đặc trưng của procedural DML mức thấp.</li>
+          <li><strong>C sai:</strong> Bị đảo ngược hoàn toàn đặc trưng của mức cao và mức thấp.</li>
+          <li><strong>D sai:</strong> Bị đảo ngược: DML mức thấp thường phải nhúng trong host language vì cần cấu trúc lặp, còn SQL mức cao có thể chạy tương tác độc lập hoặc nhúng.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-6">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 6 | Chương 1 | L.O.1.1 Database System Concepts (Chapter 1)</div>
+      <div class="qa-question">Câu 6. [CONCEPT-06] Chọn phát biểu ĐÚNG phân biệt giữa người dùng cuối giản đơn (naive/parametric end user) và người dùng cuối tinh vi (sophisticated end user):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Người dùng giản đơn thiết kế lược đồ và phân quyền truy cập, còn người dùng tinh vi sao lưu dữ liệu và giám sát phần cứng.</li>
+        <li>B. Người dùng giản đơn chỉ lặp lại các giao tác cố định có sẵn, còn người dùng tinh vi tự khai thác khả năng DBMS theo nhu cầu.</li>
+        <li>C. Người dùng giản đơn tự viết truy vấn SQL phức tạp tùy ý, còn người dùng tinh vi chỉ lặp lại các giao tác cố định có sẵn.</li>
+        <li>D. Người dùng giản đơn chỉ dùng công cụ chuyên biệt hiếm khi truy cập, còn người dùng tinh vi chỉ chạy báo cáo cố định có sẵn.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 6)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> **Naive/parametric end users** (giao dịch viên ngân hàng, nhân viên bán vé) chỉ thực hiện lặp đi lặp lại các giao tác chuẩn đã lập trình sẵn (*canned transactions*). **Sophisticated end users** (kỹ sư, nhà phân tích) am hiểu DBMS để tự viết truy vấn phức tạp theo nhu cầu.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đó là vai trò của Database Designer và DBA, không phải end users.</li>
+          <li><strong>C sai:</strong> Bị đảo ngược hoàn toàn giữa naive và sophisticated.</li>
+          <li><strong>D sai:</strong> Mô tả nhầm sang casual end user (người dùng không thường xuyên) và lặp lại naive user.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-7">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 7 | Chương 1 | L.O.1.1 Database System Concepts (Chapter 1)</div>
+      <div class="qa-question">Câu 7. [CONCEPT-07] Chọn phát biểu ĐÚNG phân biệt giữa lược đồ ngoài (external schema) và lược đồ ý niệm (conceptual schema) trong kiến trúc 3 lớp:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Một CSDL có duy nhất một lược đồ ngoài mô tả toàn bộ cấu trúc, và nhiều lược đồ ý niệm mô tả góc nhìn từng nhóm người dùng.</li>
+        <li>B. Một CSDL có duy nhất một lược đồ ý niệm mô tả cấu trúc tệp vật lý, và nhiều lược đồ ngoài mô tả cách phân vùng khối đĩa.</li>
+        <li>C. Một CSDL có duy nhất một lược đồ ngoài mô tả cấu trúc tệp vật lý, và nhiều lược đồ ý niệm mô tả góc nhìn từng nhóm người dùng.</li>
+        <li>D. Một CSDL có duy nhất một lược đồ ý niệm mô tả toàn bộ cấu trúc, và nhiều lược đồ ngoài mô tả góc nhìn từng nhóm người dùng.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 7)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Toàn bộ CSDL có **duy nhất 1** lược đồ ý niệm (conceptual schema) mô tả cấu trúc logic toàn thể, và có thể có **nhiều** lược đồ ngoài (external schema / view) tương ứng từng nhóm người dùng.</p>
+          <ul>
+          <li><strong>A sai:</strong> Bị đảo ngược số lượng và vai trò của external và conceptual.</li>
+          <li><strong>B sai:</strong> Cấu trúc tệp vật lý thuộc lược đồ trong (internal schema), không phải conceptual hay external.</li>
+          <li><strong>C sai:</strong> Sai cả số lượng lẫn vai trò của internal/conceptual/external.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-8">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 8 | Chương 2 | L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2)</div>
+      <div class="qa-question">Câu 8. [CONCEPT-08] Trong mô hình ER, chọn phát biểu ĐÚNG phân biệt giữa kiểu thực thể mạnh (strong/regular entity type) và kiểu thực thể yếu (weak entity type):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Kiểu thực thể mạnh chỉ tham gia quan hệ nhị phân, còn kiểu thực thể yếu chỉ tham gia quan hệ đệ quy có thuộc tính đa trị.</li>
+        <li>B. Kiểu thực thể mạnh có khóa riêng phần gạch đứt, còn kiểu thực thể yếu luôn có khóa chính đầy đủ và tham gia toàn phần.</li>
+        <li>C. Kiểu thực thể mạnh không có khóa chính riêng biệt, còn kiểu thực thể yếu luôn có khóa chính đầy đủ và tham gia tùy chọn.</li>
+        <li>D. Kiểu thực thể mạnh có khóa chính riêng biệt, còn kiểu thực thể yếu không có thuộc tính khóa riêng và tham gia toàn phần.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 8)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> **Strong entity type** tự có thuộc tính khóa (key attribute) riêng. **Weak entity type** không đủ thuộc tính khóa riêng để tự định danh, phải dựa vào chủ sở hữu (owner) qua mối quan hệ định danh (identifying relationship) với **tham gia toàn phần (total participation)**.</p>
+          <ul>
+          <li><strong>A sai:</strong> Sai hoàn toàn: bậc và tính đệ quy không phải tiêu chí phân biệt strong và weak entity.</li>
+          <li><strong>B sai:</strong> Khóa riêng phần (partial key — gạch nét đứt) là của weak entity, không phải strong entity.</li>
+          <li><strong>C sai:</strong> Đảo ngược hoàn toàn định nghĩa của strong và weak.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-9">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 9 | Chương 2 | L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2)</div>
+      <div class="qa-question">Câu 9. [CONCEPT-09] Chọn phát biểu ĐÚNG phân biệt giữa thuộc tính phức hợp (composite attribute), đa trị (multivalued attribute) và dẫn xuất (derived attribute):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Thuộc tính phức hợp có nhiều giá trị cùng lúc, đa trị chia thành nhiều thành phần con, dẫn xuất lưu trữ trực tiếp trên đĩa cứng.</li>
+        <li>B. Thuộc tính phức hợp tính từ các thuộc tính khác, đa trị chia thành nhiều thành phần con, dẫn xuất có nhiều giá trị cùng lúc.</li>
+        <li>C. Thuộc tính phức hợp chia thành nhiều thành phần con, đa trị tính từ các thuộc tính khác, dẫn xuất có nhiều giá trị cùng lúc.</li>
+        <li>D. Thuộc tính phức hợp chia thành nhiều thành phần con, đa trị có nhiều giá trị cùng lúc, dẫn xuất tính từ các thuộc tính khác.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 9)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> **Composite** (phức hợp): tách được thành các phần con (VD: <code>Address(Street, City)</code>). **Multivalued** (đa trị, oval nét đôi): 1 thực thể mang một tập nhiều giá trị (VD: <code>Degrees</code>). **Derived** (dẫn xuất, oval nét đứt): giá trị suy ra từ thuộc tính khác (VD: <code>Age</code> từ <code>BirthDate</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> Đảo composite với multivalued, và derived không bắt buộc lưu trên đĩa (thường tính khi truy vấn).</li>
+          <li><strong>B sai:</strong> Đảo ngược cả ba định nghĩa.</li>
+          <li><strong>C sai:</strong> Đảo ngược định nghĩa giữa multivalued và derived.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-10">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 10 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2)</div>
+      <div class="qa-question">Câu 10. [CONCEPT-10] Trong ký pháp Chen truyền thống vs ký pháp <code>(min, max)</code> của Elmasri &amp; Navathe trên mối quan hệ <code>E1 — R — E2</code>, chọn phát biểu ĐÚNG:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Ký pháp Chen đặt số lượng E2 tương ứng một E1 ngay bên phía E1, còn (min, max) đặt số lần E1 tham gia R ngay bên phía E2.</li>
+        <li>B. Ký pháp Chen đặt số lượng E1 tương ứng một E2 ngay bên phía E1, còn (min, max) đặt số lần E1 tham gia R ngay bên phía E1.</li>
+        <li>C. Cả ký pháp Chen lẫn ký pháp (min, max) đều đặt con số giới hạn số lần E1 tham gia R ngay ở phía bên cạnh thực thể E2.</li>
+        <li>D. Cả ký pháp Chen lẫn ký pháp (min, max) đều đặt con số giới hạn số lần E1 tham gia R ngay ở phía bên cạnh thực thể E1.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 10)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Trong Chen: <code>E1 — (N) R (1) — E2</code> nghĩa là 1 thực thể <code>E2</code> liên kết tối đa <code>N</code> thực thể <code>E1</code> (tỷ số <code>N</code> nằm phía <code>E1</code>). Trong <code>(min, max)</code>: cặp <code>(min, max)</code> đặt cạnh <code>E1</code> trực tiếp cho biết **mỗi thực thể <code>E1</code> tham gia tối thiểu <code>min</code>, tối đa <code>max</code> lần vào <code>R</code>** (tức <code>max</code> của <code>E1</code> ngược phía với tỷ số <code>1:N</code> của Chen!).</p>
+          <ul>
+          <li><strong>A sai:</strong> Bị đảo ngược hoàn toàn vị trí đặt nhãn ở cả hai ký pháp.</li>
+          <li><strong>C sai:</strong> Sai: trong <code>(min, max)</code>, ràng buộc số lần <code>E1</code> tham gia <code>R</code> đặt ngay trên nhánh cạnh <code>E1</code>.</li>
+          <li><strong>D sai:</strong> Sai: trong Chen, tỷ số cardinality ở cạnh <code>E1</code> chỉ số lượng <code>E1</code> ứng với MỘT <code>E2</code>, không phải số lần <code>E1</code> tham gia <code>R</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-11">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 11 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2)</div>
+      <div class="qa-question">Câu 11. [CONCEPT-11] Chọn phát biểu ĐÚNG phân biệt giữa bẫy quạt (Fan trap) và bẫy vực thẳm (Chasm trap) trong thiết kế lược đồ ER:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Fan trap xảy ra khi thiếu thuộc tính khóa chính cho thực thể yếu, còn Chasm trap xảy ra khi hai quan hệ 1:1 nối song song giữa hai kiểu thực thể.</li>
+        <li>B. Fan trap xảy ra khi hai quan hệ M:N nối nối tiếp qua một thực thể trung gian, còn Chasm trap xảy ra khi thiếu thuộc tính khóa chính cho thực thể yếu.</li>
+        <li>C. Fan trap xảy ra khi có quan hệ tùy chọn làm đứt chuỗi nối, còn Chasm trap xảy ra khi hai quan hệ 1:N tỏa ra từ một thực thể chung gây mơ hồ.</li>
+        <li>D. Fan trap xảy ra khi hai quan hệ 1:N tỏa ra từ một thực thể chung gây mơ hồ, còn Chasm trap xảy ra khi có quan hệ tùy chọn làm đứt chuỗi nối.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 11)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> **Fan trap** (<code>N — 1 — N</code>): hai mối quan hệ <code>1:N</code> cùng xuất phát từ một thực thể trung tâm khiến không biết thực thể phía trái nào gắn với thực thể phía phải nào. **Chasm trap**: tồn tại một đường nối giữa các thực thể nhưng có nhánh tham gia **tùy chọn (partial)** làm mất đường dẫn cho một số thực thể.</p>
+          <ul>
+          <li><strong>A sai:</strong> Sai: thiếu khóa thực thể yếu là lỗi thiết kế cơ bản, không phải connection trap.</li>
+          <li><strong>B sai:</strong> Sai: đây không phải định nghĩa của Fan trap hay Chasm trap.</li>
+          <li><strong>C sai:</strong> Đảo ngược hoàn toàn định nghĩa của Fan trap và Chasm trap.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-12">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 12 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)</div>
+      <div class="qa-question">Câu 12. [CONCEPT-12] Trong mô hình EER, chọn phát biểu ĐÚNG phân biệt giữa chuyên biệt hóa (specialization) và tổng quát hóa (generalization):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Chuyên biệt hóa đi từ dưới lên bằng cách gộp điểm chung, còn tổng quát hóa đi từ trên xuống bằng cách tách lớp con theo đặc điểm riêng.</li>
+        <li>B. Chuyên biệt hóa luôn tạo ra lớp con tham gia toàn phần, còn tổng quát hóa luôn tạo ra lớp con tham gia tùy chọn (partial).</li>
+        <li>C. Chuyên biệt hóa chỉ dùng ràng buộc tách biệt (disjoint), còn tổng quát hóa chỉ dùng ràng buộc chồng lấp (overlapping) và nét đôi.</li>
+        <li>D. Chuyên biệt hóa đi từ trên xuống bằng cách tách lớp con theo đặc điểm riêng, còn tổng quát hóa đi từ dưới lên bằng cách gộp điểm chung.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 12)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> **Specialization** đi theo hướng **top-down** (từ 1 superclass tách ra các subclasses có thuộc tính/quan hệ riêng). **Generalization** đi theo hướng **bottom-up** (từ nhiều entity types có điểm chung gộp lên tạo thành 1 superclass).</p>
+          <ul>
+          <li><strong>A sai:</strong> Đảo ngược hoàn toàn chiều top-down và bottom-up.</li>
+          <li><strong>B sai:</strong> Sai: generalization thường hay gặp <code>total</code>, không phải lúc nào cũng <code>partial</code>; specialization có thể <code>total</code> hoặc <code>partial</code>.</li>
+          <li><strong>C sai:</strong> Sai: cả specialization và generalization đều có thể mang bất kỳ tổ hợp ràng buộc <code>d/o</code> và <code>total/partial</code> nào.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-13">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 13 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)</div>
+      <div class="qa-question">Câu 13. [CONCEPT-13] Chọn phát biểu ĐÚNG về ý nghĩa của tổ hợp ràng buộc **partial + overlapping** (<code>o</code>, nét đơn) trong chuyên biệt hóa lớp cha <code>C</code> thành các lớp con <code>S1, S2</code>:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Mỗi thực thể của C phải thuộc ít nhất một lớp con, và một thực thể của C chỉ được thuộc tối đa một lớp con duy nhất.</li>
+        <li>B. Mỗi thực thể của C phải thuộc ít nhất một lớp con, và một thực thể của C có thể đồng thời thuộc cả hai lớp con S1 và S2.</li>
+        <li>C. Một thực thể của C có thể không thuộc lớp con nào, và một thực thể của C có thể đồng thời thuộc cả hai lớp con S1 và S2.</li>
+        <li>D. Một thực thể của C có thể không thuộc lớp con nào, và một thực thể của C chỉ được thuộc tối đa một lớp con duy nhất.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 13)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> **Partial** (nét đơn): tồn tại thực thể ở <code>C</code> **không thuộc lớp con nào**. **Overlapping** (<code>o</code>): một thực thể ở <code>C</code> **có thể đồng thời thuộc nhiều lớp con** (<code>S1</code> và <code>S2</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> Mô tả tổ hợp **total + disjoint** (nét đôi, chữ <code>d</code>).</li>
+          <li><strong>B sai:</strong> Mô tả tổ hợp **total + overlapping** (nét đôi, chữ <code>o</code>).</li>
+          <li><strong>D sai:</strong> Mô tả tổ hợp **partial + disjoint** (nét đơn, chữ <code>d</code>).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-14">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 14 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)</div>
+      <div class="qa-question">Câu 14. [CONCEPT-14] Trong EER, chọn phát biểu ĐÚNG phân biệt giữa lớp con chung (shared subclass / multiple inheritance) và kiểu hợp (category / union type <code>U</code>):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Shared subclass kế thừa chọn lọc từ đúng một lớp cha bất kỳ, còn category kế thừa toàn bộ thuộc tính của tất cả các lớp cha cùng lúc.</li>
+        <li>B. Shared subclass chỉ tồn tại khi các lớp cha không có quan hệ gì, còn category bắt buộc mọi lớp cha phải chia sẻ chung một khóa chính.</li>
+        <li>C. Shared subclass là giao (AND) của các lớp cha cùng khóa gốc, còn category là hợp (OR) của các lớp cha có thể khác kiểu thực thể và khóa.</li>
+        <li>D. Shared subclass là hợp (OR) của các lớp cha cùng khóa gốc, còn category là giao (AND) của các lớp cha có thể khác kiểu thực thể và khóa.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 14)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> **Shared subclass** là **giao (<code>∩</code>, AND)** — thực thể thuộc *tất cả* các superclass (kế thừa tất cả thuộc tính từ mọi superclass, cùng gốc khóa). **Category / Union type (<code>U</code>)** là tập con của **hợp (<code>∪</code>, OR)** — thực thể thuộc *một* trong các superclass (có thể khác kiểu thực thể và khác khóa, kế thừa chọn lọc).</p>
+          <ul>
+          <li><strong>A sai:</strong> Đảo ngược cơ chế kế thừa: shared subclass kế thừa TẤT CẢ, category kế thừa CHỌN LỌC.</li>
+          <li><strong>B sai:</strong> Sai hoàn toàn: category mới cho phép các superclass khác kiểu thực thể và khác khóa chính.</li>
+          <li><strong>D sai:</strong> Đảo ngược toán tử giao (<code>AND</code>) và hợp (<code>OR</code>).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-15">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 15 | Chương 2 | L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2)</div>
+      <div class="qa-question">Câu 15. [CONCEPT-15] Chọn phát biểu ĐÚNG phân biệt giữa bậc của kiểu mối quan hệ (degree of relationship type) và tỷ số bản số (cardinality ratio):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Bậc là số khóa ngoại được sinh ra khi ánh xạ, còn tỷ số bản số là số ràng buộc miền trị gắn liền với khóa chính của bảng.</li>
+        <li>B. Bậc là số lượng thực thể tối đa tham gia mối quan hệ, còn tỷ số bản số là số kiểu thực thể cùng xuất hiện trong mối quan hệ.</li>
+        <li>C. Bậc là số thuộc tính của mối quan hệ, còn tỷ số bản số là số thực thể tối thiểu bắt buộc tham gia vào mối quan hệ đó.</li>
+        <li>D. Bậc là số kiểu thực thể tham gia mối quan hệ, còn tỷ số bản số là số lượng thực thể tối đa có thể liên kết qua mối quan hệ.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 15)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> **Degree (bậc)** = số **kiểu thực thể** (entity types) tham gia (unary = 1, binary = 2, ternary = 3). **Cardinality ratio** (<code>1:1</code>, <code>1:N</code>, <code>M:N</code>) quy định số **thực thể tối đa** có thể tham gia liên kết.</p>
+          <ul>
+          <li><strong>A sai:</strong> Sai định nghĩa ở cả hai khái niệm.</li>
+          <li><strong>B sai:</strong> Đảo ngược hoàn toàn giữa degree và cardinality ratio.</li>
+          <li><strong>C sai:</strong> Nhầm bậc với số thuộc tính và nhầm cardinality ratio với ràng buộc tham gia tối thiểu (participation).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-16">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 16 | Chương 3 | L.O.1.2 Relational Data Model Overview (Chapter 3)</div>
+      <div class="qa-question">Câu 16. [CONCEPT-16] Trong mô hình quan hệ, chọn phát biểu ĐÚNG phân biệt giữa siêu khóa (superkey), khóa dự tuyển (candidate key) và khóa chính (primary key):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Siêu khóa chỉ gồm đúng một thuộc tính đơn lẻ, khóa dự tuyển gồm ít nhất hai thuộc tính, và khóa chính bắt buộc là khóa tự tăng.</li>
+        <li>B. Siêu khóa phải tối tiểu không có thuộc tính thừa, còn khóa dự tuyển có thể chứa thêm thuộc tính thừa miễn vẫn phân biệt được bộ.</li>
+        <li>C. Siêu khóa không được phép chứa giá trị NULL, khóa dự tuyển cho phép chứa giá trị NULL, và khóa chính là tập hợp mọi khóa dự tuyển.</li>
+        <li>D. Siêu khóa có thể chứa thuộc tính thừa, khóa dự tuyển là siêu khóa tối tiểu, và khóa chính là một khóa dự tuyển được chọn duy nhất.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 16)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> **Superkey**: tập thuộc tính xác định duy nhất mọi bộ (có thể dư thuộc tính). **Candidate key**: superkey **tối tiểu** (bỏ bất kỳ thuộc tính nào không còn là superkey). **Primary key**: **1** candidate key được chọn để đại diện định danh (không <code>NULL</code>, duy nhất).</p>
+          <ul>
+          <li><strong>A sai:</strong> Sai hoàn toàn về số lượng thuộc tính và không bắt buộc PK là khóa tự tăng.</li>
+          <li><strong>B sai:</strong> Đảo ngược tính tối tiểu giữa superkey và candidate key.</li>
+          <li><strong>C sai:</strong> Sai: candidate key cũng phải tối tiểu và PK không phải là hợp của mọi candidate key (chỉ chọn 1).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-17">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 17 | Chương 3 | L.O.1.2 Relational Data Model Overview (Chapter 3)</div>
+      <div class="qa-question">Câu 17. [CONCEPT-17] Chọn phát biểu ĐÚNG phân biệt giữa ràng buộc toàn vẹn thực thể (entity integrity) và ràng buộc toàn vẹn tham chiếu (referential integrity):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Toàn vẹn thực thể đảm bảo hai bộ không được trùng mọi cột, còn toàn vẹn tham chiếu đảm bảo miền trị của cột chỉ nằm trong kiểu số.</li>
+        <li>B. Toàn vẹn thực thể cấm mọi thuộc tính không khóa mang giá trị NULL, còn toàn vẹn tham chiếu cấm mọi khóa ngoại được phép mang giá trị NULL.</li>
+        <li>C. Toàn vẹn thực thể cấm thuộc tính khóa chính mang giá trị NULL, còn toàn vẹn tham chiếu bắt buộc khóa ngoại khớp khóa chính hoặc NULL.</li>
+        <li>D. Toàn vẹn thực thể cấm khóa ngoại mang giá trị lạ, còn toàn vẹn tham chiếu cấm bất kỳ thuộc tính nào của khóa chính mang giá trị NULL.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 17)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> **Entity integrity**: không thành phần nào của **khóa chính (PK)** được phép nhận giá trị <code>NULL</code>. **Referential integrity**: giá trị của **khóa ngoại (FK)** phải tồn tại trong khóa chính của bảng được tham chiếu, HOẶC mang giá trị <code>NULL</code> (nếu không bị <code>NOT NULL</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> Nhầm với key constraint (tính duy nhất bộ) và domain constraint (miền trị).</li>
+          <li><strong>B sai:</strong> Sai quá mức: thuộc tính không khóa và khóa ngoại vẫn được phép <code>NULL</code> (nếu không có <code>NOT NULL</code>).</li>
+          <li><strong>D sai:</strong> Đảo ngược hoàn toàn định nghĩa của entity integrity và referential integrity.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-18">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 18 | Chương 3 | L.O.1.2 Relational Data Model Overview (Chapter 3)</div>
+      <div class="qa-question">Câu 18. [CONCEPT-18] Trong mô hình quan hệ, chọn phát biểu ĐÚNG phân biệt giữa bậc (degree/arity) và lực lượng (cardinality) của một quan hệ <code>R</code>:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Bậc là số lượng bộ (hàng) hiện tại trong bảng R, còn lực lượng là số lượng thuộc tính (cột) có trong lược đồ quan hệ R.</li>
+        <li>B. Bậc là số lượng ràng buộc toàn vẹn gắn với lược đồ R, còn lực lượng là kích thước trung bình tính bằng byte của mỗi bộ R.</li>
+        <li>C. Bậc là số lượng thuộc tính (cột) có trong lược đồ R, còn lực lượng là số lượng bộ (hàng) hiện tại đang có trong bảng R.</li>
+        <li>D. Bậc là số lượng giá trị phân biệt trong cột khóa chính R, còn lực lượng là số lượng khóa ngoại tham chiếu đến bảng R.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 18)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> **Degree / Arity** = số **thuộc tính (cột)** của lược đồ <code>R</code> (ít đổi). **Cardinality (<code>|R|</code>)** = số **bộ (hàng)** thực tế của quan hệ <code>r(R)</code> tại một thời điểm (thay đổi liên tục).</p>
+          <ul>
+          <li><strong>A sai:</strong> Đảo ngược hoàn toàn giữa bậc (cột) và lực lượng (hàng).</li>
+          <li><strong>B sai:</strong> Sai: không liên quan đến số ràng buộc hay kích thước byte.</li>
+          <li><strong>D sai:</strong> Sai: lực lượng là tổng số bộ của quan hệ, không phải số FK tham chiếu tới nó.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-19">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 19 | Chương 3 | L.O.1.2 Relational Algebra (Chapter 3)</div>
+      <div class="qa-question">Câu 19. [CONCEPT-19] Trong đại số quan hệ, chọn phát biểu ĐÚNG phân biệt tính giao hoán của phép chọn ($\sigma$) và phép chiếu ($\pi$):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Phép chọn có tính giao hoán và không loại trùng, còn phép chiếu không giao hoán (tùy tập cột) và luôn loại bỏ bộ trùng.</li>
+        <li>B. Phép chọn không giao hoán và luôn loại bỏ bộ trùng, còn phép chiếu có tính giao hoán và luôn giữ nguyên mọi bộ trùng lặp.</li>
+        <li>C. Phép chọn có tính giao hoán và luôn loại bỏ bộ trùng, còn phép chiếu có tính giao hoán và luôn giữ nguyên mọi bộ trùng lặp.</li>
+        <li>D. Phép chọn không giao hoán và giữ nguyên bộ trùng lặp, còn phép chiếu có tính giao hoán và luôn loại bỏ mọi bộ trùng lặp.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 19)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Chuỗi phép chọn giao hoán: $\sigma_{c_1}(\sigma_{c_2}(R)) \equiv \sigma_{c_2}(\sigma_{c_1}(R))$ (và chỉ lọc hàng nên không sinh trùng). Chuỗi phép chiếu **không giao hoán** tổng quát (vì $\pi_{L_1}(\pi_{L_2}(R)) = \pi_{L_1}(R)$ chỉ đúng khi $L_1 \subseteq L_2$) và $\pi$ theo set semantics **luôn loại bỏ trùng lặp**.</p>
+          <ul>
+          <li><strong>B sai:</strong> Đảo ngược hoàn toàn tính chất giao hoán và loại trùng của $\sigma$ và $\pi$.</li>
+          <li><strong>C sai:</strong> Sai: phép chiếu không luôn giao hoán và luôn loại trùng (không giữ bộ trùng lặp).</li>
+          <li><strong>D sai:</strong> Sai: đảo ngược tính giao hoán của $\sigma$ và $\pi$.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-20">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 20 | Chương 3 | L.O.1.2 Relational Algebra (Chapter 3)</div>
+      <div class="qa-question">Câu 20. [CONCEPT-20] Chọn phát biểu ĐÚNG phân biệt giữa Equijoin ($\bowtie_=$) và Natural Join ($*$) trên hai quan hệ <code>R</code> và <code>S</code> có cùng tên cột khóa nối <code>A</code>:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Equijoin giữ nguyên cả hai cột R.A và S.A trong kết quả, còn Natural Join tự động loại bỏ một cột trùng tên A khỏi kết quả.</li>
+        <li>B. Equijoin giữ lại cả các bộ không khớp với giá trị NULL, còn Natural Join loại bỏ hoàn toàn mọi bộ không có giá trị khớp.</li>
+        <li>C. Equijoin tự động loại bỏ cột trùng tên A khỏi kết quả, còn Natural Join giữ nguyên cả hai cột R.A và S.A trong kết quả.</li>
+        <li>D. Equijoin chỉ dùng điều kiện bất đẳng thức khác dấu bằng, còn Natural Join chỉ nối theo các cột có tên gọi hoàn toàn khác nhau.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 20)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Cả **Equijoin** và **Natural Join** đều nối theo điều kiện bằng (<code>=</code>) và loại bộ không khớp (inner join), điểm khác biệt chính là **Equijoin giữ lại cả hai cột nối (<code>R.A</code> và <code>S.A</code>)**, còn **Natural Join (<code>*</code>) gộp/bỏ đi 1 cột trùng tên** (chỉ còn 1 cột <code>A</code>).</p>
+          <ul>
+          <li><strong>B sai:</strong> Giữ lại các bộ không khớp với <code>NULL</code> là hành vi của Outer Join, không phải Equijoin.</li>
+          <li><strong>C sai:</strong> Đảo ngược hoàn toàn hành vi xử lý cột trùng tên của Equijoin và Natural Join.</li>
+          <li><strong>D sai:</strong> Sai: điều kiện bất đẳng thức thuộc Theta Join tổng quát; Natural Join BẮT BUỘC nối theo các cột cùng tên.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-21">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 21 | Chương 3 | L.O.1.2 Relational Algebra (Chapter 3)</div>
+      <div class="qa-question">Câu 21. [CONCEPT-21] Trong đại số quan hệ, phép kết nối ngoài trái (**Left Outer Join** <code>R ⟕ S</code>) giữ lại các bộ không khớp của quan hệ nào?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Chỉ giữ lại các bộ không khớp của quan hệ bên trái R, loại bỏ hoàn toàn mọi bộ đã tìm được cặp tương ứng ở quan hệ bên phải S.</li>
+        <li>B. Giữ lại mọi bộ của cả hai quan hệ R và S, điền NULL cho mọi thuộc tính thiếu ở cả phía đối diện nếu không tìm thấy bộ khớp.</li>
+        <li>C. Giữ lại mọi bộ của quan hệ bên phải S, điền NULL cho các thuộc tính thiếu ở quan hệ bên trái R nếu không tìm thấy bộ khớp.</li>
+        <li>D. Giữ lại mọi bộ của quan hệ bên trái R, điền NULL cho các thuộc tính thiếu ở quan hệ bên phải S nếu không tìm thấy bộ khớp.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 21)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> **Left Outer Join (<code>R ⟕ S</code>)** giữ lại **toàn bộ các bộ của <code>R</code> (bên trái)**; nếu một bộ của <code>R</code> không có bộ nào khớp trong <code>S</code>, các cột của <code>S</code> được điền <code>NULL</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đây là mô tả của phép **Anti-Join** (hoặc <code>LEFT JOIN ... WHERE S.key IS NULL</code>), không phải Left Outer Join thuần.</li>
+          <li><strong>B sai:</strong> Đây là định nghĩa của **Full Outer Join (<code>R ⟗ S</code>)**.</li>
+          <li><strong>C sai:</strong> Đây là định nghĩa của **Right Outer Join (<code>R ⟖ S</code>)**.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-22">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 22 | Chương 3 | L.O.2.2 Relational Mapping (Chapter 3)</div>
+      <div class="qa-question">Câu 22. [CONCEPT-22] Khi ánh xạ mối quan hệ nhị phân **1:1** giữa <code>A</code> (tham gia **toàn phần**) và <code>B</code> (tham gia **tùy chọn**) theo cách gộp khóa ngoại (không tạo bảng mới), vị trí đặt khóa ngoại TỐI ƯU để tránh giá trị <code>NULL</code> là:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Đặt khóa chính của B làm khóa ngoại trong bảng A, giúp mọi hàng trong A luôn có giá trị khóa ngoại khác NULL.</li>
+        <li>B. Đặt khóa chính của hai bảng làm khóa ngoại chéo nhau, giúp kiểm tra toàn vẹn hai chiều mà không cần thêm ràng buộc.</li>
+        <li>C. Đặt khóa chính của A làm khóa ngoại trong bảng B, giúp mọi hàng trong B luôn có giá trị khóa ngoại khác NULL.</li>
+        <li>D. Bắt buộc tạo thêm bảng trung gian thứ ba chứa cả hai khóa, vì mọi quan hệ 1:1 không được phép gộp khóa ngoại trực tiếp.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 22)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Trong quan hệ <code>1:1</code>, luôn ưu tiên đặt khóa ngoại vào **bảng tham gia TOÀN PHẦN (<code>A</code>)** để mọi hàng trong <code>A</code> đều trỏ tới 1 thực thể ở <code>B</code> → cột FK trong <code>A</code> đạt <code>NOT NULL</code>, không sinh giá trị <code>NULL</code> thừa!</p>
+          <ul>
+          <li><strong>B sai:</strong> Gây dư thừa khóa ngoại chéo hai chiều và dễ dẫn đến mâu thuẫn dữ liệu khi cập nhật.</li>
+          <li><strong>C sai:</strong> Đặt FK vào phía tùy chọn <code>B</code> sẽ sinh ra nhiều giá trị <code>NULL</code> ở những hàng <code>B</code> không tham gia quan hệ.</li>
+          <li><strong>D sai:</strong> Chỉ cần tạo bảng thứ ba khi cả hai phía đều tham gia tùy chọn (sparse 1:1), không phải bắt buộc mọi quan hệ 1:1.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-23">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 23 | Chương 3 | L.O.2.2 Relational Mapping (Chapter 3)</div>
+      <div class="qa-question">Câu 23. [CONCEPT-23] Trong ánh xạ chuyên biệt hóa EER sang mô hình quan hệ (Elmasri &amp; Navathe Options 8A–8D), phát biểu nào ĐÚNG về **Option 8B** (chỉ tạo bảng cho các lớp con)?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Option 8B chỉ áp dụng đúng cho chuyên biệt hóa tham gia toàn phần (total) và khuyến nghị khi các lớp con tách biệt (disjoint).</li>
+        <li>B. Option 8B chỉ áp dụng đúng cho chuyên biệt hóa tham gia tùy chọn (partial) và khuyến nghị khi các lớp con chồng lấp (overlapping).</li>
+        <li>C. Option 8B gộp mọi thuộc tính của lớp cha và tất cả lớp con vào duy nhất một bảng kèm một cột cờ kiểu boolean cho từng lớp con.</li>
+        <li>D. Option 8B hoạt động đúng cho mọi chuyên biệt hóa bất kể tham gia toàn phần hay tùy chọn và bất kể tách biệt hay chồng lấp.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 23)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> **Option 8B** bỏ bảng lớp cha, sao chép toàn bộ thuộc tính lớp cha xuống từng bảng lớp con → bắt buộc phải là **total participation** (nếu partial sẽ mất sạch các thực thể chỉ thuộc lớp cha!) và tốt nhất là **disjoint** (nếu overlapping sẽ lặp dữ liệu thực thể ở nhiều bảng con).</p>
+          <ul>
+          <li><strong>B sai:</strong> Ngược hoàn toàn: Option 8B không chạy được với partial specialization.</li>
+          <li><strong>C sai:</strong> Đó là mô tả của **Option 8D** (1 bảng duy nhất kèm nhiều cột cờ boolean cho overlapping).</li>
+          <li><strong>D sai:</strong> Đó là đặc tính của **Option 8A** (tạo bảng cho superclass + mỗi subclass).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-24">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 24 | Chương 4 | L.O.3.1 SQL (Chapter 4)</div>
+      <div class="qa-question">Câu 24. [CONCEPT-24] Chọn phát biểu ĐÚNG phân biệt giữa mệnh đề <code>WHERE</code> và mệnh đề <code>HAVING</code> trong câu truy vấn SQL có <code>GROUP BY</code>:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. WHERE lọc từng hàng sau khi gom nhóm và được dùng hàm gom nhóm, còn HAVING lọc từng nhóm trước khi sắp xếp bằng mệnh đề ORDER BY.</li>
+        <li>B. WHERE lọc từng hàng trước khi gom nhóm và không dùng hàm gom nhóm, còn HAVING lọc từng nhóm sau khi gom nhóm và được dùng hàm gom nhóm.</li>
+        <li>C. WHERE lọc từng nhóm trước khi nối bảng và được dùng hàm gom nhóm, còn HAVING lọc từng hàng sau khi chiếu cột tại mệnh đề SELECT.</li>
+        <li>D. WHERE lọc từng nhóm sau khi gom nhóm và được dùng hàm gom nhóm, còn HAVING lọc từng hàng trước khi gom nhóm và không dùng hàm gom nhóm.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 24)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Thứ tự thực thi logic: <code>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY</code>. <code>WHERE</code> lọc **từng hàng** *trước* <code>GROUP BY</code> (không chứa aggregate như <code>SUM/COUNT</code>); <code>HAVING</code> lọc **từng nhóm** *sau* <code>GROUP BY</code> (chứa điều kiện trên hàm gom nhóm).</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>WHERE</code> chạy trước <code>GROUP BY</code>, không phải sau, và không được chứa hàm gom nhóm.</li>
+          <li><strong>C sai:</strong> <code>WHERE</code> không lọc nhóm; <code>HAVING</code> chạy trước <code>SELECT</code>, không phải sau <code>SELECT</code>.</li>
+          <li><strong>D sai:</strong> Đảo ngược hoàn toàn vai trò, thời điểm chạy và khả năng dùng hàm gom nhóm giữa <code>WHERE</code> và <code>HAVING</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-25">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 25 | Chương 4 | L.O.3.1 SQL (Chapter 4)</div>
+      <div class="qa-question">Câu 25. [CONCEPT-25] Chọn phát biểu ĐÚNG phân biệt giữa ba câu lệnh <code>DELETE</code>, <code>TRUNCATE</code> và <code>DROP</code> trong SQL (đặc biệt trên SQL Server / Oracle):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. DELETE là DDL xóa sạch dòng không dùng WHERE, TRUNCATE là DML xóa từng dòng có WHERE, và DROP là DCL chỉ thu hồi quyền truy cập bảng.</li>
+        <li>B. DELETE là DDL xóa cấu trúc bảng, TRUNCATE là DML xóa từng dòng có WHERE, và DROP là DCL chỉ xóa dữ liệu nhưng giữ lại chỉ mục.</li>
+        <li>C. DELETE là DML xóa dòng có hỗ trợ WHERE, TRUNCATE là DDL xóa sạch dòng không dùng WHERE, và DROP là DDL xóa luôn cả cấu trúc bảng.</li>
+        <li>D. DELETE là DML xóa luôn cả cấu trúc bảng, TRUNCATE là DDL xóa dòng có hỗ trợ WHERE, và DROP là DML xóa sạch dòng nhưng giữ bảng rỗng.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 25)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> **<code>DELETE</code>** (DML): xóa theo điều kiện <code>WHERE</code>, ghi log từng dòng, kích hoạt trigger <code>DELETE</code>, không reset <code>IDENTITY</code>. **<code>TRUNCATE</code>** (DDL): xóa toàn bộ dòng nhanh (không dùng <code>WHERE</code>), reset <code>IDENTITY</code> (SQL Server), không kích hoạt trigger <code>DELETE</code>. **<code>DROP</code>** (DDL): xóa cả dữ liệu, ràng buộc, index lẫn **cấu trúc bảng**.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đảo ngược hoàn toàn <code>DELETE</code> và <code>TRUNCATE</code>, và nhầm <code>DROP</code> với <code>REVOKE</code> (DCL).</li>
+          <li><strong>B sai:</strong> Gán sai loại lệnh (<code>DDL/DML/DCL</code>) và sai chức năng cả ba câu lệnh.</li>
+          <li><strong>D sai:</strong> Đảo ngược chức năng của <code>DELETE</code>, <code>TRUNCATE</code> và <code>DROP</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-26">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 26 | Chương 4 | L.O.3.1 SQL (Chapter 4)</div>
+      <div class="qa-question">Câu 26. [CONCEPT-26] Chọn phát biểu ĐÚNG phân biệt giữa <code>COUNT(*)</code>, <code>COUNT(col)</code> và <code>COUNT(DISTINCT col)</code> khi cột <code>col</code> có chứa các giá trị <code>NULL</code> và trùng lặp:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. COUNT(*) bỏ qua các hàng toàn NULL, COUNT(col) đếm cả giá trị NULL, và COUNT(DISTINCT col) chỉ đếm các giá trị NULL phân biệt.</li>
+        <li>B. COUNT(*) đếm tổng số hàng khác NULL, COUNT(col) đếm giá trị không trùng, và COUNT(DISTINCT col) đếm tổng số hàng kể cả giá trị NULL.</li>
+        <li>C. COUNT(*) đếm tổng số hàng kể cả NULL, COUNT(col) bỏ qua giá trị NULL, và COUNT(DISTINCT col) đếm giá trị khác NULL không trùng nhau.</li>
+        <li>D. COUNT(*) bỏ qua các giá trị trùng lặp, COUNT(col) đếm tổng số hàng kể cả NULL, và COUNT(DISTINCT col) bỏ qua các hàng toàn giá trị NULL.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 26)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> <code>COUNT(*)</code> đếm **tất cả các dòng** (kể cả dòng chứa <code>NULL</code> hay toàn <code>NULL</code>). <code>COUNT(col)</code> đếm số dòng có <code>col IS NOT NULL</code> (vẫn tính trùng lặp). <code>COUNT(DISTINCT col)</code> đếm số giá trị **khác <code>NULL</code> và phân biệt** của <code>col</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Sai cả ba định nghĩa.</li>
+          <li><strong>B sai:</strong> Sai: <code>COUNT(*)</code> không bỏ qua hàng chứa <code>NULL</code> và <code>COUNT(col)</code> không loại trùng lặp.</li>
+          <li><strong>D sai:</strong> Sai: <code>COUNT(*)</code> không loại trùng lặp và <code>COUNT(col)</code> bỏ qua <code>NULL</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-27">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 27 | Chương 4 | L.O.3.1 SQL (Chapter 4)</div>
+      <div class="qa-question">Câu 27. [CONCEPT-27] Chọn phát biểu ĐÚNG phân biệt giữa <code>UNION</code> và <code>UNION ALL</code> trong SQL:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. UNION không yêu cầu cùng số lượng cột giữa hai truy vấn, còn UNION ALL bắt buộc hai truy vấn phải có cùng tên gọi của từng cột đầu ra.</li>
+        <li>B. UNION tự động loại bỏ các dòng trùng lặp giữa hai tập kết quả, còn UNION ALL giữ lại toàn bộ các dòng kể cả các dòng bị trùng lặp.</li>
+        <li>C. UNION trả về các dòng chung của cả hai truy vấn đầu vào, còn UNION ALL trả về các dòng chỉ có ở truy vấn thứ nhất mà thiếu ở truy vấn hai.</li>
+        <li>D. UNION giữ lại toàn bộ các dòng trùng lặp giữa hai tập kết quả, còn UNION ALL tự động loại bỏ các dòng trùng lặp và sắp xếp lại kết quả.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 27)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> **<code>UNION</code>** hoạt động như phép hợp tập hợp (set union) nên **loại bỏ dòng trùng lặp** (tốn thêm chi phí sort/hash). **<code>UNION ALL</code>** hoạt động như hợp túi (bag union) nên **giữ nguyên mọi dòng trùng lặp** (chạy nhanh hơn).</p>
+          <ul>
+          <li><strong>A sai:</strong> Cả <code>UNION</code> và <code>UNION ALL</code> đều yêu cầu cùng số lượng cột và kiểu dữ liệu tương thích (không yêu cầu cùng tên cột).</li>
+          <li><strong>C sai:</strong> Đó là định nghĩa của <code>INTERSECT</code> và <code>EXCEPT</code> (hoặc <code>MINUS</code>).</li>
+          <li><strong>D sai:</strong> Đảo ngược hoàn toàn hành vi xử lý trùng lặp của <code>UNION</code> và <code>UNION ALL</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-28">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 28 | Chương 4 | L.O.3.1 SQL (Chapter 4)</div>
+      <div class="qa-question">Câu 28. [CONCEPT-28] Xét trường hợp truy vấn con trả về một tập kết quả **có chứa ít nhất một giá trị <code>NULL</code>**. Chọn phát biểu ĐÚNG so sánh hành vi của <code>NOT IN</code> và <code>NOT EXISTS</code>:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Toán tử NOT IN vẫn trả về đúng các hàng không khớp, còn toán tử NOT EXISTS sẽ luôn trả về tập kết quả rỗng vì vướng giá trị NULL.</li>
+        <li>B. Cả toán tử NOT IN lẫn toán tử NOT EXISTS đều luôn trả về tập kết quả rỗng do logic ba giá trị đánh giá biểu thức thành UNKNOWN.</li>
+        <li>C. Toán tử NOT IN sẽ luôn trả về tập kết quả rỗng, còn toán tử NOT EXISTS vẫn trả về đúng các hàng không có bản ghi khớp ở truy vấn con.</li>
+        <li>D. Cả toán tử NOT IN lẫn toán tử NOT EXISTS đều bỏ qua toàn bộ giá trị NULL và luôn trả về tập kết quả giống hệt nhau mọi lúc.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 28)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> <code>x NOT IN (a, NULL)</code> tương đương <code>x != a AND x != NULL</code> → <code>x != NULL</code> luôn cho <code>UNKNOWN</code>, kéo cả biểu thức thành <code>UNKNOWN/FALSE</code> nên **<code>NOT IN</code> trả về RỖNG**. Ngược lại, <code>NOT EXISTS</code> kiểm tra sự tồn tại của dòng (TRUE/FALSE nhị phân) nên không bị bẫy <code>NULL</code> này!</p>
+          <ul>
+          <li><strong>A sai:</strong> Đảo ngược hoàn toàn hành vi của <code>NOT IN</code> và <code>NOT EXISTS</code> khi có <code>NULL</code>.</li>
+          <li><strong>B sai:</strong> Sai: <code>NOT EXISTS</code> không bị sập về tập rỗng do <code>NULL</code>.</li>
+          <li><strong>D sai:</strong> Sai: <code>NOT IN</code> không hề bỏ qua <code>NULL</code> trong SQL chuẩn.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-29">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 29 | Chương 4 | L.O.3.1 SQL (Chapter 4)</div>
+      <div class="qa-question">Câu 29. [CONCEPT-29] Trong định nghĩa khóa ngoại <code>FOREIGN KEY ... ON DELETE ...</code>, chọn phát biểu ĐÚNG phân biệt <code>CASCADE</code>, <code>SET NULL</code> và <code>NO ACTION</code>/<code>RESTRICT</code>:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. CASCADE tự động xóa các dòng con liên quan, SET NULL tự động từ chối xóa dòng cha, và NO ACTION gán NULL cho khóa ngoại dòng con.</li>
+        <li>B. CASCADE tự động xóa các dòng con liên quan, SET NULL gán NULL cho khóa ngoại dòng con, và NO ACTION từ chối xóa nếu còn dòng con.</li>
+        <li>C. CASCADE gán NULL cho khóa ngoại dòng con, SET NULL tự động xóa các dòng con liên quan, và NO ACTION tự động xóa luôn cả bảng cha.</li>
+        <li>D. CASCADE tự động từ chối xóa dòng cha, SET NULL tự động xóa các dòng con liên quan, và NO ACTION gán giá trị mặc định cho khóa ngoại.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 29)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> **<code>ON DELETE CASCADE</code>**: xóa luôn các dòng con đang tham chiếu. **<code>ON DELETE SET NULL</code>**: giữ dòng con nhưng gán cột FK thành <code>NULL</code> (cột FK phải nullable). **<code>NO ACTION</code>/<code>RESTRICT</code>**: chặn lệnh xóa dòng cha nếu vẫn còn dòng con tham chiếu.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đảo ngược giữa <code>SET NULL</code> và <code>NO ACTION</code>.</li>
+          <li><strong>C sai:</strong> Đảo <code>CASCADE</code> với <code>SET NULL</code>, và <code>NO ACTION</code> không bao giờ xóa bảng cha.</li>
+          <li><strong>D sai:</strong> Đảo ngược cả ba hành vi tham chiếu (gán nhầm cả <code>SET DEFAULT</code>).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-30">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 30 | Chương 4 | L.O.3.1 SQL (Chapter 4)</div>
+      <div class="qa-question">Câu 30. [CONCEPT-30] Trong thiết kế CSDL thực tế, chọn phát biểu ĐÚNG phân biệt giữa **xóa cứng (hard delete)** và **xóa mềm (soft delete)**:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Xóa cứng dùng lệnh UPDATE gắn cờ đánh dấu ẩn bản ghi, còn xóa mềm dùng lệnh DELETE gỡ bỏ vĩnh viễn bản ghi ra khỏi bảng dữ liệu.</li>
+        <li>B. Xóa cứng dùng lệnh TRUNCATE chỉ làm trống bộ nhớ đệm, còn xóa mềm dùng lệnh DROP chuyển cấu trúc bảng sang thùng rác tạm thời.</li>
+        <li>C. Xóa cứng dùng lệnh DELETE gỡ bỏ vĩnh viễn bản ghi khỏi bảng, còn xóa mềm dùng lệnh UPDATE gắn cờ đánh dấu bản ghi đã bị xóa.</li>
+        <li>D. Xóa cứng tự động giữ nguyên mọi lịch sử kiểm toán dữ liệu, còn xóa mềm tự động kích hoạt hành vi ON DELETE CASCADE của khóa ngoại.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 30)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> **Hard delete** (<code>DELETE FROM ...</code>) loại bỏ vật lý dòng khỏi bảng (kích hoạt FK <code>ON DELETE</code>). **Soft delete** (<code>UPDATE ... SET is_deleted = 1, deleted_at = GETDATE()</code>) giữ nguyên dòng để bảo toàn lịch sử/audit và tránh gãy liên kết khóa ngoại (nhưng mọi câu truy vấn đọc phải tự lọc <code>is_deleted = 0</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> Đảo ngược hoàn toàn giữa xóa cứng và xóa mềm.</li>
+          <li><strong>B sai:</strong> Mô tả sai hoàn toàn bản chất của <code>TRUNCATE</code> và <code>DROP</code>.</li>
+          <li><strong>D sai:</strong> Đảo ngược ưu điểm audit và hành vi FK: xóa mềm giữ lịch sử và KHÔNG kích hoạt <code>ON DELETE CASCADE</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-31">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 31 | Chương 4 | L.O.3.1 Advanced SQL (Chapter 4)</div>
+      <div class="qa-question">Câu 31. [CONCEPT-31] Trong T-SQL (SQL Server), chọn phát biểu ĐÚNG phân biệt giữa **Inline Table-Valued Function (<code>iTVF</code>)** và **Multi-statement Table-Valued Function (<code>mTVF</code>)**:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. iTVF dùng biến bảng trung gian kèm nhiều câu lệnh BEGIN/END, còn mTVF chỉ chứa duy nhất một câu SELECT trong mệnh đề RETURN.</li>
+        <li>B. iTVF chỉ chứa duy nhất một câu SELECT trong mệnh đề RETURN, còn mTVF dùng biến bảng trung gian kèm nhiều câu lệnh BEGIN/END.</li>
+        <li>C. iTVF không được phép tham gia vào mệnh đề FROM hay JOIN, còn mTVF tự động được trình tối ưu hóa mở rộng trực tiếp như VIEW.</li>
+        <li>D. iTVF cho phép dùng lệnh INSERT/UPDATE lên bảng thật bên ngoài, còn mTVF chỉ được phép trả về một giá trị vô hướng duy nhất.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 31)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> **<code>iTVF</code>**: thân hàm chỉ gồm <code>RETURN (SELECT ...)</code> (không <code>BEGIN/END</code>, không biến bảng <code>@t</code>) → trình tối ưu hóa mở rộng trực tiếp như tham số hóa một <code>VIEW</code> nên hiệu năng rất cao. **<code>mTVF</code>**: khai báo <code>RETURNS @t TABLE (...) AS BEGIN ... RETURN END</code> → có thể chạy nhiều câu lệnh, nhưng thống kê ước lượng dòng kém hơn.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đảo ngược hoàn toàn cấu trúc giữa <code>iTVF</code> và <code>mTVF</code>.</li>
+          <li><strong>C sai:</strong> Ngược lại: cả hai đều dùng được trong <code>FROM/JOIN</code>, và chỉ **<code>iTVF</code>** mới được mở rộng như <code>VIEW</code>.</li>
+          <li><strong>D sai:</strong> Sai: mọi hàm (UDF) trong SQL Server đều bị cấm gây side-effect lên bảng thật; hàm trả vô hướng là Scalar Function.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-32">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 32 | Chương 4 | L.O.3.1 Advanced SQL (Chapter 4)</div>
+      <div class="qa-question">Câu 32. [CONCEPT-32] Trong T-SQL (SQL Server), chọn phát biểu ĐÚNG phân biệt giữa **<code>AFTER</code> Trigger** và **<code>INSTEAD OF</code> Trigger**:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. AFTER Trigger không truy cập được hai bảng ảo INSERTED/DELETED, còn INSTEAD OF Trigger chỉ truy cập được bảng ảo DELETED khi INSERT.</li>
+        <li>B. AFTER Trigger chạy sau khi lệnh gốc và ràng buộc toàn vẹn thành công, còn INSTEAD OF Trigger chạy thay thế cho hành động của lệnh gốc.</li>
+        <li>C. AFTER Trigger chạy trước khi ràng buộc toàn vẹn được kiểm tra và thay thế lệnh gốc, còn INSTEAD OF Trigger chạy sau khi lệnh gốc hoàn tất.</li>
+        <li>D. AFTER Trigger được phép định nghĩa trực tiếp trên các VIEW, còn INSTEAD OF Trigger chỉ được phép định nghĩa trên các bảng vật lý cơ sở.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 32)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> **<code>AFTER</code> Trigger**: chỉ chạy trên **bảng vật lý**, kích hoạt **sau khi** thao tác DML và ràng buộc (PK/FK/CHECK) đã thực hiện thành công. **<code>INSTEAD OF</code> Trigger**: chạy được trên cả **bảng và VIEW**, **thay thế hoàn toàn** lệnh DML gốc (chạy trước kiểm tra ràng buộc của bảng).</p>
+          <ul>
+          <li><strong>A sai:</strong> Sai: cả hai loại trigger đều truy cập được <code>INSERTED</code> và <code>DELETED</code> (khi <code>INSERT</code>, dữ liệu mới nằm ở <code>INSERTED</code>).</li>
+          <li><strong>C sai:</strong> Đảo ngược hoàn toàn thời điểm chạy giữa <code>AFTER</code> và <code>INSTEAD OF</code>.</li>
+          <li><strong>D sai:</strong> Đảo ngược: <code>VIEW</code> chỉ hỗ trợ **<code>INSTEAD OF</code> Trigger**, không hỗ trợ <code>AFTER</code> Trigger.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-33">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 33 | Chương 5 | L.O.2.3 Functional Dependencies and Keys (Chapter 5)</div>
+      <div class="qa-question">Câu 33. [CONCEPT-33] Chọn phát biểu ĐÚNG phân biệt giữa phụ thuộc hàm hiển nhiên (**trivial FD**) và không hiển nhiên (**non-trivial FD**) $X \to Y$:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. X → Y là hiển nhiên nếu Y không giao với X, và không hiển nhiên nếu mọi thuộc tính trong Y đều nằm sẵn bên trong tập X.</li>
+        <li>B. X → Y là hiển nhiên nếu Y là tập con của X (Y ⊆ X), và không hiển nhiên nếu Y không phải là tập con của tập thuộc tính X.</li>
+        <li>C. X → Y là hiển nhiên nếu X là khóa chính của bảng, và không hiển nhiên nếu X chỉ là một thuộc tính không khóa đơn lẻ.</li>
+        <li>D. X → Y là hiển nhiên nếu X có đúng một thuộc tính, và không hiển nhiên nếu Y chứa nhiều hơn hai thuộc tính phân biệt.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 33)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Theo định nghĩa, $X \to Y$ là **trivial (hiển nhiên)** nếu $Y \subseteq X$ (tự động đúng với mọi quan hệ). Nếu tồn tại ít nhất một thuộc tính trong $Y$ không thuộc $X$ ($Y \not\subseteq X$) thì là **non-trivial**. (Nếu $X \cap Y = \emptyset$ thì gọi là *completely non-trivial*.)</p>
+          <ul>
+          <li><strong>A sai:</strong> Bị đảo ngược hoàn toàn: $X \cap Y = \emptyset$ là completely non-trivial, còn $Y \subseteq X$ là trivial.</li>
+          <li><strong>C sai:</strong> Sai: tính hiển nhiên không phụ thuộc $X$ có phải khóa chính hay không.</li>
+          <li><strong>D sai:</strong> Sai: số lượng thuộc tính ở $X$ hoặc $Y$ không quyết định tính trivial.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-34">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 34 | Chương 5 | L.O.2.3 Functional Dependencies and Keys (Chapter 5)</div>
+      <div class="qa-question">Câu 34. [CONCEPT-34] Chọn phát biểu ĐÚNG phân biệt giữa phụ thuộc hàm đầy đủ (**full FD**) và phụ thuộc hàm bộ phận (**partial FD**) $X \to A$:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. X → A đầy đủ khi X chứa mọi thuộc tính của bảng, còn bộ phận khi X chỉ chứa một nửa số lượng thuộc tính thuộc khóa chính.</li>
+        <li>B. X → A đầy đủ khi không tồn tại tập con thực sự Y ⊂ X sao cho Y → A, còn bộ phận khi tồn tại tập con thực sự Y ⊂ X sao cho Y → A.</li>
+        <li>C. X → A đầy đủ khi tồn tại tập con thực sự Y ⊂ X sao cho Y → A, còn bộ phận khi không tồn tại tập con thực sự Y ⊂ X sao cho Y → A.</li>
+        <li>D. X → A đầy đủ khi A là thuộc tính khóa của quan hệ, còn bộ phận khi A là thuộc tính không khóa và không nằm trong bất kỳ khóa nào.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 34)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> **Full FD** ($X \to A$): không thể bỏ bớt thuộc tính nào khỏi $X$ mà vẫn suy ra $A$ ($\nexists Y \subset X: Y \to A$). **Partial FD**: tồn tại tập con thực sự $Y \subset X$ đã đủ suy ra $A$ ($\exists Y \subset X: Y \to A$).</p>
+          <ul>
+          <li><strong>A sai:</strong> Sai hoàn toàn: không đo bằng số lượng thuộc tính của bảng hay một nửa khóa.</li>
+          <li><strong>C sai:</strong> Đảo ngược hoàn toàn điều kiện tồn tại $\exists$ và không tồn tại $\nexists$.</li>
+          <li><strong>D sai:</strong> Sai: khái niệm full/partial nói về việc có dư thuộc tính ở vế trái $X$ hay không, không phải loại thuộc tính ở vế phải $A$.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-35">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 35 | Chương 5 | L.O.2.3 Normalization (Chapter 5)</div>
+      <div class="qa-question">Câu 35. [CONCEPT-35] Chọn phát biểu ĐÚNG phân biệt điều kiện chuẩn **3NF** và chuẩn **BCNF** đối với mọi phụ thuộc hàm không hiển nhiên $X \to A$ trong quan hệ <code>R</code>:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. 3NF bắt buộc X phải là siêu khóa của R, còn BCNF cho phép X là siêu khóa hoặc A phải là thuộc tính khóa (prime attribute).</li>
+        <li>B. 3NF cho phép X là tập con của khóa chính, còn BCNF bắt buộc A phải là thuộc tính không khóa (non-prime attribute).</li>
+        <li>C. 3NF cho phép X là siêu khóa hoặc A là thuộc tính khóa (prime attribute), còn BCNF bắt buộc X phải là siêu khóa của R.</li>
+        <li>D. 3NF cấm mọi phụ thuộc hàm bộ phận vào khóa, còn BCNF cấm mọi phụ thuộc hàm có vế trái là một siêu khóa tối tiểu.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 35)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> **3NF**: với mọi FD không hiển nhiên $X \to A$, thì **$X$ là superkey** *HOẶC* **$A$ là prime attribute**. **BCNF**: chặt hơn — bỏ vế 'hoặc', bắt buộc **$X$ phải là superkey**!</p>
+          <ul>
+          <li><strong>A sai:</strong> Đảo ngược hoàn toàn điều kiện giữa 3NF và BCNF (BCNF luôn chặt hơn 3NF).</li>
+          <li><strong>B sai:</strong> Sai: nếu $X$ là tập con thực sự của khóa và $A$ non-prime thì vi phạm cả 2NF lẫn 3NF.</li>
+          <li><strong>D sai:</strong> Mô tả 2NF ở vế đầu và nói sai hoàn toàn định nghĩa BCNF ở vế sau.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-36">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 36 | Chương 5 | L.O.2.3 Normalization (Chapter 5)</div>
+      <div class="qa-question">Câu 36. [CONCEPT-36] Chọn phát biểu ĐÚNG về hai tính chất: **kết nối không mất mát (lossless-join)** và **bảo toàn phụ thuộc hàm (dependency preservation)** khi phân rã về **3NF** và **BCNF**:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Phân rã về 3NF luôn bảo toàn FD nhưng có thể mất lossless-join, còn phân rã về BCNF không đảm bảo chắc chắn được cả hai tính chất này.</li>
+        <li>B. Phân rã về 3NF luôn lossless-join nhưng có thể mất bảo toàn FD, còn phân rã về BCNF luôn đạt đồng thời cả lossless-join và bảo toàn FD.</li>
+        <li>C. Phân rã về 3NF luôn đạt đồng thời cả lossless-join và bảo toàn FD, còn phân rã về BCNF luôn lossless-join nhưng có thể mất bảo toàn FD.</li>
+        <li>D. Cả phân rã về 3NF lẫn phân rã về BCNF đều không bao giờ bảo toàn được FD, mà chỉ luôn đảm bảo tính chất kết nối không mất mát dữ liệu.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 36)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Định lý kinh điển: **luôn tồn tại** thuật toán phân rã về **3NF** vừa **lossless-join** vừa **dependency-preserving**. Với **BCNF**, luôn đạt **lossless-join**, nhưng **không phải lúc nào cũng bảo toàn được mọi phụ thuộc hàm**.</p>
+          <ul>
+          <li><strong>A sai:</strong> Sai: phân rã về 3NF (thuật toán synthesis) luôn đảm bảo cả lossless-join.</li>
+          <li><strong>B sai:</strong> Đảo ngược hoàn toàn giới hạn bảo toàn FD giữa 3NF và BCNF.</li>
+          <li><strong>D sai:</strong> Sai: 3NF luôn có thuật toán đảm bảo cả hai tính chất.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-37">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 37 | Chương 5 | L.O.2.3 Functional Dependencies and Keys (Chapter 5)</div>
+      <div class="qa-question">Câu 37. [CONCEPT-37] Chọn phát biểu ĐÚNG phân biệt giữa **thuộc tính khóa (prime attribute)** và **thuộc tính không khóa (non-prime attribute)**:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Prime attribute là thuộc tính thuộc ít nhất một khóa dự tuyển bất kỳ, còn non-prime attribute không thuộc bất kỳ khóa dự tuyển nào.</li>
+        <li>B. Prime attribute chỉ là thuộc tính nằm trong khóa chính đã chọn, còn non-prime attribute là thuộc tính nằm trong các khóa dự tuyển khác.</li>
+        <li>C. Prime attribute là thuộc tính xuất hiện ở vế trái phụ thuộc hàm, còn non-prime attribute là thuộc tính chỉ xuất hiện ở vế phải hàm.</li>
+        <li>D. Prime attribute là thuộc tính thuộc tất cả mọi khóa dự tuyển cùng lúc, còn non-prime attribute chỉ thuộc một vài khóa dự tuyển riêng lẻ.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 37)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> **Prime attribute** là thuộc tính là thành viên của **ít nhất một khóa dự tuyển (candidate key)** bất kỳ (không chỉ khóa chính đã chọn!). **Non-prime attribute** không nằm trong bất kỳ candidate key nào.</p>
+          <ul>
+          <li><strong>B sai:</strong> Sai bẫy hay gặp nhất: thuộc tính nằm trong candidate key phụ vẫn là **prime attribute**, không phải non-prime!</li>
+          <li><strong>C sai:</strong> Sai: thuộc tính chỉ xuất hiện ở vế phải luôn là non-prime, nhưng xuất hiện ở vế trái chưa chắc là prime.</li>
+          <li><strong>D sai:</strong> Sai: chỉ cần thuộc ÍT NHẤT 1 candidate key (hợp ∪), không phải giao (∩) của tất cả candidate keys.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-38">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 38 | Chương 5 | L.O.2.3 Normalization (Chapter 5)</div>
+      <div class="qa-question">Câu 38. [CONCEPT-38] Trong thuật toán chuẩn hóa 2NF → 3NF, phụ thuộc hàm **bắc cầu (transitive dependency)** $X \to Y$ gây vi phạm 3NF khi:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Tồn tại tập thuộc tính Z chứa toàn bộ khóa chính của quan hệ sao cho X → Z và Z → Y đều là phụ thuộc hiển nhiên.</li>
+        <li>B. Tồn tại tập thuộc tính Z là khóa dự tuyển của quan hệ sao cho X → Z và Z → Y đều thỏa mãn trên quan hệ đó.</li>
+        <li>C. Tồn tại tập thuộc tính Z là tập con thực sự của khóa chính X sao cho Z → Y thỏa mãn trực tiếp trên quan hệ đó.</li>
+        <li>D. Tồn tại tập thuộc tính Z không là khóa dự tuyển và không là tập con của bất kỳ khóa nào sao cho X → Z và Z → Y.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 38)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Phụ thuộc hàm bắc cầu vi phạm 3NF xảy ra khi $X \to Z$ và $Z \to Y$ (với $Y$ không thuộc khóa và $Y \not\subseteq Z$), trong đó **$Z$ không phải khóa dự tuyển và không phải tập con của bất kỳ khóa nào** (tức $Z \not\to X$).</p>
+          <ul>
+          <li><strong>A sai:</strong> Nếu $Z$ chứa khóa chính thì $Z$ là superkey, không vi phạm 3NF.</li>
+          <li><strong>B sai:</strong> Nếu $Z$ là khóa dự tuyển thì $Z$ là superkey, không vi phạm 3NF.</li>
+          <li><strong>C sai:</strong> Đây là mô tả phụ thuộc hàm **bộ phận (partial dependency)** vi phạm 2NF, không phải bắc cầu.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-39">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 39 | Chương 6 | L.O.1.2 Data Storage and Indexing Structures (Chapter 6)</div>
+      <div class="qa-question">Câu 39. [CONCEPT-39] Chọn phát biểu ĐÚNG phân biệt giữa chỉ mục dày (**dense index**) và chỉ mục không dày/thưa (**sparse/nondense index**):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Chỉ mục dày có kích thước tệp chỉ mục nhỏ hơn chỉ mục thưa, nên chỉ mục thưa luôn tốn nhiều lần truy xuất khối hơn khi tìm kiếm.</li>
+        <li>B. Chỉ mục dày tạo một mục cho mỗi giá trị tìm kiếm/bản ghi, còn chỉ mục thưa chỉ tạo một mục cho mỗi khối dữ liệu trên đĩa.</li>
+        <li>C. Chỉ mục dày bắt buộc tập tin dữ liệu phải sắp thứ tự vật lý, còn chỉ mục thưa áp dụng được cho tập tin không có thứ tự.</li>
+        <li>D. Chỉ mục dày tạo một mục cho mỗi khối dữ liệu trên đĩa, còn chỉ mục thưa tạo một mục cho mỗi bản ghi tồn tại trong tập tin.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 39)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> **Dense index**: có 1 mục chỉ mục cho **mỗi bản ghi (hoặc mỗi giá trị tìm kiếm)**. **Sparse / nondense index**: chỉ có 1 mục chỉ mục cho **mỗi khối dữ liệu (block anchor)** → nhỏ hơn nhiều, nhưng **bắt buộc file dữ liệu phải được sắp thứ tự vật lý** theo trường chỉ mục.</p>
+          <ul>
+          <li><strong>A sai:</strong> Ngược lại: dense index lớn hơn sparse index rất nhiều (vì có mục cho mọi record thay vì mọi block).</li>
+          <li><strong>C sai:</strong> Đảo ngược điều kiện sắp thứ tự: **sparse index** mới bắt buộc file có thứ tự vật lý!</li>
+          <li><strong>D sai:</strong> Đảo ngược hoàn toàn định nghĩa của dense và sparse index.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-40">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 40 | Chương 6 | L.O.1.2 Data Storage and Indexing Structures (Chapter 6)</div>
+      <div class="qa-question">Câu 40. [CONCEPT-40] Chọn phát biểu ĐÚNG phân biệt ba loại chỉ mục đơn mức: **Primary**, **Clustering** và **Secondary index**:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Primary trên trường khóa có thứ tự (dày), Clustering trên trường không khóa không thứ tự (thưa), Secondary trên trường không thứ tự (thưa).</li>
+        <li>B. Primary trên trường khóa có thứ tự (thưa), Clustering trên trường không khóa có thứ tự (thưa), Secondary trên trường không thứ tự (dày).</li>
+        <li>C. Primary trên trường khóa không thứ tự (dày), Clustering trên trường không khóa có thứ tự (dày), Secondary trên trường khóa có thứ tự (thưa).</li>
+        <li>D. Primary trên trường không khóa có thứ tự (thưa), Clustering trên trường khóa có thứ tự (thưa), Secondary trên trường không thứ tự (dày).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 40)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> **Primary index**: trên trường **khóa** + file **đã sắp thứ tự** (sparse — 1 entry/block). **Clustering index**: trên trường **không khóa** + file **đã sắp thứ tự** (sparse — 1 entry/giá trị phân biệt). **Secondary index**: trên trường **không dùng sắp thứ tự** (luôn **dense**).</p>
+          <ul>
+          <li><strong>A sai:</strong> Sai: Primary là thưa (sparse), Clustering phải có thứ tự, Secondary luôn dày (dense).</li>
+          <li><strong>C sai:</strong> Sai toàn bộ điều kiện có thứ tự và dày/thưa của cả ba loại.</li>
+          <li><strong>D sai:</strong> Đảo ngược vai trò khóa / không khóa giữa Primary và Clustering.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-41">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 41 | Chương 6 | L.O.1.2 Data Storage and Indexing Structures (Chapter 6)</div>
+      <div class="qa-question">Câu 41. [CONCEPT-41] Trong tổ chức tập tin dữ liệu, chọn phát biểu ĐÚNG so sánh **Heap (unordered) file** và **Sorted (ordered) file**:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Heap file thêm bản ghi mới nhanh nhưng tìm theo thứ tự chậm, còn Sorted file tìm nhị phân nhanh theo trường thứ tự nhưng thêm mới chậm.</li>
+        <li>B. Heap file tìm nhị phân nhanh theo trường thứ tự nhưng thêm mới chậm, còn Sorted file thêm bản ghi mới nhanh nhưng tìm theo thứ tự chậm.</li>
+        <li>C. Heap file hỗ trợ đánh Primary Index thưa hiệu quả nhất, còn Sorted file bắt buộc chỉ được phép đánh Secondary Index dày khi truy vấn.</li>
+        <li>D. Heap file không bao giờ phát sinh thêm khối mới khi chèn, còn Sorted file không bao giờ phải dịch chuyển bản ghi hay tạo khối tràn.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 41)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> **Heap (unordered) file**: thêm nhanh (nối cuối, $O(1)$), tìm tuyến tính chậm ($O(b)$). **Sorted (ordered) file**: tìm nhị phân nhanh trên ordering field ($O(\log_2 b)$) nhưng thêm mới tốn kém (phải dịch chuyển bản ghi hoặc tạo overflow block).</p>
+          <ul>
+          <li><strong>B sai:</strong> Đảo ngược hoàn toàn ưu/nhược điểm của Heap file và Sorted file.</li>
+          <li><strong>C sai:</strong> Đảo ngược: Primary Index thưa đòi hỏi **Sorted file**, không phải Heap file.</li>
+          <li><strong>D sai:</strong> Sai cả hai vế: Heap vẫn thêm block khi đầy, Sorted vẫn phải dịch chuyển/overflow khi chèn.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-42">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 42 | Chương 6 | L.O.1.2 Data Storage and Indexing Structures (Chapter 6)</div>
+      <div class="qa-question">Câu 42. [CONCEPT-42] Chọn phát biểu ĐÚNG phân biệt giữa **B-Tree** và **B+-Tree** trong lưu trữ chỉ mục của DBMS:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. B-Tree lưu con trỏ dữ liệu tại cả nút trong và nút lá, còn B+-Tree chỉ lưu con trỏ dữ liệu tại các nút lá nối nhau tuần tự.</li>
+        <li>B. B-Tree không giữ được tính cân bằng khi xóa nút, còn B+-Tree có thể để các nút lá nằm ở các mức độ sâu khác nhau trên cây.</li>
+        <li>C. B-Tree luôn có bậc (order p) cao hơn B+-Tree cùng cỡ khối, nên B-Tree luôn có chiều cao nhỏ hơn và quét khoảng nhanh hơn.</li>
+        <li>D. B-Tree chỉ lưu con trỏ dữ liệu tại các nút lá nối nhau tuần tự, còn B+-Tree lưu con trỏ dữ liệu tại cả nút trong và nút lá.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 42)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Trong **B-Tree**, mỗi khóa ở nút trong *và* nút lá đều đi kèm con trỏ dữ liệu (record pointer). Trong **B+-Tree**, **con trỏ dữ liệu chỉ nằm ở nút lá** (và các nút lá liên kết danh sách nối tiếp để quét khoảng cực nhanh); nút trong không tốn chỗ cho data pointer nên bậc $p$ lớn hơn, cây **thấp hơn**!</p>
+          <ul>
+          <li><strong>B sai:</strong> Sai: cả B-Tree và B+-Tree đều là cây tự cân bằng (mọi nút lá luôn ở cùng một độ sâu).</li>
+          <li><strong>C sai:</strong> Ngược lại: **B+-Tree** có bậc $p$ lớn hơn, cây thấp hơn và quét khoảng (range query) nhanh hơn nhờ liên kết lá.</li>
+          <li><strong>D sai:</strong> Đảo ngược hoàn toàn cấu trúc nút trong/nút lá giữa B-Tree và B+-Tree.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-43">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 43 | Chương 6 | L.O.1.2 Data Storage and Indexing Structures (Chapter 6)</div>
+      <div class="qa-question">Câu 43. [CONCEPT-43] Trong tổ chức tập tin dùng **lưu trữ không phủ (unspanned)** với kích thước khối $B$ và kích thước bản ghi cố định $R$ ($R \le B$), công thức tính hệ số phân khối (<code>bfr</code>) và số khối dữ liệu (<code>b</code>) cho <code>r</code> bản ghi là:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. $bfr = \lfloor R / B \rfloor$ và $b = \lceil r \times bfr \rceil$</li>
+        <li>B. $bfr = \lceil B / R \rceil$ và $b = \lfloor r / bfr \rfloor$</li>
+        <li>C. $bfr = \lceil B / R \rceil$ và $b = \lceil r / bfr \rceil$</li>
+        <li>D. $bfr = \lfloor B / R \rfloor$ và $b = \lceil r / bfr \rceil$</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 43)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Một khối $B$ bytes chỉ chứa trọn được **$\lfloor B / R floor$** bản ghi nguyên (làm tròn **xuống** vì unspanned không cắt ngang bản ghi). Để chứa hết $r$ bản ghi, cần **$\lceil r / bfr ceil$** khối (làm tròn **lên** vì phần dư vẫn chiếm thêm 1 khối).</p>
+          <ul>
+          <li><strong>A sai:</strong> Đảo ngược phân số <code>R/B</code> và nhân thay vì chia.</li>
+          <li><strong>B sai:</strong> Làm tròn sai cả hai công thức (<code>ceil</code> và <code>floor</code> bị đảo ngược).</li>
+          <li><strong>C sai:</strong> Sai <code>bfr</code>: làm tròn lên sẽ khiến tổng dung lượng bản ghi vượt quá kích thước khối $B$.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-44">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 44 | Chương 6 | L.O.1.2 Data Storage and Indexing Structures (Chapter 6)</div>
+      <div class="qa-question">Câu 44. [CONCEPT-44] Trong kỹ thuật băm (hashing), chọn phát biểu ĐÚNG phân biệt giữa **Static Hashing** và **Extendible (Dynamic) Hashing**:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Static Hashing tự động nhân đôi thư mục khi bucket bị tràn, còn Extendible Hashing giữ cố định số lượng bucket và luôn tạo chuỗi tràn.</li>
+        <li>B. Static Hashing giữ cố định số lượng bucket dễ gây chuỗi tràn, còn Extendible Hashing tự động mở rộng thư mục khi bucket bị tràn.</li>
+        <li>C. Static Hashing luôn dùng địa chỉ dựa trên tiền tố bit của giá trị băm, còn Extendible Hashing chỉ hỗ trợ duy nhất phép toán quét khoảng.</li>
+        <li>D. Static Hashing không cần dùng hàm băm khi chèn dữ liệu, còn Extendible Hashing bắt buộc sắp xếp tuần tự toàn bộ các bản ghi theo khóa.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 44)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> **Static Hashing** cố định địa chỉ và số bucket từ đầu (khi tăng dữ liệu dễ đầy và phải nối overflow chains làm giảm hiệu năng). **Extendible/Dynamic Hashing** dùng thư mục (directory) theo tiền tố bit (<code>global depth</code> / <code>local depth</code>) để linh hoạt tách bucket và mở rộng thư mục mà hạn chế overflow.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đảo ngược hoàn toàn đặc điểm của Static và Extendible Hashing.</li>
+          <li><strong>C sai:</strong> Tiền tố bit thuộc Extendible Hashing; băm không hỗ trợ tốt quét khoảng (range query).</li>
+          <li><strong>D sai:</strong> Sai: cả hai đều dùng hàm băm và không sắp xếp tuần tự các bản ghi.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-45">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 45 | Chương 7 | L.O.3.3 Database Security (Chapter 7)</div>
+      <div class="qa-question">Câu 45. [CONCEPT-45] Trong tam giác bảo mật CIA, chọn phát biểu ĐÚNG phân biệt **Confidentiality (bí mật)**, **Integrity (toàn vẹn)** và **Availability (sẵn sàng)**:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Confidentiality chống tiết lộ trái phép, Integrity chống sửa đổi trái phép, và Availability đảm bảo truy cập hợp pháp khi cần.</li>
+        <li>B. Confidentiality chống sửa đổi trái phép, Integrity chống tiết lộ trái phép, và Availability đảm bảo truy cập hợp pháp khi cần.</li>
+        <li>C. Confidentiality đảm bảo truy cập hợp pháp khi cần, Integrity chống sửa đổi trái phép, và Availability chống tiết lộ trái phép.</li>
+        <li>D. Confidentiality chống gián đoạn dịch vụ, Integrity chống tiết lộ trái phép, và Availability chống mọi sự sửa đổi dữ liệu trái phép.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 45)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> **Confidentiality (bí mật)**: ngăn đọc/tiết lộ trái phép (unauthorized disclosure). **Integrity (toàn vẹn)**: ngăn chỉnh sửa trái phép (unauthorized modification). **Availability (sẵn sàng)**: đảm bảo hệ thống và dữ liệu luôn truy cập được cho người dùng hợp pháp khi cần.</p>
+          <ul>
+          <li><strong>B sai:</strong> Đảo ngược định nghĩa giữa Confidentiality và Integrity.</li>
+          <li><strong>C sai:</strong> Đảo ngược định nghĩa giữa Confidentiality và Availability.</li>
+          <li><strong>D sai:</strong> Xáo trộn cả ba tính chất (gián đoạn dịch vụ là mối đe dọa của Availability).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-46">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 46 | Chương 7 | L.O.3.3 Database Security (Chapter 7)</div>
+      <div class="qa-question">Câu 46. [CONCEPT-46] Chọn phát biểu ĐÚNG phân biệt giữa hai cơ chế **xác thực (authentication)** và **phân quyền (authorization)** trong bảo mật CSDL:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Authentication kiểm tra người dùng đó thực sự là ai khi đăng nhập, còn Authorization quyết định người dùng được phép làm gì trên bảng.</li>
+        <li>B. Authentication dùng lệnh GRANT và REVOKE trong SQL, còn Authorization dùng chứng thư số hoặc sinh trắc học để xác minh danh tính.</li>
+        <li>C. Authentication quyết định người dùng được phép làm gì trên bảng, còn Authorization kiểm tra người dùng đó thực sự là ai khi đăng nhập.</li>
+        <li>D. Authentication chỉ áp dụng cho người quản trị hệ thống DBA, còn Authorization chỉ áp dụng cho người dùng cuối thông qua mật khẩu.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 46)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> **Authentication (xác thực)**: kiểm chứng *bạn là ai* (mật khẩu, token, sinh trắc học). **Authorization (phân quyền)**: kiểm soát *bạn được làm gì* (<code>GRANT</code>/<code>REVOKE</code> quyền <code>SELECT/INSERT/UPDATE/DELETE</code> trên đối tượng).</p>
+          <ul>
+          <li><strong>B sai:</strong> Đảo ngược công cụ thực thi: <code>GRANT/REVOKE</code> thuộc Authorization, mật khẩu/sinh trắc học thuộc Authentication.</li>
+          <li><strong>C sai:</strong> Đảo ngược hoàn toàn giữa Authentication và Authorization.</li>
+          <li><strong>D sai:</strong> Sai: cả hai cơ chế đều áp dụng cho mọi tài khoản truy cập hệ thống.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-47">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 47 | Chương 7 | L.O.3.3 Database Security (Chapter 7)</div>
+      <div class="qa-question">Câu 47. [CONCEPT-47] Chọn phát biểu ĐÚNG phân biệt hai nguyên lý bảo mật **Bell-LaPadula** và **Biba** trong mô hình **MAC (Mandatory Access Control)**:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Bell-LaPadula (no read-up, no write-down) bảo vệ tính bí mật, còn Biba (no read-down, no write-up) bảo vệ tính toàn vẹn dữ liệu.</li>
+        <li>B. Bell-LaPadula (no read-down, no write-up) bảo vệ tính toàn vẹn, còn Biba (no read-up, no write-down) bảo vệ tính bí mật dữ liệu.</li>
+        <li>C. Bell-LaPadula (no read-up, no write-up) bảo vệ tính sẵn sàng, còn Biba (no read-down, no write-down) bảo vệ tính bí mật dữ liệu.</li>
+        <li>D. Bell-LaPadula (no read-down, no write-down) bảo vệ tính bí mật, còn Biba (no read-up, no write-up) bảo vệ tính sẵn sàng dữ liệu.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 47)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> **Bell-LaPadula** (**Confidentiality — bí mật**): *Simple Security* = **no read-up** + <code>*-Property</code> = **no write-down**. **Biba** (**Integrity — toàn vẹn**): **no read-down** + **no write-up** (ngăn dữ liệu kém tin cậy làm bẩn mức cao hơn).</p>
+          <ul>
+          <li><strong>B sai:</strong> Đảo ngược cả quy tắc lẫn mục tiêu giữa Bell-LaPadula và Biba.</li>
+          <li><strong>C sai:</strong> Sai tổ hợp quy tắc (<code>no read-up + no write-up</code>) và sai mục tiêu (availability).</li>
+          <li><strong>D sai:</strong> Sai tổ hợp quy tắc (<code>no read-down + no write-down</code>) ở cả hai mô hình.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-48">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 48 | Chương 7 | L.O.3.3 Database Security (Chapter 7)</div>
+      <div class="qa-question">Câu 48. [CONCEPT-48] Trong cơ chế **DAC** của SQL (<code>GRANT ... WITH GRANT OPTION</code> và <code>REVOKE ...</code>), nếu **A** cấp quyền cho **B** (<code>WITH GRANT OPTION</code>), **B** cấp tiếp cho **C**, rồi **A** thực thi <code>REVOKE</code> quyền từ **B** (<code>CASCADE</code>), điều gì xảy ra?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Cả quyền của A, B lẫn C đều bị thu hồi hoàn toàn khỏi bảng dữ liệu, và quyền sở hữu bảng chuyển về cho người quản trị DBA.</li>
+        <li>B. Hệ thống tự động từ chối lệnh REVOKE từ A và bắt buộc C phải tự thực hiện thu hồi quyền của chính mình trước khi B bị thu hồi.</li>
+        <li>C. Chỉ quyền của B bị thu hồi ngay lập tức, còn quyền của C vẫn giữ nguyên miễn C không nhận thêm quyền từ người dùng nào khác.</li>
+        <li>D. Cả quyền của B lẫn quyền của C đều bị thu hồi theo dây chuyền (trừ khi C cũng nhận được quyền đó từ một nguồn hợp lệ độc lập khác).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 48)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Trong DAC (SQL <code>REVOKE ... CASCADE</code>), khi thu hồi quyền đã cấp kèm <code>WITH GRANT OPTION</code> từ <code>B</code>, DBMS sẽ **thu hồi lan truyền (cascading revoke)** các quyền mà <code>B</code> đã cấp lại cho <code>C</code> — trừ khi <code>C</code> còn đường cấp quyền độc lập hợp lệ khác (đồ thị cấp quyền vẫn có cạnh khác từ chủ sở hữu tới <code>C</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> Sai: quyền sở hữu gốc của <code>A</code> không bao giờ bị mất khi <code>A</code> thu hồi quyền từ <code>B</code>.</li>
+          <li><strong>B sai:</strong> Chặn lệnh <code>REVOKE</code> khi còn phụ thuộc là hành vi của **<code>RESTRICT</code>**, không phải <code>CASCADE</code>.</li>
+          <li><strong>C sai:</strong> Sai: <code>CASCADE</code> sẽ lan truyền sang <code>C</code> nếu <code>B</code> là nguồn duy nhất cấp quyền cho <code>C</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-49">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 49 | Chương 7 | L.O.3.3 Database Security (Chapter 7)</div>
+      <div class="qa-question">Câu 49. [CONCEPT-49] Trong bảo mật CSDL thống kê (statistical database security), khái niệm **đa thể hiện (polyinstantiation)** trong quan hệ đa mức (MAC) được hiểu ĐÚNG là:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Việc mã hóa một cột dữ liệu bằng nhiều khóa công khai khác nhau nhằm ngăn chặn tấn công suy luận từ các câu truy vấn tổng hợp.</li>
+        <li>B. Việc tách một bảng lớn thành nhiều khung nhìn ngang theo vai trò người dùng nhằm tối ưu hóa tốc độ kiểm tra quyền truy cập RBAC.</li>
+        <li>C. Việc cho phép tồn tại nhiều bản ghi có cùng khóa biểu kiến nhưng khác nhãn bảo mật nhằm che giấu sự tồn tại của dữ liệu mật khỏi mức thấp.</li>
+        <li>D. Việc tạo ra nhiều bản sao vật lý giống hệt nhau của cùng một bảng dữ liệu trên nhiều đĩa cứng nhằm tăng khả năng sẵn sàng hệ thống.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 49)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> **Polyinstantiation** xảy ra trong multilevel relation (MAC): để user mức thấp (ví dụ <code>U</code>) có thể chèn/cập nhật một khóa <code>Smith</code> đã tồn tại ở mức cao (<code>S</code>) mà không bị lộ thông tin rằng <code>Smith</code> đã có sẵn (covert channel), hệ thống cho phép **tồn tại đồng thời nhiều bộ có cùng apparent key nhưng khác classification label**!</p>
+          <ul>
+          <li><strong>A sai:</strong> Nhầm lẫn giữa polyinstantiation (MAC) với mã hóa bất đối xứng và inference attack.</li>
+          <li><strong>B sai:</strong> Đó là horizontal partitioning/view trong phân quyền RBAC, không phải polyinstantiation.</li>
+          <li><strong>D sai:</strong> Đó là replication/RAID nhằm tăng availability, không phải polyinstantiation.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-50">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 50 | Chương 7 | L.O.3.3 Database Security (Chapter 7)</div>
+      <div class="qa-question">Câu 50. [CONCEPT-50] Trong mã hóa khóa bất đối xứng (asymmetric encryption), chọn phát biểu ĐÚNG phân biệt mục tiêu dùng khóa khi Alice gửi thông điệp cho Bob:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Mã hóa bằng public key của Bob để bảo vệ tính bí mật, và mã hóa bằng private key của Alice để ký số xác thực nguồn gốc toàn vẹn.</li>
+        <li>B. Mã hóa bằng public key của Bob để xác thực chữ ký số, và mã hóa bằng private key của Alice để bảo vệ tính bí mật nội dung gửi đi.</li>
+        <li>C. Mã hóa bằng public key của Alice để bảo vệ tính bí mật, và mã hóa bằng private key của Bob để ký số xác thực nguồn gốc toàn vẹn.</li>
+        <li>D. Mã hóa bằng private key của Bob để bảo vệ tính bí mật, và mã hóa bằng public key của Alice để ký số xác thực nguồn gốc toàn vẹn.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 50)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> **Bí mật (confidentiality)**: Alice mã hóa bằng **public key của Bob** → chỉ Bob có private key của Bob mới giải mã được. **Xác thực &amp; toàn vẹn (digital signature)**: Alice ký/mã hóa bằng **private key của Alice** → ai cũng kiểm chứng được bằng public key của Alice.</p>
+          <ul>
+          <li><strong>B sai:</strong> Đảo ngược hoàn toàn mục đích giữa <code>public key của Bob</code> và <code>private key của Alice</code>.</li>
+          <li><strong>C sai:</strong> Mã hóa bằng <code>public key của Alice</code> khiến Bob không giải mã được, và Alice không có <code>private key của Bob</code>.</li>
+          <li><strong>D sai:</strong> Alice không sở hữu <code>private key của Bob</code>, và không thể ký số bằng <code>public key</code> (ai cũng có).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <h2>Phần II. Bảng tra cứu nhanh đáp án — Mã đề concepts</h2>
+    <div class="table-scroll">
+      <table class="compact">
+        <thead><tr><th>Câu</th><th>Đáp án</th><th>Chương</th><th>Mã L.O.</th></tr></thead>
+        <tbody>
+                    <tr><td><a href="#cau-1">Câu 1</a></td><td><strong>C</strong></td><td>Chương 1</td><td>lo_1_1_db_concepts</td></tr>
+          <tr><td><a href="#cau-2">Câu 2</a></td><td><strong>D</strong></td><td>Chương 1</td><td>lo_1_3_db_arch</td></tr>
+          <tr><td><a href="#cau-3">Câu 3</a></td><td><strong>A</strong></td><td>Chương 1</td><td>lo_1_3_db_arch</td></tr>
+          <tr><td><a href="#cau-4">Câu 4</a></td><td><strong>A</strong></td><td>Chương 1</td><td>lo_1_1_db_concepts</td></tr>
+          <tr><td><a href="#cau-5">Câu 5</a></td><td><strong>B</strong></td><td>Chương 1</td><td>lo_1_1_db_concepts</td></tr>
+          <tr><td><a href="#cau-6">Câu 6</a></td><td><strong>B</strong></td><td>Chương 1</td><td>lo_1_1_db_concepts</td></tr>
+          <tr><td><a href="#cau-7">Câu 7</a></td><td><strong>D</strong></td><td>Chương 1</td><td>lo_1_1_db_concepts</td></tr>
+          <tr><td><a href="#cau-8">Câu 8</a></td><td><strong>D</strong></td><td>Chương 2</td><td>lo_1_2_er_concepts</td></tr>
+          <tr><td><a href="#cau-9">Câu 9</a></td><td><strong>D</strong></td><td>Chương 2</td><td>lo_1_2_er_concepts</td></tr>
+          <tr><td><a href="#cau-10">Câu 10</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-11">Câu 11</a></td><td><strong>D</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-12">Câu 12</a></td><td><strong>D</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-13">Câu 13</a></td><td><strong>C</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-14">Câu 14</a></td><td><strong>C</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-15">Câu 15</a></td><td><strong>D</strong></td><td>Chương 2</td><td>lo_1_2_er_concepts</td></tr>
+          <tr><td><a href="#cau-16">Câu 16</a></td><td><strong>D</strong></td><td>Chương 3</td><td>lo_1_2_rel_overview</td></tr>
+          <tr><td><a href="#cau-17">Câu 17</a></td><td><strong>C</strong></td><td>Chương 3</td><td>lo_1_2_rel_overview</td></tr>
+          <tr><td><a href="#cau-18">Câu 18</a></td><td><strong>C</strong></td><td>Chương 3</td><td>lo_1_2_rel_overview</td></tr>
+          <tr><td><a href="#cau-19">Câu 19</a></td><td><strong>A</strong></td><td>Chương 3</td><td>lo_1_2_rel_algebra</td></tr>
+          <tr><td><a href="#cau-20">Câu 20</a></td><td><strong>A</strong></td><td>Chương 3</td><td>lo_1_2_rel_algebra</td></tr>
+          <tr><td><a href="#cau-21">Câu 21</a></td><td><strong>D</strong></td><td>Chương 3</td><td>lo_1_2_rel_algebra</td></tr>
+          <tr><td><a href="#cau-22">Câu 22</a></td><td><strong>A</strong></td><td>Chương 3</td><td>lo_2_2_rel_mapping</td></tr>
+          <tr><td><a href="#cau-23">Câu 23</a></td><td><strong>A</strong></td><td>Chương 3</td><td>lo_2_2_rel_mapping</td></tr>
+          <tr><td><a href="#cau-24">Câu 24</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-25">Câu 25</a></td><td><strong>C</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-26">Câu 26</a></td><td><strong>C</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-27">Câu 27</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-28">Câu 28</a></td><td><strong>C</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-29">Câu 29</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-30">Câu 30</a></td><td><strong>C</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-31">Câu 31</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_adv_sql</td></tr>
+          <tr><td><a href="#cau-32">Câu 32</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_adv_sql</td></tr>
+          <tr><td><a href="#cau-33">Câu 33</a></td><td><strong>B</strong></td><td>Chương 5</td><td>lo_2_3_fd_keys</td></tr>
+          <tr><td><a href="#cau-34">Câu 34</a></td><td><strong>B</strong></td><td>Chương 5</td><td>lo_2_3_fd_keys</td></tr>
+          <tr><td><a href="#cau-35">Câu 35</a></td><td><strong>C</strong></td><td>Chương 5</td><td>lo_2_3_normalization</td></tr>
+          <tr><td><a href="#cau-36">Câu 36</a></td><td><strong>C</strong></td><td>Chương 5</td><td>lo_2_3_normalization</td></tr>
+          <tr><td><a href="#cau-37">Câu 37</a></td><td><strong>A</strong></td><td>Chương 5</td><td>lo_2_3_fd_keys</td></tr>
+          <tr><td><a href="#cau-38">Câu 38</a></td><td><strong>D</strong></td><td>Chương 5</td><td>lo_2_3_normalization</td></tr>
+          <tr><td><a href="#cau-39">Câu 39</a></td><td><strong>B</strong></td><td>Chương 6</td><td>lo_1_2_storage_indexing</td></tr>
+          <tr><td><a href="#cau-40">Câu 40</a></td><td><strong>B</strong></td><td>Chương 6</td><td>lo_1_2_storage_indexing</td></tr>
+          <tr><td><a href="#cau-41">Câu 41</a></td><td><strong>A</strong></td><td>Chương 6</td><td>lo_1_2_storage_indexing</td></tr>
+          <tr><td><a href="#cau-42">Câu 42</a></td><td><strong>A</strong></td><td>Chương 6</td><td>lo_1_2_storage_indexing</td></tr>
+          <tr><td><a href="#cau-43">Câu 43</a></td><td><strong>D</strong></td><td>Chương 6</td><td>lo_1_2_storage_indexing</td></tr>
+          <tr><td><a href="#cau-44">Câu 44</a></td><td><strong>B</strong></td><td>Chương 6</td><td>lo_1_2_storage_indexing</td></tr>
+          <tr><td><a href="#cau-45">Câu 45</a></td><td><strong>A</strong></td><td>Chương 7</td><td>lo_3_3_security</td></tr>
+          <tr><td><a href="#cau-46">Câu 46</a></td><td><strong>A</strong></td><td>Chương 7</td><td>lo_3_3_security</td></tr>
+          <tr><td><a href="#cau-47">Câu 47</a></td><td><strong>A</strong></td><td>Chương 7</td><td>lo_3_3_security</td></tr>
+          <tr><td><a href="#cau-48">Câu 48</a></td><td><strong>D</strong></td><td>Chương 7</td><td>lo_3_3_security</td></tr>
+          <tr><td><a href="#cau-49">Câu 49</a></td><td><strong>C</strong></td><td>Chương 7</td><td>lo_3_3_security</td></tr>
+          <tr><td><a href="#cau-50">Câu 50</a></td><td><strong>A</strong></td><td>Chương 7</td><td>lo_3_3_security</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Phần III. Bảng kiểm chứng tuân thủ Ma trận đề thi (CauTrucDeThi.pdf)</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>STT</th><th>Chương</th><th>Chủ đề / Chuẩn đầu ra (L.O.)</th><th>Yêu cầu</th><th>Thực tế</th><th>Điểm</th><th>Trạng thái</th></tr></thead>
+        <tbody>
+                    <tr><td>1</td><td>Chương 1</td><td>L.O.1.1 Database System Concepts (Chapter 1)</td><td>Tự do</td><td>5</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>2</td><td>Chương 1</td><td>L.O.1.3 Database System Architecture and Approaches (Chapter 1)</td><td>Tự do</td><td>2</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>3</td><td>Chương 2</td><td>L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2)</td><td>Tự do</td><td>3</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>4</td><td>Chương 2</td><td>L.O.2.1 Entity-Relationship Diagram (Chapter 2)</td><td>Tự do</td><td>2</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>5</td><td>Chương 2</td><td>L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)</td><td>Tự do</td><td>3</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>6</td><td>Chương 3</td><td>L.O.1.2 Relational Data Model Overview (Chapter 3)</td><td>Tự do</td><td>3</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>7</td><td>Chương 3</td><td>L.O.2.2 Relational Mapping (Chapter 3)</td><td>Tự do</td><td>2</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>8</td><td>Chương 3</td><td>L.O.1.2 Relational Algebra (Chapter 3)</td><td>Tự do</td><td>3</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>9</td><td>Chương 4</td><td>L.O.3.1 SQL (Chapter 4)</td><td>Tự do</td><td>7</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>10</td><td>Chương 4</td><td>L.O.3.1 Advanced SQL (Chapter 4)</td><td>Tự do</td><td>2</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>11</td><td>Chương 5</td><td>L.O.2.3 Functional Dependencies and Keys (Chapter 5)</td><td>Tự do</td><td>3</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>12</td><td>Chương 5</td><td>L.O.2.3 Normalization (Chapter 5)</td><td>Tự do</td><td>3</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>13</td><td>Chương 6</td><td>L.O.1.2 Data Storage and Indexing Structures (Chapter 6)</td><td>Tự do</td><td>6</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>14</td><td>Chương 7</td><td>L.O.3.3 Database Security (Chapter 7)</td><td>Tự do</td><td>6</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr>
+            <td><strong>Tổng</strong></td><td><strong>7 chương</strong></td><td><strong>14 mục L.O.</strong></td>
+            <td><strong>Tự do</strong></td>
+            <td><strong>50</strong></td>
+            <td><strong>Ôn tập</strong></td>
+            <td><strong>Đạt 100%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="doc-pager">
+      <a class="doc-btn" href="index.html">&larr; Về Mục lục chính</a>
+      <a class="doc-btn" href="tong_hop_cheat_sheet.html">Xem Cheat Sheet &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="doc-footer">CSDL HK261 — Mã đề CONCEPTS — Ôn tập Khái niệm CSDL (Bẫy Từ Ngữ Sát Nhau) | Tài liệu đen trắng nền tối (DOCX HTML)</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>

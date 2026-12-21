@@ -65,7 +65,7 @@ def validate() -> None:
         )
 
     assert pdf_q_count >= 250, f"Expected >= 250 cleaned PDF questions, got {pdf_q_count}"
-    assert hk261_q_count == 709, f"Expected 709 integrated HK261 questions, got {hk261_q_count}"
+    assert hk261_q_count == 819, f"Expected 819 integrated HK261 questions, got {hk261_q_count}"
 
     images_dir = Path(__file__).resolve().parent / "data" / "images"
     img_q_count = 0

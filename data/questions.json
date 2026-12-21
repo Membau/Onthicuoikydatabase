@@ -19957,5 +19957,1999 @@
     "lo_code": "lo_1_2_er_concepts",
     "lo_title": "L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2)",
     "explanation": "Đáp án đúng: A. ER là công cụ giao tiếp giữa nhà thiết kế và người dùng. C **sai** vì ER **không** biểu diễn được mọi ràng buộc thế giới thực (như semantic constraints: tuổi > 18, lương sếp > NV!).\n\nVì sao các đáp án khác sai:\n- B sai: Không phải ưu điểm/đặc trưng định nghĩa chuẩn (ER giúp *làm rõ* yêu cầu).\n- C sai: ER không biểu diễn được các ràng buộc ngữ nghĩa phức tạp (phải dùng trigger/app).\n- D sai: Vì C sai."
+  },
+  {
+    "id": 1065,
+    "exam_code": "hk211",
+    "question": "[HK211-C01] (L.O.4.3) Chọn phát biểu ĐÚNG khi chọn lựa giữa SQL DBMS (SQL Database Management System) và NoSQL DBMS (NoSQL Database Management System):",
+    "options": {
+      "a": "SQL DBMS phù hợp hơn cho việc lưu trữ các đối tượng dữ liệu có cấu trúc (structured data), trong khi NoSQL DBMS phù hợp hơn cho việc lưu trữ các đối tượng dữ liệu bán cấu trúc (semistructured data) và dữ liệu phi cấu trúc (unstructured data).",
+      "b": "SQL DBMS cho phép thiết kế lược đồ động (dynamic schema), trong đó cùng một đối tượng dữ liệu có thể được lưu trữ theo nhiều cách khác nhau.",
+      "c": "NoSQL DBMS cung cấp nhiều cơ chế hiện thực các ràng buộc (constraints) hơn SQL DBMS.",
+      "d": "SQL DBMS không có khả năng mở rộng (scalability) như NoSQL DBMS."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_1_db_concepts",
+    "lo_title": "L.O.1.1 Database System Concepts (Chapter 1)",
+    "explanation": "Đáp án đúng: A. Hệ quản trị CSDL quan hệ (SQL DBMS) dựa trên lược đồ cố định (rigid schema) nên rất phù hợp với dữ liệu có cấu trúc (structured data). Ngược lại, NoSQL DBMS hỗ trợ lược đồ động (schema-less/dynamic schema) nên linh hoạt hơn cho dữ liệu bán cấu trúc (JSON/XML) và phi cấu trúc.\n\nVì sao các đáp án khác sai:\n- B sai: Ngược lại: lược đồ động (dynamic schema) là đặc trưng của NoSQL DBMS, còn SQL DBMS dùng lược đồ cố định (predefined schema).\n- C sai: SQL DBMS mới cung cấp hệ thống ràng buộc toàn vẹn (PK, FK, UNIQUE, CHECK, NOT NULL) đầy đủ và chặt chẽ hơn nhiều so với NoSQL DBMS.\n- D sai: SQL DBMS vẫn có khả năng mở rộng (mở rộng dọc scale-up và phân mảnh/replication mở rộng ngang); nói 'không có khả năng mở rộng' là sai."
+  },
+  {
+    "id": 1066,
+    "exam_code": "hk211",
+    "question": "[HK211-C02] (L.O.1.3) Chọn phát biểu đúng về chức năng của mô hình dữ liệu mức ý niệm ER (Entity-Relationship model):",
+    "options": {
+      "a": "Tất cả các phát biểu đều đúng.",
+      "b": "Đóng vai trò như một công cụ giao tiếp giữa người dùng và người thiết kế CSDL.",
+      "c": "Có thể được hiểu dễ dàng bởi người dùng thông thường.",
+      "d": "Biểu diễn các loại dữ liệu và các mối quan hệ của dữ liệu được lưu trữ trong CSDL."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_1_2_er_concepts",
+    "lo_title": "L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2)",
+    "explanation": "Đáp án đúng: A. Mô hình thực thể – mối kết hợp (ER model) là mô hình dữ liệu mức cao/ý niệm (conceptual data model), trực quan, giúp người dùng thông thường dễ hiểu, đóng vai trò cầu nối giao tiếp với người thiết kế và mô tả các kiểu dữ liệu (entity types) cùng mối quan hệ (relationships) của chúng.\n\nVì sao các đáp án khác sai:\n- B sai: Phát biểu này đúng nhưng chưa đầy đủ vì c và d cũng đúng.\n- C sai: Phát biểu này đúng nhưng chưa đầy đủ vì b và d cũng đúng.\n- D sai: Phát biểu này đúng nhưng chưa đầy đủ vì b và c cũng đúng."
+  },
+  {
+    "id": 1067,
+    "exam_code": "hk211",
+    "question": "[HK211-C03] (L.O.1.3) Chọn phát biểu ĐÚNG về kiểu thực thể yếu (weak entity type):",
+    "options": {
+      "a": "Kiểu thực thể yếu có thể có nhiều hơn một kiểu thực thể mạnh cùng tham gia vào mối quan hệ định danh (identifying relationship) của mình.",
+      "b": "Kiểu thực thể yếu phải luôn có khóa riêng phần (partial key).",
+      "c": "Kiểu thực thể yếu không thể là superclass của một subclass khác.",
+      "d": "Kiểu thực thể yếu không được phép tham gia vào mối quan hệ định danh với một kiểu thực thể yếu khác."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_1_2_er_concepts",
+    "lo_title": "L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2)",
+    "explanation": "Đáp án đúng: A. Theo chuẩn Elmasri & Navathe, một kiểu thực thể yếu có thể có nhiều hơn một owner entity type trong mối quan hệ định danh (bậc ≥ 3), ví dụ thực thể yếu kết hợp khóa từ hai thực thể mạnh.\n\nVì sao các đáp án khác sai:\n- B sai: Sai: không bắt buộc mọi kiểu thực thể yếu đều phải có partial key (ví dụ nếu tổ hợp khóa từ các owner đã định danh duy nhất).\n- C sai: Sai: kiểu thực thể yếu hoàn toàn có thể đóng vai trò superclass trong chuyên biệt hóa EER.\n- D sai: Sai: một kiểu thực thể yếu vẫn có thể là owner trong mối quan hệ định danh của một kiểu thực thể yếu khác (chuỗi thực thể yếu lồng nhau)."
+  },
+  {
+    "id": 1068,
+    "exam_code": "hk211",
+    "question": "[HK211-C04] (L.O.3.1) Cho một cơ sở dữ liệu gồm 2 bảng `Student(StudentID, Name, BirthDate)` và `Student_Register_Course(CourseID, StudentID, RegisteredDate, Status)`, trong đó `StudentID` của `Student_Register_Course` tham chiếu tới `StudentID` của `Student` (khóa chính của `Student_Register_Course` là `(CourseID, StudentID)`). Thực thi câu lệnh sau và chọn đáp án ĐÚNG:\n\n```sql\nDELETE FROM Student\nWHERE StudentID NOT IN (\n    SELECT StudentID FROM Student_Register_Course\n);\n```",
+    "options": {
+      "a": "Câu lệnh trên thực thi thành công, xóa các hàng dữ liệu trong bảng Student là những sinh viên chưa đăng ký khóa học nào.",
+      "b": "Câu lệnh trên thực thi không thành công, báo lỗi vì thuộc tính StudentID bị tham chiếu trong bảng Student_Register_Course.",
+      "c": "Câu lệnh trên thực thi thành công hay không còn tùy trường hợp chỉ thị ON DELETE khi tạo ràng buộc khóa ngoại giữa bảng Student_Register_Course và bảng Student trên thuộc tính StudentID.",
+      "d": "Câu lệnh trên thực thi không thành công, báo lỗi sai cú pháp."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: A. Truy vấn con lấy danh sách `StudentID` đã đăng ký khóa học (cột này thuộc PK nên không chứa `NULL`). Mệnh đề `NOT IN` chỉ chọn những sinh viên KHÔNG xuất hiện trong `Student_Register_Course`, tức không có hàng con nào tham chiếu đến, nên dù `ON DELETE` là `NO ACTION`/`RESTRICT` thì lệnh `DELETE` vẫn chạy thành công mà không vi phạm khóa ngoại.\n\nVì sao các đáp án khác sai:\n- B sai: Sai: chỉ khi xóa sinh viên ĐANG được tham chiếu trong `Student_Register_Course` mới gây lỗi vi phạm khóa ngoại.\n- C sai: Sai: vì các hàng bị xóa không hề có bản ghi con nào tham chiếu đến nên hành vi `ON DELETE` không bao giờ bị kích hoạt.\n- D sai: Sai: cú pháp `DELETE FROM ... WHERE ... NOT IN (SELECT ...)` hoàn toàn hợp lệ trong chuẩn SQL."
+  },
+  {
+    "id": 1069,
+    "exam_code": "hk211",
+    "question": "[HK211-C05] (L.O.3.4) Chọn phát biểu ĐÚNG:",
+    "options": {
+      "a": "Mô hình RBAC (Role Based Access Control) chỉ là tên gọi khác của mô hình DAC (Discretionary Access Control).",
+      "b": "Mô hình MAC (Mandatory Access Control) dễ hiện thực hơn mô hình DAC (Discretionary Access Control).",
+      "c": "Mô hình MAC (Mandatory Access Control) đảm bảo mức độ bảo mật cao hơn mô hình DAC (Discretionary Access Control).",
+      "d": "Mô hình DAC (Discretionary Access Control) có thể tránh được các dạng tấn công trojan horse."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "An toàn & Bảo mật CSDL",
+    "lo_code": "lo_3_3_security",
+    "lo_title": "L.O.3.3 Database Security (Chapter 7)",
+    "explanation": "Đáp án đúng: C. MAC (Mandatory Access Control) dựa trên nhãn bảo mật (classification/clearance) do hệ thống/tổ chức bắt buộc áp đặt (không do người dùng tùy ý chia sẻ quyền), nên đảm bảo mức độ bảo mật cao hơn DAC và chống được tấn công trojan horse rò rỉ dữ liệu.\n\nVì sao các đáp án khác sai:\n- A sai: Sai: RBAC cấp quyền thông qua vai trò (role), là mô hình riêng biệt và có thể dùng thay thế/kết hợp DAC hoặc MAC.\n- B sai: Sai: MAC khó thiết kế, quản trị nhãn và hiện thực hơn nhiều so với DAC.\n- D sai: Sai: DAC chính là mô hình DỄ bị tấn công trojan horse do chương trình chạy dưới quyền của người dùng có thể tự ý ghi/sao chép dữ liệu sang bảng ít bảo mật hơn."
+  },
+  {
+    "id": 1070,
+    "exam_code": "hk211",
+    "question": "[HK211-C06] (L.O.1.3) Lượng số (số mục chỉ mục, number of index entries) của chỉ mục chính (primary index) đơn mức trên file X là:",
+    "options": {
+      "a": "Số lượng các giá trị phân biệt của thuộc tính không khóa (non-key field) của file X.",
+      "b": "Số lượng khối (number of blocks) của file X.",
+      "c": "Số lượng các giá trị phân biệt của thuộc tính khóa (key field) của file X.",
+      "d": "Số lượng các giá trị trùng nhau của thuộc tính khóa (key field) của file X."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "lo_code": "lo_1_2_storage_indexing",
+    "lo_title": "L.O.1.2 Data Storage and Indexing Structures (Chapter 6)",
+    "explanation": "Đáp án đúng: B. Chỉ mục chính (primary index) là chỉ mục không dày / thưa (sparse/nondense index) xây dựng trên trường khóa có thứ tự vật lý. Mỗi khối dữ liệu (block) của file X chỉ có đúng 1 mục chỉ mục (lưu giá trị khóa của bản ghi đầu tiên – block anchor – và con trỏ tới khối đó), nên số mục chỉ mục bằng số khối $b$ của file X.\n\nVì sao các đáp án khác sai:\n- A sai: Sai: đây là số mục của clustering index (trường không khóa có thứ tự).\n- C sai: Sai: đây là số mục của secondary index dày (dense index) trên trường khóa.\n- D sai: Sai: thuộc tính khóa (key field) không có giá trị trùng nhau."
+  },
+  {
+    "id": 1071,
+    "exam_code": "hk211",
+    "question": "[HK211-C07] (L.O.1.3) Trong quá trình thiết kế một CSDL, (những) bước hoàn toàn không phụ thuộc vào bất kỳ DBMS nào là:",
+    "options": {
+      "a": "Thu thập & phân tích yêu cầu.",
+      "b": "Thu thập & phân tích yêu cầu, thiết kế ý niệm.",
+      "c": "Thu thập & phân tích yêu cầu, thiết kế ý niệm, thiết kế luận lý.",
+      "d": "Thu thập & phân tích yêu cầu, thiết kế ý niệm, thiết kế luận lý, thiết kế vật lý."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_3_db_arch",
+    "lo_title": "L.O.1.3 Database System Architecture and Approaches (Chapter 1)",
+    "explanation": "Đáp án đúng: B. Hai bước đầu hoàn toàn độc lập với mọi DBMS: (1) Thu thập & phân tích yêu cầu, và (2) Thiết kế ý niệm (conceptual design — thường dùng ER/EER). Từ thiết kế luận lý (logical design) đã phụ thuộc mô hình dữ liệu đích (data-model dependent), và thiết kế vật lý (physical design) phụ thuộc trực tiếp vào DBMS cụ thể.\n\nVì sao các đáp án khác sai:\n- A sai: Thiếu bước thiết kế ý niệm (conceptual design) vốn cũng hoàn toàn độc lập với DBMS.\n- C sai: Sai: thiết kế luận lý (logical design) đã phụ thuộc vào mô hình dữ liệu mà DBMS hỗ trợ (ví dụ quan hệ, tài liệu, đồ thị).\n- D sai: Sai: cả thiết kế luận lý lẫn thiết kế vật lý đều phụ thuộc DBMS (thiết kế vật lý phụ thuộc chặt chẽ vào một DBMS cụ thể)."
+  },
+  {
+    "id": 1072,
+    "exam_code": "hk211",
+    "question": "[HK211-C08] (L.O.3.1) Cho bảng dữ liệu `EMPLOYEE` trong cơ sở dữ liệu `Company` (trong đó `Super_ssn` là mã nhân viên giám sát, tham chiếu đến `Ssn`). Chọn phát biểu ĐÚNG NHẤT khi thực thi câu lệnh sau:\n\n```sql\nUPDATE EMPLOYEE\nSET SALARY = SALARY - 0.1 * SALARY\nWHERE SSN IN (\n    SELECT SUPERSSN\n    FROM EMPLOYEE\n    GROUP BY SUPERSSN\n    HAVING COUNT(SSN) < 2\n);\n```\n\nEMPLOYEE(Fname, Lname, Ssn, Salary, Super_ssn, Dno):\n- John Smith | 123456789 | 30000 | Super_ssn=333445555 | Dno=5\n- Franklin Wong | 333445555 | 40000 | Super_ssn=888665555 | Dno=5\n- Alicia Zelaya | 999887777 | 25000 | Super_ssn=987654321 | Dno=4\n- Jennifer Wallace | 987654321 | 43000 | Super_ssn=888665555 | Dno=4\n- Ramesh Narayan | 666884444 | 38000 | Super_ssn=333445555 | Dno=5\n- Joyce English | 453453453 | 25000 | Super_ssn=333445555 | Dno=5\n- Ahmad Jabbar | 987987987 | 25000 | Super_ssn=987654321 | Dno=4\n- James Borg | 888665555 | 55000 | Super_ssn=NULL | Dno=1",
+    "options": {
+      "a": "Câu lệnh trên bị lỗi khi thực thi do sai cú pháp.",
+      "b": "Câu lệnh trên làm giảm 10% lương của tất cả nhân viên làm giám sát.",
+      "c": "Câu lệnh trên làm giảm 10% lương của các nhân viên không làm giám sát của bất kì nhân viên nào và các nhân viên chỉ làm giám sát cho 1 nhân viên.",
+      "d": "Câu lệnh trên không gây ảnh hưởng đến các hàng dữ liệu đang có của bảng Employee."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: D. Đếm số nhân viên theo `Super_ssn` trên dữ liệu mẫu: `333445555` có 3 (John, Ramesh, Joyce), `888665555` có 2 (Franklin, Jennifer), `987654321` có 2 (Alicia, Ahmad), và nhóm `NULL` có 1 (James). Do đó `HAVING COUNT(SSN) < 2` chỉ trả về tập `{NULL}`. Trong logic 3 giá trị của SQL, `SSN IN (NULL)` luôn cho `UNKNOWN`, nên **0 hàng được cập nhật**! (Lưu ý: câu hỏi giả định `SUPERSSN` chính là cột `Super_ssn`.)\n\nVì sao các đáp án khác sai:\n- A sai: Sai: cú pháp `UPDATE ... SET ... WHERE SSN IN (SELECT ... GROUP BY ... HAVING ...)` là hợp lệ về mặt logic kiểm tra (trong đề giả định tên cột `SUPERSSN` tương ứng `Super_ssn`).\n- B sai: Sai: cả 3 người giám sát thực tế đều có `COUNT(SSN) >= 2` (2 hoặc 3 nhân viên), nên không ai nằm trong kết quả truy vấn con.\n- C sai: Sai: nhân viên không làm giám sát không xuất hiện trong cột `Super_ssn`, và không có người giám sát khác `NULL` nào chỉ giám sát đúng 1 người."
+  },
+  {
+    "id": 1073,
+    "exam_code": "hk211",
+    "question": "[HK211-C09] (L.O.2.1) Cho lược đồ EER (Category/Union type `U`) như hình bên dưới. Phát biểu nào sau đây là ĐÚNG?",
+    "options": {
+      "a": "Có thể có một vài thực thể Phương tiện giao thông mà giá trị các thuộc tính biển số xe, loại xe, số chỗ, Mã tuyến, thời gian hoạt động tuyến đầu và thời gian hoạt động tuyến cuối đều khác NULL.",
+      "b": "Có thể có một vài thực thể Xe buýt không phải là Phương tiện giao thông (ví dụ: chưa được cấp phép).",
+      "c": "Có thể có một vài thực thể Phương tiện giao thông không phải là Xe cá nhân, cũng không phải là Xe buýt (ví dụ: xe lửa, máy bay,…).",
+      "d": "Tất cả các phát biểu đều sai."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: B. Trong ký pháp Category (Union type `U`) của Elmasri & Navathe, đường nối đơn (partial category) biểu thị `Phương tiện giao thông ⊆ (Xe cá nhân ∪ Xe buýt)` (tập con thực sự). Vì vậy hoàn toàn có thể tồn tại thực thể `Xe buýt` không thuộc category `Phương tiện giao thông` (ví dụ xe chưa được cấp phép lưu hành).\n\nVì sao các đáp án khác sai:\n- A sai: Sai: trong category (kế thừa chọn lọc), mỗi thực thể ở subclass chỉ thuộc về một superclass duy nhất (hoặc `Xe cá nhân` hoặc `Xe buýt`) nên không đồng thời có đầy đủ thuộc tính của cả hai.\n- C sai: Sai: theo định nghĩa category, mọi thực thể `Phương tiện giao thông` bắt buộc phải thuộc về `Xe cá nhân ∪ Xe buýt`.\n- D sai: Sai: vì phát biểu b là đúng.",
+    "image": "hk211_q09.png"
+  },
+  {
+    "id": 1074,
+    "exam_code": "hk211",
+    "question": "[HK211-C10] (L.O.3.1) Cho lược đồ VNTEL (chưa có dữ liệu) cùng trigger `CALL_CHARGES` (Oracle PL/SQL) và chuỗi lệnh `INSERT` bên dưới được thực thi thành công. Cho biết đáp án nào ĐÚNG:\n\n```sql\nCREATE TRIGGER CALL_CHARGES\nAFTER INSERT ON PHONE_CALL\nFOR EACH ROW\nBEGIN\n  FOR r_record IN (\n    SELECT PP.PricePerSecond * (:NEW.Seconds - PP.FreeSecondsPerCall) AS CAmout\n    FROM PRICING_PLAN PP JOIN CUSTOMER C ON C.PlanCode = PP.Code\n    WHERE C.SSN = :NEW.SSN AND :NEW.Seconds > PP.FreeSecondsPerCall\n  )\n  LOOP\n    UPDATE BILL\n    SET Amount = Amount + r_record.CAmout\n    WHERE BILL.SSN = :NEW.SSN AND\n          BILL.BYear = EXTRACT(YEAR FROM :NEW.CallingDate) AND\n          BILL.BMonth = EXTRACT(MONTH FROM :NEW.CallingDate);\n  END LOOP;\nEND;\n\nINSERT INTO PRICING_PLAN VALUES (1, 2, 100);\nINSERT INTO PRICING_PLAN VALUES (2, 3, 200);\nINSERT INTO CUSTOMER VALUES ('023833333', '0934444444', 1);\nINSERT INTO CUSTOMER VALUES ('023844444', '0935555555', 2);\nINSERT INTO BILL VALUES ('023833333', 12, 2021, 0);\nINSERT INTO BILL VALUES ('023844444', 12, 2021, 0);\nINSERT INTO PHONE_CALL VALUES ('023833333', '13-DEC-2021', '12:30:20', '0935555555', 250);\nINSERT INTO PHONE_CALL VALUES ('023833333', '13-DEC-2021', '13:30:25', '0936666666', 60);\nINSERT INTO PHONE_CALL VALUES ('023833333', '14-DEC-2021', '10:30:30', '0936666666', 90);\nINSERT INTO PHONE_CALL VALUES ('023844444', '14-DEC-2021', '11:30:50', '0934444444', 150);\n```\n\nCUSTOMER(SSN, PhoneNumber, PlanCode)\nPRICING_PLAN(Code, PricePerSecond, FreeSecondsPerCall)\nPHONE_CALL(SSN, CallingDate, CallingTime, CalledNum, Seconds)\nBILL(SSN, BMonth, BYear, Amount)",
+    "options": {
+      "a": "SELECT * FROM BILL WHERE SSN = '023833333' and BYear = 2021 and BMonth = 12 and Amount = 500; trả về 1 hàng",
+      "b": "SELECT * FROM BILL WHERE SSN = '023833333' and BYear = 2021 and BMonth = 12 and Amount = 300; trả về 1 hàng",
+      "c": "SELECT * FROM BILL WHERE SSN = '023833333' and BYear = 2021 and BMonth = 12 and Amount = 400; trả về 1 hàng",
+      "d": "SELECT * FROM BILL WHERE SSN = '023833333' and BYear = 2021 and BMonth = 12 and Amount = 0; trả về 1 hàng"
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: B. Khách hàng `'023833333'` dùng gói `PlanCode = 1` (`PricePerSecond = 2`, `FreeSecondsPerCall = 100`). Lần lượt xét 3 cuộc gọi của `'023833333'`: (1) `250s > 100s` → tính tiền `2 × (250 − 100) = 300`; (2) `60s ≤ 100s` → không thỏa `WHERE`, cộng `0`; (3) `90s ≤ 100s` → không thỏa `WHERE`, cộng `0`. Cuộc gọi thứ 4 là của `'023844444'`. Do đó `BILL.Amount = 300`.\n\nVì sao các đáp án khác sai:\n- A sai: Sai: 500 = 2 × 250, quên trừ 100 giây miễn phí (`FreeSecondsPerCall`).\n- C sai: Sai: 400 có thể do cộng nhầm cuộc gọi hoặc tính sai giá gói `PlanCode = 2`.\n- D sai: Sai: cuộc gọi 250 giây lớn hơn 100 giây miễn phí nên trigger chắc chắn đã cộng thêm 300 vào `BILL`."
+  },
+  {
+    "id": 1075,
+    "exam_code": "hk211",
+    "question": "[HK211-C11] (L.O.3.1) Cho bảng `Department_History` được tạo như bên dưới trong CSDL `Company`. Bảng đang lưu trữ dữ liệu lịch sử trước đây. Hiện cần chèn thêm các dữ liệu đang có trong bảng `Department` với ngày kết thúc `Mgr_end_date` là ngày hiện tại (`SYSDATE`). Phương án nào ĐÚNG?\n\n```sql\nCREATE TABLE Department_History (\n    Dname VARCHAR(15) NOT NULL,\n    Dnumber INT NOT NULL,\n    Mgr_ssn CHAR(9) NOT NULL,\n    Mgr_start_date DATE NOT NULL,\n    Mgr_end_date DATE\n);\n```",
+    "options": {
+      "a": "INSERT INTO Department_History (Dname, Dnumber, Mgr_ssn, Mgr_start_date) SELECT * FROM Department; UPDATE Department_History SET Mgr_end_date = SYSDATE;",
+      "b": "INSERT INTO Department_History VALUES ('Research', 5, '333445555', '22-05-1988', '22-12-2021'); INSERT INTO Department_History VALUES ('Administration', 4, '987654321', '01-01-1995', '22-12-2021'); INSERT INTO Department_History VALUES ('Headquarters', 1, '888665555', '19-06-1981', '22-12-2021');",
+      "c": "INSERT INTO Department_History SELECT Department.*, SYSDATE FROM Department;",
+      "d": "Không thể thêm dữ liệu vào bảng Department_History bằng câu lệnh INSERT mà phải thông qua câu lệnh tạo thủ tục."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: C. `INSERT INTO Department_History SELECT Department.*, SYSDATE FROM Department;` chèn động toàn bộ 4 cột của `Department` kèm `SYSDATE` cho cột thứ 5 (`Mgr_end_date`) mà không ảnh hưởng đến các hàng lịch sử cũ đã tồn tại.\n\nVì sao các đáp án khác sai:\n- A sai: Sai logic nghiêm trọng: lệnh `UPDATE` không có `WHERE` sẽ ghi đè `Mgr_end_date = SYSDATE` cho TOÀN BỘ dữ liệu lịch sử trước đây!\n- B sai: Sai: gán cứng (hardcode) 3 phòng ban và ngày `'22-12-2021'`, không lấy dữ liệu động đang có trong `Department` và không dùng `SYSDATE`.\n- D sai: Sai: SQL chuẩn hỗ trợ trực tiếp `INSERT INTO ... SELECT ...` mà không cần thủ tục."
+  },
+  {
+    "id": 1076,
+    "exam_code": "hk211",
+    "question": "[HK211-C12] (L.O.1.1) Mục tiêu của kiến trúc lược đồ 3 lớp (three-schema architecture) là:",
+    "options": {
+      "a": "Tất cả các câu khác đều đúng.",
+      "b": "Những nhóm người dùng có vai trò khác nhau sẽ có những lược đồ ý niệm khác nhau.",
+      "c": "Hỗ trợ tính độc lập dữ liệu luận lý và vật lý.",
+      "d": "Giúp người dùng hiểu rõ hơn chi tiết lưu trữ vật lý của cơ sở dữ liệu."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_3_db_arch",
+    "lo_title": "L.O.1.3 Database System Architecture and Approaches (Chapter 1)",
+    "explanation": "Đáp án đúng: C. Mục tiêu cốt lõi của kiến trúc 3 lược đồ (External – Conceptual – Internal) là tách biệt ứng dụng người dùng khỏi CSDL vật lý, qua đó hỗ trợ độc lập dữ liệu luận lý (logical data independence) và độc lập dữ liệu vật lý (physical data independence).\n\nVì sao các đáp án khác sai:\n- A sai: Sai vì cả b và d đều sai.\n- B sai: Sai: toàn bộ CSDL chỉ có MỘT lược đồ ý niệm (conceptual schema); các nhóm người dùng khác nhau có các lược đồ NGOÀI (external schema/view) khác nhau.\n- D sai: Sai: ngược lại, kiến trúc 3 lớp nhằm CHE GIẤU chi tiết lưu trữ vật lý khỏi người dùng."
+  },
+  {
+    "id": 1077,
+    "exam_code": "hk211",
+    "question": "[HK211-C13] (LO.1.2) Cho quan hệ `SinhViên` với khóa là `MSSV` và khóa ngoại có ràng buộc miền trị `{1, 2, 3, 4, 5}` là `Khoa` như bên dưới. Bộ (tuple) nào sau đây có thể được thêm vào quan hệ `SinhViên`?\n\nSinhViên(MSSV*, Họ, Tên, NgàySinh, Khóa, Khoa):\n- (19001234, 'Nguyễn Văn', 'A', '01-01-2001', 2019, 3)\n- (18002345, 'Nguyễn Văn', 'B', '01-01-2000', 2018, 4)\n- (17003456, 'Nguyễn Văn', 'C', '01-01-1999', 2017, 5)",
+    "options": {
+      "a": "19004321, 'Nguyễn Văn', 'E', '01-01-2001', 2019, 5",
+      "b": "NULL, 'Nguyễn Văn', 'E', '01-01-2000', 2018, 1",
+      "c": "18005432, 'Lê Ngọc', 'D', '03-03-2000', 2018, 0",
+      "d": "17003456, 'Lê Ngọc', 'D', '02-02-1999', 2017, 4"
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_1_2_rel_overview",
+    "lo_title": "L.O.1.2 Relational Data Model Overview (Chapter 3)",
+    "explanation": "Đáp án đúng: A. Bộ `19004321, 'Nguyễn Văn', 'E', '01-01-2001', 2019, 5` thỏa mọi ràng buộc: `MSSV` khác `NULL` và không trùng lặp (key constraint & entity integrity), `Khoa = 5` nằm trong miền trị `{1, 2, 3, 4, 5}` (domain/referential integrity).\n\nVì sao các đáp án khác sai:\n- B sai: Sai: `MSSV = NULL` vi phạm ràng buộc toàn vẹn thực thể (entity integrity).\n- C sai: Sai: `Khoa = 0` không thuộc miền trị `{1, 2, 3, 4, 5}`.\n- D sai: Sai: `MSSV = 17003456` trùng với bộ thứ 3 đã tồn tại trong quan hệ (vi phạm ràng buộc khóa)."
+  },
+  {
+    "id": 1078,
+    "exam_code": "hk211",
+    "question": "[HK211-C14] (L.O.3.1) Cho bảng dữ liệu `Products(ProductID, ProductName, SupplierID, CategoryID, QuantityPerUnit, UnitPrice, UnitsInStock, UnitsOnOrder, ReorderLevel, Discontinued)`. Câu truy vấn nào sau đây đúng để cho biết danh mục sản phẩm nào (`CategoryID`) có **tổng** số lượng sản phẩm còn trong kho (`UnitsInStock`) nhỏ hơn 10?",
+    "options": {
+      "a": "SELECT CategoryID, sum(UnitsInStock) FROM Products WHERE sum(UnitsInStock) < 10 GROUP BY CategoryID",
+      "b": "SELECT CategoryID, count(UnitsInStock) FROM Products WHERE count(UnitsInStock) < 10 GROUP BY CategoryID",
+      "c": "SELECT CategoryID, count(UnitsInStock) FROM Products GROUP BY CategoryID HAVING count(UnitsInStock) < 10",
+      "d": "SELECT CategoryID, sum(UnitsInStock) FROM Products GROUP BY CategoryID HAVING sum(UnitsInStock) < 10"
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: D. Để tính tổng số lượng sản phẩm tồn kho theo từng danh mục, ta dùng `SUM(UnitsInStock)` kết hợp `GROUP BY CategoryID` và lọc điều kiện trên hàm gom nhóm bằng `HAVING SUM(UnitsInStock) < 10`.\n\nVì sao các đáp án khác sai:\n- A sai: Sai cú pháp: không được dùng hàm gom nhóm (`SUM`) trong mệnh đề `WHERE` (vì `WHERE` chạy trước `GROUP BY`).\n- B sai: Sai cả cú pháp (dùng `COUNT` trong `WHERE`) lẫn logic (đề hỏi tổng `SUM`, không phải đếm số dòng `COUNT`).\n- C sai: Sai logic: dùng `COUNT(UnitsInStock)` chỉ đếm số sản phẩm (dòng) chứ không tính tổng số lượng `UnitsInStock`."
+  },
+  {
+    "id": 1079,
+    "exam_code": "hk211",
+    "question": "[HK211-C15] (L.O.4.1) Hướng tiếp cận dùng cơ sở dữ liệu cho phép người dùng:",
+    "options": {
+      "a": "Điều khiển các truy cập vào cơ sở dữ liệu.",
+      "b": "Đặc tả kiểu dữ liệu, cấu trúc và các ràng buộc của dữ liệu.",
+      "c": "Tất cả câu khác đều đúng.",
+      "d": "Hỗ trợ việc truy vấn dữ liệu (bao gồm truy xuất và cập nhật dữ liệu)."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_1_db_concepts",
+    "lo_title": "L.O.1.1 Database System Concepts (Chapter 1)",
+    "explanation": "Đáp án đúng: C. Một DBMS hoàn chỉnh cung cấp đầy đủ các chức năng: định nghĩa dữ liệu (kiểu, cấu trúc, ràng buộc — DDL), thao tác dữ liệu (truy xuất, cập nhật — DML/DQL) và điều khiển truy cập/bảo mật (DCL).\n\nVì sao các đáp án khác sai:\n- A sai: Đúng nhưng chưa đầy đủ vì b và d cũng đúng.\n- B sai: Đúng nhưng chưa đầy đủ vì a và d cũng đúng.\n- D sai: Đúng nhưng chưa đầy đủ vì a và b cũng đúng."
+  },
+  {
+    "id": 1080,
+    "exam_code": "hk211",
+    "question": "[HK211-C16] (L.O.2.4) Cho quan hệ `R(A, B, C, D, E, F)` và tập các phụ thuộc hàm `F = {A → B; C → A, D; A, F → C, E}`. Phân rã `R` đến chuẩn BCNF (bảo toàn kết nối không mất mát) ta được các quan hệ sau:",
+    "options": {
+      "a": "R1(A, B); R2(A, C, D); R3(A, C, E, F)",
+      "b": "R1(A, B); R2(C, D); R3(A, C); R4(C, E, F)",
+      "c": "R1(A, B); R2(C, D); R3(A, C, E, F)",
+      "d": "R1(A, B); R2(A, C, D); R3(A, E); R4(A, F, C)"
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "lo_code": "lo_2_3_normalization",
+    "lo_title": "L.O.2.3 Normalization (Chapter 5)",
+    "explanation": "Đáp án đúng: B. Khóa dự tuyển của `R`: `AF` và `CF`. Tách theo `A → B`: được `R1(A, B)` (BCNF, khóa `A`) và phần còn lại `(A, C, D, E, F)`. Tiếp tục tách theo `C → A, D`: được `R2'(A, C, D)` và `R4(C, E, F)` (khóa `CF`, không còn FD vi phạm nên BCNF). Riêng `R2'(A, C, D)` tách tiếp thành `R2(C, D)` (khóa `C`, BCNF) và `R3(A, C)` (khóa `C`, BCNF). Kiểm tra lossless: `R2 ⋈ R3` qua `C`, `⋈ R4` qua `C` (vì `C → AD → ABD` là superkey của `R1 ⋈ R2 ⋈ R3`), `⋈ R1` qua `A` (khóa của `R1`). Tất cả 4 quan hệ đều đạt BCNF!\n\nVì sao các đáp án khác sai:\n- A sai: Sai: trong `R3(A, C, E, F)` vẫn tồn tại `C → A` mà `C⁺ ∩ R3 = {A, C}` không phải superkey của `R3` → vi phạm BCNF.\n- C sai: Sai: tương tự phương án a, `R3(A, C, E, F)` vẫn bị `C → A` vi phạm BCNF.\n- D sai: Sai: `R3(A, E)` bị tách sai vì không có phụ thuộc hàm `A → E` (không suy ra được từ `F`)."
+  },
+  {
+    "id": 1081,
+    "exam_code": "hk211",
+    "question": "[HK211-C17] (L.O.3.1) Cho lược đồ VNTEL và thủ tục `p_insert_phone_call` (Oracle PL/SQL) như bên dưới. Giả sử `PHONE_CALL` chưa có hàng nào và `CUSTOMER` có dữ liệu mẫu kèm theo. Chọn phát biểu ĐÚNG khi thực thi: `Exec p_insert_phone_call('023833333', '22-DEC-2021', '16:30:20', '0935555555', 160);`\n\n```sql\nCREATE OR REPLACE PROCEDURE p_insert_phone_call (\n    p_SSN         IN CHAR,\n    p_CallingDate IN TIMESTAMP,\n    p_CallingTime IN VARCHAR,\n    p_CalledNum   IN CHAR,\n    p_Seconds     IN INT\n)\nIS\n    flg_exst INT;\nBEGIN\n    SELECT COUNT(*) INTO flg_exst FROM CUSTOMER WHERE PhoneNumber = p_CalledNum;\n    IF flg_exst = 0 THEN\n        INSERT INTO PHONE_CALL VALUES (p_SSN, p_CallingDate, p_CallingTime, p_CalledNum, p_Seconds);\n    ELSE\n        INSERT INTO PHONE_CALL VALUES (p_SSN, p_CallingDate, p_CallingTime, p_CalledNum, 0);\n    END IF;\n    COMMIT;\nEND;\n```\n\nCUSTOMER(SSN, PHONENUMBER, PLANCODE):\n- ('023833333', '0934444444', 1)\n- ('023844444', '0935555555', 2)\n- ('023855555', '0936666666', 1)",
+    "options": {
+      "a": "Câu lệnh thực thi thủ tục trên hiển thị thông báo lỗi không thể thêm dữ liệu vào bảng Phone_Call.",
+      "b": "Câu lệnh thực thi thủ tục trên thực thi thành công nhưng không thêm hàng dữ liệu nào vào bảng Phone_Call.",
+      "c": "Câu lệnh thực thi thủ tục trên có cùng kết quả với câu lệnh INSERT INTO PHONE_CALL VALUES ('023833333', '22-DEC-2021', '16:30:20', '0935555555', 0);",
+      "d": "Câu lệnh thực thi thủ tục trên có cùng kết quả với câu lệnh INSERT INTO PHONE_CALL VALUES ('023833333', '22-DEC-2021', '16:30:20', '0935555555', 160);"
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: C. Số điện thoại `p_CalledNum = '0935555555'` CÓ tồn tại trong bảng `CUSTOMER` (dòng thứ 2, của `'023844444'`). Do đó `flg_exst = 1 ≠ 0`, chương trình nhảy vào nhánh `ELSE` và chèn giá trị `Seconds = 0` (gọi nội mạng miễn phí).\n\nVì sao các đáp án khác sai:\n- A sai: Sai: không có lỗi ràng buộc khóa chính hay khóa ngoại khi chèn dòng này.\n- B sai: Sai: cả hai nhánh `IF` và `ELSE` đều thực hiện `INSERT INTO PHONE_CALL` rồi `COMMIT`.\n- D sai: Sai: nhánh `THEN` (chèn `p_Seconds = 160`) chỉ chạy khi `flg_exst = 0` (số điện thoại gọi đến không nằm trong `CUSTOMER`)."
+  },
+  {
+    "id": 1082,
+    "exam_code": "hk211",
+    "question": "[HK211-C18] (L.O.2.3) Cho biết một trạng thái (state) của quan hệ `R(A, B, C)` như bên dưới. Phát biểu nào sau đây luôn luôn ĐÚNG?\n\nR(A, B, C):\n- (a1, b1, c1)\n- (a1, b2, c2)\n- (a2, b2, c2)\n- (a2, b3, c3)",
+    "options": {
+      "a": "{C} phụ thuộc hàm vào {B}",
+      "b": "{A, B} là khóa của R",
+      "c": "Tất cả câu khác đều đúng.",
+      "d": "{A} không phụ thuộc hàm vào {B, C}"
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Phụ thuộc hàm & Khóa",
+    "lo_code": "lo_2_3_fd_keys",
+    "lo_title": "L.O.2.3 Functional Dependencies and Keys (Chapter 5)",
+    "explanation": "Đáp án đúng: D. Một trạng thái (state) duy nhất KHÔNG thể chứng minh một phụ thuộc hàm đúng trên mọi trạng thái, nhưng CÓ THỂ bác bỏ một phụ thuộc hàm nếu tồn tại phản ví dụ. Dòng 2 `(a1, b2, c2)` và dòng 3 `(a2, b2, c2)` có cùng `(B, C) = (b2, c2)` nhưng khác `A` (`a1 ≠ a2`), nên chắc chắn `{B, C} → {A}` SAI (tức `{A}` không phụ thuộc hàm vào `{B, C}`).\n\nVì sao các đáp án khác sai:\n- A sai: Sai: không thể kết luận chắc chắn `B → C` luôn đúng chỉ dựa vào 1 trạng thái dữ liệu mẫu (trạng thái khác có thể vi phạm).\n- B sai: Sai: tương tự, dù 4 bộ mẫu có `(A, B)` phân biệt, không thể suy luận `{A, B}` luôn là khóa ở mọi trạng thái.\n- C sai: Sai vì a và b không luôn luôn đúng."
+  },
+  {
+    "id": 1083,
+    "exam_code": "hk211",
+    "question": "[HK211-C19] (LO.1.2) Cho quan hệ `SinhViên` với `MSSV` là khóa. Biểu thức đại số quan hệ nào KHÔNG THỂ trả về số sinh viên thuộc khóa 2019 với quan hệ `SinhViên` đã cho?\n\nSinhViên(MSSV*, Họ, Tên, NgàySinh, Khóa, Khoa):\n- (19001234, 'Nguyễn Văn', 'A', '01-01-2001', 2019, 2)\n- (19001235, 'Nguyễn Văn', 'B', '02-02-2001', 2019, 3)\n- (18002345, 'Nguyễn Văn', 'A', '01-01-2000', 2018, 4)\n- (17003456, 'Nguyễn Văn', 'D', '01-01-1999', 2017, 5)",
+    "options": {
+      "a": "$\\mathfrak{F}_{\\text{count *}}(\\pi_{\\text{MSSV, Họ, Tên}}(\\sigma_{\\text{Khóa=2019}}(\\text{SinhViên})))$",
+      "b": "$\\mathfrak{F}_{\\text{count MSSV}}(\\sigma_{\\text{Khóa=2019}}(\\text{SinhViên}))$",
+      "c": "Tất cả các biểu thức đại số quan hệ đã cho không thể trả về số sinh viên thuộc khóa 2019.",
+      "d": "$\\text{count}(\\pi_{\\text{MSSV, Họ, Tên}}(\\sigma_{\\text{Khóa=2019}}(\\text{SinhViên})))$"
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "lo_code": "lo_1_2_rel_algebra",
+    "lo_title": "L.O.1.2 Relational Algebra (Chapter 3)",
+    "explanation": "Đáp án đúng: D. Trong đại số quan hệ mở rộng (theo giáo trình Elmasri & Navathe / HCMUT), các hàm gom nhóm (aggregate functions) như `COUNT`, `SUM`, `AVG` BẮT BUỘC phải đi kèm toán tử hàm gom nhóm $\\mathfrak{F}$. Biểu thức d viết trực tiếp `count(...)` thiếu toán tử $\\mathfrak{F}$ nên sai cú pháp.\n\nVì sao các đáp án khác sai:\n- A sai: Biểu thức này hợp lệ: lọc sinh viên khóa 2019, chiếu giữ khóa `MSSV` nên không mất bộ, rồi đếm bằng $\\mathfrak{F}_{\\text{count *}}$ → trả về 2.\n- B sai: Biểu thức này hợp lệ: lọc sinh viên khóa 2019 rồi đếm `MSSV` bằng $\\mathfrak{F}_{\\text{count MSSV}}$ → trả về 2.\n- C sai: Sai vì a và b đều hợp lệ và trả về đúng kết quả 2."
+  },
+  {
+    "id": 1084,
+    "exam_code": "hk211",
+    "question": "[HK211-C20] (L.O.1.3) Chọn phát biểu ĐÚNG về tập tin có thứ tự (ordered file) và tập tin không có thứ tự (unordered file)?",
+    "options": {
+      "a": "Tác vụ thêm dữ liệu mới trên tập tin có thứ tự có chi phí ít hơn trên tập tin không có thứ tự.",
+      "b": "Tất cả các câu đã cho đều sai.",
+      "c": "Không thể tiến hành tìm kiếm tuyến tính (linear search) trên tập tin có thứ tự.",
+      "d": "Tác vụ tìm kiếm trên tập tin có thứ tự hiệu quả hơn trên tập tin không có thứ tự, với các điều kiện tìm kiếm thứ tự trên vùng tin dùng sắp thứ tự (ordering field)."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "lo_code": "lo_1_2_storage_indexing",
+    "lo_title": "L.O.1.2 Data Storage and Indexing Structures (Chapter 6)",
+    "explanation": "Đáp án đúng: D. Với tập tin đã sắp thứ tự vật lý (ordered file), tìm kiếm bằng/theo khoảng trên `ordering field` có thể dùng tìm kiếm nhị phân ($O(\\log_2 b)$) hoặc dừng sớm khi gặp giá trị lớn hơn, nhanh hơn nhiều so với quét tuyến tính trên tập tin không có thứ tự ($O(b)$).\n\nVì sao các đáp án khác sai:\n- A sai: Sai: thêm mới trên file có thứ tự tốn kém hơn vì phải tìm đúng vị trí và dịch chuyển bản ghi (hoặc quản lý overflow block), trong khi heap file chỉ cần ghi vào khối cuối.\n- B sai: Sai vì phát biểu d là đúng.\n- C sai: Sai: vẫn hoàn toàn có thể thực hiện tìm kiếm tuyến tính trên tập tin có thứ tự (ví dụ khi tìm theo thuộc tính không phải ordering field)."
+  },
+  {
+    "id": 1085,
+    "exam_code": "hk211",
+    "question": "[HK211-C21] (L.O.3.4) Trong cách tiếp cận mã hóa khóa bất đối xứng (asymmetric key), Alice muốn đảm bảo tính toàn vẹn dữ liệu (integrity) khi gửi thông điệp $m$ cho Bob thì Alice nên dùng cách thức mã hóa nào sau đây?",
+    "options": {
+      "a": "Alice dùng khóa công khai (public key) của Bob để mã hóa thông điệp m.",
+      "b": "Alice dùng khóa riêng tư (private key) của Bob để mã hóa thông điệp m.",
+      "c": "Alice dùng khóa công khai (public key) của Alice để mã hóa thông điệp m.",
+      "d": "Alice dùng khóa riêng tư (private key) của Alice để mã hóa thông điệp m."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "An toàn & Bảo mật CSDL",
+    "lo_code": "lo_3_3_security",
+    "lo_title": "L.O.3.3 Database Security (Chapter 7)",
+    "explanation": "Đáp án đúng: D. Để đảm bảo tính toàn vẹn (integrity) và xác thực nguồn gốc (chữ ký số — digital signature), Alice ký/mã hóa thông điệp (hoặc hash của thông điệp) bằng **khóa riêng tư (private key) của Alice**. Bob dùng khóa công khai (public key) của Alice để giải mã/kiểm chứng.\n\nVì sao các đáp án khác sai:\n- A sai: Sai: mã hóa bằng public key của Bob nhằm đảm bảo tính BÍ MẬT (confidentiality — chỉ Bob đọc được), không đảm bảo tính toàn vẹn/nguồn gốc.\n- B sai: Sai: Alice không hề sở hữu khóa riêng tư (private key) của Bob.\n- C sai: Sai: nếu mã hóa bằng public key của Alice thì chính Bob không có private key của Alice để giải mã."
+  },
+  {
+    "id": 1086,
+    "exam_code": "hk211",
+    "question": "[HK211-C22] (L.O.2.1) Trong một công ty, mỗi nhân viên có nhiều kỹ năng. Nhân viên có thể dùng một kỹ năng nào đó của mình để làm việc cho nhiều dự án, tuy nhiên mỗi dự án chỉ yêu cầu một kỹ năng cụ thể từ một nhân viên. Tùy vào khối lượng yêu cầu, một dự án có thể cần nhiều nhân viên cho một kỹ năng. Cho biết lược đồ ER nào trong hình thỏa yêu cầu này:",
+    "options": {
+      "a": "Lược đồ a",
+      "b": "Lược đồ b",
+      "c": "Lược đồ c",
+      "d": "Lược đồ d"
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: A. Cần đồng thời 2 mối quan hệ: (1) Quan hệ nhị phân `có (N:N)` giữa `Nhân viên` (tham gia toàn phần nét đôi) và `Kỹ năng` để lưu trữ danh sách kỹ năng của nhân viên ngay cả khi chưa làm dự án; (2) Quan hệ tam phân `sử dụng` với bản số: `(Nhân viên, Dự án) → 1 Kỹ năng` (`1` bên `Kỹ năng`), `(Nhân viên, Kỹ năng) → N Dự án` (`N` bên `Dự án`), `(Dự án, Kỹ năng) → N Nhân viên` (`N` bên `Nhân viên`). Chỉ lược đồ **a** đáp ứng đầy đủ.\n\nVì sao các đáp án khác sai:\n- B sai: Sai: thiếu mối quan hệ nhị phân `có (N:N)` nên không lưu được kỹ năng của nhân viên khi chưa tham gia dự án.\n- C sai: Sai: vừa thiếu quan hệ `có (N:N)`, vừa đặt sai bản số `N` ở nhánh `Kỹ năng` trong `sử dụng` (đề nói mỗi dự án chỉ yêu cầu 1 kỹ năng từ 1 nhân viên).\n- D sai: Sai: tách quan hệ tam phân thành 2 quan hệ nhị phân làm mất ngữ nghĩa ràng buộc bộ 3 (nhân viên X dùng kỹ năng Y trong dự án Z).",
+    "image": "hk211_q22.png"
+  },
+  {
+    "id": 1087,
+    "exam_code": "hk211",
+    "question": "[HK211-C23] (L.O.3.4) Chọn phát biểu ĐÚNG về các nguyên lý bảo mật trong mô hình MAC (Mandatory Access Control):",
+    "options": {
+      "a": "Nguyên lý bảo mật Bell-LaPadula (no read-up & no write-down) nhằm bảo vệ tính liên tục của dữ liệu (data continuity).",
+      "b": "Nguyên lý bảo mật Bell-LaPadula (no read-up & no write-down) nhằm bảo vệ tính bí mật dữ liệu (data confidentiality).",
+      "c": "Nguyên lý bảo mật BiBa (no read-down & no write-up) nhằm bảo vệ tính sẵn sàng dữ liệu (data availability).",
+      "d": "Nguyên lý bảo mật BiBa (no read-down & no write-up) nhằm xác thực nguồn gốc (originality authentication) dữ liệu."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "An toàn & Bảo mật CSDL",
+    "lo_code": "lo_3_3_security",
+    "lo_title": "L.O.3.3 Database Security (Chapter 7)",
+    "explanation": "Đáp án đúng: B. Mô hình Bell-LaPadula gồm `Simple Security Property` (no read-up) và `*-Property` (no write-down), ngăn thông tin mật chảy xuống mức thấp hơn → bảo vệ **tính bí mật dữ liệu (data confidentiality)**.\n\nVì sao các đáp án khác sai:\n- A sai: Sai: Bell-LaPadula bảo vệ tính bí mật (confidentiality), không phải tính liên tục (continuity).\n- C sai: Sai: mô hình Biba (no read-down & no write-up) bảo vệ tính **toàn vẹn (integrity)**, không phải tính sẵn sàng (availability).\n- D sai: Sai: Biba bảo vệ tính toàn vẹn dữ liệu (data integrity), không phải xác thực nguồn gốc."
+  },
+  {
+    "id": 1088,
+    "exam_code": "hk211",
+    "question": "[HK211-C24] (LO.2.2) Cho kết quả ánh xạ sau:\n- `Project(ID, ...)`, PK: `ID`\n- `Country(Code, ...)`, PK: `Code`\n- `is_deployed_in(ProjectID, CountryCode, FromYear, ToYear, Budget)`, PK: `ProjectID`, FK: `ProjectID → Project(ID)`, `CountryCode → Country(Code)`, `NOT NULL: CountryCode`.\nXác định lược đồ ER trong hình là nguồn của kết quả ánh xạ này:",
+    "options": {
+      "a": "Tất cả các lược đồ ER đã cho đều có thể là nguồn của kết quả ánh xạ.",
+      "b": "Chỉ lược đồ b",
+      "c": "Chỉ lược đồ c",
+      "d": "Chỉ lược đồ d"
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Đáp án đúng: A. Khi ánh xạ quan hệ `M:1` (`Project — is_deployed_in — Country`) thành bảng riêng (cách ánh xạ relationship-relation), khóa chính là khóa của phía `M` (`ProjectID`), `CountryCode` có `NOT NULL`. Các thuộc tính phức hợp như `Time(FromYear, ToYear)` (hình b) hoặc `Resources(FromYear, ToYear, Budget)` (hình c) khi làm phẳng đều trở thành các thuộc tính đơn `(FromYear, ToYear, Budget)` giống hình d (ghi chú: trong ảnh PDF gốc hình d viết tắt `From/To` cho `FromYear/ToYear`, về mặt cấu trúc ánh xạ cả 3 hình đều theo cùng một quy tắc).\n\nVì sao các đáp án khác sai:\n- B sai: Thiếu: lược đồ c và d cũng cho cùng cấu trúc bảng khi ánh xạ và làm phẳng thuộc tính phức hợp.\n- C sai: Thiếu: lược đồ b và d cũng cho cùng cấu trúc bảng khi ánh xạ và làm phẳng thuộc tính phức hợp.\n- D sai: Thiếu: lược đồ b và c cũng cho cùng cấu trúc bảng khi ánh xạ và làm phẳng thuộc tính phức hợp.",
+    "image": "hk211_q24.png"
+  },
+  {
+    "id": 1089,
+    "exam_code": "hk211",
+    "question": "[HK211-C25] (LO.1.2) Bảng dữ liệu nào sau đây là một quan hệ (relation) hợp lệ được định nghĩa trong mô hình dữ liệu quan hệ (the relational data model)?",
+    "options": {
+      "a": "Bảng gồm các bộ: (1, 4, 7), (2, 5, 8), (1, 4, 7), (3, 6, 8)",
+      "b": "Bảng gồm các bộ: (1, 4, 7), (2, 5, 8), (1, 6, 7), (3, 6, 8)",
+      "c": "Bảng gồm các bộ: (1, 4, (7, 0)), (2, 5, (8, 1)), (3, 6, (9, 2))",
+      "d": "Bảng gồm các bộ: (1, 4, {'A','A1'}), (2, 5, {'B'}), (3, NULL, {'C','C1','C2'}), (4, 6, {'D','D1'})"
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_1_2_rel_overview",
+    "lo_title": "L.O.1.2 Relational Data Model Overview (Chapter 3)",
+    "explanation": "Đáp án đúng: B. Trong mô hình quan hệ chuẩn (1NF), mỗi quan hệ là một **tập hợp** các bộ phân biệt (không có bộ trùng lặp) và mọi giá trị thuộc tính phải là **nguyên tố** (atomic — không phức hợp, không đa trị). Bảng b thỏa mãn đầy đủ cả hai tính chất.\n\nVì sao các đáp án khác sai:\n- A sai: Sai: có 2 bộ trùng lặp hoàn toàn `(1, 4, 7)` (quan hệ là tập hợp, không cho phép trùng bộ).\n- C sai: Sai: cột C chứa giá trị phức hợp (composite) như `(7, 0)`, vi phạm tính nguyên tố 1NF.\n- D sai: Sai: cột C chứa tập giá trị đa trị (multivalued) như `{'A', 'A1'}`, vi phạm tính nguyên tố 1NF."
+  },
+  {
+    "id": 1090,
+    "exam_code": "hk211",
+    "question": "[HK211-C26] (LO.2.2) Cho lược đồ thực thể – kiểu mối liên kết (ERD) như trong hình. Kết quả ánh xạ nào ĐÚNG cho lược đồ ER này?",
+    "options": {
+      "a": "Developer(SSN) [PK: SSN]; Project(ID) [PK: SSN]; builds(SSN, ID, Hours, Task) [PK: SSN, ID; FK: SSN→Developer, ID→Project]",
+      "b": "Developer(SSN, ID, Hours, Task) [PK: SSN; FK: ID→Project]; Project(ID, SSN, Hours, Task) [PK: ID; FK: SSN→Developer]",
+      "c": "Developer(SSN) [PK: SSN]; Project(ID) [PK: ID]; builds(SSN, ID, Contribution(Hours, Task)) [PK: SSN, ID; FK: SSN→Developer, ID→Project]",
+      "d": "builds(SSN, ID, Hours, Task) [PK: SSN, ID]"
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Đáp án đúng: C. Quan hệ `M:N` (`builds`) giữa `Developer` và `Project` được ánh xạ thành 3 quan hệ: `Developer(SSN)` PK `SSN`; `Project(ID)` PK `ID`; và bảng liên kết `builds` có PK kép `(SSN, ID)` cùng 2 FK tham chiếu đến `Developer(SSN)` và `Project(ID)`. (Lưu ý: phương án **a** có bẫy sai tinh vi là ghi `Project(ID), Khóa chính: SSN`!)\n\nVì sao các đáp án khác sai:\n- A sai: Sai bẫy tinh vi: ghi sai khóa chính của `Project(ID)` thành `Khóa chính: SSN` (trong khi `Project` chỉ có cột `ID`).\n- B sai: Sai: không được ánh xạ quan hệ `M:N` bằng cách nhét khóa ngoại chéo vào cả hai bảng thực thể (gây dư thừa và mất khả năng lưu nhiều-nhiều).\n- D sai: Sai: thiếu hẳn 2 quan hệ thực thể `Developer` và `Project`, cũng thiếu ràng buộc khóa ngoại.",
+    "image": "hk211_q26.png"
+  },
+  {
+    "id": 1091,
+    "exam_code": "hk211",
+    "question": "[HK211-C27] (L.O.2.3) Cho quan hệ `R(A, B, C, D, E)` và tập phụ thuộc hàm `F = {AB → CE, B → D, D → A}`. Phụ thuộc hàm nào sau đây KHÔNG THỂ suy ra được từ `F`?",
+    "options": {
+      "a": "B → E",
+      "b": "AB → A",
+      "c": "BC → DE",
+      "d": "AD → CE"
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Phụ thuộc hàm & Khóa",
+    "lo_code": "lo_2_3_fd_keys",
+    "lo_title": "L.O.2.3 Functional Dependencies and Keys (Chapter 5)",
+    "explanation": "Đáp án đúng: D. Tính bao đóng (closure) của vế trái từng phương án theo `F`: `AD⁺ = {A, D}` (không chứa `B` nên không thể áp dụng `AB → CE` hay `B → D`) → không chứa `C, E`! Do đó `AD → CE` KHÔNG THỂ suy ra từ `F`.\n\nVì sao các đáp án khác sai:\n- A sai: Suy ra được: `B → D`, `D → A` ⇒ `B⁺ = {B, D, A}`; áp dụng `AB → CE` ⇒ `B⁺ = {A, B, C, D, E}` chứa `E`.\n- B sai: Suy ra được: `AB → A` là phụ thuộc hàm hiển nhiên (trivial FD) theo luật phản xạ Armstrong.\n- C sai: Suy ra được: `BC⁺ = {B, C, D, A, E}` (vì `B⁺ = {A, B, C, D, E}`) chứa cả `D` và `E`."
+  },
+  {
+    "id": 1092,
+    "exam_code": "hk211",
+    "question": "[HK211-C28] (L.O.1.3) Đặc điểm của một quan hệ có cấu trúc tốt (well-structured relation) là:",
+    "options": {
+      "a": "Không chứa giá trị NULL.",
+      "b": "Hạn chế khả năng sinh ra những hàng dữ liệu sai.",
+      "c": "Tất cả các câu khác đều SAI.",
+      "d": "Không có dư thừa dữ liệu."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "lo_code": "lo_2_3_normalization",
+    "lo_title": "L.O.2.3 Normalization (Chapter 5)",
+    "explanation": "Đáp án đúng: B. Một quan hệ có cấu trúc tốt (được chuẩn hóa tốt) nhằm giảm thiểu tối đa dư thừa và hạn chế các dị thường cập nhật (insertion, deletion, modification anomalies), tức hạn chế khả năng sinh ra dữ liệu sai/mâu thuẫn.\n\nVì sao các đáp án khác sai:\n- A sai: Sai: ngay cả quan hệ chuẩn hóa tốt (BCNF) vẫn có thể chứa giá trị `NULL` ở thuộc tính không khóa tùy chọn.\n- C sai: Sai vì phát biểu b là đúng.\n- D sai: Sai: quá tuyệt đối — trong mô hình quan hệ, giá trị khóa ngoại vẫn lặp lại có kiểm soát giữa các bảng (và các ràng buộc liên bảng cần duy trì liên kết)."
+  },
+  {
+    "id": 1093,
+    "exam_code": "hk211",
+    "question": "[HK211-C29] (L.O.3.4) Để bảo mật CSDL, một DBA đã thiết lập phân quyền cho các tài khoản như sau:\n- `Table A`: `select(user 1), insert(user 2), select(user 3)`\n- `Table B`: `delete(user 1), select(user 2)`\nPhương pháp phân quyền này là dạng hiện thực của mô hình điều khiển truy cập nào?",
+    "options": {
+      "a": "DAC (Discretionary Access Control)",
+      "b": "MAC (Mandatory Access Control)",
+      "c": "No read-down, no write up model",
+      "d": "No read-up, no write-down model"
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "An toàn & Bảo mật CSDL",
+    "lo_code": "lo_3_3_security",
+    "lo_title": "L.O.3.3 Database Security (Chapter 7)",
+    "explanation": "Đáp án đúng: A. Cấp phát quyền cụ thể (`SELECT`, `INSERT`, `UPDATE`, `DELETE`) trên từng đối tượng dữ liệu (bảng) cho từng người dùng cụ thể là cơ chế kinh điển của **DAC (Discretionary Access Control)** (ma trận truy cập — access matrix).\n\nVì sao các đáp án khác sai:\n- B sai: Sai: MAC phân quyền dựa trên nhãn bảo mật (classification) của dữ liệu và mức thông quan (clearance) của chủ thể.\n- C sai: Sai: đây là nguyên lý Biba (thuộc MAC) bảo vệ tính toàn vẹn.\n- D sai: Sai: đây là nguyên lý Bell-LaPadula (thuộc MAC) bảo vệ tính bí mật."
+  },
+  {
+    "id": 1094,
+    "exam_code": "hk211",
+    "question": "[HK211-C30] (L.O.2.1) Quan sát hai cặp biểu diễn thuộc tính `địa chỉ` của thực thể `Nhân viên` trong hình. Chọn phát biểu ĐÚNG:",
+    "options": {
+      "a": "Cặp biểu diễn (a) tương đương nhau.",
+      "b": "Cặp biểu diễn (b) tương đương nhau.",
+      "c": "Các phát biểu đều đúng.",
+      "d": "Các phát biểu đều sai."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: A. Ở hình **a**, `địa chỉ` là thuộc tính **phức hợp đơn trị** (single-valued composite attribute) gồm `(số nhà, tên đường, quận)`. Khi tách thành 3 thuộc tính đơn đơn trị độc lập `(số nhà, tên đường, quận)` vẫn bảo toàn đúng 1 bộ địa chỉ duy nhất cho mỗi nhân viên (mất nhóm logic nhỏ nhưng tương đương về lưu trữ quan hệ).\n\nVì sao các đáp án khác sai:\n- B sai: Sai: ở hình **b**, `địa chỉ` là thuộc tính **phức hợp đa trị** (nét đôi). Nếu tách thành 3 thuộc tính đơn đa trị độc lập `(số nhà, tên đường, quận)` sẽ làm MẤT mối ghép nối (không biết số nhà nào đi với tên đường nào, quận nào!).\n- C sai: Sai vì b không tương đương.\n- D sai: Sai vì a tương đương.",
+    "image": "hk211_q30.png"
+  },
+  {
+    "id": 1095,
+    "exam_code": "hk211",
+    "question": "[HK211-C31] (L.O.2.1) Cho thiết kế ERD như trong hình. ERD trên có trả lời được cho câu truy vấn sau hay không: “Cho biết Tên của Chi nhánh đang quản lý Khách hàng có mã là ‘KH1’ khi người này chưa mua sản phẩm nào (chưa có thông tin nhân viên bán hàng phụ trách)”? Nếu không, ERD mắc lỗi gì?",
+    "options": {
+      "a": "ERD trả lời được cho câu truy vấn trên. Thiết kế này không có lỗi.",
+      "b": "ERD không trả lời được cho câu truy vấn trên. Thiết kế này mắc lỗi Fan trap.",
+      "c": "ERD không trả lời được cho câu truy vấn trên. Thiết kế này mắc lỗi Chasm trap.",
+      "d": "Tất cả các câu đã cho đều sai."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: C. Sơ đồ đi theo chuỗi `Chi nhánh (1) — có — (N) Nhân viên bán hàng (1) — phụ trách — (N) Khách hàng`, trong đó `Khách hàng` tham gia **tùy chọn** (nét đơn / partial) vào `phụ trách`. Khi khách hàng `'KH1'` chưa có nhân viên phụ trách, đường đi bị **đứt gãy** giữa `Khách hàng` và `Chi nhánh` → đây là **Chasm trap (bẫy vực thẳm)**!\n\nVì sao các đáp án khác sai:\n- A sai: Sai: không tồn tại mối liên kết trực tiếp giữa `Chi nhánh` và `Khách hàng` nên khi thiếu `Nhân viên bán hàng` thì không xác định được `Chi nhánh`.\n- B sai: Sai: Fan trap xảy ra khi hai mối quan hệ `1:N` cùng tỏa ra từ một thực thể trung tâm (`N — 1 — N`), không phải dạng chuỗi tham gia tùy chọn bị đứt gãy như hình.\n- D sai: Sai vì c là đáp án đúng.",
+    "image": "hk211_q31.png"
+  },
+  {
+    "id": 1096,
+    "exam_code": "hk211",
+    "question": "[HK211-C32] (L.O.3.1) Cho 3 bảng dữ liệu `Customers`, `Orders`, `OrderDetails` như hình. Có những khách hàng chưa có đơn hàng nào. Câu truy vấn nào đúng để hiển thị mã, tên liên hệ và số điện thoại của những khách hàng chưa từng có đơn hàng?",
+    "options": {
+      "a": "SELECT CustomerID, ContactName, Phone FROM Customers LEFT OUTER JOIN Orders ON Customers.CustomerID = Orders.CustomerID WHERE OrderID IS NULL",
+      "b": "SELECT CustomerID, ContactName, Phone FROM Customers JOIN Orders ON Customers.CustomerID = Orders.CustomerID WHERE OrderID IS NULL",
+      "c": "SELECT CustomerID, ContactName, Phone FROM Customers LEFT NATURAL JOIN Orders WHERE OrderID IS NULL",
+      "d": "SELECT CustomerID, ContactName, Phone FROM Customers RIGHT OUTER JOIN Orders ON Customers.CustomerID = Orders.CustomerID WHERE CustomerID IS NULL"
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: A. Dùng `LEFT OUTER JOIN` giữ lại toàn bộ các hàng từ `Customers` (kể cả khách không có đơn hàng trong `Orders` — khi đó các cột phía `Orders` sẽ mang giá trị `NULL`), sau đó lọc `WHERE OrderID IS NULL` để chỉ lấy khách chưa từng đặt hàng. (Ghi chú: trên SQL thực tế nên viết rõ `Customers.CustomerID` ở mệnh đề `SELECT` để tránh lỗi ambiguous column.)\n\nVì sao các đáp án khác sai:\n- B sai: Sai: `JOIN` mặc định là `INNER JOIN`, loại bỏ hoàn toàn các khách hàng chưa có đơn hàng nên kết quả rỗng.\n- C sai: Sai cú pháp: không có cú pháp `LEFT NATURAL JOIN` (chuẩn là `NATURAL LEFT OUTER JOIN`), đồng thời hai bảng có các cột trùng tên khác nghĩa như `Country`, `City`, `Address` gây nối sai.\n- D sai: Sai: `RIGHT OUTER JOIN` giữ lại các hàng bên `Orders`, lọc `CustomerID IS NULL` trả về các đơn hàng mồ côi (không có khách hàng) chứ không phải khách hàng chưa có đơn.",
+    "image": "hk211_q32.png"
+  },
+  {
+    "id": 1097,
+    "exam_code": "hk211",
+    "question": "[HK211-C33] (LO.2.2) Cho lược đồ quan hệ sau: `Meetings(MeetingDate, ProjectID)` với khóa chính `(MeetingDate, ProjectID)`. Lược đồ quan hệ `Meetings` có thể là kết quả ánh xạ từ lược đồ ER nào trong hình?",
+    "options": {
+      "a": "Chỉ lược đồ a",
+      "b": "Chỉ lược đồ b",
+      "c": "Tất cả các lược đồ ER đã cho đều có thể là nguồn của kết quả ánh xạ.",
+      "d": "Chỉ lược đồ d"
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Đáp án đúng: C. Cả 3 thiết kế đều ánh xạ về `Meetings(MeetingDate, ProjectID)` với khóa chính `(MeetingDate, ProjectID)`: (a) thực thể yếu `Meeting` (partial key `Date`) thuộc owner `Project(ID)`; (b) quan hệ `M:N` giữa `Project(ID)` và `Meeting(Date)`; (d) thuộc tính đa trị `MeetingDate` của `Project(ID)`.\n\nVì sao các đáp án khác sai:\n- A sai: Thiếu: b và d cũng ánh xạ ra cùng cấu trúc bảng và khóa chính.\n- B sai: Thiếu: a và d cũng ánh xạ ra cùng cấu trúc bảng và khóa chính.\n- D sai: Thiếu: a và b cũng ánh xạ ra cùng cấu trúc bảng và khóa chính.",
+    "image": "hk211_q33.png"
+  },
+  {
+    "id": 1098,
+    "exam_code": "hk211",
+    "question": "[HK211-C34] (LO.2.2) Cho lược đồ ER trong hình (`Subproject` là kiểu thực thể yếu có hai khóa riêng phần `Number` và `Phase` gạch nét đứt). Kết quả ánh xạ nào ĐÚNG?",
+    "options": {
+      "a": "Project(ID) [PK: ID]; Subproject(Number, ProjectID, Phase, StartDate, EndDate) [PK: Number, ProjectID; FK: ProjectID→Project(ID)]",
+      "b": "Project(ID) [PK: ID]; Subproject(Number, ProjectID, Phase, StartDate, EndDate) [PK: Number, ProjectID; Secondary Key: Phase, ProjectID; FK: ProjectID→Project(ID)]",
+      "c": "Project(ID) [PK: ID]; Subproject(Number, Phase, StartDate, EndDate, ProjectID) [PK: Number; Secondary Key: Phase; FK: ProjectID→Project(ID); NOT NULL: ProjectID]",
+      "d": "Project(ID) [PK: ID]; Subproject(Number, ProjectID, Phase, StartDate, EndDate) [PK: Number, ProjectID; Candidate Key: Phase; FK: ProjectID→Project(ID)]"
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Đáp án đúng: B. `Subproject` là thực thể yếu của `Project` và có **hai** khóa riêng phần (partial key) thay thế nhau là `Number` và `Phase`. Khi ánh xạ, ta ghép `ProjectID` vào mỗi partial key: chọn `(Number, ProjectID)` làm **Khóa chính**, `(Phase, ProjectID)` làm **Khóa thứ cấp (secondary/alternate key)**, và `ProjectID` là khóa ngoại tham chiếu `Project(ID)`.\n\nVì sao các đáp án khác sai:\n- A sai: Thiếu: bỏ sót ràng buộc duy nhất cho khóa riêng phần thứ hai `(Phase, ProjectID)`.\n- C sai: Sai: khóa của thực thể yếu phải là khóa ghép kèm `ProjectID` (`(Number, ProjectID)` và `(Phase, ProjectID)`), không phải chỉ `Number` hay `Phase`.\n- D sai: Sai: `Phase` đứng một mình không thể là khóa dự tuyển (phải kết hợp `ProjectID`).",
+    "image": "hk211_q34.png"
+  },
+  {
+    "id": 1099,
+    "exam_code": "hk211",
+    "question": "[HK211-C35] (LO.2.2) Cho lược đồ EER trong hình. Biết rằng `ShorttermProject` là project có `Period < 5` và `LongtermProject` là project có `Period > 10`. Kết quả ánh xạ nào **KHÔNG ĐÚNG**?",
+    "options": {
+      "a": "Project(ID, Period) [PK: ID]; ShorttermProject(ID, Field) [PK: ID, FK: ID→Project]; LongtermProject(ID, Plan) [PK: ID, FK: ID→Project]",
+      "b": "ShorttermProject(ID, Period, Field) [PK: ID]",
+      "c": "Project(ID, Period, Field, Plan, ProjectType) [PK: ID]",
+      "d": "Project(ID, Period, Field, Plan) [PK: ID]"
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Đáp án đúng: B. Chuyên biệt hóa trên là **partial + disjoint** (`d`, nét đơn): vẫn có các `Project` có `5 ≤ Period ≤ 10` không thuộc lớp con nào. Cách ánh xạ **Option 8B** (chỉ tạo bảng cho lớp con) đòi hỏi tham gia **toàn phần (total)**; hơn nữa phương án **b** còn làm mất hẳn bảng `LongtermProject` nên hoàn toàn sai!\n\nVì sao các đáp án khác sai:\n- A sai: Hợp lệ: đây là Option 8A (luôn đúng cho mọi loại chuyên biệt hóa).\n- C sai: Hợp lệ: đây là Option 8C (dùng 1 bảng chung kèm cột phân loại `ProjectType` cho chuyên biệt hóa disjoint).\n- D sai: Hợp lệ trong trường hợp này: vì `Period < 5` và `Period > 10` đã tự phân biệt được từng lớp con (tương đương predicate-defined specialization).",
+    "image": "hk211_q35.png"
+  },
+  {
+    "id": 1100,
+    "exam_code": "hk211",
+    "question": "[HK211-C36] (L.O.3.1) Cho 3 bảng `Customers`, `Orders`, `OrderDetails` như hình. Nghiệp vụ yêu cầu khi một đơn hàng (`Orders`) bị xóa thì các chi tiết của đơn hàng đó (`OrderDetails`) đều bị xóa theo. Phát biểu nào ĐÚNG?",
+    "options": {
+      "a": "Trong câu lệnh CREATE TABLE OrderDetails, tại dòng định nghĩa thuộc tính OrderID INT NOT NULL, thêm mệnh đề ON DELETE CASCADE.",
+      "b": "Trong câu lệnh CREATE TABLE Orders, tại dòng định nghĩa khóa chính PRIMARY KEY (OrderID), thêm mệnh đề ON DELETE CASCADE.",
+      "c": "Trong câu lệnh CREATE TABLE Orders, thêm định nghĩa khóa ngoại FOREIGN KEY (OrderID) REFERENCES OrderDetails (OrderID) ON DELETE CASCADE.",
+      "d": "Trong câu lệnh CREATE TABLE OrderDetails, thêm định nghĩa khóa ngoại FOREIGN KEY (OrderID) REFERENCES Orders (OrderID) ON DELETE CASCADE."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: D. Mệnh đề `ON DELETE CASCADE` phải đặt tại ràng buộc **khóa ngoại (`FOREIGN KEY`) ở bảng con** (`OrderDetails`), tham chiếu đến khóa chính của bảng cha (`Orders(OrderID)`).\n\nVì sao các đáp án khác sai:\n- A sai: Sai cú pháp: `ON DELETE CASCADE` thuộc mệnh đề `FOREIGN KEY ... REFERENCES ...`, không gắn trực tiếp vào khai báo kiểu cột.\n- B sai: Sai cú pháp: không gắn `ON DELETE CASCADE` vào khai báo `PRIMARY KEY` của bảng cha.\n- C sai: Sai chiều tham chiếu: `Orders` là bảng cha, `OrderDetails` mới là bảng con chứa khóa ngoại `OrderID`.",
+    "image": "hk211_q32.png"
+  },
+  {
+    "id": 1101,
+    "exam_code": "hk211",
+    "question": "[HK211-C37] (L.O.2.3) $X \\to A$ được gọi là phụ thuộc hàm đầy đủ (full functional dependency) nếu:",
+    "options": {
+      "a": "Không tồn tại $Y \\subset X$ và $Y \\to A$",
+      "b": "Không tồn tại $X \\subset Y$ và $Y \\to A$",
+      "c": "Tồn tại $Y \\subset X$ và $Y \\to A$",
+      "d": "Tồn tại $X \\subset Y$ và $Y \\to A$"
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Phụ thuộc hàm & Khóa",
+    "lo_code": "lo_2_3_fd_keys",
+    "lo_title": "L.O.2.3 Functional Dependencies and Keys (Chapter 5)",
+    "explanation": "Đáp án đúng: A. Theo định nghĩa, $X \\to A$ là phụ thuộc hàm đầy đủ nếu loại bỏ bất kỳ thuộc tính nào khỏi $X$ (tức với mọi tập con thực sự $Y \\subset X$) thì $Y \\to A$ không còn đúng nữa.\n\nVì sao các đáp án khác sai:\n- B sai: Sai chiều bao hàm: $X \\subset Y$ là tập cha của $X$; nếu $X \\to A$ thì mọi tập cha $Y$ đương nhiên cũng suy ra $A$ theo luật tăng cường (augmentation).\n- C sai: Sai: đây chính là định nghĩa của phụ thuộc hàm **bộ phận** (partial functional dependency).\n- D sai: Sai chiều bao hàm và ngược định nghĩa."
+  },
+  {
+    "id": 1102,
+    "exam_code": "hk211",
+    "question": "[HK211-C38] (L.O.3.4) Cho quan hệ đa mức (multilevel relation) `Employee` sử dụng MAC với quy ước nhãn bảo mật `S > C > U` và `Name` là khóa biểu kiến (apparent key). Một user có mức `U` sẽ nhìn thấy bảng `Employee` như thế nào?\n\nEmployee (TC = tuple classification):\n- Name: Smith [U] | Salary: 40 [C] | Performance: Fair [U] | TC: C\n- Name: Brown [C] | Salary: 80 [S] | Performance: Good [S] | TC: S",
+    "options": {
+      "a": "2 dòng: (Smith U, Null U, Fair U, U) và (Brown U, Null U, Null U, U)",
+      "b": "1 dòng: (Smith U, Null C, Fair U, C)",
+      "c": "2 dòng: (Smith U, 40 U, Fair U, U) và (Brown U, 80 U, Good U, U)",
+      "d": "1 dòng: (Smith U, Null U, Fair U, U)"
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "An toàn & Bảo mật CSDL",
+    "lo_code": "lo_3_3_security",
+    "lo_title": "L.O.3.3 Database Security (Chapter 7)",
+    "explanation": "Đáp án đúng: D. Theo nguyên tắc lọc dữ liệu (filtering) trong quan hệ đa mức với user mức `U`: (1) Dòng `Brown` có khóa biểu kiến `Name` gắn nhãn `C > U` nên **ẩn toàn bộ dòng** khỏi user `U`; (2) Dòng `Smith` có khóa `Name` nhãn `U ≤ U` nên hiện, riêng cột `Salary` mang nhãn `C > U` bị che thành `Null` với nhãn `U`, `Performance = Fair [U]`, và nhãn bộ `TC` hạ xuống `U` → `(Smith U, Null U, Fair U, U)`.\n\nVì sao các đáp án khác sai:\n- A sai: Sai: vì khóa biểu kiến `Brown` có nhãn `C > U` nên toàn bộ bộ `Brown` bị ẩn, không được hiện ra dù giá trị khác để `Null` (lộ sự tồn tại của nhân viên `Brown`!).\n- B sai: Sai: người dùng mức `U` không được nhìn thấy nhãn `C` ở bất kỳ ô nào (`Salary` và `TC` đều phải có nhãn `U`).\n- C sai: Sai: vi phạm nghiêm trọng nguyên tắc `no read-up` khi để lộ dữ liệu mức `C` và `S`."
+  },
+  {
+    "id": 1103,
+    "exam_code": "hk211",
+    "question": "[HK211-C39] (L.O.2.1) Trong một giải đấu bóng đá loại trực tiếp, mỗi trận đấu cần có thông tin ngày giờ, hai đội bóng tham gia, kết quả. Đội có kết quả thua sẽ phải rời khỏi giải đấu. Cho biết lược đồ ER nào trong hình biểu diễn đúng yêu cầu này:",
+    "options": {
+      "a": "Lược đồ a",
+      "b": "Lược đồ b",
+      "c": "Các lược đồ ER đã cho đều đúng.",
+      "d": "Các lược đồ ER đã cho đều sai."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: B. Lược đồ **b** dùng `Trận đấu(Mã trận, ngày giờ)` nối `N:N` qua `gồm` (có thuộc tính `số bàn thắng`) tới `Đội bóng(Mã đội)`: mỗi trận đấu có nhiều (2) đội kèm số bàn thắng tương ứng, và mỗi đội thắng có thể tham gia nhiều trận đấu khác nhau.\n\nVì sao các đáp án khác sai:\n- A sai: Sai: `Trận đấu` không có thuộc tính khóa, và bản số `1` bên `Trận đấu` ở cả hai nhánh của `của` khiến mỗi đội bóng chỉ tham gia được tối đa 1 trận trong cả giải (vô lý vì đội thắng phải đá tiếp các vòng sau!).\n- C sai: Sai vì lược đồ a không đúng.\n- D sai: Sai vì lược đồ b biểu diễn đúng yêu cầu.",
+    "image": "hk211_q39.png"
+  },
+  {
+    "id": 1104,
+    "exam_code": "hk211",
+    "question": "[HK211-C40] (L.O.4.1) Trường hợp nào thì cách tiếp cận lưu trữ dữ liệu dạng file có lợi ích hơn sử dụng hệ quản trị cơ sở dữ liệu (DBMS)?",
+    "options": {
+      "a": "Việc sử dụng hệ quản trị cơ sở dữ liệu luôn mang lại hiệu quả cao hơn so với cách tiếp cận lưu trữ dữ liệu dạng file.",
+      "b": "Khi dữ liệu được sinh ra nhanh và liên tục.",
+      "c": "Khi ứng dụng dành cho một người sử dụng và dữ liệu có cấu trúc đơn giản, ít thay đổi.",
+      "d": "Khi dữ liệu lưu trữ không lớn."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_1_db_concepts",
+    "lo_title": "L.O.1.1 Database System Concepts (Chapter 1)",
+    "explanation": "Đáp án đúng: C. Theo Elmasri & Navathe ('When not to use a DBMS'), khi ứng dụng chỉ phục vụ một người dùng, dữ liệu cấu trúc đơn giản, ít thay đổi và không cần kiểm soát đồng thời/phân quyền phức tạp thì chi phí đầu tư và vận hành DBMS là không cần thiết — dùng file đơn giản hiệu quả hơn.\n\nVì sao các đáp án khác sai:\n- A sai: Sai: DBMS tốn chi phí phần cứng, phần mềm, đào tạo và overhead xử lý nên không phải lúc nào cũng tối ưu hơn file.\n- B sai: Sai: dữ liệu sinh nhanh và liên tục (thời gian thực/embedded khắt khe) có thể không phù hợp overhead của DBMS truyền thống, nhưng phát biểu chuẩn nhất về lợi ích file vẫn là trường hợp c.\n- D sai: Sai: dữ liệu nhỏ nhưng nhiều người dùng cập nhật đồng thời và cần ràng buộc toàn vẹn chặt chẽ vẫn cần DBMS."
+  },
+  {
+    "id": 1105,
+    "exam_code": "hk211",
+    "question": "[HK211-C41] (L.O.2.1) Trong một trường đại học có hai loại phòng: phòng học và phòng thí nghiệm. Phòng học gồm mã phòng, số lượng người tối đa cho phép. Phòng thí nghiệm gồm mã phòng, tên phòng, một số điện thoại hỗ trợ kỹ thuật. Phòng học không thể dùng để làm phòng thí nghiệm và ngược lại. Lược đồ EER nào thể hiện đúng yêu cầu?",
+    "options": {
+      "a": "Lược đồ a (total + disjoint: nét đôi, chữ d)",
+      "b": "Lược đồ b (partial + overlapping: nét đơn, chữ o)",
+      "c": "Lược đồ c (total + overlapping: nét đôi, chữ o)",
+      "d": "Lược đồ d (partial + disjoint: nét đơn, chữ d)"
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: A. Trường chỉ có đúng 2 loại phòng (`Phòng học` và `Phòng thí nghiệm`) ⇒ **toàn phần (total, đường nét đôi)**. Một phòng học không thể làm phòng thí nghiệm và ngược lại ⇒ **tách biệt (disjoint, chữ `d`)**. Lược đồ **a** biểu diễn đúng cả hai ràng buộc.\n\nVì sao các đáp án khác sai:\n- B sai: Sai cả 2 ràng buộc: dùng nét đơn (partial) và chữ `o` (overlapping).\n- C sai: Sai ràng buộc disjointness: dùng chữ `o` (cho phép một phòng vừa là phòng học vừa là phòng thí nghiệm).\n- D sai: Sai ràng buộc participation: dùng nét đơn (partial) thay vì nét đôi (total).",
+    "image": "hk211_q41.png"
+  },
+  {
+    "id": 1106,
+    "exam_code": "hk211",
+    "question": "[HK211-C42] (L.O.3.4) Trong bảo mật cơ sở dữ liệu (database security), tính chất nào sau đây đòi hỏi dữ liệu phải được bảo vệ khỏi sự chỉnh sửa trái phép (unauthorized modification)?",
+    "options": {
+      "a": "Tính sẵn sàng (availability)",
+      "b": "Tính liên tục (continuity)",
+      "c": "Tính bí mật (confidentiality)",
+      "d": "Tính toàn vẹn (integrity)"
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "An toàn & Bảo mật CSDL",
+    "lo_code": "lo_3_3_security",
+    "lo_title": "L.O.3.3 Database Security (Chapter 7)",
+    "explanation": "Đáp án đúng: D. Tính toàn vẹn (integrity) đảm bảo dữ liệu chỉ được thay đổi bởi những người dùng/giao tác được phép và đúng cách, chống lại chỉnh sửa trái phép (unauthorized modification).\n\nVì sao các đáp án khác sai:\n- A sai: Sai: availability đảm bảo dữ liệu luôn sẵn sàng phục vụ người dùng hợp pháp khi cần.\n- B sai: Sai: continuity không phải một trong 3 trụ cột CIA kinh điển.\n- C sai: Sai: confidentiality bảo vệ dữ liệu khỏi sự tiết lộ/đọc trái phép (unauthorized disclosure)."
+  },
+  {
+    "id": 1107,
+    "exam_code": "hk211",
+    "question": "[HK211-C43] (L.O.1.3) Trong EERD, phát biểu nào là ĐÚNG?",
+    "options": {
+      "a": "Một thực thể ở lớp con thì bắt buộc cũng phải là thực thể ở lớp cha.",
+      "b": "Bằng cách thiết kế attribute-defined specialization, tất cả thực thể ở lớp cha luôn luôn xác định được thuộc về một lớp con cụ thể.",
+      "c": "Cần thiết kế những lớp con dù chúng không có thuộc tính riêng hay mối quan hệ riêng để tránh thiếu sót dữ liệu.",
+      "d": "Tất cả các phát biểu đều sai."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: A. Quan hệ lớp cha – lớp con (superclass/subclass) là quan hệ `IS-A` ($S \\subseteq C$), nên mọi thực thể tồn tại ở lớp con bắt buộc phải là một thực thể của lớp cha tương ứng.\n\nVì sao các đáp án khác sai:\n- B sai: Sai: attribute-defined specialization vẫn có thể là **partial** (giá trị thuộc tính định nghĩa không khớp điều kiện của bất kỳ lớp con nào).\n- C sai: Sai: nếu một lớp con không có thuộc tính riêng hay mối quan hệ riêng nào thì không nên tạo ra (chỉ gây dư thừa thiết kế).\n- D sai: Sai vì phát biểu a là đúng."
+  },
+  {
+    "id": 1108,
+    "exam_code": "hk211",
+    "question": "[HK211-C44] (L.O.3.1) Bảng `ORDER_DETAILS` đã có 1000 hàng và chưa có hàng nào có `QUANTITY = 0` hay `QUANTITY > 30`. Nay cần bổ sung ràng buộc kiểm tra `QUANTITY` chỉ được từ `1` đến `30`. Phương án nào ĐÚNG NHẤT?\n\n```sql\nCREATE TABLE ORDER_DETAILS (\n    ORDER_ID   NUMBER(9) NOT NULL,\n    PRODUCT_ID NUMBER(9) NOT NULL,\n    UNIT_PRICE NUMBER(10,2) DEFAULT 0 NOT NULL,\n    QUANTITY   NUMBER(2) DEFAULT 1 NOT NULL,\n    DISCOUNT   NUMBER(4,2) DEFAULT 0 NOT NULL,\n    CONSTRAINT PK_ORDER_DETAILS PRIMARY KEY (ORDER_ID, PRODUCT_ID)\n);\n```",
+    "options": {
+      "a": "CREATE OR ALTER TABLE ORDER_DETAILS ( ... CHECK (QUANTITY > 0 AND QUANTITY < 31) ... );",
+      "b": "DROP TABLE ORDER_DETAILS CASCADE; CREATE TABLE ORDER_DETAILS ( ... CHECK (QUANTITY > 0 AND QUANTITY < 31) ... );",
+      "c": "ALTER TABLE ORDER_DETAILS ADD CONSTRAINT CK_ORDER_DETAILS_QUANTITY CHECK (QUANTITY > 0 AND QUANTITY < 31);",
+      "d": "Không thể bổ sung ràng buộc kiểm tra số lượng được vì bảng dữ liệu đã có dữ liệu."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: C. Dùng `ALTER TABLE ORDER_DETAILS ADD CONSTRAINT ... CHECK (QUANTITY > 0 AND QUANTITY < 31);` để bổ sung ràng buộc mà vẫn bảo toàn nguyên vẹn 1000 hàng dữ liệu hiện có (và vì cả 1000 hàng đều đang hợp lệ nên lệnh thành công). (Lưu ý nhỏ: trong ảnh PDF gốc phương án c có dư dấu `(` sau `ORDER_DETAILS`, cú pháp chuẩn bỏ dấu ngoặc đó.)\n\nVì sao các đáp án khác sai:\n- A sai: Sai cú pháp: chuẩn SQL không có lệnh `CREATE OR ALTER TABLE`.\n- B sai: Sai nghiêm trọng: `DROP TABLE ORDER_DETAILS CASCADE` sẽ xóa sạch toàn bộ 1000 hàng dữ liệu đang lưu trữ!\n- D sai: Sai: hoàn toàn bổ sung được ràng buộc `CHECK` miễn là dữ liệu hiện có không vi phạm ràng buộc mới."
+  },
+  {
+    "id": 1109,
+    "exam_code": "hk211",
+    "question": "[HK211-C45] (L.O.2.4) Một quan hệ (đã thỏa chuẩn 1NF) luôn luôn thuộc dạng chuẩn 2NF khi:",
+    "options": {
+      "a": "Tất cả câu khác đều ĐÚNG.",
+      "b": "Quan hệ chỉ có 2 thuộc tính.",
+      "c": "Chỉ có một khóa và khóa này chỉ có một thuộc tính.",
+      "d": "Tất cả những khóa dự tuyển là những khóa chỉ có một thuộc tính."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "lo_code": "lo_2_3_normalization",
+    "lo_title": "L.O.2.3 Normalization (Chapter 5)",
+    "explanation": "Đáp án đúng: A. 2NF cấm phụ thuộc hàm **bộ phận** từ khóa dự tuyển lên thuộc tính không khóa. Trong cả 3 trường hợp b (2 thuộc tính ⇒ nếu khóa có 2 thuộc tính thì không còn thuộc tính không khóa nào!), c và d (mọi khóa đều chỉ có 1 thuộc tính ⇒ không có tập con thực sự khác rỗng), đều không thể phát sinh phụ thuộc hàm bộ phận → luôn đạt 2NF.\n\nVì sao các đáp án khác sai:\n- B sai: Đúng nhưng chưa đầy đủ vì c và d cũng luôn đảm bảo 2NF.\n- C sai: Đúng nhưng chưa đầy đủ vì b và d cũng luôn đảm bảo 2NF.\n- D sai: Đúng nhưng chưa đầy đủ vì b và c cũng luôn đảm bảo 2NF."
+  },
+  {
+    "id": 1110,
+    "exam_code": "hk211",
+    "question": "[HK211-C46] (L.O.3.1) Cho bảng `Products(ProductID, ProductName, SupplierID, CategoryID, QuantityPerUnit, UnitPrice, UnitsInStock, UnitsOnOrder, ReorderLevel, Discontinued)`. Câu truy vấn nào đúng để hiển thị `ProductID` và `ProductName` còn trong kho (`UnitsInStock > 0`) của nhà cung cấp có `SupplierID = 6`?",
+    "options": {
+      "a": "SELECT ProductID, ProductName FROM Products WHERE SupplierID = 6, UnitsInStock > 0",
+      "b": "SELECT ProductID, ProductName FROM Products WHERE ProductID in (SELECT * FROM Products WHERE SupplierID = 6 and UnitsInStock > 0)",
+      "c": "SELECT ProductID, ProductName FROM Products WHERE SupplierID = 6 and UnitsInStock > 0",
+      "d": "Tất cả các câu đã cho đều đúng."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: C. Hai điều kiện lọc trong mệnh đề `WHERE` phải nối nhau bằng toán tử logic `AND`: `WHERE SupplierID = 6 AND UnitsInStock > 0`.\n\nVì sao các đáp án khác sai:\n- A sai: Sai cú pháp: không dùng dấu phẩy `,` để nối hai điều kiện trong `WHERE`.\n- B sai: Sai cú pháp: truy vấn con sau toán tử `IN` chỉ được trả về đúng 1 cột (`ProductID`), không được dùng `SELECT *`.\n- D sai: Sai vì a và b đều sai cú pháp."
+  },
+  {
+    "id": 1111,
+    "exam_code": "hk211",
+    "question": "[HK211-C47] (L.O.1.1) Tập hợp các khái niệm để mô tả dữ liệu, mối quan hệ giữa dữ liệu và các ràng buộc đối với dữ liệu trong một tổ chức được gọi là:",
+    "options": {
+      "a": "Trạng thái cơ sở dữ liệu (database state)",
+      "b": "Sơ đồ cơ sở dữ liệu (database diagram)",
+      "c": "Lược đồ cơ sở dữ liệu (database schema)",
+      "d": "Mô hình dữ liệu (data model)"
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_1_db_concepts",
+    "lo_title": "L.O.1.1 Database System Concepts (Chapter 1)",
+    "explanation": "Đáp án đúng: D. Đây là định nghĩa nguyên văn của **mô hình dữ liệu (data model)** trong giáo trình Elmasri & Navathe: tập hợp các khái niệm để mô tả cấu trúc dữ liệu, các mối quan hệ giữa dữ liệu và các ràng buộc đối với dữ liệu.\n\nVì sao các đáp án khác sai:\n- A sai: Sai: trạng thái CSDL (database state/instance) là tập hợp dữ liệu thực tế lưu trong CSDL tại một thời điểm cụ thể.\n- B sai: Sai: sơ đồ CSDL chỉ là biểu diễn đồ họa của một lược đồ cụ thể.\n- C sai: Sai: lược đồ CSDL (database schema) là phần mô tả cấu trúc của MỘT CSDL cụ thể (được xây dựng bằng một data model)."
+  },
+  {
+    "id": 1112,
+    "exam_code": "hk211",
+    "question": "[HK211-C48] (LO.1.2) Cho `SinhViên` (khóa `MSSV`, FK `Khoa → KhoaĐàoTạo.MãKhoa`) và `KhoaĐàoTạo`. Biểu thức đại số quan hệ bên dưới trả về kết quả gì với các quan hệ đã cho?\n\nBiểu thức: π_{MSSV, Họ, Tên, TênKhoa}( (σ_{Khóa=2018}(SinhViên)) ⋈_{Khoa=MãKhoa} (σ_{NămThànhLập>=1990}(KhoaĐàoTạo)) )\n\nSinhViên:\n- (19001234, Nguyễn Văn, A, 01-01-2001, 2019, 2)\n- (19001235, Nguyễn Văn, B, 02-02-2001, 2019, 3)\n- (18002345, Nguyễn Văn, C, 01-01-2000, 2018, 4)\n- (17003456, Nguyễn Văn, D, 01-01-1999, 2017, 5)\n\nKhoaĐàoTạo:\n- (2, ĐT, 1957, B1)\n- (3, HH, 1957, B2)\n- (4, MT, 1993, B3)\n- (5, QL, 1990, B4)",
+    "options": {
+      "a": "MSSV, Họ, Tên, và TênKhoa của sinh viên khóa 2018 thuộc về khoa có MãKhoa = 4.",
+      "b": "Quan hệ 1 dòng: (18002345, 'Nguyễn Văn', 'C', 'MT')",
+      "c": "Tất cả các câu trả lời đã cho.",
+      "d": "MSSV, Họ, Tên, và TênKhoa của sinh viên khóa 2018 thuộc về khoa được thành lập từ sau năm 1990."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "lo_code": "lo_1_2_rel_algebra",
+    "lo_title": "L.O.1.2 Relational Algebra (Chapter 3)",
+    "explanation": "Đáp án đúng: C. Với dữ liệu đã cho: lọc `SinhViên` khóa `2018` chỉ còn `(18002345, 'Nguyễn Văn', 'C', ..., 2018, 4)`; lọc `KhoaĐàoTạo` có `NămThànhLập >= 1990` còn `MãKhoa = 4 (MT, 1993)` và `MãKhoa = 5 (QL, 1990)`. Kết nối theo `Khoa = MãKhoa` và chiếu cho đúng 1 dòng `(18002345, 'Nguyễn Văn', 'C', 'MT')` — cả mô tả a, bảng b và mô tả d đều đúng với trạng thái dữ liệu đã cho.\n\nVì sao các đáp án khác sai:\n- A sai: Đúng với dữ liệu đã cho nhưng chưa bao hàm b và d.\n- B sai: Đúng nhưng chưa bao hàm mô tả a và d.\n- D sai: Đúng (theo ngữ nghĩa `>= 1990`) nhưng chưa bao hàm a và b."
+  },
+  {
+    "id": 1113,
+    "exam_code": "hk211",
+    "question": "[HK211-C49] (LO.2.2) Cho lược đồ thực thể – kiểu mối liên kết (ERD) như trong hình (`Project` tham gia toàn phần nét đôi phía `M` vào `uses`, `Language` phía `1`). Kết quả ánh xạ nào ĐÚNG?",
+    "options": {
+      "a": "Project(ID, Code) [PK: ID; NOT NULL: Code]",
+      "b": "Language(Code) [PK: Code]; Project(ID, Code) [PK: ID; FK: Code→Language(Code); NOT NULL: Code]",
+      "c": "Language(Code) [PK: Code]; Project(ID, Code) [PK: ID, Code; FK: Code→Language(Code)]",
+      "d": "Language(Code) [PK: Code]; Project(ID, Code) [PK: ID; FK: Code→Language(Code)]"
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Đáp án đúng: B. Với mối quan hệ `M:1` giữa `Project (M)` và `Language (1)`, ta đặt khóa ngoại `Code` (tham chiếu `Language(Code)`) vào bảng phía `M` (`Project`). Vì `Project` tham gia **toàn phần (nét đôi)** vào `uses`, khóa ngoại `Code` bắt buộc phải có ràng buộc **`NOT NULL`**.\n\nVì sao các đáp án khác sai:\n- A sai: Sai: thiếu bảng thực thể `Language(Code)` và thiếu khai báo khóa ngoại `FOREIGN KEY`.\n- C sai: Sai: khóa chính của `Project` chỉ là `ID` (mỗi project chỉ dùng 1 language), không phải khóa kép `(ID, Code)`.\n- D sai: Sai: thiếu ràng buộc `NOT NULL` cho cột `Code` khi `Project` tham gia toàn phần.",
+    "image": "hk211_q49.png"
+  },
+  {
+    "id": 1114,
+    "exam_code": "hk211",
+    "question": "[HK211-C50] (L.O.4.3) Cho kích thước khối $B = 1024$ bytes, con trỏ khối $p = 6$ bytes, tập tin có $r = 50000$ bản ghi dài cố định $R = 60$ bytes (không phủ — unspanned), sắp thứ tự vật lý theo trường khóa `SSN` ($V_{SSN} = 9$ bytes), hệ số phân khối `bfr = 17` records/block. Tập tin được đánh chỉ mục chính (primary index) trên `SSN`. Số lần truy xuất khối để đọc bản ghi với phép so sánh `=` khi dùng chỉ mục đa mức (multilevel index) là:",
+    "options": {
+      "a": "12 block accesses",
+      "b": "2 block accesses",
+      "c": "3 block accesses",
+      "d": "17 block accesses"
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "lo_code": "lo_1_2_storage_indexing",
+    "lo_title": "L.O.1.2 Data Storage and Indexing Structures (Chapter 6)",
+    "explanation": "Đáp án đúng: C. Tính từng bước:\n1. Số khối dữ liệu: $b = \\lceil 50000 / 17 \\rceil = 2942$ blocks.\n2. Kích thước 1 mục chỉ mục chính: $R_i = V_{SSN} + p = 9 + 6 = 15$ bytes.\n3. Hệ số phân khối chỉ mục: $bfr_i = \\lfloor 1024 / 15 \\rfloor = 68$ entries/block.\n4. Mức 1 (thưa): $b_1 = \\lceil 2942 / 68 \\rceil = 44$ blocks.\n5. Mức 2: $b_2 = \\lceil 44 / 68 \\rceil = 1$ block (đã về nút gốc!).\n6. Số lần truy xuất khối = số mức chỉ mục + 1 khối dữ liệu = $2 + 1 = \\mathbf{3}$ block accesses.\n\nVì sao các đáp án khác sai:\n- A sai: Sai: $\\lceil \\log_2(2942) \\rceil = 12$ là số lần truy xuất khi tìm kiếm nhị phân TRỰC TIẾP trên file dữ liệu (không dùng chỉ mục).\n- B sai: Sai: chỉ là số mức chỉ mục ($2$), quên cộng $1$ lần truy xuất khối dữ liệu thực tế.\n- D sai: Sai: $17$ là hệ số phân khối `bfr`, không phải số lần truy xuất khối."
+  },
+  {
+    "id": 1115,
+    "exam_code": "hk211",
+    "question": "[HK211-C51] (L.O.3.1) Cho lược đồ VNTEL và hàm `f_calculate_total` (Oracle PL/SQL) như bên dưới. Chọn phát biểu ĐÚNG:\n\n```sql\nCREATE OR REPLACE FUNCTION f_calculate_total (p_year INT, p_ssn VARCHAR)\nRETURN INT\nIS total_amount INT;\nBEGIN\n    SELECT SUM(Amount) INTO total_amount\n    FROM BILL\n    WHERE BYear = p_year AND SSN = p_ssn;\n    IF (total_amount IS NULL) THEN\n        RETURN -1;\n    ELSE\n        RETURN (total_amount);\n    END IF;\nEND;\n```\n\nCUSTOMER(SSN, PhoneNumber, PlanCode)\nPRICING_PLAN(Code, PricePerSecond, FreeSecondsPerCall)\nPHONE_CALL(SSN, CallingDate, CallingTime, CalledNum, Seconds)\nBILL(SSN, BMonth, BYear, Amount)",
+    "options": {
+      "a": "Gọi thực thi hàm f_calculate_total(2021, '023823300') để đếm số lần thanh toán của khách hàng có mã '023823300' trong năm 2021.",
+      "b": "Tất cả các câu đã cho đều Sai.",
+      "c": "Tất cả các câu đã cho đều Đúng.",
+      "d": "Câu lệnh SELECT BYear, SSN, f_calculate_total(BYear, SSN) FROM BILL; trả kết quả tương đương với SELECT BYear, SSN, sum(Amount) FROM BILL GROUP BY BYear, SSN;"
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: B. Cả **a** và **d** đều sai! (1) Hàm dùng `SUM(Amount)` để tính **tổng số tiền**, không phải đếm số lần thanh toán; (2) `SELECT BYear, SSN, f_calculate_total(BYear, SSN) FROM BILL;` không có `GROUP BY` (hay `DISTINCT`) nên sẽ bị **lặp lại nhiều dòng** (mỗi tháng 1 dòng), đồng thời khi tổng là `NULL` hàm trả `-1` thay vì `NULL`.\n\nVì sao các đáp án khác sai:\n- A sai: Sai: hàm tính tổng số tiền `SUM(Amount)`, không phải `COUNT(*)`.\n- C sai: Sai vì cả a và d đều sai.\n- D sai: Sai: thiếu `GROUP BY BYear, SSN` hoặc `DISTINCT` nên trả về số dòng bằng tổng số bản ghi `BILL`, khác với kết quả đã gom nhóm."
+  },
+  {
+    "id": 1116,
+    "exam_code": "hk211",
+    "question": "[HK211-C52] (LO.1.2) Cho quan hệ `r` như bên dưới. Tập các thuộc tính nào có thể là khóa (key) của quan hệ `r`?\n\nr(A, B, C, D, E):\n- (1, b1, 3, d1, 5)\n- (2, b1, 4, d2, 7)\n- (1, b2, 2, NULL, 6)\n- (2, NULL, 4, d3, 8)",
+    "options": {
+      "a": "{A, B, E}",
+      "b": "{A, B}",
+      "c": "{E}, {A, B}",
+      "d": "{E}"
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_1_2_rel_overview",
+    "lo_title": "L.O.1.2 Relational Data Model Overview (Chapter 3)",
+    "explanation": "Đáp án đúng: D. Xét ràng buộc khóa (tính duy nhất, tính tối tiểu và không chứa `NULL` — entity integrity): `{E}` có 4 giá trị phân biệt không null (`5, 7, 6, 8`) và tối tiểu nên có thể là khóa! Trong khi `{A, B}` có giá trị `NULL` ở dòng thứ 4 `(2, NULL, ...)` nên KHÔNG thể làm khóa chính/khóa dự tuyển hợp lệ.\n\nVì sao các đáp án khác sai:\n- A sai: Sai: `{A, B, E}` không tối tiểu (vì tập con `{E}` đã đủ phân biệt) và lại chứa `B` có giá trị `NULL`.\n- B sai: Sai: dòng 4 có `B = NULL` nên vi phạm toàn vẹn thực thể (entity integrity).\n- C sai: Sai vì `{A, B}` không thể là khóa do chứa `NULL`."
+  },
+  {
+    "id": 1117,
+    "exam_code": "hk211",
+    "question": "[HK211-C53] (L.O.1.3) Trong ERD, phát biểu nào là ĐÚNG?",
+    "options": {
+      "a": "Bậc của một kiểu mối quan hệ (relationship type) là số lượng thuộc tính (attributes) của kiểu mối quan hệ đó.",
+      "b": "Khóa của một kiểu thực thể không thể là một thuộc tính phức hợp (composite attribute).",
+      "c": "Tất cả các phát biểu đều SAI.",
+      "d": "Một kiểu thực thể có thể có nhiều thuộc tính khóa nhưng ta chỉ gạch dưới một khóa được chọn làm khóa chính."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_1_2_er_concepts",
+    "lo_title": "L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2)",
+    "explanation": "Đáp án đúng: D. Một kiểu thực thể có thể có nhiều khóa (candidate keys), nhưng trên sơ đồ ER/EER chuẩn (Elmasri & Navathe) ta chỉ gạch dưới một khóa được chọn làm khóa chính (một số giáo trình gạch dưới cả các khóa hoặc chú thích thêm khóa dự tuyển).\n\nVì sao các đáp án khác sai:\n- A sai: Sai: bậc (degree) của relationship type là số lượng **kiểu thực thể** tham gia vào mối quan hệ đó, không phải số thuộc tính.\n- B sai: Sai: khóa của kiểu thực thể hoàn toàn có thể là thuộc tính phức hợp (composite key — ví dụ `VehicleTag(State, Number)`).\n- C sai: Sai vì phát biểu d đúng."
+  },
+  {
+    "id": 1118,
+    "exam_code": "hk211",
+    "question": "[HK211-C54] (L.O.1.2) Cho CSDL `Company`, cặp câu truy vấn SQL và biểu thức đại số quan hệ nào là **KHÔNG** tương đương nhau (không có cùng kết quả trả về trong ít nhất một trường hợp)?",
+    "options": {
+      "a": "Tất cả các câu đã cho đều đúng.",
+      "b": "SELECT salary, dno FROM Employee  ⟺  π_{salary, dno}(Employee)",
+      "c": "SELECT ssn, fname, lname, dname FROM Employee, Department WHERE dno = dnumber  ⟺  π_{ssn, fname, lname, dname}(Employee ⋈_{dno=dnumber} Department)",
+      "d": "SELECT dno, AVG(salary) FROM Employee GROUP BY dno  ⟺  _{dno}F_{AVG salary}(Employee)"
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "lo_code": "lo_1_2_rel_algebra",
+    "lo_title": "L.O.1.2 Relational Algebra (Chapter 3)",
+    "explanation": "Đáp án đúng: B. SQL hoạt động theo mô hình **túi (bag/multiset semantics)** nên `SELECT salary, dno FROM Employee` (không có `DISTINCT`) **giữ lại các bộ trùng lặp**. Trong khi đó phép chiếu $\\pi_{salary, dno}(Employee)$ trong đại số quan hệ hoạt động theo **tập hợp (set semantics)** nên tự động **loại bỏ trùng lặp**. Khi có 2 nhân viên cùng lương và cùng phòng, hai biểu thức trả về số dòng khác nhau!\n\nVì sao các đáp án khác sai:\n- A sai: Sai vì cặp b không tương đương.\n- C sai: Tương đương: vì có chứa khóa chính `ssn` của `Employee` nên mọi bộ kết quả đều phân biệt, dù có loại trùng hay không vẫn giống hệt nhau.\n- D sai: Tương đương: mỗi giá trị `dno` chỉ xuất hiện đúng 1 lần trong cả `GROUP BY dno` lẫn toán tử gom nhóm `_{dno}F_{AVG salary}`."
+  },
+  {
+    "id": 1119,
+    "exam_code": "hk211",
+    "question": "[HK211-C55] (L.O.1.3) Những ràng buộc toàn vẹn được định nghĩa cho specializations (chuyên biệt hóa) là:",
+    "options": {
+      "a": "Participation và completeness",
+      "b": "Participation và disjointness",
+      "c": "Cardinality và participation",
+      "d": "Tất cả các câu đã cho đều sai."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: B. Hai ràng buộc cơ bản của chuyên biệt hóa (specialization/generalization) trong mô hình EER là: **disjointness constraint** (`disjoint` vs `overlapping`) và **completeness/participation constraint** (`total` vs `partial`).\n\nVì sao các đáp án khác sai:\n- A sai: Sai: participation (total/partial) và completeness chỉ cùng một khái niệm — bị lặp lại và thiếu disjointness.\n- C sai: Sai: cardinality là ràng buộc của relationship type (1:1, 1:N, M:N), không phải của specialization.\n- D sai: Sai vì phát biểu b đúng."
+  },
+  {
+    "id": 1120,
+    "exam_code": "hk211",
+    "question": "[HK211-C56] (L.O.2.4) Cho lược đồ quan hệ `R(A, B, C, D)` và tập phụ thuộc hàm `FD1: A → B, C, D`; `FD2: B → D`; `FD3: D, C → A, B`. Xác định dạng chuẩn tổng quát cao nhất mà `R` thỏa:",
+    "options": {
+      "a": "2NF",
+      "b": "3NF",
+      "c": "1NF",
+      "d": "BCNF"
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "lo_code": "lo_2_3_normalization",
+    "lo_title": "L.O.2.3 Normalization (Chapter 5)",
+    "explanation": "Đáp án đúng: B. Tìm tất cả khóa dự tuyển của `R`: (1) `A⁺ = {A, B, C, D}` ⇒ `A` là khóa; (2) `DC⁺ = {A, B, C, D}` ⇒ `DC` là khóa; (3) `BC⁺`: từ `B → D` suy ra `BCD`, tiếp tục `DC → AB` ⇒ `BC⁺ = {A, B, C, D}` ⇒ `BC` cũng là khóa! Như vậy cả 4 thuộc tính `A, B, C, D` đều là **thuộc tính khóa (prime)**. Xét `FD2: B → D`: vế trái `B` không phải superkey (vi phạm **BCNF**), nhưng vế phải `D` là **prime attribute** ⇒ thỏa **3NF**!\n\nVì sao các đáp án khác sai:\n- A sai: Chưa cao nhất: vì mọi thuộc tính đều là prime nên `R` đạt tới 3NF.\n- C sai: Chưa cao nhất: `R` thỏa cả 2NF và 3NF.\n- D sai: Sai: `FD2: B → D` có `B⁺ = {B, D}` không phải superkey của `R` nên vi phạm BCNF."
+  },
+  {
+    "id": 1121,
+    "exam_code": "hk211",
+    "question": "[HK211-C57] (LO.1.2) Cho quan hệ `SinhViên` với `MSSV` là khóa. Biểu thức đại số quan hệ nào trả về danh sách sinh viên gồm `MSSV, Họ, Tên, NgàySinh` của khóa `2019`?\n\nSinhViên(MSSV*, Họ, Tên, NgàySinh, Khóa, Khoa):\n- (19001234, Nguyễn Văn, A, 01-01-2001, 2019, 3)\n- (18002345, Nguyễn Văn, B, 01-01-2000, 2018, 4)\n- (17003456, Nguyễn Văn, C, 01-01-1999, 2017, 5)",
+    "options": {
+      "a": "$\\pi_{\\text{MSSV, Họ, Tên, NgàySinh}}(\\sigma_{\\text{Khóa=2019}}(\\text{SinhViên}))$",
+      "b": "$\\sigma_{\\text{Khóa=2019}}(\\pi_{\\text{MSSV, Họ, Tên, NgàySinh}}(\\text{SinhViên}))$",
+      "c": "$\\pi_{\\text{(MSSV, Họ, Tên, NgàySinh) AND Khóa=2019}}(\\text{SinhViên})$",
+      "d": "$_{\\text{MSSV, Họ, Tên, NgàySinh}}\\pi(\\sigma_{\\text{Khóa=2019}}(\\text{SinhViên}))$"
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "lo_code": "lo_1_2_rel_algebra",
+    "lo_title": "L.O.1.2 Relational Algebra (Chapter 3)",
+    "explanation": "Đáp án đúng: A. Phải thực hiện phép chọn $\\sigma_{\\text{Khóa=2019}}$ **trước** (khi cột `Khóa` còn tồn tại), rồi mới thực hiện phép chiếu $\\pi_{\\text{MSSV, Họ, Tên, NgàySinh}}$ để giữ lại đúng 4 cột yêu cầu.\n\nVì sao các đáp án khác sai:\n- B sai: Sai thứ tự: phép chiếu ở bên trong đã loại bỏ cột `Khóa`, nên phép chọn $\\sigma_{\\text{Khóa=2019}}$ bên ngoài không còn cột `Khóa` để lọc!\n- C sai: Sai cú pháp: không được trộn điều kiện logic `AND Khóa = 2019` vào danh sách cột của phép chiếu $\\pi$.\n- D sai: Sai cú pháp: danh sách cột phải đặt làm chỉ số dưới ở bên PHẢI của ký hiệu $\\pi$, không phải bên trái."
+  },
+  {
+    "id": 1122,
+    "exam_code": "hk211",
+    "question": "[HK211-C58] (L.O.1.3) Chọn phát biểu SAI về chỉ mục (index):",
+    "options": {
+      "a": "Khi xây dựng chỉ mục đa mức (multi-level index), mức cao nhất của chỉ mục này sẽ lưu trữ dữ liệu chỉ mục (index entries) vừa một khối đĩa (disk block).",
+      "b": "Chỉ mục đơn mức (single-level index) là một file có thứ tự nên chúng ta có thể xây dựng chỉ mục sơ cấp (primary index) cho chỉ mục đơn mức này.",
+      "c": "Chỉ mục thứ cấp (secondary index) có thể là dạng chỉ mục dày (dense) hoặc không dày (non-dense) tùy vào lựa chọn cấu trúc lưu trữ dữ liệu của chỉ mục.",
+      "d": "Chỉ mục đa mức (multi-level index) được xây dựng cho chỉ mục sơ cấp (primary index), chỉ mục thứ cấp (secondary index), hoặc chỉ mục cụm (clustering index) khi mức đầu tiên không nằm gọn trong một khối đĩa."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "lo_code": "lo_1_2_storage_indexing",
+    "lo_title": "L.O.1.2 Data Storage and Indexing Structures (Chapter 6)",
+    "explanation": "Đáp án đúng: C. Trong giáo trình Elmasri & Navathe / HCMUT, **chỉ mục thứ cấp (secondary index)** xây dựng trên trường KHÔNG dùng sắp thứ tự vật lý của file dữ liệu nên **luôn là chỉ mục dày (dense index)** — mỗi bản ghi (hoặc mỗi giá trị phân biệt kèm khối con trỏ) bắt buộc phải có mục chỉ mục riêng, không thể là non-dense (block-level sparse) như primary/clustering index!\n\nVì sao các đáp án khác sai:\n- A sai: Đúng: quá trình dựng chỉ mục đa mức lặp lại cho đến khi mức trên cùng (root) nằm gọn trong đúng 1 khối đĩa.\n- B sai: Đúng: ý tưởng của chỉ mục đa mức chính là coi file chỉ mục đơn mức (có thứ tự) như một file dữ liệu và dựng primary index cho nó.\n- D sai: Đúng (ghi chú: ở bản PDF gốc câu d bị lỗi đánh máy chữ 'miễn là mức đầu tiên vừa một khối', về mặt kiến thức chỉ mục đa mức áp dụng khi mức đầu tiên cần NHIỀU hơn 1 khối; phương án c là phát biểu sai kinh điển trong ngân hàng đề HCMUT)."
+  },
+  {
+    "id": 1123,
+    "exam_code": "hk211",
+    "question": "[HK211-C59] (L.O.1.3) Chức năng nào sau đây **KHÔNG PHẢI** là của một người thiết kế CSDL (database designer)?",
+    "options": {
+      "a": "Xác định dữ liệu nào cần được lưu trữ.",
+      "b": "Chọn cấu trúc, kiểu dữ liệu phù hợp để lưu trữ dữ liệu.",
+      "c": "Thiết kế lược đồ ý niệm (conceptual schema).",
+      "d": "Sao lưu dự phòng dữ liệu (back up data)."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_1_db_concepts",
+    "lo_title": "L.O.1.1 Database System Concepts (Chapter 1)",
+    "explanation": "Đáp án đúng: D. Sao lưu dự phòng (backup) và phục hồi (recovery), phân quyền, giám sát hiệu năng vận hành là trách nhiệm của **người quản trị CSDL (DBA — Database Administrator)**, không phải người thiết kế CSDL (database designer).\n\nVì sao các đáp án khác sai:\n- A sai: Đúng là nhiệm vụ của database designer (trong bước phân tích yêu cầu).\n- B sai: Đúng là nhiệm vụ của database designer (trong bước thiết kế luận lý/vật lý).\n- C sai: Đúng là nhiệm vụ cốt lõi của database designer."
+  },
+  {
+    "id": 1124,
+    "exam_code": "hk211",
+    "question": "[HK211-C60] (L.O.1.1) Đơn vị dữ liệu đọc/ghi giữa bộ nhớ sơ cấp (primary memory — RAM) và bộ nhớ thứ cấp (secondary memory — disk) là gì?",
+    "options": {
+      "a": "Khối (block)",
+      "b": "Bản ghi (record)",
+      "c": "Phần tử/biến dữ liệu (data item/variable)",
+      "d": "Tập tin (file)"
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "lo_code": "lo_1_2_storage_indexing",
+    "lo_title": "L.O.1.2 Data Storage and Indexing Structures (Chapter 6)",
+    "explanation": "Đáp án đúng: A. Hệ điều hành và DBMS luôn truyền dữ liệu giữa đĩa cứng (secondary storage) và bộ nhớ đệm trong RAM (primary memory) theo từng **khối (block/page)** kích thước cố định (ví dụ 4 KB, 8 KB).\n\nVì sao các đáp án khác sai:\n- B sai: Sai: một block thường chứa nhiều record; DBMS đọc cả block lên RAM rồi mới trích xuất record cần tìm.\n- C sai: Sai: quá nhỏ — không ai đọc trực tiếp từng biến/trường đơn lẻ từ đĩa cứng.\n- D sai: Sai: quá lớn — một file có thể nặng hàng GB, không nạp nguyên file mỗi lần truy vấn."
+  },
+  {
+    "id": 1125,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-01] Chọn phát biểu ĐÚNG nhất phân biệt giữa lược đồ CSDL (database schema) và trạng thái CSDL (database state):",
+    "options": {
+      "a": "Lược đồ CSDL là tập dữ liệu lưu trữ vật lý trên khối đĩa, còn trạng thái CSDL là tập ràng buộc toàn vẹn áp đặt lên các quan hệ.",
+      "b": "Lược đồ CSDL là phần dữ liệu thực tế thay đổi thường xuyên theo giao tác, còn trạng thái CSDL là mô tả cấu trúc ít thay đổi theo thời gian.",
+      "c": "Lược đồ CSDL là phần mô tả cấu trúc ít thay đổi theo thời gian, còn trạng thái CSDL là dữ liệu thực tế thay đổi thường xuyên theo giao tác.",
+      "d": "Lược đồ CSDL là phần mô tả cấu trúc thay đổi thường xuyên theo giao tác, còn trạng thái CSDL là dữ liệu thực tế ít thay đổi theo thời gian."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_1_db_concepts",
+    "lo_title": "L.O.1.1 Database System Concepts (Chapter 1)",
+    "explanation": "Đáp án đúng: C. Lược đồ (schema / intension) mô tả cấu trúc CSDL và hiếm khi thay đổi; trạng thái/thể hiện (state / instance / extension) là dữ liệu thực tế tại một thời điểm và thay đổi liên tục sau mỗi lệnh `INSERT/UPDATE/DELETE`.\n\nVì sao các đáp án khác sai:\n- A sai: Sai bản chất: ràng buộc toàn vẹn nằm trong schema (lược đồ), không phải state.\n- B sai: Bị đảo ngược hoàn toàn vai trò của schema và state.\n- D sai: Đảo ngược tần suất thay đổi: cấu trúc hiếm đổi, dữ liệu thực tế đổi thường xuyên."
+  },
+  {
+    "id": 1126,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-02] Trong kiến trúc lược đồ 3 lớp (three-schema architecture), chọn phát biểu ĐÚNG về tính độc lập dữ liệu luận lý (logical data independence):",
+    "options": {
+      "a": "Là khả năng thay đổi lược đồ ngoài mà không làm phải viết lại các lược đồ ý niệm hay các lược đồ trong.",
+      "b": "Là khả năng thay đổi lược đồ ý niệm mà không làm phải thay đổi cấu trúc tệp vật lý hay chỉ mục lưu trữ.",
+      "c": "Là khả năng thay đổi lược đồ trong mà không làm phải viết lại các lược đồ ý niệm hay các lược đồ ngoài.",
+      "d": "Là khả năng thay đổi lược đồ ý niệm mà không làm phải viết lại các lược đồ ngoài hay chương trình ứng dụng."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_3_db_arch",
+    "lo_title": "L.O.1.3 Database System Architecture and Approaches (Chapter 1)",
+    "explanation": "Đáp án đúng: D. Độc lập dữ liệu **luận lý (logical)** cho phép sửa lược đồ **ý niệm (conceptual)** (ví dụ thêm cột, thêm bảng) mà không buộc sửa lược đồ **ngoài (external/view)** hay chương trình ứng dụng.\n\nVì sao các đáp án khác sai:\n- A sai: Đổi lược đồ ngoài không đòi hỏi sửa lược đồ ý niệm nhưng đây không phải định nghĩa chuẩn của độc lập luận lý.\n- B sai: Ngược lại: khi thay đổi lược đồ ý niệm, ánh xạ conceptual/internal thường phải điều chỉnh.\n- C sai: Đây là định nghĩa của độc lập dữ liệu **vật lý (physical)**, không phải luận lý."
+  },
+  {
+    "id": 1127,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-03] Trong kiến trúc lược đồ 3 lớp, chọn phát biểu ĐÚNG về tính độc lập dữ liệu vật lý (physical data independence):",
+    "options": {
+      "a": "Là khả năng thay đổi lược đồ trong mà không phải thay đổi lược đồ ý niệm hay các lược đồ ngoài phía trên.",
+      "b": "Là khả năng thay đổi cấu trúc ứng dụng mà không phải thay đổi lược đồ trong hay định nghĩa ánh xạ phía dưới.",
+      "c": "Là khả năng thay đổi lược đồ ý niệm mà không phải thay đổi cấu trúc tệp vật lý hay các chỉ mục bên dưới.",
+      "d": "Là khả năng thay đổi lược đồ ngoài mà không phải thay đổi cấu trúc tệp vật lý hay các chỉ mục bên dưới."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_3_db_arch",
+    "lo_title": "L.O.1.3 Database System Architecture and Approaches (Chapter 1)",
+    "explanation": "Đáp án đúng: A. Độc lập dữ liệu **vật lý (physical)** cho phép sửa lược đồ **trong (internal)** (đổi cấu trúc lưu trữ, thêm/xóa index, chuyển đổi băm sang B+-Tree) mà không phải sửa lược đồ **ý niệm** hay **lược đồ ngoài**.\n\nVì sao các đáp án khác sai:\n- B sai: Nói ngược chiều từ ứng dụng xuống internal schema.\n- C sai: Nhầm chiều từ conceptual xuống internal; physical data independence là thay đổi internal không ảnh hưởng conceptual.\n- D sai: Nhầm tầng: không liên quan đến thay đổi external schema."
+  },
+  {
+    "id": 1128,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-04] Trong cách tiếp cận CSDL (database approach), đặc tính tự mô tả (self-describing nature) được hiểu ĐÚNG là:",
+    "options": {
+      "a": "Hệ thống lưu trữ dữ liệu cùng với bản mô tả cấu trúc và ràng buộc (metadata) bên trong danh mục hệ thống (catalog).",
+      "b": "Hệ thống lưu trữ các câu truy vấn mẫu bên trong chương trình ứng dụng nhằm tăng tốc độ thực thi cho người dùng.",
+      "c": "Hệ thống lưu trữ tách biệt dữ liệu thực tế với mã nguồn ứng dụng nhằm hỗ trợ nhiều giao dịch đồng thời an toàn.",
+      "d": "Hệ thống lưu trữ bản sao dự phòng của dữ liệu ở nhiều máy chủ nhằm bảo đảm khả năng khôi phục khi gặp sự cố."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_1_db_concepts",
+    "lo_title": "L.O.1.1 Database System Concepts (Chapter 1)",
+    "explanation": "Đáp án đúng: A. Đặc tính tự mô tả (self-describing) nghĩa là CSDL không chỉ chứa dữ liệu thô mà còn chứa mô tả cấu trúc, kiểu dữ liệu, ràng buộc (metadata) trong **DBMS catalog / data dictionary**.\n\nVì sao các đáp án khác sai:\n- B sai: Sai hoàn toàn: lưu truy vấn trong ứng dụng không liên quan đến metadata của catalog.\n- C sai: Mô tả program-data independence và concurrency control, không phải self-describing.\n- D sai: Mô tả replication/backup & recovery, không phải self-describing."
+  },
+  {
+    "id": 1129,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-05] Chọn phát biểu ĐÚNG phân biệt giữa ngôn ngữ thao tác dữ liệu mức cao (high-level / non-procedural DML) và mức thấp (low-level / procedural DML):",
+    "options": {
+      "a": "DML mức cao luôn đòi hỏi vòng lặp duyệt con trỏ, trong khi DML mức thấp tự động tối ưu hóa mọi biểu thức tập hợp.",
+      "b": "DML mức cao chỉ nêu kết quả mong muốn theo tập hợp, trong khi DML mức thấp chỉ rõ cách thức lấy từng bản ghi một.",
+      "c": "DML mức cao chỉ rõ cách thức lấy từng bản ghi một, trong khi DML mức thấp chỉ nêu kết quả mong muốn theo tập hợp.",
+      "d": "DML mức cao được nhúng trực tiếp vào ngôn ngữ chủ, trong khi DML mức thấp luôn được thực thi độc lập qua dòng lệnh."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_1_db_concepts",
+    "lo_title": "L.O.1.1 Database System Concepts (Chapter 1)",
+    "explanation": "Đáp án đúng: B. Non-procedural / declarative DML (như SQL) là **mức cao**, xử lý theo **tập hợp (set-at-a-time)**, chỉ nói *cần dữ liệu gì* (`WHAT`). Procedural DML là **mức thấp**, xử lý **từng bản ghi (record-at-a-time)**, phải chỉ rõ *lấy bằng cách nào* (`HOW`).\n\nVì sao các đáp án khác sai:\n- A sai: Bị đảo ngược: vòng lặp duyệt con trỏ là đặc trưng của procedural DML mức thấp.\n- C sai: Bị đảo ngược hoàn toàn đặc trưng của mức cao và mức thấp.\n- D sai: Bị đảo ngược: DML mức thấp thường phải nhúng trong host language vì cần cấu trúc lặp, còn SQL mức cao có thể chạy tương tác độc lập hoặc nhúng."
+  },
+  {
+    "id": 1130,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-06] Chọn phát biểu ĐÚNG phân biệt giữa người dùng cuối giản đơn (naive/parametric end user) và người dùng cuối tinh vi (sophisticated end user):",
+    "options": {
+      "a": "Người dùng giản đơn thiết kế lược đồ và phân quyền truy cập, còn người dùng tinh vi sao lưu dữ liệu và giám sát phần cứng.",
+      "b": "Người dùng giản đơn chỉ lặp lại các giao tác cố định có sẵn, còn người dùng tinh vi tự khai thác khả năng DBMS theo nhu cầu.",
+      "c": "Người dùng giản đơn tự viết truy vấn SQL phức tạp tùy ý, còn người dùng tinh vi chỉ lặp lại các giao tác cố định có sẵn.",
+      "d": "Người dùng giản đơn chỉ dùng công cụ chuyên biệt hiếm khi truy cập, còn người dùng tinh vi chỉ chạy báo cáo cố định có sẵn."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_1_db_concepts",
+    "lo_title": "L.O.1.1 Database System Concepts (Chapter 1)",
+    "explanation": "Đáp án đúng: B. **Naive/parametric end users** (giao dịch viên ngân hàng, nhân viên bán vé) chỉ thực hiện lặp đi lặp lại các giao tác chuẩn đã lập trình sẵn (*canned transactions*). **Sophisticated end users** (kỹ sư, nhà phân tích) am hiểu DBMS để tự viết truy vấn phức tạp theo nhu cầu.\n\nVì sao các đáp án khác sai:\n- A sai: Đó là vai trò của Database Designer và DBA, không phải end users.\n- C sai: Bị đảo ngược hoàn toàn giữa naive và sophisticated.\n- D sai: Mô tả nhầm sang casual end user (người dùng không thường xuyên) và lặp lại naive user."
+  },
+  {
+    "id": 1131,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-07] Chọn phát biểu ĐÚNG phân biệt giữa lược đồ ngoài (external schema) và lược đồ ý niệm (conceptual schema) trong kiến trúc 3 lớp:",
+    "options": {
+      "a": "Một CSDL có duy nhất một lược đồ ngoài mô tả toàn bộ cấu trúc, và nhiều lược đồ ý niệm mô tả góc nhìn từng nhóm người dùng.",
+      "b": "Một CSDL có duy nhất một lược đồ ý niệm mô tả cấu trúc tệp vật lý, và nhiều lược đồ ngoài mô tả cách phân vùng khối đĩa.",
+      "c": "Một CSDL có duy nhất một lược đồ ngoài mô tả cấu trúc tệp vật lý, và nhiều lược đồ ý niệm mô tả góc nhìn từng nhóm người dùng.",
+      "d": "Một CSDL có duy nhất một lược đồ ý niệm mô tả toàn bộ cấu trúc, và nhiều lược đồ ngoài mô tả góc nhìn từng nhóm người dùng."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Tổng quan & Kiến trúc CSDL",
+    "lo_code": "lo_1_1_db_concepts",
+    "lo_title": "L.O.1.1 Database System Concepts (Chapter 1)",
+    "explanation": "Đáp án đúng: D. Toàn bộ CSDL có **duy nhất 1** lược đồ ý niệm (conceptual schema) mô tả cấu trúc logic toàn thể, và có thể có **nhiều** lược đồ ngoài (external schema / view) tương ứng từng nhóm người dùng.\n\nVì sao các đáp án khác sai:\n- A sai: Bị đảo ngược số lượng và vai trò của external và conceptual.\n- B sai: Cấu trúc tệp vật lý thuộc lược đồ trong (internal schema), không phải conceptual hay external.\n- C sai: Sai cả số lượng lẫn vai trò của internal/conceptual/external."
+  },
+  {
+    "id": 1132,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-08] Trong mô hình ER, chọn phát biểu ĐÚNG phân biệt giữa kiểu thực thể mạnh (strong/regular entity type) và kiểu thực thể yếu (weak entity type):",
+    "options": {
+      "a": "Kiểu thực thể mạnh chỉ tham gia quan hệ nhị phân, còn kiểu thực thể yếu chỉ tham gia quan hệ đệ quy có thuộc tính đa trị.",
+      "b": "Kiểu thực thể mạnh có khóa riêng phần gạch đứt, còn kiểu thực thể yếu luôn có khóa chính đầy đủ và tham gia toàn phần.",
+      "c": "Kiểu thực thể mạnh không có khóa chính riêng biệt, còn kiểu thực thể yếu luôn có khóa chính đầy đủ và tham gia tùy chọn.",
+      "d": "Kiểu thực thể mạnh có khóa chính riêng biệt, còn kiểu thực thể yếu không có thuộc tính khóa riêng và tham gia toàn phần."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_1_2_er_concepts",
+    "lo_title": "L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2)",
+    "explanation": "Đáp án đúng: D. **Strong entity type** tự có thuộc tính khóa (key attribute) riêng. **Weak entity type** không đủ thuộc tính khóa riêng để tự định danh, phải dựa vào chủ sở hữu (owner) qua mối quan hệ định danh (identifying relationship) với **tham gia toàn phần (total participation)**.\n\nVì sao các đáp án khác sai:\n- A sai: Sai hoàn toàn: bậc và tính đệ quy không phải tiêu chí phân biệt strong và weak entity.\n- B sai: Khóa riêng phần (partial key — gạch nét đứt) là của weak entity, không phải strong entity.\n- C sai: Đảo ngược hoàn toàn định nghĩa của strong và weak."
+  },
+  {
+    "id": 1133,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-09] Chọn phát biểu ĐÚNG phân biệt giữa thuộc tính phức hợp (composite attribute), đa trị (multivalued attribute) và dẫn xuất (derived attribute):",
+    "options": {
+      "a": "Thuộc tính phức hợp có nhiều giá trị cùng lúc, đa trị chia thành nhiều thành phần con, dẫn xuất lưu trữ trực tiếp trên đĩa cứng.",
+      "b": "Thuộc tính phức hợp tính từ các thuộc tính khác, đa trị chia thành nhiều thành phần con, dẫn xuất có nhiều giá trị cùng lúc.",
+      "c": "Thuộc tính phức hợp chia thành nhiều thành phần con, đa trị tính từ các thuộc tính khác, dẫn xuất có nhiều giá trị cùng lúc.",
+      "d": "Thuộc tính phức hợp chia thành nhiều thành phần con, đa trị có nhiều giá trị cùng lúc, dẫn xuất tính từ các thuộc tính khác."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_1_2_er_concepts",
+    "lo_title": "L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2)",
+    "explanation": "Đáp án đúng: D. **Composite** (phức hợp): tách được thành các phần con (VD: `Address(Street, City)`). **Multivalued** (đa trị, oval nét đôi): 1 thực thể mang một tập nhiều giá trị (VD: `Degrees`). **Derived** (dẫn xuất, oval nét đứt): giá trị suy ra từ thuộc tính khác (VD: `Age` từ `BirthDate`).\n\nVì sao các đáp án khác sai:\n- A sai: Đảo composite với multivalued, và derived không bắt buộc lưu trên đĩa (thường tính khi truy vấn).\n- B sai: Đảo ngược cả ba định nghĩa.\n- C sai: Đảo ngược định nghĩa giữa multivalued và derived."
+  },
+  {
+    "id": 1134,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-10] Trong ký pháp Chen truyền thống vs ký pháp `(min, max)` của Elmasri & Navathe trên mối quan hệ `E1 — R — E2`, chọn phát biểu ĐÚNG:",
+    "options": {
+      "a": "Ký pháp Chen đặt số lượng E2 tương ứng một E1 ngay bên phía E1, còn (min, max) đặt số lần E1 tham gia R ngay bên phía E2.",
+      "b": "Ký pháp Chen đặt số lượng E1 tương ứng một E2 ngay bên phía E1, còn (min, max) đặt số lần E1 tham gia R ngay bên phía E1.",
+      "c": "Cả ký pháp Chen lẫn ký pháp (min, max) đều đặt con số giới hạn số lần E1 tham gia R ngay ở phía bên cạnh thực thể E2.",
+      "d": "Cả ký pháp Chen lẫn ký pháp (min, max) đều đặt con số giới hạn số lần E1 tham gia R ngay ở phía bên cạnh thực thể E1."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: B. Trong Chen: `E1 — (N) R (1) — E2` nghĩa là 1 thực thể `E2` liên kết tối đa `N` thực thể `E1` (tỷ số `N` nằm phía `E1`). Trong `(min, max)`: cặp `(min, max)` đặt cạnh `E1` trực tiếp cho biết **mỗi thực thể `E1` tham gia tối thiểu `min`, tối đa `max` lần vào `R`** (tức `max` của `E1` ngược phía với tỷ số `1:N` của Chen!).\n\nVì sao các đáp án khác sai:\n- A sai: Bị đảo ngược hoàn toàn vị trí đặt nhãn ở cả hai ký pháp.\n- C sai: Sai: trong `(min, max)`, ràng buộc số lần `E1` tham gia `R` đặt ngay trên nhánh cạnh `E1`.\n- D sai: Sai: trong Chen, tỷ số cardinality ở cạnh `E1` chỉ số lượng `E1` ứng với MỘT `E2`, không phải số lần `E1` tham gia `R`."
+  },
+  {
+    "id": 1135,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-11] Chọn phát biểu ĐÚNG phân biệt giữa bẫy quạt (Fan trap) và bẫy vực thẳm (Chasm trap) trong thiết kế lược đồ ER:",
+    "options": {
+      "a": "Fan trap xảy ra khi thiếu thuộc tính khóa chính cho thực thể yếu, còn Chasm trap xảy ra khi hai quan hệ 1:1 nối song song giữa hai kiểu thực thể.",
+      "b": "Fan trap xảy ra khi hai quan hệ M:N nối nối tiếp qua một thực thể trung gian, còn Chasm trap xảy ra khi thiếu thuộc tính khóa chính cho thực thể yếu.",
+      "c": "Fan trap xảy ra khi có quan hệ tùy chọn làm đứt chuỗi nối, còn Chasm trap xảy ra khi hai quan hệ 1:N tỏa ra từ một thực thể chung gây mơ hồ.",
+      "d": "Fan trap xảy ra khi hai quan hệ 1:N tỏa ra từ một thực thể chung gây mơ hồ, còn Chasm trap xảy ra khi có quan hệ tùy chọn làm đứt chuỗi nối."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_erd",
+    "lo_title": "L.O.2.1 Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: D. **Fan trap** (`N — 1 — N`): hai mối quan hệ `1:N` cùng xuất phát từ một thực thể trung tâm khiến không biết thực thể phía trái nào gắn với thực thể phía phải nào. **Chasm trap**: tồn tại một đường nối giữa các thực thể nhưng có nhánh tham gia **tùy chọn (partial)** làm mất đường dẫn cho một số thực thể.\n\nVì sao các đáp án khác sai:\n- A sai: Sai: thiếu khóa thực thể yếu là lỗi thiết kế cơ bản, không phải connection trap.\n- B sai: Sai: đây không phải định nghĩa của Fan trap hay Chasm trap.\n- C sai: Đảo ngược hoàn toàn định nghĩa của Fan trap và Chasm trap."
+  },
+  {
+    "id": 1136,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-12] Trong mô hình EER, chọn phát biểu ĐÚNG phân biệt giữa chuyên biệt hóa (specialization) và tổng quát hóa (generalization):",
+    "options": {
+      "a": "Chuyên biệt hóa đi từ dưới lên bằng cách gộp điểm chung, còn tổng quát hóa đi từ trên xuống bằng cách tách lớp con theo đặc điểm riêng.",
+      "b": "Chuyên biệt hóa luôn tạo ra lớp con tham gia toàn phần, còn tổng quát hóa luôn tạo ra lớp con tham gia tùy chọn (partial).",
+      "c": "Chuyên biệt hóa chỉ dùng ràng buộc tách biệt (disjoint), còn tổng quát hóa chỉ dùng ràng buộc chồng lấp (overlapping) và nét đôi.",
+      "d": "Chuyên biệt hóa đi từ trên xuống bằng cách tách lớp con theo đặc điểm riêng, còn tổng quát hóa đi từ dưới lên bằng cách gộp điểm chung."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: D. **Specialization** đi theo hướng **top-down** (từ 1 superclass tách ra các subclasses có thuộc tính/quan hệ riêng). **Generalization** đi theo hướng **bottom-up** (từ nhiều entity types có điểm chung gộp lên tạo thành 1 superclass).\n\nVì sao các đáp án khác sai:\n- A sai: Đảo ngược hoàn toàn chiều top-down và bottom-up.\n- B sai: Sai: generalization thường hay gặp `total`, không phải lúc nào cũng `partial`; specialization có thể `total` hoặc `partial`.\n- C sai: Sai: cả specialization và generalization đều có thể mang bất kỳ tổ hợp ràng buộc `d/o` và `total/partial` nào."
+  },
+  {
+    "id": 1137,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-13] Chọn phát biểu ĐÚNG về ý nghĩa của tổ hợp ràng buộc **partial + overlapping** (`o`, nét đơn) trong chuyên biệt hóa lớp cha `C` thành các lớp con `S1, S2`:",
+    "options": {
+      "a": "Mỗi thực thể của C phải thuộc ít nhất một lớp con, và một thực thể của C chỉ được thuộc tối đa một lớp con duy nhất.",
+      "b": "Mỗi thực thể của C phải thuộc ít nhất một lớp con, và một thực thể của C có thể đồng thời thuộc cả hai lớp con S1 và S2.",
+      "c": "Một thực thể của C có thể không thuộc lớp con nào, và một thực thể của C có thể đồng thời thuộc cả hai lớp con S1 và S2.",
+      "d": "Một thực thể của C có thể không thuộc lớp con nào, và một thực thể của C chỉ được thuộc tối đa một lớp con duy nhất."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: C. **Partial** (nét đơn): tồn tại thực thể ở `C` **không thuộc lớp con nào**. **Overlapping** (`o`): một thực thể ở `C` **có thể đồng thời thuộc nhiều lớp con** (`S1` và `S2`).\n\nVì sao các đáp án khác sai:\n- A sai: Mô tả tổ hợp **total + disjoint** (nét đôi, chữ `d`).\n- B sai: Mô tả tổ hợp **total + overlapping** (nét đôi, chữ `o`).\n- D sai: Mô tả tổ hợp **partial + disjoint** (nét đơn, chữ `d`)."
+  },
+  {
+    "id": 1138,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-14] Trong EER, chọn phát biểu ĐÚNG phân biệt giữa lớp con chung (shared subclass / multiple inheritance) và kiểu hợp (category / union type `U`):",
+    "options": {
+      "a": "Shared subclass kế thừa chọn lọc từ đúng một lớp cha bất kỳ, còn category kế thừa toàn bộ thuộc tính của tất cả các lớp cha cùng lúc.",
+      "b": "Shared subclass chỉ tồn tại khi các lớp cha không có quan hệ gì, còn category bắt buộc mọi lớp cha phải chia sẻ chung một khóa chính.",
+      "c": "Shared subclass là giao (AND) của các lớp cha cùng khóa gốc, còn category là hợp (OR) của các lớp cha có thể khác kiểu thực thể và khóa.",
+      "d": "Shared subclass là hợp (OR) của các lớp cha cùng khóa gốc, còn category là giao (AND) của các lớp cha có thể khác kiểu thực thể và khóa."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_1_eerd",
+    "lo_title": "L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)",
+    "explanation": "Đáp án đúng: C. **Shared subclass** là **giao (`∩`, AND)** — thực thể thuộc *tất cả* các superclass (kế thừa tất cả thuộc tính từ mọi superclass, cùng gốc khóa). **Category / Union type (`U`)** là tập con của **hợp (`∪`, OR)** — thực thể thuộc *một* trong các superclass (có thể khác kiểu thực thể và khác khóa, kế thừa chọn lọc).\n\nVì sao các đáp án khác sai:\n- A sai: Đảo ngược cơ chế kế thừa: shared subclass kế thừa TẤT CẢ, category kế thừa CHỌN LỌC.\n- B sai: Sai hoàn toàn: category mới cho phép các superclass khác kiểu thực thể và khác khóa chính.\n- D sai: Đảo ngược toán tử giao (`AND`) và hợp (`OR`)."
+  },
+  {
+    "id": 1139,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-15] Chọn phát biểu ĐÚNG phân biệt giữa bậc của kiểu mối quan hệ (degree of relationship type) và tỷ số bản số (cardinality ratio):",
+    "options": {
+      "a": "Bậc là số khóa ngoại được sinh ra khi ánh xạ, còn tỷ số bản số là số ràng buộc miền trị gắn liền với khóa chính của bảng.",
+      "b": "Bậc là số lượng thực thể tối đa tham gia mối quan hệ, còn tỷ số bản số là số kiểu thực thể cùng xuất hiện trong mối quan hệ.",
+      "c": "Bậc là số thuộc tính của mối quan hệ, còn tỷ số bản số là số thực thể tối thiểu bắt buộc tham gia vào mối quan hệ đó.",
+      "d": "Bậc là số kiểu thực thể tham gia mối quan hệ, còn tỷ số bản số là số lượng thực thể tối đa có thể liên kết qua mối quan hệ."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_1_2_er_concepts",
+    "lo_title": "L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2)",
+    "explanation": "Đáp án đúng: D. **Degree (bậc)** = số **kiểu thực thể** (entity types) tham gia (unary = 1, binary = 2, ternary = 3). **Cardinality ratio** (`1:1`, `1:N`, `M:N`) quy định số **thực thể tối đa** có thể tham gia liên kết.\n\nVì sao các đáp án khác sai:\n- A sai: Sai định nghĩa ở cả hai khái niệm.\n- B sai: Đảo ngược hoàn toàn giữa degree và cardinality ratio.\n- C sai: Nhầm bậc với số thuộc tính và nhầm cardinality ratio với ràng buộc tham gia tối thiểu (participation)."
+  },
+  {
+    "id": 1140,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-16] Trong mô hình quan hệ, chọn phát biểu ĐÚNG phân biệt giữa siêu khóa (superkey), khóa dự tuyển (candidate key) và khóa chính (primary key):",
+    "options": {
+      "a": "Siêu khóa chỉ gồm đúng một thuộc tính đơn lẻ, khóa dự tuyển gồm ít nhất hai thuộc tính, và khóa chính bắt buộc là khóa tự tăng.",
+      "b": "Siêu khóa phải tối tiểu không có thuộc tính thừa, còn khóa dự tuyển có thể chứa thêm thuộc tính thừa miễn vẫn phân biệt được bộ.",
+      "c": "Siêu khóa không được phép chứa giá trị NULL, khóa dự tuyển cho phép chứa giá trị NULL, và khóa chính là tập hợp mọi khóa dự tuyển.",
+      "d": "Siêu khóa có thể chứa thuộc tính thừa, khóa dự tuyển là siêu khóa tối tiểu, và khóa chính là một khóa dự tuyển được chọn duy nhất."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_1_2_rel_overview",
+    "lo_title": "L.O.1.2 Relational Data Model Overview (Chapter 3)",
+    "explanation": "Đáp án đúng: D. **Superkey**: tập thuộc tính xác định duy nhất mọi bộ (có thể dư thuộc tính). **Candidate key**: superkey **tối tiểu** (bỏ bất kỳ thuộc tính nào không còn là superkey). **Primary key**: **1** candidate key được chọn để đại diện định danh (không `NULL`, duy nhất).\n\nVì sao các đáp án khác sai:\n- A sai: Sai hoàn toàn về số lượng thuộc tính và không bắt buộc PK là khóa tự tăng.\n- B sai: Đảo ngược tính tối tiểu giữa superkey và candidate key.\n- C sai: Sai: candidate key cũng phải tối tiểu và PK không phải là hợp của mọi candidate key (chỉ chọn 1)."
+  },
+  {
+    "id": 1141,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-17] Chọn phát biểu ĐÚNG phân biệt giữa ràng buộc toàn vẹn thực thể (entity integrity) và ràng buộc toàn vẹn tham chiếu (referential integrity):",
+    "options": {
+      "a": "Toàn vẹn thực thể đảm bảo hai bộ không được trùng mọi cột, còn toàn vẹn tham chiếu đảm bảo miền trị của cột chỉ nằm trong kiểu số.",
+      "b": "Toàn vẹn thực thể cấm mọi thuộc tính không khóa mang giá trị NULL, còn toàn vẹn tham chiếu cấm mọi khóa ngoại được phép mang giá trị NULL.",
+      "c": "Toàn vẹn thực thể cấm thuộc tính khóa chính mang giá trị NULL, còn toàn vẹn tham chiếu bắt buộc khóa ngoại khớp khóa chính hoặc NULL.",
+      "d": "Toàn vẹn thực thể cấm khóa ngoại mang giá trị lạ, còn toàn vẹn tham chiếu cấm bất kỳ thuộc tính nào của khóa chính mang giá trị NULL."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_1_2_rel_overview",
+    "lo_title": "L.O.1.2 Relational Data Model Overview (Chapter 3)",
+    "explanation": "Đáp án đúng: C. **Entity integrity**: không thành phần nào của **khóa chính (PK)** được phép nhận giá trị `NULL`. **Referential integrity**: giá trị của **khóa ngoại (FK)** phải tồn tại trong khóa chính của bảng được tham chiếu, HOẶC mang giá trị `NULL` (nếu không bị `NOT NULL`).\n\nVì sao các đáp án khác sai:\n- A sai: Nhầm với key constraint (tính duy nhất bộ) và domain constraint (miền trị).\n- B sai: Sai quá mức: thuộc tính không khóa và khóa ngoại vẫn được phép `NULL` (nếu không có `NOT NULL`).\n- D sai: Đảo ngược hoàn toàn định nghĩa của entity integrity và referential integrity."
+  },
+  {
+    "id": 1142,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-18] Trong mô hình quan hệ, chọn phát biểu ĐÚNG phân biệt giữa bậc (degree/arity) và lực lượng (cardinality) của một quan hệ `R`:",
+    "options": {
+      "a": "Bậc là số lượng bộ (hàng) hiện tại trong bảng R, còn lực lượng là số lượng thuộc tính (cột) có trong lược đồ quan hệ R.",
+      "b": "Bậc là số lượng ràng buộc toàn vẹn gắn với lược đồ R, còn lực lượng là kích thước trung bình tính bằng byte của mỗi bộ R.",
+      "c": "Bậc là số lượng thuộc tính (cột) có trong lược đồ R, còn lực lượng là số lượng bộ (hàng) hiện tại đang có trong bảng R.",
+      "d": "Bậc là số lượng giá trị phân biệt trong cột khóa chính R, còn lực lượng là số lượng khóa ngoại tham chiếu đến bảng R."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_1_2_rel_overview",
+    "lo_title": "L.O.1.2 Relational Data Model Overview (Chapter 3)",
+    "explanation": "Đáp án đúng: C. **Degree / Arity** = số **thuộc tính (cột)** của lược đồ `R` (ít đổi). **Cardinality (`|R|`)** = số **bộ (hàng)** thực tế của quan hệ `r(R)` tại một thời điểm (thay đổi liên tục).\n\nVì sao các đáp án khác sai:\n- A sai: Đảo ngược hoàn toàn giữa bậc (cột) và lực lượng (hàng).\n- B sai: Sai: không liên quan đến số ràng buộc hay kích thước byte.\n- D sai: Sai: lực lượng là tổng số bộ của quan hệ, không phải số FK tham chiếu tới nó."
+  },
+  {
+    "id": 1143,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-19] Trong đại số quan hệ, chọn phát biểu ĐÚNG phân biệt tính giao hoán của phép chọn ($\\sigma$) và phép chiếu ($\\pi$):",
+    "options": {
+      "a": "Phép chọn có tính giao hoán và không loại trùng, còn phép chiếu không giao hoán (tùy tập cột) và luôn loại bỏ bộ trùng.",
+      "b": "Phép chọn không giao hoán và luôn loại bỏ bộ trùng, còn phép chiếu có tính giao hoán và luôn giữ nguyên mọi bộ trùng lặp.",
+      "c": "Phép chọn có tính giao hoán và luôn loại bỏ bộ trùng, còn phép chiếu có tính giao hoán và luôn giữ nguyên mọi bộ trùng lặp.",
+      "d": "Phép chọn không giao hoán và giữ nguyên bộ trùng lặp, còn phép chiếu có tính giao hoán và luôn loại bỏ mọi bộ trùng lặp."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "lo_code": "lo_1_2_rel_algebra",
+    "lo_title": "L.O.1.2 Relational Algebra (Chapter 3)",
+    "explanation": "Đáp án đúng: A. Chuỗi phép chọn giao hoán: $\\sigma_{c_1}(\\sigma_{c_2}(R)) \\equiv \\sigma_{c_2}(\\sigma_{c_1}(R))$ (và chỉ lọc hàng nên không sinh trùng). Chuỗi phép chiếu **không giao hoán** tổng quát (vì $\\pi_{L_1}(\\pi_{L_2}(R)) = \\pi_{L_1}(R)$ chỉ đúng khi $L_1 \\subseteq L_2$) và $\\pi$ theo set semantics **luôn loại bỏ trùng lặp**.\n\nVì sao các đáp án khác sai:\n- B sai: Đảo ngược hoàn toàn tính chất giao hoán và loại trùng của $\\sigma$ và $\\pi$.\n- C sai: Sai: phép chiếu không luôn giao hoán và luôn loại trùng (không giữ bộ trùng lặp).\n- D sai: Sai: đảo ngược tính giao hoán của $\\sigma$ và $\\pi$."
+  },
+  {
+    "id": 1144,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-20] Chọn phát biểu ĐÚNG phân biệt giữa Equijoin ($\\bowtie_=$) và Natural Join ($*$) trên hai quan hệ `R` và `S` có cùng tên cột khóa nối `A`:",
+    "options": {
+      "a": "Equijoin giữ nguyên cả hai cột R.A và S.A trong kết quả, còn Natural Join tự động loại bỏ một cột trùng tên A khỏi kết quả.",
+      "b": "Equijoin giữ lại cả các bộ không khớp với giá trị NULL, còn Natural Join loại bỏ hoàn toàn mọi bộ không có giá trị khớp.",
+      "c": "Equijoin tự động loại bỏ cột trùng tên A khỏi kết quả, còn Natural Join giữ nguyên cả hai cột R.A và S.A trong kết quả.",
+      "d": "Equijoin chỉ dùng điều kiện bất đẳng thức khác dấu bằng, còn Natural Join chỉ nối theo các cột có tên gọi hoàn toàn khác nhau."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "lo_code": "lo_1_2_rel_algebra",
+    "lo_title": "L.O.1.2 Relational Algebra (Chapter 3)",
+    "explanation": "Đáp án đúng: A. Cả **Equijoin** và **Natural Join** đều nối theo điều kiện bằng (`=`) và loại bộ không khớp (inner join), điểm khác biệt chính là **Equijoin giữ lại cả hai cột nối (`R.A` và `S.A`)**, còn **Natural Join (`*`) gộp/bỏ đi 1 cột trùng tên** (chỉ còn 1 cột `A`).\n\nVì sao các đáp án khác sai:\n- B sai: Giữ lại các bộ không khớp với `NULL` là hành vi của Outer Join, không phải Equijoin.\n- C sai: Đảo ngược hoàn toàn hành vi xử lý cột trùng tên của Equijoin và Natural Join.\n- D sai: Sai: điều kiện bất đẳng thức thuộc Theta Join tổng quát; Natural Join BẮT BUỘC nối theo các cột cùng tên."
+  },
+  {
+    "id": 1145,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-21] Trong đại số quan hệ, phép kết nối ngoài trái (**Left Outer Join** `R ⟕ S`) giữ lại các bộ không khớp của quan hệ nào?",
+    "options": {
+      "a": "Chỉ giữ lại các bộ không khớp của quan hệ bên trái R, loại bỏ hoàn toàn mọi bộ đã tìm được cặp tương ứng ở quan hệ bên phải S.",
+      "b": "Giữ lại mọi bộ của cả hai quan hệ R và S, điền NULL cho mọi thuộc tính thiếu ở cả phía đối diện nếu không tìm thấy bộ khớp.",
+      "c": "Giữ lại mọi bộ của quan hệ bên phải S, điền NULL cho các thuộc tính thiếu ở quan hệ bên trái R nếu không tìm thấy bộ khớp.",
+      "d": "Giữ lại mọi bộ của quan hệ bên trái R, điền NULL cho các thuộc tính thiếu ở quan hệ bên phải S nếu không tìm thấy bộ khớp."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "lo_code": "lo_1_2_rel_algebra",
+    "lo_title": "L.O.1.2 Relational Algebra (Chapter 3)",
+    "explanation": "Đáp án đúng: D. **Left Outer Join (`R ⟕ S`)** giữ lại **toàn bộ các bộ của `R` (bên trái)**; nếu một bộ của `R` không có bộ nào khớp trong `S`, các cột của `S` được điền `NULL`.\n\nVì sao các đáp án khác sai:\n- A sai: Đây là mô tả của phép **Anti-Join** (hoặc `LEFT JOIN ... WHERE S.key IS NULL`), không phải Left Outer Join thuần.\n- B sai: Đây là định nghĩa của **Full Outer Join (`R ⟗ S`)**.\n- C sai: Đây là định nghĩa của **Right Outer Join (`R ⟖ S`)**."
+  },
+  {
+    "id": 1146,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-22] Khi ánh xạ mối quan hệ nhị phân **1:1** giữa `A` (tham gia **toàn phần**) và `B` (tham gia **tùy chọn**) theo cách gộp khóa ngoại (không tạo bảng mới), vị trí đặt khóa ngoại TỐI ƯU để tránh giá trị `NULL` là:",
+    "options": {
+      "a": "Đặt khóa chính của B làm khóa ngoại trong bảng A, giúp mọi hàng trong A luôn có giá trị khóa ngoại khác NULL.",
+      "b": "Đặt khóa chính của hai bảng làm khóa ngoại chéo nhau, giúp kiểm tra toàn vẹn hai chiều mà không cần thêm ràng buộc.",
+      "c": "Đặt khóa chính của A làm khóa ngoại trong bảng B, giúp mọi hàng trong B luôn có giá trị khóa ngoại khác NULL.",
+      "d": "Bắt buộc tạo thêm bảng trung gian thứ ba chứa cả hai khóa, vì mọi quan hệ 1:1 không được phép gộp khóa ngoại trực tiếp."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Đáp án đúng: A. Trong quan hệ `1:1`, luôn ưu tiên đặt khóa ngoại vào **bảng tham gia TOÀN PHẦN (`A`)** để mọi hàng trong `A` đều trỏ tới 1 thực thể ở `B` → cột FK trong `A` đạt `NOT NULL`, không sinh giá trị `NULL` thừa!\n\nVì sao các đáp án khác sai:\n- B sai: Gây dư thừa khóa ngoại chéo hai chiều và dễ dẫn đến mâu thuẫn dữ liệu khi cập nhật.\n- C sai: Đặt FK vào phía tùy chọn `B` sẽ sinh ra nhiều giá trị `NULL` ở những hàng `B` không tham gia quan hệ.\n- D sai: Chỉ cần tạo bảng thứ ba khi cả hai phía đều tham gia tùy chọn (sparse 1:1), không phải bắt buộc mọi quan hệ 1:1."
+  },
+  {
+    "id": 1147,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-23] Trong ánh xạ chuyên biệt hóa EER sang mô hình quan hệ (Elmasri & Navathe Options 8A–8D), phát biểu nào ĐÚNG về **Option 8B** (chỉ tạo bảng cho các lớp con)?",
+    "options": {
+      "a": "Option 8B chỉ áp dụng đúng cho chuyên biệt hóa tham gia toàn phần (total) và khuyến nghị khi các lớp con tách biệt (disjoint).",
+      "b": "Option 8B chỉ áp dụng đúng cho chuyên biệt hóa tham gia tùy chọn (partial) và khuyến nghị khi các lớp con chồng lấp (overlapping).",
+      "c": "Option 8B gộp mọi thuộc tính của lớp cha và tất cả lớp con vào duy nhất một bảng kèm một cột cờ kiểu boolean cho từng lớp con.",
+      "d": "Option 8B hoạt động đúng cho mọi chuyên biệt hóa bất kể tham gia toàn phần hay tùy chọn và bất kể tách biệt hay chồng lấp."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Các mô hình dữ liệu",
+    "lo_code": "lo_2_2_rel_mapping",
+    "lo_title": "L.O.2.2 Relational Mapping (Chapter 3)",
+    "explanation": "Đáp án đúng: A. **Option 8B** bỏ bảng lớp cha, sao chép toàn bộ thuộc tính lớp cha xuống từng bảng lớp con → bắt buộc phải là **total participation** (nếu partial sẽ mất sạch các thực thể chỉ thuộc lớp cha!) và tốt nhất là **disjoint** (nếu overlapping sẽ lặp dữ liệu thực thể ở nhiều bảng con).\n\nVì sao các đáp án khác sai:\n- B sai: Ngược hoàn toàn: Option 8B không chạy được với partial specialization.\n- C sai: Đó là mô tả của **Option 8D** (1 bảng duy nhất kèm nhiều cột cờ boolean cho overlapping).\n- D sai: Đó là đặc tính của **Option 8A** (tạo bảng cho superclass + mỗi subclass)."
+  },
+  {
+    "id": 1148,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-24] Chọn phát biểu ĐÚNG phân biệt giữa mệnh đề `WHERE` và mệnh đề `HAVING` trong câu truy vấn SQL có `GROUP BY`:",
+    "options": {
+      "a": "WHERE lọc từng hàng sau khi gom nhóm và được dùng hàm gom nhóm, còn HAVING lọc từng nhóm trước khi sắp xếp bằng mệnh đề ORDER BY.",
+      "b": "WHERE lọc từng hàng trước khi gom nhóm và không dùng hàm gom nhóm, còn HAVING lọc từng nhóm sau khi gom nhóm và được dùng hàm gom nhóm.",
+      "c": "WHERE lọc từng nhóm trước khi nối bảng và được dùng hàm gom nhóm, còn HAVING lọc từng hàng sau khi chiếu cột tại mệnh đề SELECT.",
+      "d": "WHERE lọc từng nhóm sau khi gom nhóm và được dùng hàm gom nhóm, còn HAVING lọc từng hàng trước khi gom nhóm và không dùng hàm gom nhóm."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: B. Thứ tự thực thi logic: `FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY`. `WHERE` lọc **từng hàng** *trước* `GROUP BY` (không chứa aggregate như `SUM/COUNT`); `HAVING` lọc **từng nhóm** *sau* `GROUP BY` (chứa điều kiện trên hàm gom nhóm).\n\nVì sao các đáp án khác sai:\n- A sai: `WHERE` chạy trước `GROUP BY`, không phải sau, và không được chứa hàm gom nhóm.\n- C sai: `WHERE` không lọc nhóm; `HAVING` chạy trước `SELECT`, không phải sau `SELECT`.\n- D sai: Đảo ngược hoàn toàn vai trò, thời điểm chạy và khả năng dùng hàm gom nhóm giữa `WHERE` và `HAVING`."
+  },
+  {
+    "id": 1149,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-25] Chọn phát biểu ĐÚNG phân biệt giữa ba câu lệnh `DELETE`, `TRUNCATE` và `DROP` trong SQL (đặc biệt trên SQL Server / Oracle):",
+    "options": {
+      "a": "DELETE là DDL xóa sạch dòng không dùng WHERE, TRUNCATE là DML xóa từng dòng có WHERE, và DROP là DCL chỉ thu hồi quyền truy cập bảng.",
+      "b": "DELETE là DDL xóa cấu trúc bảng, TRUNCATE là DML xóa từng dòng có WHERE, và DROP là DCL chỉ xóa dữ liệu nhưng giữ lại chỉ mục.",
+      "c": "DELETE là DML xóa dòng có hỗ trợ WHERE, TRUNCATE là DDL xóa sạch dòng không dùng WHERE, và DROP là DDL xóa luôn cả cấu trúc bảng.",
+      "d": "DELETE là DML xóa luôn cả cấu trúc bảng, TRUNCATE là DDL xóa dòng có hỗ trợ WHERE, và DROP là DML xóa sạch dòng nhưng giữ bảng rỗng."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: C. **`DELETE`** (DML): xóa theo điều kiện `WHERE`, ghi log từng dòng, kích hoạt trigger `DELETE`, không reset `IDENTITY`. **`TRUNCATE`** (DDL): xóa toàn bộ dòng nhanh (không dùng `WHERE`), reset `IDENTITY` (SQL Server), không kích hoạt trigger `DELETE`. **`DROP`** (DDL): xóa cả dữ liệu, ràng buộc, index lẫn **cấu trúc bảng**.\n\nVì sao các đáp án khác sai:\n- A sai: Đảo ngược hoàn toàn `DELETE` và `TRUNCATE`, và nhầm `DROP` với `REVOKE` (DCL).\n- B sai: Gán sai loại lệnh (`DDL/DML/DCL`) và sai chức năng cả ba câu lệnh.\n- D sai: Đảo ngược chức năng của `DELETE`, `TRUNCATE` và `DROP`."
+  },
+  {
+    "id": 1150,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-26] Chọn phát biểu ĐÚNG phân biệt giữa `COUNT(*)`, `COUNT(col)` và `COUNT(DISTINCT col)` khi cột `col` có chứa các giá trị `NULL` và trùng lặp:",
+    "options": {
+      "a": "COUNT(*) bỏ qua các hàng toàn NULL, COUNT(col) đếm cả giá trị NULL, và COUNT(DISTINCT col) chỉ đếm các giá trị NULL phân biệt.",
+      "b": "COUNT(*) đếm tổng số hàng khác NULL, COUNT(col) đếm giá trị không trùng, và COUNT(DISTINCT col) đếm tổng số hàng kể cả giá trị NULL.",
+      "c": "COUNT(*) đếm tổng số hàng kể cả NULL, COUNT(col) bỏ qua giá trị NULL, và COUNT(DISTINCT col) đếm giá trị khác NULL không trùng nhau.",
+      "d": "COUNT(*) bỏ qua các giá trị trùng lặp, COUNT(col) đếm tổng số hàng kể cả NULL, và COUNT(DISTINCT col) bỏ qua các hàng toàn giá trị NULL."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: C. `COUNT(*)` đếm **tất cả các dòng** (kể cả dòng chứa `NULL` hay toàn `NULL`). `COUNT(col)` đếm số dòng có `col IS NOT NULL` (vẫn tính trùng lặp). `COUNT(DISTINCT col)` đếm số giá trị **khác `NULL` và phân biệt** của `col`.\n\nVì sao các đáp án khác sai:\n- A sai: Sai cả ba định nghĩa.\n- B sai: Sai: `COUNT(*)` không bỏ qua hàng chứa `NULL` và `COUNT(col)` không loại trùng lặp.\n- D sai: Sai: `COUNT(*)` không loại trùng lặp và `COUNT(col)` bỏ qua `NULL`."
+  },
+  {
+    "id": 1151,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-27] Chọn phát biểu ĐÚNG phân biệt giữa `UNION` và `UNION ALL` trong SQL:",
+    "options": {
+      "a": "UNION không yêu cầu cùng số lượng cột giữa hai truy vấn, còn UNION ALL bắt buộc hai truy vấn phải có cùng tên gọi của từng cột đầu ra.",
+      "b": "UNION tự động loại bỏ các dòng trùng lặp giữa hai tập kết quả, còn UNION ALL giữ lại toàn bộ các dòng kể cả các dòng bị trùng lặp.",
+      "c": "UNION trả về các dòng chung của cả hai truy vấn đầu vào, còn UNION ALL trả về các dòng chỉ có ở truy vấn thứ nhất mà thiếu ở truy vấn hai.",
+      "d": "UNION giữ lại toàn bộ các dòng trùng lặp giữa hai tập kết quả, còn UNION ALL tự động loại bỏ các dòng trùng lặp và sắp xếp lại kết quả."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: B. **`UNION`** hoạt động như phép hợp tập hợp (set union) nên **loại bỏ dòng trùng lặp** (tốn thêm chi phí sort/hash). **`UNION ALL`** hoạt động như hợp túi (bag union) nên **giữ nguyên mọi dòng trùng lặp** (chạy nhanh hơn).\n\nVì sao các đáp án khác sai:\n- A sai: Cả `UNION` và `UNION ALL` đều yêu cầu cùng số lượng cột và kiểu dữ liệu tương thích (không yêu cầu cùng tên cột).\n- C sai: Đó là định nghĩa của `INTERSECT` và `EXCEPT` (hoặc `MINUS`).\n- D sai: Đảo ngược hoàn toàn hành vi xử lý trùng lặp của `UNION` và `UNION ALL`."
+  },
+  {
+    "id": 1152,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-28] Xét trường hợp truy vấn con trả về một tập kết quả **có chứa ít nhất một giá trị `NULL`**. Chọn phát biểu ĐÚNG so sánh hành vi của `NOT IN` và `NOT EXISTS`:",
+    "options": {
+      "a": "Toán tử NOT IN vẫn trả về đúng các hàng không khớp, còn toán tử NOT EXISTS sẽ luôn trả về tập kết quả rỗng vì vướng giá trị NULL.",
+      "b": "Cả toán tử NOT IN lẫn toán tử NOT EXISTS đều luôn trả về tập kết quả rỗng do logic ba giá trị đánh giá biểu thức thành UNKNOWN.",
+      "c": "Toán tử NOT IN sẽ luôn trả về tập kết quả rỗng, còn toán tử NOT EXISTS vẫn trả về đúng các hàng không có bản ghi khớp ở truy vấn con.",
+      "d": "Cả toán tử NOT IN lẫn toán tử NOT EXISTS đều bỏ qua toàn bộ giá trị NULL và luôn trả về tập kết quả giống hệt nhau mọi lúc."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: C. `x NOT IN (a, NULL)` tương đương `x != a AND x != NULL` → `x != NULL` luôn cho `UNKNOWN`, kéo cả biểu thức thành `UNKNOWN/FALSE` nên **`NOT IN` trả về RỖNG**. Ngược lại, `NOT EXISTS` kiểm tra sự tồn tại của dòng (TRUE/FALSE nhị phân) nên không bị bẫy `NULL` này!\n\nVì sao các đáp án khác sai:\n- A sai: Đảo ngược hoàn toàn hành vi của `NOT IN` và `NOT EXISTS` khi có `NULL`.\n- B sai: Sai: `NOT EXISTS` không bị sập về tập rỗng do `NULL`.\n- D sai: Sai: `NOT IN` không hề bỏ qua `NULL` trong SQL chuẩn."
+  },
+  {
+    "id": 1153,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-29] Trong định nghĩa khóa ngoại `FOREIGN KEY ... ON DELETE ...`, chọn phát biểu ĐÚNG phân biệt `CASCADE`, `SET NULL` và `NO ACTION`/`RESTRICT`:",
+    "options": {
+      "a": "CASCADE tự động xóa các dòng con liên quan, SET NULL tự động từ chối xóa dòng cha, và NO ACTION gán NULL cho khóa ngoại dòng con.",
+      "b": "CASCADE tự động xóa các dòng con liên quan, SET NULL gán NULL cho khóa ngoại dòng con, và NO ACTION từ chối xóa nếu còn dòng con.",
+      "c": "CASCADE gán NULL cho khóa ngoại dòng con, SET NULL tự động xóa các dòng con liên quan, và NO ACTION tự động xóa luôn cả bảng cha.",
+      "d": "CASCADE tự động từ chối xóa dòng cha, SET NULL tự động xóa các dòng con liên quan, và NO ACTION gán giá trị mặc định cho khóa ngoại."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: B. **`ON DELETE CASCADE`**: xóa luôn các dòng con đang tham chiếu. **`ON DELETE SET NULL`**: giữ dòng con nhưng gán cột FK thành `NULL` (cột FK phải nullable). **`NO ACTION`/`RESTRICT`**: chặn lệnh xóa dòng cha nếu vẫn còn dòng con tham chiếu.\n\nVì sao các đáp án khác sai:\n- A sai: Đảo ngược giữa `SET NULL` và `NO ACTION`.\n- C sai: Đảo `CASCADE` với `SET NULL`, và `NO ACTION` không bao giờ xóa bảng cha.\n- D sai: Đảo ngược cả ba hành vi tham chiếu (gán nhầm cả `SET DEFAULT`)."
+  },
+  {
+    "id": 1154,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-30] Trong thiết kế CSDL thực tế, chọn phát biểu ĐÚNG phân biệt giữa **xóa cứng (hard delete)** và **xóa mềm (soft delete)**:",
+    "options": {
+      "a": "Xóa cứng dùng lệnh UPDATE gắn cờ đánh dấu ẩn bản ghi, còn xóa mềm dùng lệnh DELETE gỡ bỏ vĩnh viễn bản ghi ra khỏi bảng dữ liệu.",
+      "b": "Xóa cứng dùng lệnh TRUNCATE chỉ làm trống bộ nhớ đệm, còn xóa mềm dùng lệnh DROP chuyển cấu trúc bảng sang thùng rác tạm thời.",
+      "c": "Xóa cứng dùng lệnh DELETE gỡ bỏ vĩnh viễn bản ghi khỏi bảng, còn xóa mềm dùng lệnh UPDATE gắn cờ đánh dấu bản ghi đã bị xóa.",
+      "d": "Xóa cứng tự động giữ nguyên mọi lịch sử kiểm toán dữ liệu, còn xóa mềm tự động kích hoạt hành vi ON DELETE CASCADE của khóa ngoại."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_sql",
+    "lo_title": "L.O.3.1 SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: C. **Hard delete** (`DELETE FROM ...`) loại bỏ vật lý dòng khỏi bảng (kích hoạt FK `ON DELETE`). **Soft delete** (`UPDATE ... SET is_deleted = 1, deleted_at = GETDATE()`) giữ nguyên dòng để bảo toàn lịch sử/audit và tránh gãy liên kết khóa ngoại (nhưng mọi câu truy vấn đọc phải tự lọc `is_deleted = 0`).\n\nVì sao các đáp án khác sai:\n- A sai: Đảo ngược hoàn toàn giữa xóa cứng và xóa mềm.\n- B sai: Mô tả sai hoàn toàn bản chất của `TRUNCATE` và `DROP`.\n- D sai: Đảo ngược ưu điểm audit và hành vi FK: xóa mềm giữ lịch sử và KHÔNG kích hoạt `ON DELETE CASCADE`."
+  },
+  {
+    "id": 1155,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-31] Trong T-SQL (SQL Server), chọn phát biểu ĐÚNG phân biệt giữa **Inline Table-Valued Function (`iTVF`)** và **Multi-statement Table-Valued Function (`mTVF`)**:",
+    "options": {
+      "a": "iTVF dùng biến bảng trung gian kèm nhiều câu lệnh BEGIN/END, còn mTVF chỉ chứa duy nhất một câu SELECT trong mệnh đề RETURN.",
+      "b": "iTVF chỉ chứa duy nhất một câu SELECT trong mệnh đề RETURN, còn mTVF dùng biến bảng trung gian kèm nhiều câu lệnh BEGIN/END.",
+      "c": "iTVF không được phép tham gia vào mệnh đề FROM hay JOIN, còn mTVF tự động được trình tối ưu hóa mở rộng trực tiếp như VIEW.",
+      "d": "iTVF cho phép dùng lệnh INSERT/UPDATE lên bảng thật bên ngoài, còn mTVF chỉ được phép trả về một giá trị vô hướng duy nhất."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: B. **`iTVF`**: thân hàm chỉ gồm `RETURN (SELECT ...)` (không `BEGIN/END`, không biến bảng `@t`) → trình tối ưu hóa mở rộng trực tiếp như tham số hóa một `VIEW` nên hiệu năng rất cao. **`mTVF`**: khai báo `RETURNS @t TABLE (...) AS BEGIN ... RETURN END` → có thể chạy nhiều câu lệnh, nhưng thống kê ước lượng dòng kém hơn.\n\nVì sao các đáp án khác sai:\n- A sai: Đảo ngược hoàn toàn cấu trúc giữa `iTVF` và `mTVF`.\n- C sai: Ngược lại: cả hai đều dùng được trong `FROM/JOIN`, và chỉ **`iTVF`** mới được mở rộng như `VIEW`.\n- D sai: Sai: mọi hàm (UDF) trong SQL Server đều bị cấm gây side-effect lên bảng thật; hàm trả vô hướng là Scalar Function."
+  },
+  {
+    "id": 1156,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-32] Trong T-SQL (SQL Server), chọn phát biểu ĐÚNG phân biệt giữa **`AFTER` Trigger** và **`INSTEAD OF` Trigger**:",
+    "options": {
+      "a": "AFTER Trigger không truy cập được hai bảng ảo INSERTED/DELETED, còn INSTEAD OF Trigger chỉ truy cập được bảng ảo DELETED khi INSERT.",
+      "b": "AFTER Trigger chạy sau khi lệnh gốc và ràng buộc toàn vẹn thành công, còn INSTEAD OF Trigger chạy thay thế cho hành động của lệnh gốc.",
+      "c": "AFTER Trigger chạy trước khi ràng buộc toàn vẹn được kiểm tra và thay thế lệnh gốc, còn INSTEAD OF Trigger chạy sau khi lệnh gốc hoàn tất.",
+      "d": "AFTER Trigger được phép định nghĩa trực tiếp trên các VIEW, còn INSTEAD OF Trigger chỉ được phép định nghĩa trên các bảng vật lý cơ sở."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Ngôn ngữ SQL",
+    "lo_code": "lo_3_1_adv_sql",
+    "lo_title": "L.O.3.1 Advanced SQL (Chapter 4)",
+    "explanation": "Đáp án đúng: B. **`AFTER` Trigger**: chỉ chạy trên **bảng vật lý**, kích hoạt **sau khi** thao tác DML và ràng buộc (PK/FK/CHECK) đã thực hiện thành công. **`INSTEAD OF` Trigger**: chạy được trên cả **bảng và VIEW**, **thay thế hoàn toàn** lệnh DML gốc (chạy trước kiểm tra ràng buộc của bảng).\n\nVì sao các đáp án khác sai:\n- A sai: Sai: cả hai loại trigger đều truy cập được `INSERTED` và `DELETED` (khi `INSERT`, dữ liệu mới nằm ở `INSERTED`).\n- C sai: Đảo ngược hoàn toàn thời điểm chạy giữa `AFTER` và `INSTEAD OF`.\n- D sai: Đảo ngược: `VIEW` chỉ hỗ trợ **`INSTEAD OF` Trigger**, không hỗ trợ `AFTER` Trigger."
+  },
+  {
+    "id": 1157,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-33] Chọn phát biểu ĐÚNG phân biệt giữa phụ thuộc hàm hiển nhiên (**trivial FD**) và không hiển nhiên (**non-trivial FD**) $X \\to Y$:",
+    "options": {
+      "a": "X → Y là hiển nhiên nếu Y không giao với X, và không hiển nhiên nếu mọi thuộc tính trong Y đều nằm sẵn bên trong tập X.",
+      "b": "X → Y là hiển nhiên nếu Y là tập con của X (Y ⊆ X), và không hiển nhiên nếu Y không phải là tập con của tập thuộc tính X.",
+      "c": "X → Y là hiển nhiên nếu X là khóa chính của bảng, và không hiển nhiên nếu X chỉ là một thuộc tính không khóa đơn lẻ.",
+      "d": "X → Y là hiển nhiên nếu X có đúng một thuộc tính, và không hiển nhiên nếu Y chứa nhiều hơn hai thuộc tính phân biệt."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Phụ thuộc hàm & Khóa",
+    "lo_code": "lo_2_3_fd_keys",
+    "lo_title": "L.O.2.3 Functional Dependencies and Keys (Chapter 5)",
+    "explanation": "Đáp án đúng: B. Theo định nghĩa, $X \\to Y$ là **trivial (hiển nhiên)** nếu $Y \\subseteq X$ (tự động đúng với mọi quan hệ). Nếu tồn tại ít nhất một thuộc tính trong $Y$ không thuộc $X$ ($Y \\not\\subseteq X$) thì là **non-trivial**. (Nếu $X \\cap Y = \\emptyset$ thì gọi là *completely non-trivial*.)\n\nVì sao các đáp án khác sai:\n- A sai: Bị đảo ngược hoàn toàn: $X \\cap Y = \\emptyset$ là completely non-trivial, còn $Y \\subseteq X$ là trivial.\n- C sai: Sai: tính hiển nhiên không phụ thuộc $X$ có phải khóa chính hay không.\n- D sai: Sai: số lượng thuộc tính ở $X$ hoặc $Y$ không quyết định tính trivial."
+  },
+  {
+    "id": 1158,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-34] Chọn phát biểu ĐÚNG phân biệt giữa phụ thuộc hàm đầy đủ (**full FD**) và phụ thuộc hàm bộ phận (**partial FD**) $X \\to A$:",
+    "options": {
+      "a": "X → A đầy đủ khi X chứa mọi thuộc tính của bảng, còn bộ phận khi X chỉ chứa một nửa số lượng thuộc tính thuộc khóa chính.",
+      "b": "X → A đầy đủ khi không tồn tại tập con thực sự Y ⊂ X sao cho Y → A, còn bộ phận khi tồn tại tập con thực sự Y ⊂ X sao cho Y → A.",
+      "c": "X → A đầy đủ khi tồn tại tập con thực sự Y ⊂ X sao cho Y → A, còn bộ phận khi không tồn tại tập con thực sự Y ⊂ X sao cho Y → A.",
+      "d": "X → A đầy đủ khi A là thuộc tính khóa của quan hệ, còn bộ phận khi A là thuộc tính không khóa và không nằm trong bất kỳ khóa nào."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Phụ thuộc hàm & Khóa",
+    "lo_code": "lo_2_3_fd_keys",
+    "lo_title": "L.O.2.3 Functional Dependencies and Keys (Chapter 5)",
+    "explanation": "Đáp án đúng: B. **Full FD** ($X \\to A$): không thể bỏ bớt thuộc tính nào khỏi $X$ mà vẫn suy ra $A$ ($\\nexists Y \\subset X: Y \\to A$). **Partial FD**: tồn tại tập con thực sự $Y \\subset X$ đã đủ suy ra $A$ ($\\exists Y \\subset X: Y \\to A$).\n\nVì sao các đáp án khác sai:\n- A sai: Sai hoàn toàn: không đo bằng số lượng thuộc tính của bảng hay một nửa khóa.\n- C sai: Đảo ngược hoàn toàn điều kiện tồn tại $\\exists$ và không tồn tại $\\nexists$.\n- D sai: Sai: khái niệm full/partial nói về việc có dư thuộc tính ở vế trái $X$ hay không, không phải loại thuộc tính ở vế phải $A$."
+  },
+  {
+    "id": 1159,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-35] Chọn phát biểu ĐÚNG phân biệt điều kiện chuẩn **3NF** và chuẩn **BCNF** đối với mọi phụ thuộc hàm không hiển nhiên $X \\to A$ trong quan hệ `R`:",
+    "options": {
+      "a": "3NF bắt buộc X phải là siêu khóa của R, còn BCNF cho phép X là siêu khóa hoặc A phải là thuộc tính khóa (prime attribute).",
+      "b": "3NF cho phép X là tập con của khóa chính, còn BCNF bắt buộc A phải là thuộc tính không khóa (non-prime attribute).",
+      "c": "3NF cho phép X là siêu khóa hoặc A là thuộc tính khóa (prime attribute), còn BCNF bắt buộc X phải là siêu khóa của R.",
+      "d": "3NF cấm mọi phụ thuộc hàm bộ phận vào khóa, còn BCNF cấm mọi phụ thuộc hàm có vế trái là một siêu khóa tối tiểu."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "lo_code": "lo_2_3_normalization",
+    "lo_title": "L.O.2.3 Normalization (Chapter 5)",
+    "explanation": "Đáp án đúng: C. **3NF**: với mọi FD không hiển nhiên $X \\to A$, thì **$X$ là superkey** *HOẶC* **$A$ là prime attribute**. **BCNF**: chặt hơn — bỏ vế 'hoặc', bắt buộc **$X$ phải là superkey**!\n\nVì sao các đáp án khác sai:\n- A sai: Đảo ngược hoàn toàn điều kiện giữa 3NF và BCNF (BCNF luôn chặt hơn 3NF).\n- B sai: Sai: nếu $X$ là tập con thực sự của khóa và $A$ non-prime thì vi phạm cả 2NF lẫn 3NF.\n- D sai: Mô tả 2NF ở vế đầu và nói sai hoàn toàn định nghĩa BCNF ở vế sau."
+  },
+  {
+    "id": 1160,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-36] Chọn phát biểu ĐÚNG về hai tính chất: **kết nối không mất mát (lossless-join)** và **bảo toàn phụ thuộc hàm (dependency preservation)** khi phân rã về **3NF** và **BCNF**:",
+    "options": {
+      "a": "Phân rã về 3NF luôn bảo toàn FD nhưng có thể mất lossless-join, còn phân rã về BCNF không đảm bảo chắc chắn được cả hai tính chất này.",
+      "b": "Phân rã về 3NF luôn lossless-join nhưng có thể mất bảo toàn FD, còn phân rã về BCNF luôn đạt đồng thời cả lossless-join và bảo toàn FD.",
+      "c": "Phân rã về 3NF luôn đạt đồng thời cả lossless-join và bảo toàn FD, còn phân rã về BCNF luôn lossless-join nhưng có thể mất bảo toàn FD.",
+      "d": "Cả phân rã về 3NF lẫn phân rã về BCNF đều không bao giờ bảo toàn được FD, mà chỉ luôn đảm bảo tính chất kết nối không mất mát dữ liệu."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "lo_code": "lo_2_3_normalization",
+    "lo_title": "L.O.2.3 Normalization (Chapter 5)",
+    "explanation": "Đáp án đúng: C. Định lý kinh điển: **luôn tồn tại** thuật toán phân rã về **3NF** vừa **lossless-join** vừa **dependency-preserving**. Với **BCNF**, luôn đạt **lossless-join**, nhưng **không phải lúc nào cũng bảo toàn được mọi phụ thuộc hàm**.\n\nVì sao các đáp án khác sai:\n- A sai: Sai: phân rã về 3NF (thuật toán synthesis) luôn đảm bảo cả lossless-join.\n- B sai: Đảo ngược hoàn toàn giới hạn bảo toàn FD giữa 3NF và BCNF.\n- D sai: Sai: 3NF luôn có thuật toán đảm bảo cả hai tính chất."
+  },
+  {
+    "id": 1161,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-37] Chọn phát biểu ĐÚNG phân biệt giữa **thuộc tính khóa (prime attribute)** và **thuộc tính không khóa (non-prime attribute)**:",
+    "options": {
+      "a": "Prime attribute là thuộc tính thuộc ít nhất một khóa dự tuyển bất kỳ, còn non-prime attribute không thuộc bất kỳ khóa dự tuyển nào.",
+      "b": "Prime attribute chỉ là thuộc tính nằm trong khóa chính đã chọn, còn non-prime attribute là thuộc tính nằm trong các khóa dự tuyển khác.",
+      "c": "Prime attribute là thuộc tính xuất hiện ở vế trái phụ thuộc hàm, còn non-prime attribute là thuộc tính chỉ xuất hiện ở vế phải hàm.",
+      "d": "Prime attribute là thuộc tính thuộc tất cả mọi khóa dự tuyển cùng lúc, còn non-prime attribute chỉ thuộc một vài khóa dự tuyển riêng lẻ."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Phụ thuộc hàm & Khóa",
+    "lo_code": "lo_2_3_fd_keys",
+    "lo_title": "L.O.2.3 Functional Dependencies and Keys (Chapter 5)",
+    "explanation": "Đáp án đúng: A. **Prime attribute** là thuộc tính là thành viên của **ít nhất một khóa dự tuyển (candidate key)** bất kỳ (không chỉ khóa chính đã chọn!). **Non-prime attribute** không nằm trong bất kỳ candidate key nào.\n\nVì sao các đáp án khác sai:\n- B sai: Sai bẫy hay gặp nhất: thuộc tính nằm trong candidate key phụ vẫn là **prime attribute**, không phải non-prime!\n- C sai: Sai: thuộc tính chỉ xuất hiện ở vế phải luôn là non-prime, nhưng xuất hiện ở vế trái chưa chắc là prime.\n- D sai: Sai: chỉ cần thuộc ÍT NHẤT 1 candidate key (hợp ∪), không phải giao (∩) của tất cả candidate keys."
+  },
+  {
+    "id": 1162,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-38] Trong thuật toán chuẩn hóa 2NF → 3NF, phụ thuộc hàm **bắc cầu (transitive dependency)** $X \\to Y$ gây vi phạm 3NF khi:",
+    "options": {
+      "a": "Tồn tại tập thuộc tính Z chứa toàn bộ khóa chính của quan hệ sao cho X → Z và Z → Y đều là phụ thuộc hiển nhiên.",
+      "b": "Tồn tại tập thuộc tính Z là khóa dự tuyển của quan hệ sao cho X → Z và Z → Y đều thỏa mãn trên quan hệ đó.",
+      "c": "Tồn tại tập thuộc tính Z là tập con thực sự của khóa chính X sao cho Z → Y thỏa mãn trực tiếp trên quan hệ đó.",
+      "d": "Tồn tại tập thuộc tính Z không là khóa dự tuyển và không là tập con của bất kỳ khóa nào sao cho X → Z và Z → Y."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Chuẩn hóa & Tách quan hệ",
+    "lo_code": "lo_2_3_normalization",
+    "lo_title": "L.O.2.3 Normalization (Chapter 5)",
+    "explanation": "Đáp án đúng: D. Phụ thuộc hàm bắc cầu vi phạm 3NF xảy ra khi $X \\to Z$ và $Z \\to Y$ (với $Y$ không thuộc khóa và $Y \\not\\subseteq Z$), trong đó **$Z$ không phải khóa dự tuyển và không phải tập con của bất kỳ khóa nào** (tức $Z \\not\\to X$).\n\nVì sao các đáp án khác sai:\n- A sai: Nếu $Z$ chứa khóa chính thì $Z$ là superkey, không vi phạm 3NF.\n- B sai: Nếu $Z$ là khóa dự tuyển thì $Z$ là superkey, không vi phạm 3NF.\n- C sai: Đây là mô tả phụ thuộc hàm **bộ phận (partial dependency)** vi phạm 2NF, không phải bắc cầu."
+  },
+  {
+    "id": 1163,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-39] Chọn phát biểu ĐÚNG phân biệt giữa chỉ mục dày (**dense index**) và chỉ mục không dày/thưa (**sparse/nondense index**):",
+    "options": {
+      "a": "Chỉ mục dày có kích thước tệp chỉ mục nhỏ hơn chỉ mục thưa, nên chỉ mục thưa luôn tốn nhiều lần truy xuất khối hơn khi tìm kiếm.",
+      "b": "Chỉ mục dày tạo một mục cho mỗi giá trị tìm kiếm/bản ghi, còn chỉ mục thưa chỉ tạo một mục cho mỗi khối dữ liệu trên đĩa.",
+      "c": "Chỉ mục dày bắt buộc tập tin dữ liệu phải sắp thứ tự vật lý, còn chỉ mục thưa áp dụng được cho tập tin không có thứ tự.",
+      "d": "Chỉ mục dày tạo một mục cho mỗi khối dữ liệu trên đĩa, còn chỉ mục thưa tạo một mục cho mỗi bản ghi tồn tại trong tập tin."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "lo_code": "lo_1_2_storage_indexing",
+    "lo_title": "L.O.1.2 Data Storage and Indexing Structures (Chapter 6)",
+    "explanation": "Đáp án đúng: B. **Dense index**: có 1 mục chỉ mục cho **mỗi bản ghi (hoặc mỗi giá trị tìm kiếm)**. **Sparse / nondense index**: chỉ có 1 mục chỉ mục cho **mỗi khối dữ liệu (block anchor)** → nhỏ hơn nhiều, nhưng **bắt buộc file dữ liệu phải được sắp thứ tự vật lý** theo trường chỉ mục.\n\nVì sao các đáp án khác sai:\n- A sai: Ngược lại: dense index lớn hơn sparse index rất nhiều (vì có mục cho mọi record thay vì mọi block).\n- C sai: Đảo ngược điều kiện sắp thứ tự: **sparse index** mới bắt buộc file có thứ tự vật lý!\n- D sai: Đảo ngược hoàn toàn định nghĩa của dense và sparse index."
+  },
+  {
+    "id": 1164,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-40] Chọn phát biểu ĐÚNG phân biệt ba loại chỉ mục đơn mức: **Primary**, **Clustering** và **Secondary index**:",
+    "options": {
+      "a": "Primary trên trường khóa có thứ tự (dày), Clustering trên trường không khóa không thứ tự (thưa), Secondary trên trường không thứ tự (thưa).",
+      "b": "Primary trên trường khóa có thứ tự (thưa), Clustering trên trường không khóa có thứ tự (thưa), Secondary trên trường không thứ tự (dày).",
+      "c": "Primary trên trường khóa không thứ tự (dày), Clustering trên trường không khóa có thứ tự (dày), Secondary trên trường khóa có thứ tự (thưa).",
+      "d": "Primary trên trường không khóa có thứ tự (thưa), Clustering trên trường khóa có thứ tự (thưa), Secondary trên trường không thứ tự (dày)."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "lo_code": "lo_1_2_storage_indexing",
+    "lo_title": "L.O.1.2 Data Storage and Indexing Structures (Chapter 6)",
+    "explanation": "Đáp án đúng: B. **Primary index**: trên trường **khóa** + file **đã sắp thứ tự** (sparse — 1 entry/block). **Clustering index**: trên trường **không khóa** + file **đã sắp thứ tự** (sparse — 1 entry/giá trị phân biệt). **Secondary index**: trên trường **không dùng sắp thứ tự** (luôn **dense**).\n\nVì sao các đáp án khác sai:\n- A sai: Sai: Primary là thưa (sparse), Clustering phải có thứ tự, Secondary luôn dày (dense).\n- C sai: Sai toàn bộ điều kiện có thứ tự và dày/thưa của cả ba loại.\n- D sai: Đảo ngược vai trò khóa / không khóa giữa Primary và Clustering."
+  },
+  {
+    "id": 1165,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-41] Trong tổ chức tập tin dữ liệu, chọn phát biểu ĐÚNG so sánh **Heap (unordered) file** và **Sorted (ordered) file**:",
+    "options": {
+      "a": "Heap file thêm bản ghi mới nhanh nhưng tìm theo thứ tự chậm, còn Sorted file tìm nhị phân nhanh theo trường thứ tự nhưng thêm mới chậm.",
+      "b": "Heap file tìm nhị phân nhanh theo trường thứ tự nhưng thêm mới chậm, còn Sorted file thêm bản ghi mới nhanh nhưng tìm theo thứ tự chậm.",
+      "c": "Heap file hỗ trợ đánh Primary Index thưa hiệu quả nhất, còn Sorted file bắt buộc chỉ được phép đánh Secondary Index dày khi truy vấn.",
+      "d": "Heap file không bao giờ phát sinh thêm khối mới khi chèn, còn Sorted file không bao giờ phải dịch chuyển bản ghi hay tạo khối tràn."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "lo_code": "lo_1_2_storage_indexing",
+    "lo_title": "L.O.1.2 Data Storage and Indexing Structures (Chapter 6)",
+    "explanation": "Đáp án đúng: A. **Heap (unordered) file**: thêm nhanh (nối cuối, $O(1)$), tìm tuyến tính chậm ($O(b)$). **Sorted (ordered) file**: tìm nhị phân nhanh trên ordering field ($O(\\log_2 b)$) nhưng thêm mới tốn kém (phải dịch chuyển bản ghi hoặc tạo overflow block).\n\nVì sao các đáp án khác sai:\n- B sai: Đảo ngược hoàn toàn ưu/nhược điểm của Heap file và Sorted file.\n- C sai: Đảo ngược: Primary Index thưa đòi hỏi **Sorted file**, không phải Heap file.\n- D sai: Sai cả hai vế: Heap vẫn thêm block khi đầy, Sorted vẫn phải dịch chuyển/overflow khi chèn."
+  },
+  {
+    "id": 1166,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-42] Chọn phát biểu ĐÚNG phân biệt giữa **B-Tree** và **B+-Tree** trong lưu trữ chỉ mục của DBMS:",
+    "options": {
+      "a": "B-Tree lưu con trỏ dữ liệu tại cả nút trong và nút lá, còn B+-Tree chỉ lưu con trỏ dữ liệu tại các nút lá nối nhau tuần tự.",
+      "b": "B-Tree không giữ được tính cân bằng khi xóa nút, còn B+-Tree có thể để các nút lá nằm ở các mức độ sâu khác nhau trên cây.",
+      "c": "B-Tree luôn có bậc (order p) cao hơn B+-Tree cùng cỡ khối, nên B-Tree luôn có chiều cao nhỏ hơn và quét khoảng nhanh hơn.",
+      "d": "B-Tree chỉ lưu con trỏ dữ liệu tại các nút lá nối nhau tuần tự, còn B+-Tree lưu con trỏ dữ liệu tại cả nút trong và nút lá."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "lo_code": "lo_1_2_storage_indexing",
+    "lo_title": "L.O.1.2 Data Storage and Indexing Structures (Chapter 6)",
+    "explanation": "Đáp án đúng: A. Trong **B-Tree**, mỗi khóa ở nút trong *và* nút lá đều đi kèm con trỏ dữ liệu (record pointer). Trong **B+-Tree**, **con trỏ dữ liệu chỉ nằm ở nút lá** (và các nút lá liên kết danh sách nối tiếp để quét khoảng cực nhanh); nút trong không tốn chỗ cho data pointer nên bậc $p$ lớn hơn, cây **thấp hơn**!\n\nVì sao các đáp án khác sai:\n- B sai: Sai: cả B-Tree và B+-Tree đều là cây tự cân bằng (mọi nút lá luôn ở cùng một độ sâu).\n- C sai: Ngược lại: **B+-Tree** có bậc $p$ lớn hơn, cây thấp hơn và quét khoảng (range query) nhanh hơn nhờ liên kết lá.\n- D sai: Đảo ngược hoàn toàn cấu trúc nút trong/nút lá giữa B-Tree và B+-Tree."
+  },
+  {
+    "id": 1167,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-43] Trong tổ chức tập tin dùng **lưu trữ không phủ (unspanned)** với kích thước khối $B$ và kích thước bản ghi cố định $R$ ($R \\le B$), công thức tính hệ số phân khối (`bfr`) và số khối dữ liệu (`b`) cho `r` bản ghi là:",
+    "options": {
+      "a": "$bfr = \\lfloor R / B \\rfloor$ và $b = \\lceil r \\times bfr \\rceil$",
+      "b": "$bfr = \\lceil B / R \\rceil$ và $b = \\lfloor r / bfr \\rfloor$",
+      "c": "$bfr = \\lceil B / R \\rceil$ và $b = \\lceil r / bfr \\rceil$",
+      "d": "$bfr = \\lfloor B / R \\rfloor$ và $b = \\lceil r / bfr \\rceil$"
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "lo_code": "lo_1_2_storage_indexing",
+    "lo_title": "L.O.1.2 Data Storage and Indexing Structures (Chapter 6)",
+    "explanation": "Đáp án đúng: D. Một khối $B$ bytes chỉ chứa trọn được **$\\lfloor B / R \rfloor$** bản ghi nguyên (làm tròn **xuống** vì unspanned không cắt ngang bản ghi). Để chứa hết $r$ bản ghi, cần **$\\lceil r / bfr \rceil$** khối (làm tròn **lên** vì phần dư vẫn chiếm thêm 1 khối).\n\nVì sao các đáp án khác sai:\n- A sai: Đảo ngược phân số `R/B` và nhân thay vì chia.\n- B sai: Làm tròn sai cả hai công thức (`ceil` và `floor` bị đảo ngược).\n- C sai: Sai `bfr`: làm tròn lên sẽ khiến tổng dung lượng bản ghi vượt quá kích thước khối $B$."
+  },
+  {
+    "id": 1168,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-44] Trong kỹ thuật băm (hashing), chọn phát biểu ĐÚNG phân biệt giữa **Static Hashing** và **Extendible (Dynamic) Hashing**:",
+    "options": {
+      "a": "Static Hashing tự động nhân đôi thư mục khi bucket bị tràn, còn Extendible Hashing giữ cố định số lượng bucket và luôn tạo chuỗi tràn.",
+      "b": "Static Hashing giữ cố định số lượng bucket dễ gây chuỗi tràn, còn Extendible Hashing tự động mở rộng thư mục khi bucket bị tràn.",
+      "c": "Static Hashing luôn dùng địa chỉ dựa trên tiền tố bit của giá trị băm, còn Extendible Hashing chỉ hỗ trợ duy nhất phép toán quét khoảng.",
+      "d": "Static Hashing không cần dùng hàm băm khi chèn dữ liệu, còn Extendible Hashing bắt buộc sắp xếp tuần tự toàn bộ các bản ghi theo khóa."
+    },
+    "answer": "b",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "Đại số quan hệ & Tối ưu truy vấn",
+    "lo_code": "lo_1_2_storage_indexing",
+    "lo_title": "L.O.1.2 Data Storage and Indexing Structures (Chapter 6)",
+    "explanation": "Đáp án đúng: B. **Static Hashing** cố định địa chỉ và số bucket từ đầu (khi tăng dữ liệu dễ đầy và phải nối overflow chains làm giảm hiệu năng). **Extendible/Dynamic Hashing** dùng thư mục (directory) theo tiền tố bit (`global depth` / `local depth`) để linh hoạt tách bucket và mở rộng thư mục mà hạn chế overflow.\n\nVì sao các đáp án khác sai:\n- A sai: Đảo ngược hoàn toàn đặc điểm của Static và Extendible Hashing.\n- C sai: Tiền tố bit thuộc Extendible Hashing; băm không hỗ trợ tốt quét khoảng (range query).\n- D sai: Sai: cả hai đều dùng hàm băm và không sắp xếp tuần tự các bản ghi."
+  },
+  {
+    "id": 1169,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-45] Trong tam giác bảo mật CIA, chọn phát biểu ĐÚNG phân biệt **Confidentiality (bí mật)**, **Integrity (toàn vẹn)** và **Availability (sẵn sàng)**:",
+    "options": {
+      "a": "Confidentiality chống tiết lộ trái phép, Integrity chống sửa đổi trái phép, và Availability đảm bảo truy cập hợp pháp khi cần.",
+      "b": "Confidentiality chống sửa đổi trái phép, Integrity chống tiết lộ trái phép, và Availability đảm bảo truy cập hợp pháp khi cần.",
+      "c": "Confidentiality đảm bảo truy cập hợp pháp khi cần, Integrity chống sửa đổi trái phép, và Availability chống tiết lộ trái phép.",
+      "d": "Confidentiality chống gián đoạn dịch vụ, Integrity chống tiết lộ trái phép, và Availability chống mọi sự sửa đổi dữ liệu trái phép."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "An toàn & Bảo mật CSDL",
+    "lo_code": "lo_3_3_security",
+    "lo_title": "L.O.3.3 Database Security (Chapter 7)",
+    "explanation": "Đáp án đúng: A. **Confidentiality (bí mật)**: ngăn đọc/tiết lộ trái phép (unauthorized disclosure). **Integrity (toàn vẹn)**: ngăn chỉnh sửa trái phép (unauthorized modification). **Availability (sẵn sàng)**: đảm bảo hệ thống và dữ liệu luôn truy cập được cho người dùng hợp pháp khi cần.\n\nVì sao các đáp án khác sai:\n- B sai: Đảo ngược định nghĩa giữa Confidentiality và Integrity.\n- C sai: Đảo ngược định nghĩa giữa Confidentiality và Availability.\n- D sai: Xáo trộn cả ba tính chất (gián đoạn dịch vụ là mối đe dọa của Availability)."
+  },
+  {
+    "id": 1170,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-46] Chọn phát biểu ĐÚNG phân biệt giữa hai cơ chế **xác thực (authentication)** và **phân quyền (authorization)** trong bảo mật CSDL:",
+    "options": {
+      "a": "Authentication kiểm tra người dùng đó thực sự là ai khi đăng nhập, còn Authorization quyết định người dùng được phép làm gì trên bảng.",
+      "b": "Authentication dùng lệnh GRANT và REVOKE trong SQL, còn Authorization dùng chứng thư số hoặc sinh trắc học để xác minh danh tính.",
+      "c": "Authentication quyết định người dùng được phép làm gì trên bảng, còn Authorization kiểm tra người dùng đó thực sự là ai khi đăng nhập.",
+      "d": "Authentication chỉ áp dụng cho người quản trị hệ thống DBA, còn Authorization chỉ áp dụng cho người dùng cuối thông qua mật khẩu."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "An toàn & Bảo mật CSDL",
+    "lo_code": "lo_3_3_security",
+    "lo_title": "L.O.3.3 Database Security (Chapter 7)",
+    "explanation": "Đáp án đúng: A. **Authentication (xác thực)**: kiểm chứng *bạn là ai* (mật khẩu, token, sinh trắc học). **Authorization (phân quyền)**: kiểm soát *bạn được làm gì* (`GRANT`/`REVOKE` quyền `SELECT/INSERT/UPDATE/DELETE` trên đối tượng).\n\nVì sao các đáp án khác sai:\n- B sai: Đảo ngược công cụ thực thi: `GRANT/REVOKE` thuộc Authorization, mật khẩu/sinh trắc học thuộc Authentication.\n- C sai: Đảo ngược hoàn toàn giữa Authentication và Authorization.\n- D sai: Sai: cả hai cơ chế đều áp dụng cho mọi tài khoản truy cập hệ thống."
+  },
+  {
+    "id": 1171,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-47] Chọn phát biểu ĐÚNG phân biệt hai nguyên lý bảo mật **Bell-LaPadula** và **Biba** trong mô hình **MAC (Mandatory Access Control)**:",
+    "options": {
+      "a": "Bell-LaPadula (no read-up, no write-down) bảo vệ tính bí mật, còn Biba (no read-down, no write-up) bảo vệ tính toàn vẹn dữ liệu.",
+      "b": "Bell-LaPadula (no read-down, no write-up) bảo vệ tính toàn vẹn, còn Biba (no read-up, no write-down) bảo vệ tính bí mật dữ liệu.",
+      "c": "Bell-LaPadula (no read-up, no write-up) bảo vệ tính sẵn sàng, còn Biba (no read-down, no write-down) bảo vệ tính bí mật dữ liệu.",
+      "d": "Bell-LaPadula (no read-down, no write-down) bảo vệ tính bí mật, còn Biba (no read-up, no write-up) bảo vệ tính sẵn sàng dữ liệu."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "An toàn & Bảo mật CSDL",
+    "lo_code": "lo_3_3_security",
+    "lo_title": "L.O.3.3 Database Security (Chapter 7)",
+    "explanation": "Đáp án đúng: A. **Bell-LaPadula** (**Confidentiality — bí mật**): *Simple Security* = **no read-up** + `*-Property` = **no write-down**. **Biba** (**Integrity — toàn vẹn**): **no read-down** + **no write-up** (ngăn dữ liệu kém tin cậy làm bẩn mức cao hơn).\n\nVì sao các đáp án khác sai:\n- B sai: Đảo ngược cả quy tắc lẫn mục tiêu giữa Bell-LaPadula và Biba.\n- C sai: Sai tổ hợp quy tắc (`no read-up + no write-up`) và sai mục tiêu (availability).\n- D sai: Sai tổ hợp quy tắc (`no read-down + no write-down`) ở cả hai mô hình."
+  },
+  {
+    "id": 1172,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-48] Trong cơ chế **DAC** của SQL (`GRANT ... WITH GRANT OPTION` và `REVOKE ...`), nếu **A** cấp quyền cho **B** (`WITH GRANT OPTION`), **B** cấp tiếp cho **C**, rồi **A** thực thi `REVOKE` quyền từ **B** (`CASCADE`), điều gì xảy ra?",
+    "options": {
+      "a": "Cả quyền của A, B lẫn C đều bị thu hồi hoàn toàn khỏi bảng dữ liệu, và quyền sở hữu bảng chuyển về cho người quản trị DBA.",
+      "b": "Hệ thống tự động từ chối lệnh REVOKE từ A và bắt buộc C phải tự thực hiện thu hồi quyền của chính mình trước khi B bị thu hồi.",
+      "c": "Chỉ quyền của B bị thu hồi ngay lập tức, còn quyền của C vẫn giữ nguyên miễn C không nhận thêm quyền từ người dùng nào khác.",
+      "d": "Cả quyền của B lẫn quyền của C đều bị thu hồi theo dây chuyền (trừ khi C cũng nhận được quyền đó từ một nguồn hợp lệ độc lập khác)."
+    },
+    "answer": "d",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "An toàn & Bảo mật CSDL",
+    "lo_code": "lo_3_3_security",
+    "lo_title": "L.O.3.3 Database Security (Chapter 7)",
+    "explanation": "Đáp án đúng: D. Trong DAC (SQL `REVOKE ... CASCADE`), khi thu hồi quyền đã cấp kèm `WITH GRANT OPTION` từ `B`, DBMS sẽ **thu hồi lan truyền (cascading revoke)** các quyền mà `B` đã cấp lại cho `C` — trừ khi `C` còn đường cấp quyền độc lập hợp lệ khác (đồ thị cấp quyền vẫn có cạnh khác từ chủ sở hữu tới `C`).\n\nVì sao các đáp án khác sai:\n- A sai: Sai: quyền sở hữu gốc của `A` không bao giờ bị mất khi `A` thu hồi quyền từ `B`.\n- B sai: Chặn lệnh `REVOKE` khi còn phụ thuộc là hành vi của **`RESTRICT`**, không phải `CASCADE`.\n- C sai: Sai: `CASCADE` sẽ lan truyền sang `C` nếu `B` là nguồn duy nhất cấp quyền cho `C`."
+  },
+  {
+    "id": 1173,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-49] Trong bảo mật CSDL thống kê (statistical database security), khái niệm **đa thể hiện (polyinstantiation)** trong quan hệ đa mức (MAC) được hiểu ĐÚNG là:",
+    "options": {
+      "a": "Việc mã hóa một cột dữ liệu bằng nhiều khóa công khai khác nhau nhằm ngăn chặn tấn công suy luận từ các câu truy vấn tổng hợp.",
+      "b": "Việc tách một bảng lớn thành nhiều khung nhìn ngang theo vai trò người dùng nhằm tối ưu hóa tốc độ kiểm tra quyền truy cập RBAC.",
+      "c": "Việc cho phép tồn tại nhiều bản ghi có cùng khóa biểu kiến nhưng khác nhãn bảo mật nhằm che giấu sự tồn tại của dữ liệu mật khỏi mức thấp.",
+      "d": "Việc tạo ra nhiều bản sao vật lý giống hệt nhau của cùng một bảng dữ liệu trên nhiều đĩa cứng nhằm tăng khả năng sẵn sàng hệ thống."
+    },
+    "answer": "c",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "An toàn & Bảo mật CSDL",
+    "lo_code": "lo_3_3_security",
+    "lo_title": "L.O.3.3 Database Security (Chapter 7)",
+    "explanation": "Đáp án đúng: C. **Polyinstantiation** xảy ra trong multilevel relation (MAC): để user mức thấp (ví dụ `U`) có thể chèn/cập nhật một khóa `Smith` đã tồn tại ở mức cao (`S`) mà không bị lộ thông tin rằng `Smith` đã có sẵn (covert channel), hệ thống cho phép **tồn tại đồng thời nhiều bộ có cùng apparent key nhưng khác classification label**!\n\nVì sao các đáp án khác sai:\n- A sai: Nhầm lẫn giữa polyinstantiation (MAC) với mã hóa bất đối xứng và inference attack.\n- B sai: Đó là horizontal partitioning/view trong phân quyền RBAC, không phải polyinstantiation.\n- D sai: Đó là replication/RAID nhằm tăng availability, không phải polyinstantiation."
+  },
+  {
+    "id": 1174,
+    "exam_code": "concepts",
+    "question": "[CONCEPT-50] Trong mã hóa khóa bất đối xứng (asymmetric encryption), chọn phát biểu ĐÚNG phân biệt mục tiêu dùng khóa khi Alice gửi thông điệp cho Bob:",
+    "options": {
+      "a": "Mã hóa bằng public key của Bob để bảo vệ tính bí mật, và mã hóa bằng private key của Alice để ký số xác thực nguồn gốc toàn vẹn.",
+      "b": "Mã hóa bằng public key của Bob để xác thực chữ ký số, và mã hóa bằng private key của Alice để bảo vệ tính bí mật nội dung gửi đi.",
+      "c": "Mã hóa bằng public key của Alice để bảo vệ tính bí mật, và mã hóa bằng private key của Bob để ký số xác thực nguồn gốc toàn vẹn.",
+      "d": "Mã hóa bằng private key của Bob để bảo vệ tính bí mật, và mã hóa bằng public key của Alice để ký số xác thực nguồn gốc toàn vẹn."
+    },
+    "answer": "a",
+    "answer_source": "generated_hk261",
+    "question_source": "hk261_exams",
+    "topic": "An toàn & Bảo mật CSDL",
+    "lo_code": "lo_3_3_security",
+    "lo_title": "L.O.3.3 Database Security (Chapter 7)",
+    "explanation": "Đáp án đúng: A. **Bí mật (confidentiality)**: Alice mã hóa bằng **public key của Bob** → chỉ Bob có private key của Bob mới giải mã được. **Xác thực & toàn vẹn (digital signature)**: Alice ký/mã hóa bằng **private key của Alice** → ai cũng kiểm chứng được bằng public key của Alice.\n\nVì sao các đáp án khác sai:\n- B sai: Đảo ngược hoàn toàn mục đích giữa `public key của Bob` và `private key của Alice`.\n- C sai: Mã hóa bằng `public key của Alice` khiến Bob không giải mã được, và Alice không có `private key của Bob`.\n- D sai: Alice không sở hữu `private key của Bob`, và không thể ký số bằng `public key` (ai cũng có)."
   }
 ]

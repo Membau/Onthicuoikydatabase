@@ -13,7 +13,7 @@ import exam_generator
 import progress_store
 import study_docs
 
-if "dev_202" not in getattr(exam_generator, "PRESET_EXAM_BY_CODE", {}):
+if "concepts" not in getattr(exam_generator, "PRESET_EXAM_BY_CODE", {}):
     importlib.reload(exam_generator)
 if not hasattr(study_docs, "_inline_images_base64"):
     importlib.reload(study_docs)

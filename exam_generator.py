@@ -130,6 +130,22 @@ PRESET_EXAMS: list[dict[str, Any]] = [
         "time_limit_minutes": 75,
         "html_filename": "de_dev_202.html",
     },
+    {
+        "code": "hk211",
+        "label": "Đề thật HK211 — HCMUT (22/12/2021, CO2013, 60 câu)",
+        "domain": "HCMUT_HK211",
+        "count": 60,
+        "time_limit_minutes": 90,
+        "html_filename": "de_hk211.html",
+    },
+    {
+        "code": "concepts",
+        "label": "Mã đề CONCEPTS — Ôn Khái niệm CSDL (Bẫy từ ngữ sát nhau)",
+        "domain": "CONCEPT_MASTERY",
+        "count": 50,
+        "time_limit_minutes": 60,
+        "html_filename": "de_concepts.html",
+    },
 ]
 
 PRESET_EXAM_BY_CODE: dict[str, dict[str, Any]] = {e["code"]: e for e in PRESET_EXAMS}
