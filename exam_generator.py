@@ -98,6 +98,38 @@ PRESET_EXAMS: list[dict[str, Any]] = [
         "time_limit_minutes": 90,
         "html_filename": "de_er_visual.html",
     },
+    {
+        "code": "hk142",
+        "label": "Đề thật HK142 — HCMUT (04/06/2015, Đề 0001)",
+        "domain": "HCMUT_HK142",
+        "count": 40,
+        "time_limit_minutes": 70,
+        "html_filename": "de_hk142.html",
+    },
+    {
+        "code": "hk202",
+        "label": "Đề thật HK202 — HCMUT (26/08/2021, CO2013)",
+        "domain": "HCMUT_HK202",
+        "count": 40,
+        "time_limit_minutes": 60,
+        "html_filename": "de_hk202.html",
+    },
+    {
+        "code": "dev_142",
+        "label": "Phát triển DEV_142 — Mở rộng HK142 & Tự luận Luận văn",
+        "domain": "THESIS_HK142_ADV",
+        "count": 40,
+        "time_limit_minutes": 75,
+        "html_filename": "de_dev_142.html",
+    },
+    {
+        "code": "dev_202",
+        "label": "Phát triển DEV_202 — Mở rộng nâng cao HK202 (CO2013)",
+        "domain": "HK202_ADV",
+        "count": 40,
+        "time_limit_minutes": 75,
+        "html_filename": "de_dev_202.html",
+    },
 ]
 
 PRESET_EXAM_BY_CODE: dict[str, dict[str, Any]] = {e["code"]: e for e in PRESET_EXAMS}

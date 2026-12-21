@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Đề thi thật HCMUT HK202 (26/08/2021) — Hệ Cơ Sở Dữ Liệu (CO2013) — CSDL HK261</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page-id="de_hk202">
+  <nav class="doc-nav" aria-label="Điều hướng bộ đề">
+    <div class="doc-nav-group"><a href="index.html">Mục lục chính</a></div>
+    <div class="doc-nav-group">
+      <a href="de_101.html">Đề 101</a>
+      <a href="de_102.html">Đề 102</a>
+      <a href="de_103.html">Đề 103</a>
+      <a href="de_104.html">Đề 104</a>
+      <a href="de_105.html">Đề 105</a>
+      <a href="de_106.html">Đề 106</a>
+      <a href="de_107.html">Đề 107</a>
+      <a href="de_dev_142.html">PT HK142</a>
+      <a href="de_dev_202.html">PT HK202</a>
+      <a href="de_er_visual.html">ERD/EERD Hình</a>
+      <a href="de_hk142.html">Đề HK142</a>
+      <a href="de_hk202.html">Đề HK202</a>
+      <a href="de_on_tap.html">Đề ôn tập</a>
+      <a href="de_sql_hard.html">SQL Hóc Búa</a>
+    </div>
+  </nav>
+
+  <main class="doc-sheet">
+    <header class="doc-header">
+      <div class="doc-kicker">Đề thi mẫu HK261 — Hệ Cơ Sở Dữ Liệu | Mã đề hk202</div>
+      <h1>Đề thi thật HCMUT HK202 (26/08/2021) — Hệ Cơ Sở Dữ Liệu (CO2013)</h1>
+      <p class="doc-meta">Số câu: 40 câu | Thời gian: Không giới hạn thời gian | Ngữ cảnh lược đồ: HCMUT_HK202_CO2013 (Đề gốc 40 câu trắc nghiệm)</p>
+    </header>
+
+    <div class="note-box">
+      <div class="note-box-title">Hướng dẫn làm bài</div>
+      <p>Chuyển thể 40 câu trắc nghiệm từ đề thi cuối kỳ HK202 (CO2013, 26/08/2021). Một số câu 5 lựa chọn trên Moodle đã được chuẩn hóa gọn về 4 đáp án A–D mà vẫn giữ nguyên nội dung gốc; toàn bộ đáp án đã được kiểm chứng độc lập (không chép theo lựa chọn bài làm cũ). Các câu SQL tuân theo cú pháp <strong>Microsoft SQL Server (T-SQL)</strong>. Bấm vào mục <em>"Xem đáp án &amp; giải thích"</em> ngay dưới mỗi câu để kiểm tra đáp án đúng và lý do các đáp án còn lại sai.</p>
+    </div>
+
+    
+
+    <h2>Phần I. Câu hỏi trắc nghiệm (40 câu)</h2>
+    <div class="qa-toolbar">
+      <span>Chọn 1 đáp án ĐÚNG NHẤT cho mỗi câu hỏi.</span>
+      <button class="doc-btn" type="button" data-toggle-all-answers>Mở tất cả đáp án</button>
+    </div>
+
+    <div class="qa-block" id="cau-1">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 1 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | Lý thuyết | Thông hiểu</div>
+      <div class="qa-question">Câu 1. [HK202-C1] Chọn phát biểu ĐÚNG trong ERD/EERD:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Ngoại trừ mối quan hệ định danh, thực thể yếu không thể tham gia vào các kiểu mối quan hệ khác, cũng không thể là superclass của một subclass khác.</li>
+        <li>B. Trong trường hợp nào đó, Category (Union Type) có thể được thay thế bằng biểu diễn superclass-subclass.</li>
+        <li>C. Một mối quan hệ 3 ngôi luôn có thể biểu diễn tương đương với 3 cặp mối quan hệ 2 ngôi.</li>
+        <li>D. Tất cả các phát biểu đều sai.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 1)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> A sai vì thực thể yếu vẫn có thể tham gia mối kết hợp khác (như <code>FLIGHT_LEG</code> trong <code>DEPARTS</code>, <code>ASSIGNMENT</code>). C sai vì tách quan hệ 3 ngôi thành 3 nhị phân có thể sinh bộ giả. Theo đáp án chuẩn HCMUT của câu này, B cũng bị xem không tương đương về bản chất (phép hợp <code>U</code> vs chuyên biệt hóa <code>d/o</code>) → **D**.</p>
+          <ul>
+          <li><strong>A sai:</strong> Thực thể yếu vẫn tham gia bình thường vào các mối kết hợp thường khác.</li>
+          <li><strong>B sai:</strong> Category (Union Type) thể hiện tập con của phép hợp các lớp cha khác bản chất/khóa, không đồng nhất với chuyên biệt hóa.</li>
+          <li><strong>C sai:</strong> Phép tách bậc 3 thành 3 nhị phân nói chung không bảo toàn thông tin (lossy).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-2">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 2 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ EER | Thông hiểu</div>
+      <div class="qa-question">Câu 2. [HK202-C2] Một công ty quản lý <code>Employee</code>. Trong số nhân viên có một nhóm đặc biệt làm theo dự án gọi là <code>Contractor</code>. Hình EERD nào (A, B, C, D) mô tả đúng nhất tình huống trên?</div>
+      <figure class="er-figure"><img src="assets/images/hk202_q2_contractor.png" alt="Sơ đồ ERD/EERD minh họa Câu 2"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Hình A đúng (đường nối nét đơn, không có vòng tròn <code>d</code>/<code>o</code> vì chỉ có 1 lớp con).</li>
+        <li>B. Hình B đúng (có vòng tròn chữ <code>d</code>).</li>
+        <li>C. Hình C đúng (có vòng tròn chữ <code>o</code>).</li>
+        <li>D. Hình D đúng (đường nối nét đôi — mọi <code>Employee</code> đều là <code>Contractor</code>).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 2)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Khi chỉ có **1 lớp con duy nhất** (<code>Contractor</code>), theo chuẩn EER Elmasri &amp; Navathe ta vẽ đường nét đơn (vì chỉ 'trong số' nhân viên → partial) kèm ký hiệu <code>⊂</code> hướng lên <code>Employee</code>, **không cần vòng tròn <code>d</code>/<code>o</code>**.</p>
+          <ul>
+          <li><strong>B sai:</strong> Vòng tròn <code>d</code> chỉ dùng khi chuyên biệt hóa thành &gt;= 2 lớp con.</li>
+          <li><strong>C sai:</strong> Vòng tròn <code>o</code> chỉ dùng khi có &gt;= 2 lớp con để thể hiện chồng lắp.</li>
+          <li><strong>D sai:</strong> Nét đôi (total) nghĩa là mọi nhân viên đều là <code>Contractor</code> — trái với 'trong số nhân viên'.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-3">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 3 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Chọn câu truy vấn đúng | Nhận biết</div>
+      <div class="qa-question">Câu 3. [HK202-C3] Cho <code>NhanVien(MSNV, hoten, luong, MSPB, congviec)</code>. Câu lệnh nào tìm ra lương cao nhất của từng công việc trong từng phòng ban?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>SELECT mspb, congviec, MAX(luong) FROM NhanVien GROUP BY congviec, mspb;</code></li>
+        <li>B. <code>SELECT mspb, congviec, MAX(luong) FROM NhanVien WHERE luong &gt; MAX(luong);</code></li>
+        <li>C. <code>SELECT mspb, congviec, MAX(luong) FROM NhanVien GROUP BY congviec;</code></li>
+        <li>D. Cả 3 câu trên đều sai cú pháp.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 3)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Thứ tự cột trong <code>GROUP BY</code> (<code>congviec, mspb</code> hay <code>mspb, congviec</code>) cho kết quả hoàn toàn tương đương; chỉ cần mọi cột không gộp ở <code>SELECT</code> đều có trong <code>GROUP BY</code>.</p>
+          <ul>
+          <li><strong>B sai:</strong> Cấm dùng hàm gộp <code>MAX(luong)</code> trong mệnh đề <code>WHERE</code>.</li>
+          <li><strong>C sai:</strong> Thiếu cột <code>mspb</code> trong <code>GROUP BY</code> nên báo lỗi biên dịch.</li>
+          <li><strong>D sai:</strong> Câu A hoàn toàn hợp lệ.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-4">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 4 | Chương 3 | L.O.1.2 Relational Algebra (Chapter 3) | Dự đoán kết quả | Vận dụng</div>
+      <div class="qa-question">Câu 4. [HK202-C4] Cho <code>T1(P,Q,R)</code> và <code>T2(A,B,C)</code>. Kết quả phép Left Outer Join <code>T1 ⟕_{T1.P = T2.A} T2</code> (đề HK202) có nội dung nào sau đây?</div>
+      
+      
+      <div class="ascii-diagram">T1: (10,a,5), (15,b,8), (25,a,6), (25,a,7)
+T2: (10,b,6), (25,c,3), (10,b,5), (5,b,8)</div>
+      <ul class="qa-options">
+        <li>A. 5 dòng có thêm <code>(null,null,null,5,c,8)</code> (giữ bảng phải <code>T2</code>).</li>
+        <li>B. 5 dòng gồm <code>(10,a,5,10,b,6)</code>, <code>(10,a,5,10,b,5)</code>, <code>(15,b,8,null,null,null)</code>, <code>(25,a,6,25,c,3)</code>, <code>(25,a,7,25,c,3)</code>.</li>
+        <li>C. 3 dòng <code>(10,a,5,10,b,6)</code>, <code>(25,a,6,25,c,3)</code>, <code>(15,b,8,5,c,8)</code>.</li>
+        <li>D. 4 dòng (bỏ dòng <code>(15,b,8)</code>).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 4)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Left Outer Join giữ toàn bộ 4 dòng bên trái <code>T1</code>; dòng <code>(15,b,8)</code> không khớp bên <code>T2</code> nên đệm <code>null</code> ở 3 cột <code>A, B, C</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đây là <code>RIGHT OUTER JOIN</code> (còn sai ký tự <code>b</code> thành <code>c</code>).</li>
+          <li><strong>C sai:</strong> Ghép sai <code>15</code> với <code>5</code> và thiếu 2 dòng khớp.</li>
+          <li><strong>D sai:</strong> Đây là <code>INNER JOIN</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-5">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 5 | Chương 1 | L.O.1.1 Database System Concepts (Chapter 1) | Lý thuyết | Nhận biết</div>
+      <div class="qa-question">Câu 5. [HK202-C5] Xét phát biểu: 'Những ngôn ngữ thao tác dữ liệu DMLs (Data Manipulation Languages) đều là những ngôn ngữ phi thủ tục (Non-procedural Languages).'</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Phát biểu trên là sai.</li>
+        <li>B. Chỉ có DML cho mô hình dữ liệu phân cấp là ngôn ngữ thủ tục.</li>
+        <li>C. Phát biểu trên là đúng.</li>
+        <li>D. Chỉ có DML cho mô hình dữ liệu mạng là ngôn ngữ thủ tục.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 5)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> DML gồm **2 loại**: *Procedural (low-level)* DML (chỉ cách lấy dữ liệu — như đại số quan hệ, mô hình mạng/phân cấp) và *Non-procedural / Declarative (high-level)* DML (chỉ cái gì cần lấy — như SQL). Nên nói mọi DML đều phi thủ tục là **SAI**.</p>
+          <ul>
+          <li><strong>B sai:</strong> Không chỉ mô hình phân cấp; cả mô hình mạng và đại số quan hệ đều là procedural.</li>
+          <li><strong>C sai:</strong> Bỏ sót nhóm procedural DML.</li>
+          <li><strong>D sai:</strong> Không chỉ riêng mô hình mạng.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-6">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 6 | Chương 3 | L.O.1.2 Relational Data Model Overview (Chapter 3) | Lý thuyết | Nhận biết</div>
+      <div class="qa-question">Câu 6. [HK202-C6] Phát biểu nào sau đây là ĐÚNG về mô hình quan hệ?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Bậc (Degree) của một quan hệ là số lượng kiểu thực thể tham gia vào quan hệ đó.</li>
+        <li>B. Một thuộc tính là thành phần của khóa chính thì không thể là khóa ngoại tham khảo bảng khác.</li>
+        <li>C. Một quan hệ (Relation) phải có ít nhất một khóa.</li>
+        <li>D. Khóa của một quan hệ chỉ cần có ít nhất một thành phần không được <code>NULL</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 6)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Vì quan hệ là một tập hợp (không chứa bộ trùng), ít nhất toàn bộ tập thuộc tính luôn là superkey → mọi quan hệ đều có **ít nhất một khóa (candidate key)**.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đó là bậc của **relationship type** trong ER; còn degree của **relation** là số lượng **thuộc tính (cột)**.</li>
+          <li><strong>B sai:</strong> Một cột hoàn toàn có thể vừa thuộc PK vừa là FK (bảng M:N, thực thể yếu).</li>
+          <li><strong>D sai:</strong> **Tất cả** các thành phần của PK đều không được <code>NULL</code> (Entity Integrity).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-7">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 7 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 7. [HK202-C7] Quan sát ERD <code>Nhân viên ==N== làm tại —1— Chi nhánh —1— thuộc —N— Thiết bị</code>. Không thể trả lời câu hỏi 'Thiết bị X do nhân viên nào quản lý?'. Thiết kế này mắc lỗi gì?</div>
+      <figure class="er-figure"><img src="assets/images/hk202_q7_fantrap.png" alt="Sơ đồ ERD/EERD minh họa Câu 7"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Conceptual trap.</li>
+        <li>B. Chasm trap.</li>
+        <li>C. Fan trap.</li>
+        <li>D. Tất cả các câu đều sai.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 7)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Hai mối kết hợp <code>1:N</code> tỏa ra từ cùng thực thể <code>Chi nhánh</code> (<code>Nhân viên (N)—(1) Chi nhánh (1)—(N) Thiết bị</code>) gây mơ hồ đường đi → **Fan trap** (bẫy hình quạt).</p>
+          <ul>
+          <li><strong>A sai:</strong> Không phải tên loại connection trap trong slide.</li>
+          <li><strong>B sai:</strong> Chasm trap là đường đi bị đứt do <code>min = 0</code> (partial).</li>
+          <li><strong>D sai:</strong> Fan trap là đáp án đúng.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-8">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 8 | Chương 3 | L.O.1.2 Relational Algebra (Chapter 3) | Đại số quan hệ | Nhận biết</div>
+      <div class="qa-question">Câu 8. [HK202-C8] Cho quan hệ <code>R</code>, ký hiệu <code>|R|</code> là cardinality. Phát biểu nào ĐÚNG về phép chọn <code>σ</code> (HK202)?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>σ_{c1}(σ_{c2}(R)) = σ_{c1 AND c2}(R)</code></li>
+        <li>B. <code>σ_{c1}(σ_{c2}(R)) = σ_{c2}(σ_{c1}(R))</code></li>
+        <li>C. <code>|σ_{c1}(σ_{c2}(R))| &lt;= |σ_{c1}(R)|</code></li>
+        <li>D. Tất cả các câu khác đều ĐÚNG.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 8)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Cả 3 tính chất kết hợp điều kiện (A), giao hoán (B) và đơn điệu số dòng (C) đều luôn đúng với mọi quan hệ <code>R</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đúng nhưng chưa đủ.</li>
+          <li><strong>B sai:</strong> Đúng nhưng chưa đủ.</li>
+          <li><strong>C sai:</strong> Đúng nhưng chưa đủ.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-9">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 9 | Chương 3 | L.O.1.2 Relational Algebra (Chapter 3) | Đại số quan hệ | Vận dụng</div>
+      <div class="qa-question">Câu 9. [HK202-C9] Trên CSDL <code>COMPANY</code>, biểu thức đại số quan hệ nào trả về nhân viên thuộc phòng <code>'Research'</code>, có làm việc cho một dự án ở <code>'Houston'</code> và có lương trên <code>5000</code>?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>σ_{DNAME='Research' AND PLOCATION='Houston' AND SALARY&gt;5000}(((EMPLOYEE ⋈_{DNO=DNUMBER} DEPARTMENT) ⋈_{SSN=ESSN} WORKS_ON) ⋈_{PNO=PNUMBER} PROJECT)</code></li>
+        <li>B. <code>σ_{DNAME='Research' AND DLOCATION='Houston' AND SALARY&gt;5000}(((EMPLOYEE ⋈_{DNO=DNUMBER} DEPARTMENT) ⋈_{SSN=ESSN} WORKS_ON) ⋈_{DNUMBER=DEPT_LOCATIONS.DNUMBER} DEPT_LOCATIONS)</code></li>
+        <li>C. <code>σ_{DNAME='Research' AND PLOCATION='Houston' AND SALARY&gt;5000}((EMPLOYEE ⋈_{DNO=DNUMBER} DEPARTMENT) ⋈_{DNUMBER=DNUM} PROJECT)</code></li>
+        <li>D. <code>σ_{DNAME='Research' AND PLOCATION='Houston' AND SALARY&gt;5000}(((EMPLOYEE ⋈_{SSN=DNUMBER} DEPARTMENT) ⋈_{SSN=ESSN} WORKS_ON) ⋈_{PNO=PNUMBER} PROJECT)</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 9)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Phải kết đủ 4 bảng qua đúng khóa ngoại: <code>EMPLOYEE.DNO = DEPARTMENT.DNUMBER</code>, <code>EMPLOYEE.SSN = WORKS_ON.ESSN</code>, <code>WORKS_ON.PNO = PROJECT.PNUMBER</code>, và lọc <code>DNAME</code>, <code>PLOCATION</code>, <code>SALARY</code>.</p>
+          <ul>
+          <li><strong>B sai:</strong> Lọc <code>DLOCATION='Houston'</code> là địa điểm của **phòng ban**, không phải của **dự án** (<code>PLOCATION</code>).</li>
+          <li><strong>C sai:</strong> Thiếu bảng <code>WORKS_ON</code> nên không kiểm tra nhân viên có thực sự *làm việc* cho dự án đó không.</li>
+          <li><strong>D sai:</strong> Sai điều kiện kết đầu tiên (<code>SSN = DNUMBER</code> thay vì <code>DNO = DNUMBER</code>).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-10">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 10 | Chương 1 | L.O.1.3 Database System Architecture and Approaches (Chapter 1) | Lý thuyết | Nhận biết</div>
+      <div class="qa-question">Câu 10. [HK202-C10] Trong kiến trúc lược đồ 3 lớp (three-schema architecture), phát biểu nào là ĐÚNG (HK202)?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Conceptual level thể hiện một góc nhìn CSDL ứng với một người hoặc một nhóm người dùng.</li>
+        <li>B. Có thể có nhiều conceptual schema ứng với từng vai trò người dùng khác nhau.</li>
+        <li>C. Hai khái niệm external level và view level là tương đương nhau.</li>
+        <li>D. Lược đồ conceptual mô tả chi tiết cấu trúc lưu trữ vật lý trên đĩa.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 10)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> External level còn gọi là view level (cấp khung nhìn). Mỗi CSDL chỉ có **duy nhất 1** conceptual schema.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đó là định nghĩa của external (view) level.</li>
+          <li><strong>B sai:</strong> Chỉ có 1 conceptual schema duy nhất cho toàn DB.</li>
+          <li><strong>D sai:</strong> Cấu trúc lưu trữ vật lý do **internal schema** mô tả.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-11">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 11 | Chương 2 | L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2) | Lý thuyết | Thông hiểu</div>
+      <div class="qa-question">Câu 11. [HK202-C11] Chọn phát biểu ĐÚNG về thuộc tính dẫn xuất (Derived attribute — HK202):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Thuộc tính dẫn xuất không được phép là thuộc tính đa trị.</li>
+        <li>B. Tất cả các phát biểu khác đều sai.</li>
+        <li>C. Thuộc tính dẫn xuất không được phép là thuộc tính phức hợp.</li>
+        <li>D. Thuộc tính dẫn xuất không được phép là thuộc tính của kiểu mối quan hệ.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 11)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Thuộc tính dẫn xuất hoàn toàn có thể là đa trị, phức hợp hoặc gắn trên một relationship type (ví dụ <code>TotalBonus</code> của quan hệ làm việc).</p>
+          <ul>
+          <li><strong>A sai:</strong> Không có hạn chế cấm derived là multi-valued.</li>
+          <li><strong>C sai:</strong> Không có hạn chế cấm derived là composite.</li>
+          <li><strong>D sai:</strong> Relationship type vẫn có thể có derived attribute.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-12">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 12 | Chương 1 | L.O.1.1 Database System Concepts (Chapter 1) | Lý thuyết | Nhận biết</div>
+      <div class="qa-question">Câu 12. [HK202-C12] Toàn vẹn dữ liệu (data integrity) là:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Dữ liệu lưu trữ trong CSDL không bị dư thừa.</li>
+        <li>B. Dữ liệu lưu trữ trong CSDL được bảo mật.</li>
+        <li>C. Dữ liệu lưu trữ trong CSDL chính xác và nhất quán.</li>
+        <li>D. Dữ liệu lưu trữ trong CSDL được chia sẻ đầy đủ.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 12)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Data integrity bảo đảm dữ liệu **chính xác (accurate) và nhất quán (consistent)** theo các ràng buộc toàn vẹn.</p>
+          <ul>
+          <li><strong>A sai:</strong> Không dư thừa là mục tiêu của chuẩn hóa/giảm redundancy.</li>
+          <li><strong>B sai:</strong> Đó là tính bảo mật (confidentiality/security).</li>
+          <li><strong>D sai:</strong> Đó là đặc tính chia sẻ (data sharing).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-13">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 13 | Chương 3 | L.O.1.2 Relational Algebra (Chapter 3) | Đại số quan hệ | Thông hiểu</div>
+      <div class="qa-question">Câu 13. [HK202-C13] Cho <code>Students(Code, CNo)</code> và <code>Courses(CNo)</code>. Chọn kết quả đúng của phép chia <code>Students ÷ Courses</code>:</div>
+      
+      
+      <div class="ascii-diagram">Students: (1111,DB), (1111,DM), (1111,OS), (1112,DB), (1112,DM), (1112,OS), (1113,DB), (1114,DM)
+Courses: (DB), (DM), (OS)</div>
+      <ul class="qa-options">
+        <li>A. {1111, 1112, 1113, 1114}</li>
+        <li>B. {1111, 1113}</li>
+        <li>C. {1111, 1112}</li>
+        <li>D. Không có hàng nào trả về.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 13)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Chỉ sinh viên <code>1111</code> và <code>1112</code> đăng ký đủ cả 3 môn <code>DB</code>, <code>DM</code>, <code>OS</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>1113</code> chỉ học <code>DB</code>, <code>1114</code> chỉ học <code>DM</code>.</li>
+          <li><strong>B sai:</strong> <code>1113</code> thiếu <code>DM</code> và <code>OS</code>.</li>
+          <li><strong>D sai:</strong> Có 2 sinh viên thỏa mãn.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-14">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 14 | Chương 1 | L.O.1.3 Database System Architecture and Approaches (Chapter 1) | Lý thuyết | Nhận biết</div>
+      <div class="qa-question">Câu 14. [HK202-C14] Trường hợp nào cách tiếp cận lưu trữ dữ liệu dạng file có lợi ích hơn sử dụng DBMS?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Khi dữ liệu lưu trữ không lớn.</li>
+        <li>B. Việc sử dụng DBMS luôn hiệu quả hơn cách tiếp cận dạng file.</li>
+        <li>C. Khi ứng dụng dành cho một người sử dụng và dữ liệu có cấu trúc đơn giản.</li>
+        <li>D. Khi dữ liệu được sinh ra nhanh và liên tục.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 14)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Theo slide Chương 1 (When NOT to use a DBMS): dữ liệu/ứng dụng đơn giản, ít thay đổi, không cần chia sẻ đa người dùng thì chi phí/overhead của DBMS không cần thiết.</p>
+          <ul>
+          <li><strong>A sai:</strong> Dữ liệu không lớn nhưng phức tạp/nhiều người dùng vẫn nên dùng DBMS.</li>
+          <li><strong>B sai:</strong> Không phải lúc nào cũng hiệu quả hơn (overhead cao, real-time nghiêm ngặt).</li>
+          <li><strong>D sai:</strong> Tốc độ sinh dữ liệu cao cần hệ thống chuyên biệt (stream/NoSQL/DBMS), không phải file thô.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-15">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 15 | Chương 1 | L.O.1.1 Database System Concepts (Chapter 1) | Lý thuyết | Thông hiểu</div>
+      <div class="qa-question">Câu 15. [HK202-C15] Trong các lựa chọn sau, nhiệm vụ CHÍNH đặc trưng của người quản trị cơ sở dữ liệu (DBA) là:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Chỉ viết code giao diện ứng dụng người dùng cuối.</li>
+        <li>B. Quản lý việc truy xuất vào CSDL của người dùng (cấp quyền, giám sát, bảo trì).</li>
+        <li>C. Tự biên dịch phần cứng ổ đĩa RAID từ linh kiện.</li>
+        <li>D. Không bao giờ tham gia việc sao lưu và phục hồi CSDL.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 15)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> DBA chịu trách nhiệm cấp quyền truy xuất, điều phối &amp; giám sát sử dụng, tối ưu hiệu năng, sao lưu/phục hồi. *(Lưu ý: trong đề gốc Moodle có lựa chọn 'Các câu khác đều đúng' gộp thiết kế/định nghĩa ràng buộc/quản lý truy xuất — ở câu chuẩn hóa này B là trách nhiệm cốt lõi chính xác nhất.)*</p>
+          <ul>
+          <li><strong>A sai:</strong> Đó là công việc của application programmer.</li>
+          <li><strong>C sai:</strong> Không thuộc nhiệm vụ DBA.</li>
+          <li><strong>D sai:</strong> Sao lưu và phục hồi là nhiệm vụ thiết yếu của DBA.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-16">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 16 | Chương 3 | L.O.2.2 Relational Mapping (Chapter 3) | Ánh xạ từ sơ đồ ERD | Thông hiểu</div>
+      <div class="qa-question">Câu 16. [HK202-C16] Ánh xạ ERD <code>A(a1, a2) ==1== R(r) ==1== B(b1, b2)</code> (quan hệ <code>1:1</code> với **cả 2 phía nét đôi — total participation**) sang mô hình quan hệ, ta có thể được:</div>
+      <figure class="er-figure"><img src="assets/images/hk202_q16_1to1_total.png" alt="Sơ đồ ERD/EERD minh họa Câu 16"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Các câu khác đều đúng.</li>
+        <li>B. <code>AB(a1, a2, r, b1, b2)</code></li>
+        <li>C. <code>A(a1, a2, b1, r)</code> và <code>B(b1, b2)</code></li>
+        <li>D. <code>A(a1, a2)</code>, <code>B(b1, b2)</code> và <code>R(a1, b1, r)</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 16)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Theo **Bước 3** (ánh xạ <code>1:1</code>), khi cả hai phía đều total thì **cả 3 cách** đều hợp lệ: (B) Merged relation, (C) Foreign Key approach, và (D) Cross-reference / Relationship relation!</p>
+          <ul>
+          <li><strong>B sai:</strong> Đúng nhưng chưa đủ vì C và D cũng là cách ánh xạ hợp lệ.</li>
+          <li><strong>C sai:</strong> Đúng nhưng chưa đủ.</li>
+          <li><strong>D sai:</strong> Đúng nhưng chưa đủ.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-17">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 17 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Chọn câu truy vấn đúng | Thông hiểu</div>
+      <div class="qa-question">Câu 17. [HK202-C17] Cho <code>Department(DepartmentName, Revenue, BranchID)</code>. Câu lệnh SQL nào sau đây **KHÔNG** gây ra lỗi khi thực thi?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>SELECT DepartmentName, Revenue FROM Department WHERE Revenue = (SELECT MAX(Revenue) FROM Department);</code></li>
+        <li>B. <code>SELECT DepartmentName, Revenue FROM Department WHERE Revenue = (SELECT MAX(Revenue) FROM Department GROUP BY BranchID);</code></li>
+        <li>C. <code>SELECT DepartmentName, Revenue FROM Department WHERE Revenue = MAX(Revenue);</code></li>
+        <li>D. Tất cả các câu SQL nêu ra đều gây ra lỗi.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 17)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Subquery trong A không có <code>GROUP BY</code>, luôn trả về đúng 1 giá trị vô hướng <code>MAX(Revenue)</code> nên hợp lệ hoàn toàn với phép <code>=</code>!</p>
+          <ul>
+          <li><strong>B sai:</strong> Subquery có <code>GROUP BY</code> trả nhiều dòng → lỗi với phép <code>=</code> khi có &gt;= 2 chi nhánh.</li>
+          <li><strong>C sai:</strong> Cấm gọi hàm gộp <code>MAX(Revenue)</code> trực tiếp trong mệnh đề <code>WHERE</code>.</li>
+          <li><strong>D sai:</strong> Câu A chạy hoàn toàn bình thường.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-18">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 18 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Lý thuyết | Thông hiểu</div>
+      <div class="qa-question">Câu 18. [HK202-C18] Chọn phát biểu ĐÚNG về kiểu mối quan hệ (Relationship type):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Một kiểu mối quan hệ sẽ luôn được ánh xạ thành một bảng quan hệ mới.</li>
+        <li>B. Có thể tồn tại một kiểu mối quan hệ giữa một thực thể và một mối quan hệ khác.</li>
+        <li>C. Không thể tồn tại mối quan hệ chỉ có 1 loại thực thể tham gia.</li>
+        <li>D. Tất cả các phát biểu khác đều sai.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 18)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> A sai vì quan hệ <code>1:1</code>/<code>1:N</code> gộp bằng FK; B sai trong Chen ERD chuẩn (không có quan hệ lên quan hệ); C sai vì có quan hệ đệ quy (recursive). *(Quy ước đặt tên thường là động từ, không phải danh từ.)*</p>
+          <ul>
+          <li><strong>A sai:</strong> Chỉ <code>M:N</code> và <code>n-ary</code> mới luôn tách thành bảng mới.</li>
+          <li><strong>B sai:</strong> Chen ERD chuẩn không cho phép nối hình thoi vào hình thoi.</li>
+          <li><strong>C sai:</strong> Hoàn toàn có mối quan hệ đệ quy (vd: <code>SUPERVISION</code> trên <code>EMPLOYEE</code>).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-19">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 19 | Chương 3 | L.O.2.2 Relational Mapping (Chapter 3) | Lý thuyết | Thông hiểu</div>
+      <div class="qa-question">Câu 19. [HK202-C19] Đối tượng nào sau đây trong ERD có thể **KHÔNG** cần chuyển thành một bảng quan hệ riêng khi ánh xạ?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Mối liên kết 2 ngôi <code>1-N</code> với phía <code>N</code> là bắt buộc (Mandatory).</li>
+        <li>B. Thực thể yếu (Weak entity).</li>
+        <li>C. Mối liên kết 3 ngôi có ràng buộc lượng số <code>1-1-1</code>.</li>
+        <li>D. Thuộc tính đa trị (Multi-valued attribute).</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 19)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Quan hệ <code>1:N</code> chỉ cần thêm FK (kèm <code>NOT NULL</code> nếu bắt buộc) vào bảng phía <code>N</code> (Bước 4), không cần tạo bảng riêng.</p>
+          <ul>
+          <li><strong>B sai:</strong> Thực thể yếu bắt buộc tạo bảng riêng (Bước 2).</li>
+          <li><strong>C sai:</strong> Quan hệ 3 ngôi bắt buộc tạo bảng riêng (Bước 7).</li>
+          <li><strong>D sai:</strong> Thuộc tính đa trị bắt buộc tách bảng riêng (Bước 6).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-20">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 20 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Lý thuyết | Nhận biết</div>
+      <div class="qa-question">Câu 20. [HK202-C20] Trong chuẩn SQL / T-SQL, một câu lệnh <code>SELECT</code> (dùng truy vấn bảng) tối thiểu cần có mệnh đề:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>SELECT, FROM, WHERE</code></li>
+        <li>B. Chỉ riêng <code>SELECT</code> (hoặc <code>SELECT, FROM</code> khi đọc dữ liệu từ bảng).</li>
+        <li>C. <code>SELECT, WHERE</code></li>
+        <li>D. <code>SELECT, GROUP BY, HAVING</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 20)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Trong SQL Server (T-SQL) và MySQL/PostgreSQL, câu <code>SELECT 1;</code> hoặc <code>SELECT GETDATE();</code> chạy hợp lệ chỉ với **1 mệnh đề <code>SELECT</code>**! (Đề gốc HK202 cũng hỏi 'bắt buộc phải có ít nhất' → đáp án **b. Mệnh đề SELECT**, còn khi truy vấn cột từ bảng thì thêm <code>FROM</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>WHERE</code> là tùy chọn.</li>
+          <li><strong>C sai:</strong> Không thể có <code>WHERE</code> mà thiếu <code>FROM</code>.</li>
+          <li><strong>D sai:</strong> <code>GROUP BY</code> và <code>HAVING</code> đều là tùy chọn.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-21">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 21 | Chương 5 | L.O.2.3 Normalization (Chapter 5) | Chuẩn hóa | Vận dụng</div>
+      <div class="qa-question">Câu 21. [HK202-C21] Cho <code>R(PartNumber, Supplier, SupplierAddress, Price, Description)</code> với <code>FD1: PartNumber-&gt;Description</code>, <code>FD2: Supplier-&gt;SupplierAddress</code>, <code>FD3: (PartNumber,Supplier)-&gt;Price</code>. Phân rã <code>R</code> đạt BCNF; quan hệ nào **KHÔNG** xuất hiện?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>R3(PartNumber, Supplier, Price)</code></li>
+        <li>B. <code>R2(Supplier, SupplierAddress)</code></li>
+        <li>C. <code>R4(Description, Price)</code></li>
+        <li>D. <code>R1(PartNumber, Description)</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 21)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Khóa duy nhất là <code>(PartNumber, Supplier)</code>. Tách 2 phụ thuộc bộ phận <code>FD1</code> và <code>FD2</code> thu được đúng 3 bảng BCNF: <code>R1(PartNumber, Description)</code>, <code>R2(Supplier, SupplierAddress)</code>, và <code>R3(PartNumber, Supplier, Price)</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Là bảng giữ lại sau khi tách <code>FD1</code> và <code>FD2</code>.</li>
+          <li><strong>B sai:</strong> Sinh ra từ <code>FD2: Supplier -&gt; SupplierAddress</code>.</li>
+          <li><strong>D sai:</strong> Sinh ra từ <code>FD1: PartNumber -&gt; Description</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-22">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 22 | Chương 3 | L.O.1.2 Relational Data Model Overview (Chapter 3) | Lý thuyết | Nhận biết</div>
+      <div class="qa-question">Câu 22. [HK202-C22] Tên của một thuộc tính (attribute name) bắt buộc phải là duy nhất trong phạm vi:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Một cơ sở dữ liệu (Database).</li>
+        <li>B. Một schema.</li>
+        <li>C. Một quan hệ (Relation).</li>
+        <li>D. Tất cả các câu trên đều sai.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 22)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Hai bảng khác nhau trong cùng DB/schema hoàn toàn có thể có cùng tên cột (vd: <code>ID</code>, <code>Name</code>); tên thuộc tính chỉ cần duy nhất trong **1 quan hệ (bảng)**.</p>
+          <ul>
+          <li><strong>A sai:</strong> Quá rộng; nhiều bảng trong DB có cùng cột <code>Name</code>, <code>Date</code>.</li>
+          <li><strong>B sai:</strong> Quá rộng; cùng schema vẫn có nhiều bảng dùng chung tên cột <code>ID</code>.</li>
+          <li><strong>D sai:</strong> C đúng.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-23">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 23 | Chương 4 | L.O.3.1 Advanced SQL (Chapter 4) | Lý thuyết | Nhận biết</div>
+      <div class="qa-question">Câu 23. [HK202-C23] Chọn phát biểu ĐÚNG về **Trigger**:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Trên mỗi một bảng, chỉ có thể tạo duy nhất một trigger.</li>
+        <li>B. Các phát biểu đều đúng.</li>
+        <li>C. Lúc tạo table người dùng phải gọi thủ công trigger để kiểm tra ràng buộc.</li>
+        <li>D. Có thể được dùng để tự động cập nhật các giá trị của thuộc tính dẫn xuất.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 23)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Trigger tự động kích hoạt khi xảy ra sự kiện DML (<code>INSERT</code>/<code>UPDATE</code>/<code>DELETE</code>), rất hay dùng để duy trì thuộc tính dẫn xuất (như <code>TotalSalary</code> hoặc <code>TotalAmount</code>).</p>
+          <ul>
+          <li><strong>A sai:</strong> Một bảng có thể có nhiều trigger khác nhau.</li>
+          <li><strong>B sai:</strong> Vì A và C sai.</li>
+          <li><strong>C sai:</strong> Trigger tự động chạy khi DML xảy ra, không gọi thủ công.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-24">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 24 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ EER | Thông hiểu</div>
+      <div class="qa-question">Câu 24. [HK202-C24] Quan sát lại EERD <code>Nhân viên tín dụng -&gt; (d, Partial) -&gt; {Cá nhân, Doanh nghiệp}</code> (HK202). Phát biểu nào ĐÚNG?</div>
+      <figure class="er-figure"><img src="assets/images/hk142_q25_eer.png" alt="Sơ đồ ERD/EERD minh họa Câu 24"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Nhân viên tín dụng chỉ bao gồm tín dụng cá nhân và tín dụng doanh nghiệp.</li>
+        <li>B. Một nhân viên tín dụng có thể vừa làm cá nhân vừa làm doanh nghiệp.</li>
+        <li>C. Nhân viên tín dụng cá nhân sẽ có tất cả những mối quan hệ mà nhân viên tín dụng có.</li>
+        <li>D. Số nhân viên tín dụng = số NV cá nhân + số NV doanh nghiệp.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 24)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Lớp con kế thừa toàn bộ thuộc tính và mối kết hợp của lớp cha (C đúng). Do đường nối nét đơn (**partial**), có thể còn NV tín dụng khác → A và D đều sai; <code>d</code> (disjoint) nên B sai.</p>
+          <ul>
+          <li><strong>A sai:</strong> Nét đơn là partial, không phải total.</li>
+          <li><strong>B sai:</strong> Chữ <code>d</code> là disjoint, không phải overlapping.</li>
+          <li><strong>D sai:</strong> Chỉ đúng khi vừa <code>d</code> vừa **Total (nét đôi)**.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-25">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 25 | Chương 6 | L.O.1.2 Data Storage and Indexing Structures (Chapter 6) | Tính toán chỉ mục | Vận dụng</div>
+      <div class="qa-question">Câu 25. [HK202-C25] Một tập tin có <code>r = 60,000</code> bản ghi, <code>bfr = 6</code>, được sắp thứ tự vật lý theo thuộc tính **không khóa (nonkey field)** <code>A</code>. Thuộc tính <code>A</code> có **<code>300</code> giá trị phân biệt**. Phát biểu nào ĐÚNG?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Số lượng index entry được lập trên <code>A</code> là <code>200</code>.</li>
+        <li>B. Số lượng index entry được lập trên <code>A</code> là <code>10,000</code>.</li>
+        <li>C. Số lượng index entry được lập trên <code>A</code> là <code>300</code>.</li>
+        <li>D. Chỉ mục lập trên <code>A</code> là Secondary Index.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 25)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> File sắp thứ tự theo thuộc tính **không khóa** → đây là **Clustering Index** (nondense/sparse), mỗi giá trị phân biệt của <code>A</code> có đúng 1 entry → **<code>300</code> index entries**!</p>
+          <ul>
+          <li><strong>A sai:</strong> <code>200</code> sai công thức (<code>60000/300</code> là số bản ghi TB mỗi giá trị).</li>
+          <li><strong>B sai:</strong> <code>10,000</code> = <code>r / bfr = b</code> (số block dữ liệu — số entry của *Primary Index*, không phải Clustering Index).</li>
+          <li><strong>D sai:</strong> Vì file được sắp xếp theo <code>A</code> nên là **Clustering Index**, không phải Secondary Index.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-26">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 26 | Chương 3 | L.O.2.2 Relational Mapping (Chapter 3) | Lý thuyết | Thông hiểu</div>
+      <div class="qa-question">Câu 26. [HK202-C26] Khi ánh xạ mối quan hệ superclass–subclass với ràng buộc **partial và disjoint** sang mô hình quan hệ, theo quy tắc chuẩn (8A–8D) có bao nhiêu phương án (option) phù hợp nhất?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. 1</li>
+        <li>B. 2</li>
+        <li>C. 3</li>
+        <li>D. 4</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 26)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> **Option 8A** (dùng được mọi trường hợp) và **Option 8C** (1 bảng + cột <code>type</code>, dùng cho <code>disjoint</code>) là **2 phương án** phù hợp. (8B chỉ cho <code>total</code>; 8D cho <code>overlapping</code>.)</p>
+          <ul>
+          <li><strong>A sai:</strong> Thiếu phương án thứ hai (có cả 8A và 8C).</li>
+          <li><strong>C sai:</strong> Option 8B (bỏ bảng cha) làm mất thực thể cha không thuộc lớp con nào khi là partial.</li>
+          <li><strong>D sai:</strong> Không thể dùng đủ cả 4 option cho ràng buộc partial + disjoint.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-27">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 27 | Chương 2 | L.O.2.1 Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ ERD | Vận dụng</div>
+      <div class="qa-question">Câu 27. [HK202-C27] Yêu cầu: 'Thông tin trên hoá đơn cần có thông tin của khách hàng và sản phẩm cần mua; mỗi sản phẩm có mã số riêng.' Quan sát hình (a) và (b), kết luận nào ĐÚNG?</div>
+      <figure class="er-figure"><img src="assets/images/hk202_q27_invoice_erd.png" alt="Sơ đồ ERD/EERD minh họa Câu 27"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Chỉ ERD (a) đúng.</li>
+        <li>B. Chỉ ERD (b) đúng.</li>
+        <li>C. Cả 2 ERD đều sai.</li>
+        <li>D. Cả 2 ERD đều đúng.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 27)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> Hóa đơn thuộc về 1 khách hàng (<code>Hoá đơn ==N== thuộc --1-- Khách hàng</code>) và bao gồm nhiều sản phẩm (**<code>M:N</code>** — *lưu ý trong hình gốc đề HK202 vẽ nhầm <code>1:N</code> ở <code>bao gồm</code> nên một số bạn cân nhắc <code>c</code>, tuy nhiên nếu chỉ so sánh thiết kế (a) tách 2 nhị phân vs (b) nhồi 3 ngôi thì (a) mới đúng cấu trúc!*).</p>
+          <ul>
+          <li><strong>B sai:</strong> Không cần quan hệ 3 ngôi <code>bao gồm(HĐ, SP, KH)</code> vì <code>HĐ</code> đã xác định duy nhất <code>KH</code>.</li>
+          <li><strong>C sai:</strong> Cấu trúc tách 2 nhị phân của (a) là chuẩn xác về mặt mô hình hóa.</li>
+          <li><strong>D sai:</strong> (b) dư thừa bậc 3 nên không tối ưu bằng (a).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-28">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 28 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Lý thuyết | Thông hiểu</div>
+      <div class="qa-question">Câu 28. [HK202-C28] Chọn phát biểu ĐÚNG về <code>VIEW</code> trong SQL (HK202):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Khi cập nhật dữ liệu trên VIEW, dữ liệu của các bảng gốc luôn được tự động cập nhật theo.</li>
+        <li>B. Dữ liệu của VIEW được lưu trữ vật lý như các bảng khác.</li>
+        <li>C. Vì VIEW là bảng ảo nên SQL không có câu lệnh xóa VIEW.</li>
+        <li>D. Tất cả các phát biểu khác đều sai.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 28)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> A sai vì không phải VIEW nào cũng cập nhật được (có <code>GROUP BY</code>, <code>DISTINCT</code>, <code>UNION</code>, join phức tạp...); B sai vì VIEW là bảng ảo (trừ indexed/materialized view); C sai vì có lệnh <code>DROP VIEW</code>.</p>
+          <ul>
+          <li><strong>A sai:</strong> Chỉ các simple updatable view mới hỗ trợ <code>UPDATE</code>/<code>INSERT</code> xuống bảng gốc.</li>
+          <li><strong>B sai:</strong> View thông thường chỉ lưu định nghĩa câu truy vấn.</li>
+          <li><strong>C sai:</strong> SQL có cú pháp <code>DROP VIEW view_name;</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-29">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 29 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Chọn câu truy vấn đúng | Vận dụng</div>
+      <div class="qa-question">Câu 29. [HK202-C29] Cho <code>ChiNhanh(MaCN, TenCN, DiaChi)</code> và <code>PhongBan(MaPB, TenPB, DoanhThu, MaCN)</code>. Các câu nào liệt kê tên chi nhánh có **ít nhất một** phòng ban có doanh thu <code>&gt; 10000</code>?</div>
+      
+      <div class="code-block"><div class="code-header"><span>T-SQL</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>-- (1)
+SELECT TenCN FROM ChiNhanh C
+WHERE MaCN NOT IN (SELECT MaCN FROM PhongBan WHERE DoanhThu &lt;= 10000);
+-- (2)
+SELECT DISTINCT TenCN FROM ChiNhanh C, PhongBan P
+WHERE C.MaCN = P.MaCN AND DoanhThu &gt; 10000;
+-- (3)
+SELECT TenCN FROM ChiNhanh C
+WHERE 10000 &lt; ANY (SELECT DoanhThu FROM PhongBan P WHERE C.MaCN = P.MaCN);</code></pre></div>
+      
+      <ul class="qa-options">
+        <li>A. Chỉ câu (1) đúng.</li>
+        <li>B. Chỉ câu (2) đúng.</li>
+        <li>C. Có đúng 2 câu truy vấn đúng là (2) và (3).</li>
+        <li>D. Tất cả 3 câu truy vấn đều đúng.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 29)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> (2) dùng <code>JOIN</code> + <code>DISTINCT</code> và (3) dùng <code>10000 &lt; ANY (...)</code> đều tìm đúng chi nhánh có **&gt;= 1** phòng ban <code>&gt; 10000</code>. Còn (1) **SAI** vì <code>NOT IN (&lt;= 10000)</code> loại mất chi nhánh có 1 phòng <code>&gt; 10000</code> và 1 phòng <code>&lt;= 10000</code> (và còn dễ sập bẫy <code>NULL</code>!).</p>
+          <ul>
+          <li><strong>A sai:</strong> (1) sai logic hoàn toàn.</li>
+          <li><strong>B sai:</strong> Bỏ sót (3) vốn cũng đúng.</li>
+          <li><strong>D sai:</strong> (1) sai nên không thể cả 3 đều đúng.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-30">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 30 | Chương 5 | L.O.2.3 Normalization (Chapter 5) | Lý thuyết | Nhận biết</div>
+      <div class="qa-question">Câu 30. [HK202-C30] Một quan hệ (đã thỏa dạng chuẩn 1) luôn luôn thuộc dạng chuẩn 2 khi (HK202):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Không tồn tại những phụ thuộc hàm gián tiếp.</li>
+        <li>B. Các điều kiện còn lại chưa đủ để quan hệ đạt dạng chuẩn 2.</li>
+        <li>C. Chỉ có một khóa và khóa này chỉ gồm một thuộc tính.</li>
+        <li>D. Không tồn tại các quan hệ lồng nhau.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 30)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Khóa duy nhất chỉ gồm 1 thuộc tính thì không có tập con thực sự nào của khóa → không thể có phụ thuộc bộ phận → đạt 2NF.</p>
+          <ul>
+          <li><strong>A sai:</strong> Đó là điều kiện loại trừ của 3NF.</li>
+          <li><strong>B sai:</strong> C đã là điều kiện đủ chặt chẽ.</li>
+          <li><strong>D sai:</strong> Đó là điều kiện của 1NF.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-31">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 31 | Chương 2 | L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2) | Lý thuyết | Thông hiểu</div>
+      <div class="qa-question">Câu 31. [HK202-C31] Trong ERD/EERD, phát biểu nào ĐÚNG (HK202)?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Kiểu thực thể yếu bắt buộc phải có khóa riêng phần (partial key).</li>
+        <li>B. Các phát biểu khác đều đúng.</li>
+        <li>C. Một kiểu thực thể (entity type) có thể có nhiều thuộc tính khóa.</li>
+        <li>D. Luôn luôn có thể tách các thành phần của thuộc tính phức hợp thành thuộc tính đơn và đa trị.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 31)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Một entity type hoàn toàn có thể có nhiều khóa ứng viên (vd: <code>DEPARTMENT</code> có <code>Name</code> và <code>Number</code> cùng gạch chân).</p>
+          <ul>
+          <li><strong>A sai:</strong> Không phải lúc nào thực thể yếu cũng bắt buộc có partial key (trường hợp rất hiếm, thực thể yếu chỉ có 1 thể hiện ứng với mỗi chủ).</li>
+          <li><strong>B sai:</strong> Vì A sai.</li>
+          <li><strong>D sai:</strong> Thuộc tính phức hợp (composite) không sinh ra thuộc tính đa trị.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-32">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 32 | Chương 4 | L.O.3.1 SQL (Chapter 4) | Ràng buộc toàn vẹn | Nhận biết</div>
+      <div class="qa-question">Câu 32. [HK202-C32] Trong SQL, tùy chọn hành động tham chiếu (referential action) nào **KHÔNG** kích hoạt một chuỗi các hoạt động sửa đổi/xóa dữ liệu khác?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>SET NULL</code></li>
+        <li>B. <code>RESTRICT</code></li>
+        <li>C. <code>CASCADE</code></li>
+        <li>D. <code>SET DEFAULT</code></li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 32)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> <code>RESTRICT</code> (và <code>NO ACTION</code>) chỉ **từ chối/chặn** thao tác vi phạm, không kích hoạt cập nhật hay xóa lan truyền lên bảng con.</p>
+          <ul>
+          <li><strong>A sai:</strong> Tự động cập nhật FK ở dòng con thành <code>NULL</code>.</li>
+          <li><strong>C sai:</strong> Tự động xóa/cập nhật lan truyền xuống các bảng con.</li>
+          <li><strong>D sai:</strong> Tự động cập nhật FK ở dòng con về giá trị mặc định.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-33">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 33 | Chương 6 | L.O.1.2 Data Storage and Indexing Structures (Chapter 6) | Lý thuyết | Thông hiểu</div>
+      <div class="qa-question">Câu 33. [HK202-C33] Chọn phát biểu ĐÚNG về chỉ mục:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Một tập tin có tối đa 1 Primary Index hoặc nhiều Clustering Index, nhưng không cùng lúc cả hai.</li>
+        <li>B. Tất cả các phát biểu khác đều sai.</li>
+        <li>C. Một tập tin có tối đa 1 Primary Index hoặc nhiều Secondary Index, nhưng không cùng lúc cả hai.</li>
+        <li>D. Một tập tin có tối đa 1 Clustering Index hoặc nhiều Secondary Index, nhưng không cùng lúc cả hai.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 33)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Quy tắc chuẩn: 1 file có tối đa **1 Primary HOẶC 1 Clustering** (không được cả hai), **CỘNG VỚI nhiều Secondary Index** cùng lúc!</p>
+          <ul>
+          <li><strong>A sai:</strong> Sai ở 'nhiều Clustering Index' (chỉ tối đa 1).</li>
+          <li><strong>C sai:</strong> Hoàn toàn CÓ THỂ có cả 1 Primary lẫn nhiều Secondary cùng lúc.</li>
+          <li><strong>D sai:</strong> Hoàn toàn CÓ THỂ có cả 1 Clustering lẫn nhiều Secondary cùng lúc.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-34">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 34 | Chương 2 | L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2) | Đọc sơ đồ EER | Vận dụng</div>
+      <div class="qa-question">Câu 34. [HK202-C34] Quan sát lược đồ EERD <code>REGISTERED_VEHICLE &lt;- (U, nét đơn) &lt;- {CAR, TRUCK}</code> trong hình. Phát biểu nào ĐÚNG?</div>
+      <figure class="er-figure"><img src="assets/images/hk202_q34_vehicle_u.png" alt="Sơ đồ ERD/EERD minh họa Câu 34"></figure>
+      
+      
+      <ul class="qa-options">
+        <li>A. Có thể có những phương tiện khác (vd: Motorbike) nằm trong <code>REGISTERED_VEHICLE</code>.</li>
+        <li>B. Tất cả các câu khác đều SAI.</li>
+        <li>C. Mọi thực thể <code>CAR</code> và <code>TRUCK</code> đều là <code>REGISTERED_VEHICLE</code>.</li>
+        <li>D. Mọi thực thể <code>CAR</code> và <code>TRUCK</code> đều có thuộc tính <code>LicensePlateNo</code>.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 34)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: B.</strong> Đường nối là **nét đơn (Partial Category)**: <code>REGISTERED_VEHICLE ⊆ CAR ∪ TRUCK</code>. Do đó không thể chứa <code>Motorbike</code> (A sai); không phải mọi <code>CAR</code>/<code>TRUCK</code> đều đã đăng ký (C và D sai); và <code>CAR</code>/<code>TRUCK</code> là superclasses của category chứ không phải subclass (E gốc sai).</p>
+          <ul>
+          <li><strong>A sai:</strong> Tập hợp của Category là tập con của <code>CAR ∪ TRUCK</code>, không chứa lớp ngoài <code>Motorbike</code>.</li>
+          <li><strong>C sai:</strong> Chỉ đúng khi đường nối là nét đôi (Total Category).</li>
+          <li><strong>D sai:</strong> Chỉ các xe đã đăng ký (<code>∈ REGISTERED_VEHICLE</code>) mới có <code>LicensePlateNo</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-35">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 35 | Chương 5 | L.O.2.3 Normalization (Chapter 5) | Lý thuyết | Nhận biết</div>
+      <div class="qa-question">Câu 35. [HK202-C35] Mục đích của việc chuẩn hóa dữ liệu (Normalization) là:</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Tất cả các câu khác đều ĐÚNG.</li>
+        <li>B. Giảm số lượng các phép <code>JOIN</code> khi thực hiện truy vấn.</li>
+        <li>C. Giảm thiểu việc lưu trữ dữ liệu dư thừa trong CSDL.</li>
+        <li>D. Giảm thiểu các bất thường khi thêm, xóa, chỉnh sửa dữ liệu.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 35)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> *(Bẫy trong đề gốc HK202!)* Chuẩn hóa tách bảng nên thực tế làm **tăng** số lượng phép <code>JOIN</code> (nên B sai!), đồng thời giảm dư thừa (C) và bất thường (D). Giữa C và D, C là mục tiêu nền tảng cốt lõi (ở đề gốc thường chấm sai cho bạn nào chọn vội A!).</p>
+          <ul>
+          <li><strong>A sai:</strong> Vì B sai nên 'Tất cả đều đúng' là SAI!</li>
+          <li><strong>B sai:</strong> Chuẩn hóa tách bảng làm **tăng** số lượng phép <code>JOIN</code>, không giảm.</li>
+          <li><strong>D sai:</strong> Cũng đúng nhưng trong lựa chọn 1 đáp án đơn (loại A), giảm dư thừa (C) là nguyên nhân gốc sinh ra bất thường.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-36">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 36 | Chương 5 | L.O.2.3 Functional Dependencies and Keys (Chapter 5) | Phụ thuộc hàm &amp; Khóa | Vận dụng</div>
+      <div class="qa-question">Câu 36. [HK202-C36] Xét trạng thái (state) của <code>R(A, B, C)</code>: <code>(a1,b1,c1), (a1,b2,c2), (a2,b2,c2), (a2,b3,c3)</code>. Phát biểu nào ĐÚNG (kiểm chứng trên đúng trạng thái này)?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. <code>{A}</code> không phụ thuộc hàm vào <code>{B, C}</code>.</li>
+        <li>B. <code>{A, C}</code> là khóa của <code>R</code>.</li>
+        <li>C. <code>{C}</code> phụ thuộc hàm vào <code>{B}</code>.</li>
+        <li>D. Tất cả các câu còn lại đều đúng.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 36)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> Kiểm chứng từng câu trên 4 bộ: (a) <code>(b2,c2)</code> đi với cả <code>a1</code> và <code>a2</code> → <code>{B,C} ↛ A</code> (ĐÚNG); (b) 4 cặp <code>(A,C)</code> đều khác nhau (ĐÚNG); (c) <code>b1-&gt;c1, b2-&gt;c2, b3-&gt;c3</code> (ĐÚNG). Do đó **D đúng**!</p>
+          <ul>
+          <li><strong>A sai:</strong> Đúng nhưng chưa đủ.</li>
+          <li><strong>B sai:</strong> Đúng nhưng chưa đủ.</li>
+          <li><strong>C sai:</strong> Đúng nhưng chưa đủ.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-37">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 37 | Chương 3 | L.O.1.2 Relational Algebra (Chapter 3) | Đại số quan hệ | Vận dụng</div>
+      <div class="qa-question">Câu 37. [HK202-C37] Cho <code>R(A,B,C)</code> và <code>S(A,D,E)</code>. Xét <code>Q1 = σ_{R.A=S.A}(R × S)</code>, <code>Q2 = R ⋈_{R.A=S.A} S</code>, <code>Q3 = R * S</code>. Phát biểu nào ĐÚNG?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Hai quan hệ <code>Q1</code> và <code>Q3</code> tương hợp kiểu (type compatible) với nhau.</li>
+        <li>B. Bậc (degree) của <code>Q1</code> = Bậc của <code>Q2</code> = Bậc của <code>Q3</code>.</li>
+        <li>C. Lượng số (cardinality) của <code>Q1</code> = Lượng số của <code>Q2</code> = Lượng số của <code>Q3</code>.</li>
+        <li>D. Tất cả các câu khác đều ĐÚNG.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 37)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> <code>Q1</code> và <code>Q2</code> có **6 cột** (giữ cả <code>R.A</code> và <code>S.A</code>), còn <code>Q3</code> (<code>R * S</code>) chỉ có **5 cột** (gộp <code>A</code>) → A và B đều sai. Tuy nhiên **số dòng (cardinality)** của cả 3 kết quả bằng nhau!</p>
+          <ul>
+          <li><strong>A sai:</strong> Khác số cột (6 vs 5) nên không union/type-compatible.</li>
+          <li><strong>B sai:</strong> <code>deg(Q1) = deg(Q2) = 6</code>, còn <code>deg(Q3) = 5</code>.</li>
+          <li><strong>D sai:</strong> A và B sai.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-38">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 38 | Chương 3 | L.O.1.2 Relational Data Model Overview (Chapter 3) | Lý thuyết | Nhận biết</div>
+      <div class="qa-question">Câu 38. [HK202-C38] Kiểu ràng buộc nào sau đây **KHÔNG PHẢI** là một kiểu ràng buộc trong mô hình dữ liệu quan hệ (Relational data model)?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Referential integrity constraint.</li>
+        <li>B. Key constraint.</li>
+        <li>C. Entity integrity constraint.</li>
+        <li>D. Participation constraint.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 38)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: D.</strong> 4 ràng buộc trong mô hình quan hệ là Domain, Key, Entity Integrity và Referential Integrity. **Participation constraint** là khái niệm của mô hình **ER**.</p>
+          <ul>
+          <li><strong>A sai:</strong> Là 1 trong 4 ràng buộc mô hình quan hệ.</li>
+          <li><strong>B sai:</strong> Là 1 trong 4 ràng buộc mô hình quan hệ.</li>
+          <li><strong>C sai:</strong> Là 1 trong 4 ràng buộc mô hình quan hệ.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-39">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 39 | Chương 1 | L.O.1.3 Database System Architecture and Approaches (Chapter 1) | Lý thuyết | Nhận biết</div>
+      <div class="qa-question">Câu 39. [HK202-C39] Trong cách tiếp cận Shared File Approach (HK202), phát biểu nào sau đây là ĐÚNG?</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Phụ thuộc dữ liệu vật lý (Physical data dependency) được loại bỏ hoàn toàn.</li>
+        <li>B. Dư thừa dữ liệu (Data redundancy) được loại bỏ hoàn toàn.</li>
+        <li>C. Cấu trúc dữ liệu không uyển chuyển (Rigid data structure) xuất hiện và cần phải giải quyết.</li>
+        <li>D. Truy xuất đồng thời (Concurrency control) được hỗ trợ đầy đủ.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 39)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: C.</strong> Nhắc lại quy tắc **R-P-C** của Shared File: **Rigid data structure**, **Physical data dependency**, và **không có Concurrency control**.</p>
+          <ul>
+          <li><strong>A sai:</strong> Vẫn phụ thuộc vật lý vào cấu trúc file.</li>
+          <li><strong>B sai:</strong> Không đảm bảo loại bỏ hoàn toàn.</li>
+          <li><strong>D sai:</strong> Không hỗ trợ kiểm soát đồng thời.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="qa-block" id="cau-40">
+      <div class="doc-meta" style="margin-bottom:6px;">Câu 40 | Chương 2 | L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2) | Lý thuyết | Thông hiểu</div>
+      <div class="qa-question">Câu 40. [HK202-C40] Chọn phát biểu ĐÚNG nhất về mô hình thực thể mối quan hệ (ER model):</div>
+      
+      
+      
+      <ul class="qa-options">
+        <li>A. Đóng vai trò như một công cụ giao tiếp giữa người dùng và người thiết kế CSDL.</li>
+        <li>B. Yêu cầu người dùng được mô tả không rõ ràng sẽ làm thiết kế ER khó hiểu với người dùng.</li>
+        <li>C. Có thể biểu diễn TẤT CẢ các mối quan hệ và ràng buộc của thế giới thực.</li>
+        <li>D. Các phát biểu đều đúng.</li>
+      </ul>
+      <details class="qa-answer">
+        <summary>Xem đáp án &amp; giải thích (Câu 40)</summary>
+        <div class="qa-explain">
+          <p><strong>Đáp án đúng: A.</strong> ER là công cụ giao tiếp giữa nhà thiết kế và người dùng. C **sai** vì ER **không** biểu diễn được mọi ràng buộc thế giới thực (như semantic constraints: tuổi &gt; 18, lương sếp &gt; NV!).</p>
+          <ul>
+          <li><strong>B sai:</strong> Không phải ưu điểm/đặc trưng định nghĩa chuẩn (ER giúp *làm rõ* yêu cầu).</li>
+          <li><strong>C sai:</strong> ER không biểu diễn được các ràng buộc ngữ nghĩa phức tạp (phải dùng trigger/app).</li>
+          <li><strong>D sai:</strong> Vì C sai.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <h2>Phần II. Bảng tra cứu nhanh đáp án — Mã đề hk202</h2>
+    <div class="table-scroll">
+      <table class="compact">
+        <thead><tr><th>Câu</th><th>Đáp án</th><th>Chương</th><th>Mã L.O.</th></tr></thead>
+        <tbody>
+                    <tr><td><a href="#cau-1">Câu 1</a></td><td><strong>D</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-2">Câu 2</a></td><td><strong>A</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-3">Câu 3</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-4">Câu 4</a></td><td><strong>B</strong></td><td>Chương 3</td><td>lo_1_2_rel_algebra</td></tr>
+          <tr><td><a href="#cau-5">Câu 5</a></td><td><strong>A</strong></td><td>Chương 1</td><td>lo_1_1_db_concepts</td></tr>
+          <tr><td><a href="#cau-6">Câu 6</a></td><td><strong>C</strong></td><td>Chương 3</td><td>lo_1_2_rel_overview</td></tr>
+          <tr><td><a href="#cau-7">Câu 7</a></td><td><strong>C</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-8">Câu 8</a></td><td><strong>D</strong></td><td>Chương 3</td><td>lo_1_2_rel_algebra</td></tr>
+          <tr><td><a href="#cau-9">Câu 9</a></td><td><strong>A</strong></td><td>Chương 3</td><td>lo_1_2_rel_algebra</td></tr>
+          <tr><td><a href="#cau-10">Câu 10</a></td><td><strong>C</strong></td><td>Chương 1</td><td>lo_1_3_db_arch</td></tr>
+          <tr><td><a href="#cau-11">Câu 11</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_1_2_er_concepts</td></tr>
+          <tr><td><a href="#cau-12">Câu 12</a></td><td><strong>C</strong></td><td>Chương 1</td><td>lo_1_1_db_concepts</td></tr>
+          <tr><td><a href="#cau-13">Câu 13</a></td><td><strong>C</strong></td><td>Chương 3</td><td>lo_1_2_rel_algebra</td></tr>
+          <tr><td><a href="#cau-14">Câu 14</a></td><td><strong>C</strong></td><td>Chương 1</td><td>lo_1_3_db_arch</td></tr>
+          <tr><td><a href="#cau-15">Câu 15</a></td><td><strong>B</strong></td><td>Chương 1</td><td>lo_1_1_db_concepts</td></tr>
+          <tr><td><a href="#cau-16">Câu 16</a></td><td><strong>A</strong></td><td>Chương 3</td><td>lo_2_2_rel_mapping</td></tr>
+          <tr><td><a href="#cau-17">Câu 17</a></td><td><strong>A</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-18">Câu 18</a></td><td><strong>D</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-19">Câu 19</a></td><td><strong>A</strong></td><td>Chương 3</td><td>lo_2_2_rel_mapping</td></tr>
+          <tr><td><a href="#cau-20">Câu 20</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-21">Câu 21</a></td><td><strong>C</strong></td><td>Chương 5</td><td>lo_2_3_normalization</td></tr>
+          <tr><td><a href="#cau-22">Câu 22</a></td><td><strong>C</strong></td><td>Chương 3</td><td>lo_1_2_rel_overview</td></tr>
+          <tr><td><a href="#cau-23">Câu 23</a></td><td><strong>D</strong></td><td>Chương 4</td><td>lo_3_1_adv_sql</td></tr>
+          <tr><td><a href="#cau-24">Câu 24</a></td><td><strong>C</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-25">Câu 25</a></td><td><strong>C</strong></td><td>Chương 6</td><td>lo_1_2_storage_indexing</td></tr>
+          <tr><td><a href="#cau-26">Câu 26</a></td><td><strong>B</strong></td><td>Chương 3</td><td>lo_2_2_rel_mapping</td></tr>
+          <tr><td><a href="#cau-27">Câu 27</a></td><td><strong>A</strong></td><td>Chương 2</td><td>lo_2_1_erd</td></tr>
+          <tr><td><a href="#cau-28">Câu 28</a></td><td><strong>D</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-29">Câu 29</a></td><td><strong>C</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-30">Câu 30</a></td><td><strong>C</strong></td><td>Chương 5</td><td>lo_2_3_normalization</td></tr>
+          <tr><td><a href="#cau-31">Câu 31</a></td><td><strong>C</strong></td><td>Chương 2</td><td>lo_1_2_er_concepts</td></tr>
+          <tr><td><a href="#cau-32">Câu 32</a></td><td><strong>B</strong></td><td>Chương 4</td><td>lo_3_1_sql</td></tr>
+          <tr><td><a href="#cau-33">Câu 33</a></td><td><strong>B</strong></td><td>Chương 6</td><td>lo_1_2_storage_indexing</td></tr>
+          <tr><td><a href="#cau-34">Câu 34</a></td><td><strong>B</strong></td><td>Chương 2</td><td>lo_2_1_eerd</td></tr>
+          <tr><td><a href="#cau-35">Câu 35</a></td><td><strong>C</strong></td><td>Chương 5</td><td>lo_2_3_normalization</td></tr>
+          <tr><td><a href="#cau-36">Câu 36</a></td><td><strong>D</strong></td><td>Chương 5</td><td>lo_2_3_fd_keys</td></tr>
+          <tr><td><a href="#cau-37">Câu 37</a></td><td><strong>C</strong></td><td>Chương 3</td><td>lo_1_2_rel_algebra</td></tr>
+          <tr><td><a href="#cau-38">Câu 38</a></td><td><strong>D</strong></td><td>Chương 3</td><td>lo_1_2_rel_overview</td></tr>
+          <tr><td><a href="#cau-39">Câu 39</a></td><td><strong>C</strong></td><td>Chương 1</td><td>lo_1_3_db_arch</td></tr>
+          <tr><td><a href="#cau-40">Câu 40</a></td><td><strong>A</strong></td><td>Chương 2</td><td>lo_1_2_er_concepts</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Phần III. Bảng kiểm chứng tuân thủ Ma trận đề thi (CauTrucDeThi.pdf)</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>STT</th><th>Chương</th><th>Chủ đề / Chuẩn đầu ra (L.O.)</th><th>Yêu cầu</th><th>Thực tế</th><th>Điểm</th><th>Trạng thái</th></tr></thead>
+        <tbody>
+                    <tr><td>1</td><td>Chương 1</td><td>L.O.1.1 Database System Concepts (Chapter 1)</td><td>Tự do</td><td>3</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>2</td><td>Chương 1</td><td>L.O.1.3 Database System Architecture and Approaches (Chapter 1)</td><td>Tự do</td><td>3</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>3</td><td>Chương 2</td><td>L.O.1.2 Entity-Relationship Model - Concepts (Chapter 2)</td><td>Tự do</td><td>3</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>4</td><td>Chương 2</td><td>L.O.2.1 Entity-Relationship Diagram (Chapter 2)</td><td>Tự do</td><td>3</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>5</td><td>Chương 2</td><td>L.O.2.1 Enhanced Entity-Relationship Diagram (Chapter 2)</td><td>Tự do</td><td>4</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>6</td><td>Chương 3</td><td>L.O.1.2 Relational Data Model Overview (Chapter 3)</td><td>Tự do</td><td>3</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>7</td><td>Chương 3</td><td>L.O.2.2 Relational Mapping (Chapter 3)</td><td>Tự do</td><td>3</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>8</td><td>Chương 3</td><td>L.O.1.2 Relational Algebra (Chapter 3)</td><td>Tự do</td><td>5</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>9</td><td>Chương 4</td><td>L.O.3.1 SQL (Chapter 4)</td><td>Tự do</td><td>6</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>10</td><td>Chương 4</td><td>L.O.3.1 Advanced SQL (Chapter 4)</td><td>Tự do</td><td>1</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>11</td><td>Chương 5</td><td>L.O.2.3 Functional Dependencies and Keys (Chapter 5)</td><td>Tự do</td><td>1</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>12</td><td>Chương 5</td><td>L.O.2.3 Normalization (Chapter 5)</td><td>Tự do</td><td>3</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>13</td><td>Chương 6</td><td>L.O.1.2 Data Storage and Indexing Structures (Chapter 6)</td><td>Tự do</td><td>2</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr><td>14</td><td>Chương 7</td><td>L.O.3.3 Database Security (Chapter 7)</td><td>Tự do</td><td>0</td><td>Ôn tập</td><td>Đạt</td></tr>
+          <tr>
+            <td><strong>Tổng</strong></td><td><strong>7 chương</strong></td><td><strong>14 mục L.O.</strong></td>
+            <td><strong>Tự do</strong></td>
+            <td><strong>40</strong></td>
+            <td><strong>Ôn tập</strong></td>
+            <td><strong>Đạt 100%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="doc-pager">
+      <a class="doc-btn" href="index.html">&larr; Về Mục lục chính</a>
+      <a class="doc-btn" href="tong_hop_cheat_sheet.html">Xem Cheat Sheet &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="doc-footer">CSDL HK261 — Đề thi thật HCMUT HK202 (26/08/2021) — Hệ Cơ Sở Dữ Liệu (CO2013) | Tài liệu đen trắng nền tối (DOCX HTML)</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>
