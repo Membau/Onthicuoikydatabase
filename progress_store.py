@@ -1,11 +1,15 @@
 from __future__ import annotations
 
 import json
+import os
+import tempfile
+import threading
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 PROGRESS_PATH = Path(__file__).resolve().parent / "data" / "progress.json"
+_FILE_LOCK = threading.RLock()
 
 
 def _empty_progress() -> dict[str, Any]:
@@ -36,11 +40,30 @@ def load_progress(path: Path = PROGRESS_PATH) -> dict[str, Any]:
 
 
 def save_progress(progress: dict[str, Any], path: Path = PROGRESS_PATH) -> None:
-    """Persist learning progress atomically as UTF-8 JSON."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = path.with_suffix(".tmp")
-    tmp_path.write_text(json.dumps(progress, ensure_ascii=False, indent=2), encoding="utf-8")
-    tmp_path.replace(path)
+    """Persist learning progress atomically and thread-safely as UTF-8 JSON."""
+    with _FILE_LOCK:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp_name: str | None = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="w",
+                encoding="utf-8",
+                dir=path.parent,
+                prefix=f".{path.stem}_",
+                suffix=".tmp",
+                delete=False,
+            ) as tmp_file:
+                tmp_name = tmp_file.name
+                json.dump(progress, tmp_file, ensure_ascii=False, indent=2)
+                tmp_file.flush()
+            os.replace(tmp_name, path)
+            tmp_name = None
+        finally:
+            if tmp_name is not None:
+                try:
+                    os.unlink(tmp_name)
+                except OSError:
+                    pass
 
 
 def _ensure_question_entry(progress: dict[str, Any], qid: int) -> dict[str, Any]:
@@ -66,27 +89,29 @@ def record_answer(
     path: Path = PROGRESS_PATH,
 ) -> dict[str, Any]:
     """Record a question attempt and persist immediately."""
-    progress = load_progress(path)
-    entry = _ensure_question_entry(progress, qid)
-    entry["attempts"] += 1
-    if is_correct:
-        entry["correct"] += 1
-    else:
-        entry["wrong"] += 1
-    entry["last_answer"] = chosen
-    entry["last_correct"] = bool(is_correct)
-    entry["last_seen"] = _now_iso()
-    save_progress(progress, path)
-    return progress
+    with _FILE_LOCK:
+        progress = load_progress(path)
+        entry = _ensure_question_entry(progress, qid)
+        entry["attempts"] += 1
+        if is_correct:
+            entry["correct"] += 1
+        else:
+            entry["wrong"] += 1
+        entry["last_answer"] = chosen
+        entry["last_correct"] = bool(is_correct)
+        entry["last_seen"] = _now_iso()
+        save_progress(progress, path)
+        return progress
 
 
 def toggle_bookmark(qid: int, path: Path = PROGRESS_PATH) -> dict[str, Any]:
     """Toggle bookmark state for a question and persist."""
-    progress = load_progress(path)
-    entry = _ensure_question_entry(progress, qid)
-    entry["bookmarked"] = not bool(entry.get("bookmarked", False))
-    save_progress(progress, path)
-    return progress
+    with _FILE_LOCK:
+        progress = load_progress(path)
+        entry = _ensure_question_entry(progress, qid)
+        entry["bookmarked"] = not bool(entry.get("bookmarked", False))
+        save_progress(progress, path)
+        return progress
 
 
 def record_exam(
@@ -97,27 +122,29 @@ def record_exam(
     path: Path = PROGRESS_PATH,
 ) -> dict[str, Any]:
     """Append a completed Random 50 exam session to history and persist."""
-    progress = load_progress(path)
-    percent = round((score / total) * 100, 1) if total > 0 else 0.0
-    progress.setdefault("exam_history", []).append(
-        {
-            "timestamp": _now_iso(),
-            "score": int(score),
-            "total": int(total),
-            "percent": percent,
-            "duration_sec": max(0, int(duration_sec)),
-            "mode": mode,
-        }
-    )
-    save_progress(progress, path)
-    return progress
+    with _FILE_LOCK:
+        progress = load_progress(path)
+        percent = round((score / total) * 100, 1) if total > 0 else 0.0
+        progress.setdefault("exam_history", []).append(
+            {
+                "timestamp": _now_iso(),
+                "score": int(score),
+                "total": int(total),
+                "percent": percent,
+                "duration_sec": max(0, int(duration_sec)),
+                "mode": mode,
+            }
+        )
+        save_progress(progress, path)
+        return progress
 
 
 def reset_progress(path: Path = PROGRESS_PATH) -> dict[str, Any]:
     """Clear all recorded progress and exam history."""
-    empty = _empty_progress()
-    save_progress(empty, path)
-    return empty
+    with _FILE_LOCK:
+        empty = _empty_progress()
+        save_progress(empty, path)
+        return empty
 
 
 def _accumulate_bucket(

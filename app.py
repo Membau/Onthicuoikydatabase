@@ -513,24 +513,34 @@ def _render_exam_runner(
         opt_keys = ["a", "b", "c", "d"]
         prev_choice = exam_answers.get(cur_qid)
         default_idx = opt_keys.index(prev_choice) if prev_choice in opt_keys else None
+        radio_key = f"{prefix}_radio_{cur_qid}"
 
-        chosen_opt = st.radio(
+        def _on_answer_change(
+            _qid: int = cur_qid,
+            _rkey: str = radio_key,
+            _ans: dict[int, str] = exam_answers,
+            _imm: bool = immediate_mode,
+            _q_item: dict[str, Any] = cur_q,
+        ) -> None:
+            new_choice = st.session_state.get(_rkey)
+            if new_choice is None or new_choice == _ans.get(_qid):
+                return
+            _ans[_qid] = new_choice
+            if _imm:
+                is_corr = new_choice == _q_item["answer"]
+                progress_store.record_answer(_qid, new_choice, is_corr)
+                st.session_state[recorded_key][_qid] = new_choice
+
+        st.radio(
             "Chọn một đáp án",
             options=opt_keys,
             index=default_idx,
             format_func=lambda k: f"[{k.upper()}] {cur_q['options'][k]}",
             disabled=submitted,
             label_visibility="collapsed",
-            key=f"{prefix}_radio_{cur_qid}",
+            on_change=_on_answer_change,
+            key=radio_key,
         )
-
-        if chosen_opt is not None and chosen_opt != prev_choice:
-            exam_answers[cur_qid] = chosen_opt
-            if immediate_mode:
-                is_corr = chosen_opt == cur_q["answer"]
-                progress_store.record_answer(cur_qid, chosen_opt, is_corr)
-                st.session_state[recorded_key][cur_qid] = chosen_opt
-            st.rerun()
 
         if (immediate_mode and cur_qid in exam_answers) or submitted:
             _render_result_and_explanation(cur_q, exam_answers.get(cur_qid))
@@ -669,12 +679,13 @@ def render_preset_exams_mode(
     progress: dict[str, Any],
     blueprint: dict[str, Any],
 ) -> None:
-    st.header("Bộ đề mẫu HK261, Đề thật HCMUT & Đề phát triển (14 bộ đề)")
+    st.header("Bộ đề mẫu HK261, Đề thật HCMUT & Đề ôn chuyên đề (16 bộ đề)")
     st.caption(
         "7 mã đề chuẩn ma trận (**101–107**, 50 câu / 90 phút), **Đề ôn tập** (79 câu), "
         "**SQL_HARD** (40 câu), **ER_VISUAL** (80 câu hình ảnh), "
-        "**2 đề thật HCMUT** (**HK142**, **HK202** — 40 câu mỗi đề) và "
-        "**2 đề phát triển nâng cao** (**DEV_142**, **DEV_202** — 40 câu mỗi đề)."
+        "**3 đề thật HCMUT** (**HK142**, **HK202** — 40 câu; **HK211** — 60 câu), "
+        "**2 đề phát triển nâng cao** (**DEV_142**, **DEV_202** — 40 câu) và "
+        "**CONCEPTS** (50 câu bẫy khái niệm)."
     )
 
     qmap = progress.get("questions", {})

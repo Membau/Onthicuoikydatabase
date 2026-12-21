@@ -43,6 +43,22 @@ def test_progress_store() -> None:
         progress_store.reset_progress(tmp_prog)
         p2 = progress_store.load_progress(tmp_prog)
         assert p2 == {"questions": {}, "exam_history": []}
+
+        # Concurrent rapid-click stress test (10 threads writing simultaneously)
+        from concurrent.futures import ThreadPoolExecutor
+
+        def _worker(i: int) -> None:
+            for j in range(5):
+                opt = ("a", "b", "c", "d")[(i + j) % 4]
+                progress_store.record_answer(100 + i, opt, opt == "a", path=tmp_prog)
+
+        with ThreadPoolExecutor(max_workers=10) as pool:
+            list(pool.map(_worker, range(10)))
+
+        p3 = progress_store.load_progress(tmp_prog)
+        assert len(p3["questions"]) == 10
+        assert all(entry["attempts"] == 5 for entry in p3["questions"].values())
+        assert not list(Path(tmpdir).glob("*.tmp")), "Leftover temp files found!"
     print("test_progress_store PASSED")
 
 
@@ -201,11 +217,12 @@ def test_streamlit_app() -> None:
             assert len(set(exam_ids)) == 50
             assert dict(Counter(q_by_id[qid]["lo_code"] for qid in exam_ids)) == expected_counts
 
-            # Select an option on the first question (immediate feedback mode)
+            # Select options rapidly on the first question (immediate feedback mode)
             first_qid = exam_ids[0]
-            at.radio(key=f"exam_radio_{first_qid}").set_value("a").run()
-            assert not at.exception
-            assert first_qid in at.session_state["exam_answers"]
+            for opt in ("a", "b", "c"):
+                at.radio(key=f"exam_radio_{first_qid}").set_value(opt).run()
+                assert not at.exception
+                assert at.session_state["exam_answers"].get(first_qid) == opt
             assert len(at.info) >= 1
 
             # Navigate forward and back
