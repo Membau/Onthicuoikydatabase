@@ -145,8 +145,10 @@ def _init_session_state() -> None:
         st.session_state.rev_page_input = 1
     if "study_doc_id" not in st.session_state:
         st.session_state.study_doc_id = study_docs.STUDY_DOCS[0]["id"]
+    if "preset_active_code" not in st.session_state:
+        st.session_state.preset_active_code = exam_generator.PRESET_EXAMS[0]["code"]
     if "preset_exam_code" not in st.session_state:
-        st.session_state.preset_exam_code = exam_generator.PRESET_EXAMS[0]["code"]
+        st.session_state.preset_exam_code = st.session_state.preset_active_code
     if "preset_loaded_code" not in st.session_state:
         st.session_state.preset_loaded_code = None
     if "preset_exam_ids" not in st.session_state:
@@ -677,18 +679,14 @@ def render_preset_exams_mode(
 
     qmap = progress.get("questions", {})
     codes = [e["code"] for e in exam_generator.PRESET_EXAMS]
+    if st.session_state.preset_active_code not in codes:
+        st.session_state.preset_active_code = codes[0]
     if st.session_state.preset_exam_code not in codes:
-        st.session_state.preset_exam_code = codes[0]
+        st.session_state.preset_exam_code = st.session_state.preset_active_code
 
     def _format_preset(code: str) -> str:
         meta = exam_generator.PRESET_EXAM_BY_CODE[code]
-        e_qids = [
-            q["id"]
-            for q in questions
-            if q.get("question_source") == "hk261_exams" and q.get("exam_code") == code
-        ]
-        done = sum(1 for qid in e_qids if qmap.get(str(qid), {}).get("last_correct") is True)
-        return f"{meta['label']} — {len(e_qids)} câu (Đúng gần nhất: {done}/{len(e_qids)})"
+        return f"{meta['label']} ({meta['count']} câu)"
 
     with st.container(border=True):
         c1, c2 = st.columns([2.2, 1.2], vertical_alignment="bottom")
@@ -698,6 +696,7 @@ def render_preset_exams_mode(
             format_func=_format_preset,
             key="preset_exam_code",
         )
+        st.session_state.preset_active_code = selected_code
         order_mode = c2.selectbox(
             "Thứ tự câu hỏi",
             options=["Giữ nguyên thứ tự đề gốc", "Trộn ngẫu nhiên câu hỏi"],
@@ -745,8 +744,14 @@ def render_preset_exams_mode(
     cur_meta = exam_generator.PRESET_EXAM_BY_CODE[selected_code]
     time_limit = int(cur_meta["time_limit_minutes"])
     limit_text = f"{time_limit} phút" if time_limit > 0 else "Không giới hạn thời gian"
+    cur_done = sum(
+        1
+        for qid in st.session_state.preset_exam_ids
+        if qmap.get(str(qid), {}).get("last_correct") is True
+    )
     st.caption(
-        f"Đang mở: **{cur_meta['label']}** • **{len(st.session_state.preset_exam_ids)} câu** • **{limit_text}**"
+        f"Đang mở: **{cur_meta['label']}** • **{len(st.session_state.preset_exam_ids)} câu** • "
+        f"**{limit_text}** • Đúng gần nhất: **{cur_done}/{len(st.session_state.preset_exam_ids)}**"
     )
 
     _render_exam_runner(

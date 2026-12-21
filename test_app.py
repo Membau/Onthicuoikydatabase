@@ -241,6 +241,22 @@ def test_streamlit_app() -> None:
             assert at.session_state["preset_loaded_code"] == "er_visual"
             assert len(at.session_state["preset_exam_ids"]) == 80
 
+            # Regression check: answering questions correctly must NOT reset preset_exam_code to "101"
+            for step in range(3):
+                cur_qid = at.session_state["preset_exam_ids"][step]
+                correct_opt = q_by_id[cur_qid]["answer"]
+                at.radio(key=f"preset_radio_{cur_qid}").set_value(correct_opt).run()
+                assert not at.exception
+                assert at.session_state["preset_exam_code"] == "er_visual", (
+                    f"Step {step}: preset_exam_code jumped to {at.session_state['preset_exam_code']}"
+                )
+                assert at.session_state["preset_loaded_code"] == "er_visual"
+                assert len(at.session_state["preset_exam_ids"]) == 80
+                if step < 2:
+                    at.button(key="btn_preset_next").click().run()
+                    assert not at.exception
+                    assert at.session_state["preset_exam_code"] == "er_visual"
+
             at.button(key="btn_submit_preset").click().run()
             assert not at.exception, f"Preset submit exception: {at.exception}"
             assert at.session_state["preset_exam_submitted"] is True
